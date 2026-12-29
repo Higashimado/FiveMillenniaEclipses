@@ -155,6 +155,7 @@ Il codice proprio del progetto è pubblicato sotto la [**GNU General Public Lice
 | Rendering vettoriale | [MapLibre GL JS](https://maplibre.org/) 5.24.0 | MapLibre | BSD-3-Clause |
 | Ponte tra livelli | [maplibre-gl-leaflet](https://github.com/maplibre/maplibre-gl-leaflet) 0.1.3 | MapLibre | ISC |
 | Filtro per data | [maplibre-gl-dates](https://github.com/OpenHistoricalMap/maplibre-gl-dates) 1.3.0 | OpenHistoricalMap | CC0-1.0 |
+| Composizione dell'arabo | [mapbox-gl-rtl-text](https://github.com/mapbox/mapbox-gl-rtl-text) 0.3.0 | Mapbox | BSD-2-Clause, Unicode |
 | Calcolo astronomico | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 | Don Cross | MIT |
 | Canoni delle eclissi | [5MCSE / 5MCLE](https://eclipse.gsfc.nasa.gov/) | Fred Espenak (NASA GSFC) | Pubblico dominio, attribuzione richiesta |
 | Effemeridi antiche | [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) | JPL | Pubblico dominio |

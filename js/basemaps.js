@@ -32,6 +32,14 @@ const Basemaps = (() => {
   const ATTR_OHM = '<a href="https://www.openhistoricalmap.org/">OpenHistoricalMap</a> contributors (CC0)';
   const ATTR_ESRI_RELIEF = 'Tiles © <a href="https://www.esri.com/">Esri</a> | Source: Esri, USGS';
 
+  // Without this plugin MapLibre sets Arabic names unjoined and from left to right. Lazy: it is
+  // fetched once a tile holds such a name.
+  if (window.maplibregl) {
+    maplibregl
+      .setRTLTextPlugin('vendor/js/mapbox-gl-rtl-text-0.3.0.js', true)
+      .catch((e) => console.warn('[Basemaps] RTL text plugin failed:', e));
+  }
+
   // ---- OHM time-slice filtering ----
   // filterByDate(date) hides features whose start/end decdate don't bracket the date.
   // Authoritative clock: TimeState.current with an event selected, else the needle's year.

@@ -14,6 +14,7 @@ The project's own code is released under [GPL-3.0](LICENSE). [`data/records/`](d
 | [MapLibre GL JS](https://maplibre.org/) | 5.24.0 | 矢量渲染 | MapLibre | [BSD-3-Clause](licenses/code/MapLibreGLJS-5.24.0-BSD-3-Clause.txt) |
 | [maplibre-gl-leaflet](https://github.com/maplibre/maplibre-gl-leaflet) | 0.1.3 | 图层桥接 | MapLibre | [ISC](licenses/code/maplibre-gl-leaflet-0.1.3-ISC.txt) |
 | [maplibre-gl-dates](https://github.com/OpenHistoricalMap/maplibre-gl-dates) | 1.3.0 | 日期过滤 | OpenHistoricalMap | [CC0-1.0](licenses/code/maplibre-gl-dates-1.3.0-CC0-1.0.txt) |
+| [mapbox-gl-rtl-text](https://github.com/mapbox/mapbox-gl-rtl-text) | 0.3.0 | 阿拉伯文排字 | Mapbox | [BSD-2-Clause, Unicode](licenses/code/mapbox-gl-rtl-text-0.3.0-BSD-2-Clause-Unicode.txt) |
 | [Astronomy Engine](https://github.com/cosinekitty/astronomy) | 2.1.19 | 天文计算 | Don Cross | [MIT](licenses/code/astronomy-engine-2.1.19-MIT.txt) |
 
 ## 地图数据
@@ -106,6 +107,7 @@ Vendored under [`vendor/`](vendor/); full license texts are in [`licenses/code/`
 | [MapLibre GL JS](https://maplibre.org/) | 5.24.0 | Vector rendering | MapLibre | [BSD-3-Clause](licenses/code/MapLibreGLJS-5.24.0-BSD-3-Clause.txt) |
 | [maplibre-gl-leaflet](https://github.com/maplibre/maplibre-gl-leaflet) | 0.1.3 | Layer bridge | MapLibre | [ISC](licenses/code/maplibre-gl-leaflet-0.1.3-ISC.txt) |
 | [maplibre-gl-dates](https://github.com/OpenHistoricalMap/maplibre-gl-dates) | 1.3.0 | Date filtering | OpenHistoricalMap | [CC0-1.0](licenses/code/maplibre-gl-dates-1.3.0-CC0-1.0.txt) |
+| [mapbox-gl-rtl-text](https://github.com/mapbox/mapbox-gl-rtl-text) | 0.3.0 | Arabic text layout | Mapbox | [BSD-2-Clause, Unicode](licenses/code/mapbox-gl-rtl-text-0.3.0-BSD-2-Clause-Unicode.txt) |
 | [Astronomy Engine](https://github.com/cosinekitty/astronomy) | 2.1.19 | Astronomical computation | Don Cross | [MIT](licenses/code/astronomy-engine-2.1.19-MIT.txt) |
 
 ## Map data
