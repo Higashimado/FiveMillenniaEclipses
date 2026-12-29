@@ -6,11 +6,11 @@
   <!-- Share-card metadata stays English-only in every locale: it is consumed by
        crawlers and chat clients that never see the reader's language choice, so
        a per-locale value would just be one arbitrary language shown to all. -->
-  <meta name="description" content="An interactive atlas of historical astronomy phenomena across 5000 years.">
+  <meta name="description" content="An interactive map database of historical records of celestial phenomena across five millennia.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FiveMillenniaEclipses">
   <meta property="og:title" content="Five Millennia Eclipses">
-  <meta property="og:description" content="An interactive atlas of historical astronomy phenomena across 5000 years.">
+  <meta property="og:description" content="An interactive map database of historical records of celestial phenomena across five millennia.">
   <meta property="og:url" content="https://Higashimado.github.io/FiveMillenniaEclipses/">
   <!-- Absolute, because a crawler resolves og:image against the sharer's URL, not
        this document's base URL. Replace with a PNG plate once one exists — most
@@ -23,8 +23,8 @@
   <base href="./">
   <title>Five Millennia Eclipses</title>
 
-  <!-- The mark carries its own dark-scheme rule, so no second file and no
-       media-scoped <link> pair: one SVG answers both tab strips. -->
+  <!-- The mark stands on its own opaque disc and thins itself out at tab size, so one
+       SVG answers light and dark tab strips. -->
   <link rel="icon" type="image/svg+xml" href="img/mark.svg">
 
   <!-- Multi-script serifs for original texts (Greek / Arabic / Armenian / Hebrew). -->
@@ -43,22 +43,23 @@
   <link rel="stylesheet" href="css/style.css?v=1">
   <link rel="stylesheet" href="css/app.css?v=1">
 </head>
-<body data-skin="song" data-lang="en">
+<body data-lang="en">
   <!-- Two-level bankuang (page frame): #app is the paper leaf (title band + frame area); #frame is
        the real black-bordered container that now holds huamian·banxin·banye·dijiao, so the
        frame encloses ALL content and the paper margin (+ topbar band) wraps it. -->
   <div id="app">
 
     <!-- shuming-ye (title band): a full-width paper band wrapping the bankuang from
-         above (wordmark · search · layer · language). Transparent — the paper shows through. -->
-    <div id="topbar" class="grain">
+         above (wordmark · search · layer · language). Transparent — the paper shows through.
+         On a phone it is a bar over the map (js/sheet.js). -->
+    <div id="topbar">
       <!-- Fixed bilingual mark, not UI copy: it declares its own lang rather than
            inheriting the reader's — Source Han's unicode-range carries no U+0020, so
            the strut falls through to a generic serif resolved BY lang. -->
       <!-- "FIVE MILLENNIA ECLIPSES" carries no "of" on purpose: it is a mark, matching
            both FiveMillenniaEclipses and 五千年日月食 (the site's Chinese name). Unlike this
            wordmark, the tab title and og: card are dynamic, stamped by I18n.applyDOM(). -->
-      <div class="wordmark" lang="zh-Hans">五千年日月食<small lang="en">FIVE MILLENNIA ECLIPSES</small></div>
+      <a class="wordmark" lang="zh-Hans" data-i18n-href="https://github.com/Higashimado/FiveMillenniaEclipses/blob/main/{lang}/README.md" target="_blank" rel="noopener">五千年日月食<small lang="en">FIVE MILLENNIA ECLIPSES</small></a>
       <div style="flex:1"></div>
       <div class="searchbox">
         <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -74,6 +75,7 @@
         <svg class="caret" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         <select id="layer-select" data-i18n-aria="ui.layers" aria-label="Layers"></select>
       </label>
+
       <label class="iconselect" data-i18n-tip="ui.lang">
         <span class="glyph-lang" aria-hidden="true"><b>文</b><i>A</i></span>
         <svg class="caret" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -114,6 +116,12 @@
       <main id="mapwrap">
         <div id="map"></div>
 
+        <!-- Flat map ⇄ globe: one button, whose picture and label js/globe.js sets to the view a
+             click leads to. Hidden until it finds WebGL. -->
+        <button type="button" class="viewbtn" id="globe-toggle" data-to="flat" data-i18n-tip="ui.flat" data-i18n-aria="ui.flat" aria-label="Flat map" hidden>
+          <svg class="to-flat" width="22" height="22" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 14.7 6l10.6 4.5L36 6v23.5L25.3 34l-10.6-4.5L4 34zM14.7 6v23.5M25.3 10.5V34"/></svg>
+          <svg class="to-globe" width="22" height="22" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="20" cy="20" r="15"/><ellipse cx="20" cy="20" rx="6.4" ry="15"/><path d="M5 20h30M8 11.5h24M8 28.5h24"/></svg>
+        </button>
       </main>
 
       <!-- No banxin (spine seam) sits between huamian and banye: this leaf carries no
@@ -123,8 +131,7 @@
       <!-- Right rail (right-side title column) — resident by default; collapses via #lib-close. -->
       <aside id="library" class="grain">
         <!-- Row 1 (#modeseg): records/all-events view switch, governs which renderer owns
-             #list. Row 2 (#typeseg, fuqian slips): type filter; occultation/guest-star/
-             comet render empty (no records yet), not disabled. -->
+             #list. Row 2 (#typeseg, fuqian slips): type filter. -->
         <div class="rail-head">
           <div class="rh-opts">
             <div class="tg mode" id="modeseg" role="group" aria-label="Mode">
@@ -143,18 +150,20 @@
           <div id="reccount"></div>
         </div>
 
-        <!-- Load-earlier / load-later chevrons flank #list; shown only in all-events mode.
-             Chevron SVGs ported from SubstellarAtlas loadMoreBtnHtml, reskinned. -->
-        <button class="ec-load ec-load-earlier" id="ec-earlier" type="button" aria-label="加载更早" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg></button>
+        <!-- The one place the rail lists, while a deep seal is open (openSite in js/atlas.js). -->
+        <div id="sitebar" hidden><span class="site-name"></span><button type="button" data-i18n-aria="ear.close" aria-label="Close">×</button></div>
+
+        <!-- Load-earlier / load-later chevrons flank #list; shown only in all-events mode. -->
+        <button class="ec-load ec-load-earlier" id="ec-earlier" type="button" data-i18n-aria="atlas.load_earlier" aria-label="Load earlier" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg></button>
         <div class="list" id="list"></div>
-        <button class="ec-load ec-load-later" id="ec-later" type="button" aria-label="加载更晚" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="ec-load ec-load-later" id="ec-later" type="button" data-i18n-aria="atlas.load_later" aria-label="Load later" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
       </aside>
 
       <!-- Bottom horizontal timeline (fisheye lizhou · dijiao). Chrome stripped to just
            the axis; the close button is a hover-only overlay so nothing but the
            axis itself occupies space when the mouse isn't over it. -->
       <section id="timeline" class="grain">
-        <button class="iconbtn tl-close" id="tl-close" data-i18n-tip="ui.collapse" data-i18n-aria="ui.collapse" aria-label="收起">×</button>
+        <button class="iconbtn tl-close" id="tl-close" data-i18n-tip="ui.collapse" data-i18n-aria="ui.collapse" aria-label="Collapse">×</button>
         <svg id="tlsvg"></svg>
       </section>
 
@@ -175,7 +184,7 @@
   <script defer src="vendor/js/maplibre-gl-dates-1.3.0.js"></script>
   <script defer src="vendor/js/leaflet-maplibre-gl-0.1.3.min.js"></script>
 
-  <!-- Reused runtime ported from SubstellarAtlas: i18n, geo helpers, shared time state -->
+  <!-- i18n, geo helpers, shared time state -->
   <script defer src="js/i18n.js?v=1"></script>
   <script defer src="js/geo-utils.js?v=1"></script>
   <script defer src="js/time.js?v=1"></script>
@@ -205,15 +214,26 @@
   <script defer src="js/place-name.js?v=1"></script>
   <script defer src="js/observe-popup.js?v=1"></script>
 
+  <!-- Phone layout: the rail as a sheet over the map -->
+  <script defer src="js/sheet.js?v=1"></script>
+
   <!-- Atlas front-end: seals + library + fisheye lizhou (timeline) -->
   <script defer src="js/seal.js?v=1"></script>
   <script defer src="js/notes.js?v=1"></script>
   <script defer src="js/supplied.js?v=1"></script>
+  <script defer src="js/rec-table.js?v=1"></script>
   <script defer src="js/atlas.js?v=1"></script>
 
   <!-- Ruled slat (jiechuan-hangan): intraday time-scrubber hung under the "Today
        View" shu'er, driven by atlas.js -->
   <script defer src="js/ev-scrub.js?v=1"></script>
+
+  <!-- Globe view: the painters of figures and sky, then the view itself over the Leaflet map -->
+  <script defer src="js/globe-ink.js?v=1"></script>
+  <script defer src="js/sky-marks.js?v=1"></script>
+  <script defer src="js/sky-figures.js?v=1"></script>
+  <script defer src="js/globe-sky.js?v=1"></script>
+  <script defer src="js/globe.js?v=1"></script>
 
   <!-- Interactive event panel — defines Sidebar, and must precede map-boot.js, which
        calls into it. -->

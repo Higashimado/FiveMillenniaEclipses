@@ -14,6 +14,9 @@ const TimeState = (() => {
   let baseline = new Date();
   let offsetMinutes = 0;
 
+  // False until something sets the instant: until then it is only the time of page load.
+  let touched = false;
+
   const subscribers = [];
 
   function _compute() {
@@ -51,6 +54,7 @@ const TimeState = (() => {
     const r = _clampWithFlag(date);
     baseline = r.date;
     offsetMinutes = 0;
+    touched = true;
     _notify(_compute());
     if (r.clamped) _notifyRange();
   }
@@ -62,11 +66,20 @@ const TimeState = (() => {
       return _compute();
     },
 
+    get touched() {
+      return touched;
+    },
+
+    inRange(date) {
+      return !_clampWithFlag(date).clamped;
+    },
+
     setTime(date) {
       // Clamp the effective time but keep the baseline/offset model intact
       // (resetting baseline would break the locked-range slider centering).
       const r = _clampWithFlag(date);
       offsetMinutes = (r.date.getTime() - baseline.getTime()) / 60000;
+      touched = true;
       _notify(_compute());
       if (r.clamped) _notifyRange();
     },
@@ -153,6 +166,7 @@ const TimeState = (() => {
       const a = anchor instanceof Date ? _clampWithFlag(anchor).date : null;
       baseline = a && a >= from && a <= to ? new Date(a) : new Date((from.getTime() + to.getTime()) / 2);
       offsetMinutes = 0;
+      touched = true;
       _notify(_compute());
       if (cf.clamped || ct.clamped) _notifyRange();
     },

@@ -29,9 +29,28 @@ Un clic su un sigillo della mappa o su una voce dell'elenco apre il **dettaglio 
   <img src="../docs/demo/event_history_solar_map_it.png" width="100%">
 </p>
 
+### Layout della pagina web
+
+Il sito si apre nella vista a globo, e il pulsante della vista, in basso a sinistra, passa alla mappa piana. Nella vista a globo la Terra fluttua all'interno della sfera celeste. La sfera è disegnata su carta spruzzata d'oro. Mostra il Sole, la Luna, i pianeti, le novae, le comete e altri astri nelle posizioni calcolate per il momento scelto, su un reticolo di coordinate celesti, e negli spazi vuoti sono disegnati otto reperti storici di tutto il mondo. Selezionando un documento, la sfera ruota finché il fenomeno non è in vista, e un anello lo indica. Novae e supernovae sono rese con raggi sottili. Le comete sono calcolate dai loro elementi orbitali e disegnate con la coda e con il percorso nei 45 giorni precedenti e successivi.
+
+<p align="center">
+  <img src="../docs/demo/event_history_comet_map_it.png" width="100%">
+</p>
+
+### Layout per telefono
+
+Sul telefono il sito riunisce la linea del tempo e il pannello laterale in un cassetto in basso. Trascinando il cassetto verso l'alto o verso il basso, o toccando la maniglia sul bordo superiore, lo si fa passare tra tre altezze. Toccando un sigillo o una voce, il cassetto sale automaticamente e mostra il testo completo del documento. L'icona, la casella di ricerca e i menu in alto lasciano allora il posto al cartiglio e alla ghiera dell'evento.
+
+<p align="center">
+  <img src="../docs/demo/phone_globe_it.png" width="36%">
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="../docs/demo/phone_record_it.png" width="36%">
+  <br>
+</p>
+
 ## Documenti
 
-Il corpus conta oggi 14.477 documenti su fenomeni celesti, e la loro traduzione italiana raggiunge circa 810.000 parole. Provengono da 797 fonti in 24 lingue, tra cui il cinese classico, l'inglese, il neerlandese, il francese, il giapponese, l'arabo, il latino e il greco. I testi sono stati tratti da oltre 20 biblioteche digitali, tra cui [Wikisource](https://wikisource.org/), [Delpher](https://www.delpher.nl/), [Gallica](https://gallica.bnf.fr/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), la [Società Astronomica del Giappone](https://www.asj.or.jp/), la [Taiwan History Digital Library](http://thdl.ntu.edu.tw/), i [Monumenta Germaniae Historica (dMGH)](https://www.dmgh.de/) e [NASA ADS](https://ui.adsabs.harvard.edu/). Tutti i testi citati sono di pubblico dominio.
+Il corpus conta oggi 18.880 documenti su fenomeni celesti, e la loro traduzione italiana raggiunge circa 1.490.000 parole. Provengono da 1420 fonti in 51 lingue, tra cui il cinese classico, l'inglese, il francese, il neerlandese, il tedesco, il latino, il ceco, lo spagnolo, il polacco e il giapponese. I testi sono stati tratti da quasi 30 biblioteche digitali, tra cui [Wikisource](https://wikisource.org/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) della Biblioteca nazionale ceca, [Polona](https://polona.pl/) della Biblioteca nazionale di Polonia, la [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) e la [Società Astronomica del Giappone](https://www.asj.or.jp/). Tutti i testi citati sono di pubblico dominio.
 
 ### Generi
 
@@ -39,13 +58,13 @@ Per scopo e forma, i documenti si dividono in quattro grandi classi, «Annali»,
 
 | Classe | Sottogeneri | Fonti | Documenti | Quota di documenti | Parole in italiano | Quota di parole | Periodo |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Annali | 6 | 103 | 11.945 | 82,5% | 297.590 | 36,7% | 720 a.C. – 1911 |
-| Stampa | 6 | 594 | 2031 | 14,0% | 424.098 | 52,3% | 1834 – 1941 |
-| Scritti scientifici | 3 | 61 | 353 | 2,4% | 77.060 | 9,5% | 1218 a.C. – 1943 |
-| Miscellanea | 7 | 45 | 148 | 1,0% | 11.733 | 1,4% | 2137 a.C. – 1842 |
-| **Totale** | **22** | **797** | **14.477** |  | **810.481** |  | **2137 a.C. – 1943** |
+| Annali | 6 | 236 | 12.517 | 66,3% | 348.735 | 23,4% | 720 a.C. – 1911 |
+| Stampa | 6 | 930 | 3689 | 19,5% | 738.527 | 49,6% | 1803 – 1945 |
+| Scritti scientifici | 3 | 123 | 1985 | 10,5% | 330.539 | 22,2% | 1218 a.C. – 1943 |
+| Miscellanea | 7 | 146 | 689 | 3,6% | 70.153 | 4,7% | 2137 a.C. – 1945 |
+| **Totale** | **22** | **1420** | **18.880** |  | **1.487.954** |  | **2137 a.C. – 1945** |
 
-Gli **Annali** sono soprattutto le storie ufficiali di Cina, Giappone, Corea e Vietnam, affiancate da cronache dell'Asia occidentale e d'Europa. Le loro registrazioni formano serie ininterrotte, sono classificate in modo sistematico e seguono una forma costante; ne è un esempio tipico il [Trattato di astronomia della *Storia dei Song*](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053). La **Stampa** appartiene all'età moderna e nasce da molte mani e da punti di vista assai diversi, da vivaci scene di vita cittadina a editoriali e articoli di commento che leggono il cielo come allegoria dell'attualità. Gli **Scritti scientifici** sono opera di astronomi e altri studiosi e scendono in grande dettaglio; il più importante è quello delle osservazioni dell'eclissi del 1919 che confermarono la relatività generale, [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895). La **Miscellanea** comprende classici, opere storiche, poesie, diari, lettere e tavolette d'argilla, come il verso del *Classico delle poesie* «Il sole si è oscurato, presagio di grande sventura». Tutte le testimonianze più antiche appartengono a questa classe, benché le date e i luoghi loro attribuiti siano spesso controversi.
+Gli **Annali** sono soprattutto le storie ufficiali di Cina, Giappone, Corea e Vietnam, affiancate da cronache del resto dell'Asia, d'Europa, d'Africa e delle Americhe. Le loro registrazioni formano serie ininterrotte, sono classificate in modo sistematico e seguono una forma costante; ne è un esempio tipico il [Trattato di astronomia della *Storia dei Song*](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053). La **Stampa** appartiene all'età moderna e nasce da molte mani e da punti di vista assai diversi, da vivaci scene di vita cittadina a editoriali e articoli di commento che leggono il cielo come allegoria dell'attualità. Gli **Scritti scientifici** sono opera di astronomi e altri studiosi, pubblicati per lo più nelle riviste di accademie e società scientifiche, e scendono in grande dettaglio; il più importante è quello delle osservazioni dell'eclissi del 1919 che confermarono la relatività generale, [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895). La **Miscellanea** comprende classici, opere storiche e astronomiche, poesie, diari, lettere, codici, iscrizioni e tavolette d'argilla, come il verso del *Classico delle poesie* «Il sole si è oscurato, presagio di grande sventura». Quasi tutte le testimonianze più antiche appartengono a questa classe, benché le date e i luoghi loro attribuiti siano spesso controversi.
 
 <p align="center">
   <img src="../docs/demo/event_history_lunar_map_it.png" width="100%">
@@ -62,22 +81,24 @@ I documenti sono conservati in formato JSONL in [`data/records/`](../data/record
 | [`data/records/manifest.json`](../data/records/manifest.json) | Inventario dei file | [`js/atlas.js`](../js/atlas.js) |
 | [`data/records/sources.json`](../data/records/sources.json) | Catalogo delle fonti | [`js/atlas.js`](../js/atlas.js) |
 | [`data/records/visibility.json`](../data/records/visibility.json) | Visibilità | [`js/atlas.js`](../js/atlas.js) |
-| [`data/records/`](../data/records/) `<fenomeno>/<civiltà>.jsonl` | I documenti | [`js/atlas.js`](../js/atlas.js) |
+| [`data/records/`](../data/records/) `<fenomeno>/<civiltà>.jsonl` | I documenti | — |
+| [`data/web/`](../data/web/) `records/`, `texts/` | Copia dei documenti, letta dalla pagina | [`js/atlas.js`](../js/atlas.js) |
 
-`<fenomeno>` assume uno dei valori `solar`, `lunar`, `appulse`, `conjunction`, `guest` e `comet`, corrispondenti alle sei schede del pannello laterale. `<civiltà>` assume uno di 33 valori, per esempio `chinese`; si veda [`civilizations.json`](../data/concordance/civilizations.json).
+`<fenomeno>` assume uno dei valori `solar`, `lunar`, `appulse`, `conjunction`, `guest` e `comet`, corrispondenti alle sei schede del pannello laterale. `<civiltà>` assume uno di 84 valori, per esempio `chinese`; si veda [`civilizations.json`](../data/concordance/civilizations.json).
 
 ## Tavole
 
-Le tavole degli eventi astronomici coprono gli anni da −3000 a 1999 secondo la [numerazione astronomica degli anni](https://en.wikipedia.org/wiki/Astronomical_year_numbering) e comprendono 11.871 eclissi di Sole e 12.031 eclissi di Luna. Gli elementi besseliani delle eclissi di Sole, come pure i numeri di saros e i valori di gamma delle eclissi di Luna, sono ripresi dal [*Five Millennium Canon* delle eclissi di Sole e di Luna (5MCSE / 5MCLE)](https://eclipse.gsfc.nasa.gov/) della NASA e di F. Espenak. Le curve di contatto sono calcolate con gli strumenti geometrici di [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas). Questi canoni iniziano dal 2000 a.C.; per gli anni precedenti il progetto ricava elementi propri dalle effemeridi [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html), e la deviazione standard delle longitudini ottenute va da 4,48° a 7,30°.
+Le tavole degli eventi astronomici coprono gli anni da −3000 a 1999 secondo la [numerazione astronomica degli anni](https://en.wikipedia.org/wiki/Astronomical_year_numbering) e comprendono 11.871 eclissi di Sole e 12.046 eclissi di Luna. Gli elementi besseliani delle eclissi di Sole sono ripresi dal [*Five Millennium Canon of Solar Eclipses* (5MCSE)](https://eclipse.gsfc.nasa.gov/) della NASA e di F. Espenak. Le curve di contatto sono calcolate con gli strumenti geometrici di [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas). Il canone inizia dal 2000 a.C.; per gli anni precedenti il progetto ricava elementi propri dalle effemeridi [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html), e la deviazione standard delle longitudini ottenute va da 4,48° a 7,30°. Le eclissi di Luna di tutti gli anni sono calcolate dalle stesse effemeridi e verificate una per una sul catalogo lunare della stessa serie (5MCLE).
 
 | File | Contenuto | Usato da | Voci | Dimensione |
 |---|---|---|---:|---:|
 | [`data/eclipses/README.md`](../data/eclipses/README.md) | Descrizione del formato | — | | |
-| [`data/eclipses/solar.json`](../data/eclipses/solar.json) | Indice delle eclissi di Sole | [`js/eclipse-loader.js`](../js/eclipse-loader.js) | 11.871 | 9,7 MB |
-| [`data/eclipses/lunar.json`](../data/eclipses/lunar.json) | Indice delle eclissi di Luna | [`js/eclipse-loader.js`](../js/eclipse-loader.js) | 12.031 | 9,7 MB |
-| [`data/eclipses/events/`](../data/eclipses/events/) `<data>.json` | Curve di contatto e polinomi besseliani | [`js/eclipse.js`](../js/eclipse.js) | 11.871 | 386 MB |
+| [`data/eclipses/solar.json`](../data/eclipses/solar.json) | Indice delle eclissi di Sole | — | 11.871 | 9,7 MB |
+| [`data/eclipses/lunar.json`](../data/eclipses/lunar.json) | Indice delle eclissi di Luna | — | 12.046 | 12,8 MB |
+| [`data/eclipses/events/`](../data/eclipses/events/) `<data>.json` | Curve di contatto e polinomi besseliani | [`js/eclipse.js`](../js/eclipse.js) | 11.871 | 376 MB |
 | [`data/eclipses/bessel-5mcse.json`](../data/eclipses/bessel-5mcse.json) | Elementi besseliani del 5MCSE | — | 9506 | 5,8 MB |
 | [`data/eclipses/bessel-ancient.json`](../data/eclipses/bessel-ancient.json) | Elementi besseliani calcolati da DE441 | — | 2365 | 2,1 MB |
+| [`data/web/eclipses/`](../data/web/eclipses/) | Copia degli indici, letta dalla pagina | [`js/eclipse-loader.js`](../js/eclipse-loader.js) | 23.917 | 24,1 MB |
 
 `<data>` è una data astronomica secondo la norma [ISO 8601](https://web.archive.org/web/20171019211402/https://www.loc.gov/standards/datetime/ISO_DIS%208601-1.pdf), per esempio `-000762-06-07` o `1931-10-11`.
 
@@ -92,14 +113,14 @@ Le tavole di concordanza unificano i metadati degli oggetti che le fonti chiaman
 | File | Contenuto | Usato da | Voci |
 |---|---|---|---:|
 | [`data/concordance/README.md`](../data/concordance/README.md) | Descrizione del formato | — | |
-| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Luoghi | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 1100 |
-| [`data/concordance/regions.json`](../data/concordance/regions.json) | Regioni | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 124 |
-| [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | Civiltà | [`js/atlas.js`](../js/atlas.js), [`js/seal.js`](../js/seal.js) | 33 |
-| [`data/concordance/persons.json`](../data/concordance/persons.json) | Nomi di persone | [`js/atlas.js`](../js/atlas.js) | 77 |
-| [`data/concordance/organizations.json`](../data/concordance/organizations.json) | Nomi di istituzioni | — | 52 |
-| [`data/concordance/terms.json`](../data/concordance/terms.json) | Termini | [`js/atlas.js`](../js/atlas.js) | 86 |
-| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | Calendari | [`js/atlas.js`](../js/atlas.js) | 15 |
-| [`data/concordance/eras.json`](../data/concordance/eras.json) | Ere | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 830 |
+| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Luoghi | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 1998 |
+| [`data/concordance/regions.json`](../data/concordance/regions.json) | Regioni | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 144 |
+| [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | Civiltà | [`js/atlas.js`](../js/atlas.js), [`js/seal.js`](../js/seal.js) | 84 |
+| [`data/concordance/persons.json`](../data/concordance/persons.json) | Nomi di persone | [`js/atlas.js`](../js/atlas.js) | 113 |
+| [`data/concordance/organizations.json`](../data/concordance/organizations.json) | Nomi di istituzioni | — | 60 |
+| [`data/concordance/terms.json`](../data/concordance/terms.json) | Termini | [`js/atlas.js`](../js/atlas.js) | 165 |
+| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | Calendari | [`js/atlas.js`](../js/atlas.js) | 20 |
+| [`data/concordance/eras.json`](../data/concordance/eras.json) | Ere | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 841 |
 | [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | Nomi cinesi delle stelle | [`js/atlas.js`](../js/atlas.js) | 412 |
 | [`data/concordance/bodies.json`](../data/concordance/bodies.json) | Nomi degli astri | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 8 |
 
@@ -119,13 +140,13 @@ Si apre poi <http://localhost:8002> in un browser e si verifica che il sito veng
 
 - [`index.html`](../index.html), [`js/`](../js/), [`css/`](../css/): le pagine del sito
 - [`vendor/`](../vendor/): librerie di terze parti
-- [`data/`](../data/): documenti, tavole, concordanze e traduzioni dell'interfaccia; convenzioni in [`data/README.md`](../data/README.md)
+- [`data/`](../data/): documenti, tavole, concordanze, dati della sfera celeste e traduzioni dell'interfaccia; convenzioni in [`data/README.md`](../data/README.md)
 - [`licenses/`](../licenses/): testi integrali delle licenze
 - [`serve.mjs`](../serve.mjs): server per l'anteprima locale
 
 ## Crediti e licenza
 
-Il codice proprio del progetto è pubblicato sotto la [**GNU General Public License v3.0**](../LICENSE). [`data/records/`](../data/records/), [`data/eclipses/`](../data/eclipses/) e [`data/concordance/`](../data/concordance/) sono pubblicati sotto [**CC-BY-SA 4.0**](../licenses/data/CC-BY-SA-4.0.txt). Codice, dati e caratteri di terzi mantengono le rispettive licenze; le attribuzioni complete si trovano in [`ATTRIBUTION.md`](../ATTRIBUTION.md).
+Il codice proprio del progetto è pubblicato sotto la [**GNU General Public License v3.0**](../LICENSE). [`data/records/`](../data/records/), [`data/eclipses/`](../data/eclipses/) e [`data/concordance/`](../data/concordance/) sono pubblicati sotto [**CC-BY-SA 4.0**](../licenses/data/CC-BY-SA-4.0.txt), salvo i testi originali. Codice, dati e caratteri di terzi mantengono le rispettive licenze; le attribuzioni complete si trovano in [`ATTRIBUTION.md`](../ATTRIBUTION.md).
 
 | Uso | Componente (versione) | Autore o fonte | Licenza |
 |---|---|---|---|
@@ -137,6 +158,8 @@ Il codice proprio del progetto è pubblicato sotto la [**GNU General Public Lice
 | Calcolo astronomico | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 | Don Cross | MIT |
 | Canoni delle eclissi | [5MCSE / 5MCLE](https://eclipse.gsfc.nasa.gov/) | Fred Espenak (NASA GSFC) | Pubblico dominio, attribuzione richiesta |
 | Effemeridi antiche | [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) | JPL | Pubblico dominio |
+| Dati delle comete | [JPL Small-Body Database](https://ssd.jpl.nasa.gov/tools/sbdb_query.html), [NASA Planetary Data System](https://pdssbn.astro.umd.edu/holdings/ear-c-5-ddr-pcc-v1.0/) | NASA | Pubblico dominio |
+| Coordinate delle novae | [Wikidata](https://www.wikidata.org/) | Contributori di Wikidata | CC0-1.0 |
 | Rotazione terrestre | [Stephenson, Morrison & Hohenkerk 2016](https://doi.org/10.1098/rspa.2016.0404) | Royal Society | CC BY 4.0 |
 | Testi di partenza | [Wikisource](https://wikisource.org/) | Contributori di Wikisource | CC-BY-SA 4.0 |
 | Testi di partenza | [Delpher](https://www.delpher.nl/), [Gallica](https://gallica.bnf.fr/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/) e altri | Istituzioni conservatrici | Pubblico dominio |

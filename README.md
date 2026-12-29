@@ -31,9 +31,28 @@
   <img src="docs/demo/event_history_solar_map_zh-Hans.png" width="100%">
 </p>
 
+### 网页布局
+
+网站默认以球面视图打开，点击左下的视图按钮可切换至平面地图。在球面视图中，地球悬浮于天球之中。天球以洒金笺为底，其上绘有按所选时刻推算的日月行星、新星和彗星等天体，列于背景的经纬网格之上，空白处绘有八件取自世界各地的传世文物。选中记录后，天球会转动至相应方位，并以圆环标出所记天象。其中，新星与超新星以细密的芒线表示；彗星按轨道根数推算，附有彗尾与前后各 45 日的运行轨迹。
+
+<p align="center">
+  <img src="docs/demo/event_history_comet_map_zh-Hans.png" width="100%">
+</p>
+
+### 手机布局
+
+手机上的网站将历轴与事件栏合为底部的抽屉面板。上下拖动面板或点击其上沿的拉手，可使其在三种高度间切换。点击印章或条目后，面板会自动升起并显示记录全文。顶部的图标、搜索栏和选项则被切换为与事件对应的书耳和拨盘。
+
+<p align="center">
+  <img src="docs/demo/phone_globe_zh-Hans.png" width="36%">
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/demo/phone_record_zh-Hans.png" width="36%">
+  <br>
+</p>
+
 ## 史料
 
-本库目前存有天象记录共 14 477 条，汉译文本约 87 万字。记录引自 797 种来源，涉汉文、英语、荷兰语、法语、日文、阿拉伯语、拉丁语、希腊语等 24 种语言，取自 [维基文库](https://wikisource.org/)、[Delpher](https://www.delpher.nl/)、[Gallica](https://gallica.bnf.fr/)、[互联网档案馆](https://archive.org/)、[Chronicling America](https://chroniclingamerica.loc.gov/)、[日本天文学会](https://www.asj.or.jp/)、[台灣歷史數位圖書館](http://thdl.ntu.edu.tw/)、[德意志历史文献集成 dMGH](https://www.dmgh.de/) 与 [NASA ADS](https://ui.adsabs.harvard.edu/) 等 20 余个数字图书馆，所引文本版权均为公有。
+本库目前存有天象记录共 18 880 条，汉译文本约 174 万字。记录引自 1 420 种来源，涉汉文、英语、法语、荷兰语、德语、拉丁语、捷克语、西班牙语、波兰语、日文等 51 种语言，取自 [维基文库](https://wikisource.org/)、[互联网档案馆](https://archive.org/)、[Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[捷克国家图书馆 Kramerius](https://kramerius5.nkp.cz/)、[波兰国家图书馆 Polona](https://polona.pl/)、[墨西哥国家数字报库 HNDM](https://hndm.iib.unam.mx/)、[Gallica](https://gallica.bnf.fr/) 与 [日本天文学会](https://www.asj.or.jp/) 等近 30 个数字图书馆，所引文本版权均为公有。
 
 ### 体裁
 
@@ -41,13 +60,13 @@
 
 | 类别 | 小类 | 来源 | 条数 | 条数占比 | 汉译字数 | 字数占比 | 年代 |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 史册 | 6 | 103 | 11 945 | 82.5% | 237 315 | 27.2% | 前 720 – 1911 |
-| 报刊 | 6 | 594 | 2 031 | 14.0% | 520 590 | 59.7% | 1834 – 1941 |
-| 学志 | 3 | 61 | 353 | 2.4% | 97 805 | 11.2% | 前 1218 – 1943 |
-| 杂录 | 7 | 45 | 148 | 1.0% | 16 849 | 1.9% | 前 2137 – 1842 |
-| **合计** | **22** | **797** | **14 477** |  | **872 559** |  | **前 2137 – 1943** |
+| 史册 | 6 | 236 | 12 517 | 66.3% | 303 698 | 17.4% | 前 720 – 1911 |
+| 报刊 | 6 | 930 | 3 689 | 19.5% | 913 585 | 52.4% | 1803 – 1945 |
+| 学志 | 3 | 123 | 1 985 | 10.5% | 426 037 | 24.5% | 前 1218 – 1943 |
+| 杂录 | 7 | 146 | 689 | 3.6% | 98 628 | 5.7% | 前 2137 – 1945 |
+| **合计** | **22** | **1 420** | **18 880** |  | **1 741 948** |  | **前 2137 – 1945** |
 
-**史册**以中、日、朝、越官修史书为主体，兼收西亚、欧洲编年史，载录连续、分类齐全、格式规整，典例有如[《宋史·天文志》](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053)。**报刊**是近代产物，来源丰富、视角多样，既有富生活气息的市民群像，又有以天象喻事之社论杂文。**学志**为专业人士撰写，记录翔实、影响深远，最重要的莫如 1919 年验证广义相对论之日食观测 [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895)．**杂录**则含经书、史著、诗歌、日记、书信与泥板等，如《诗经》之“日有食之，亦孔之醜”，上古记录尽出于此，然其所系年月、地点多有争议。
+**史册**以中、日、朝、越官修史书为主体，兼收亚、欧、非、美各地编年史，载录连续、分类齐全、格式规整，典例有如[《宋史·天文志》](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053)。**报刊**是近代产物，来源丰富、视角多样，既有富生活气息的市民群像，又有以天象喻事之社论杂文。**学志**为专业人士撰写，多刊于各国科学院与学会的会刊，记录翔实、影响深远，最重要的莫如 1919 年验证广义相对论之日食观测 [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895)．**杂录**则含经书、史著、天文著作、诗歌、日记、书信、抄本、刻辞与泥板等，如《诗经》之“日有食之，亦孔之醜”，上古记录几乎尽出于此，然其所系年月、地点多有争议。
 
 <p align="center">
   <img src="docs/demo/event_history_lunar_map_zh-Hans.png" width="100%">
@@ -64,22 +83,24 @@
 | [`data/records/manifest.json`](data/records/manifest.json) | 文件清单 | [`js/atlas.js`](js/atlas.js) |
 | [`data/records/sources.json`](data/records/sources.json) | 来源目录 | [`js/atlas.js`](js/atlas.js) |
 | [`data/records/visibility.json`](data/records/visibility.json) | 可见性 | [`js/atlas.js`](js/atlas.js) |
-| [`data/records/`](data/records/) `<天象>/<文明>.jsonl` | 记录原件 | [`js/atlas.js`](js/atlas.js) |
+| [`data/records/`](data/records/) `<天象>/<文明>.jsonl` | 记录原件 | — |
+| [`data/web/`](data/web/) `records/`、`texts/` | 供页面读取的记录副本 | [`js/atlas.js`](js/atlas.js) |
 
-`<天象>` 可取 `solar`、`lunar`、`appulse`、`conjunction`、`guest`、`comet`，与右栏的六类浮签一致。`<文明>` 可取 `chinese` 等 33 种，详见 [`civilizations.json`](data/concordance/civilizations.json)．
+`<天象>` 可取 `solar`、`lunar`、`appulse`、`conjunction`、`guest`、`comet`，与右栏的六类浮签一致。`<文明>` 可取 `chinese` 等 84 种，详见 [`civilizations.json`](data/concordance/civilizations.json)．
 
 ## 全表
 
-本库的天文事件全表收录 [天文纪年](https://zh.wikipedia.org/zh-cn/天文计年) −3000 至 1999 年的日食 11 871 场、月食 12 031 场。日食的贝塞尔根数、月食的沙罗序号和伽马值取自 NASA/Espenak [五千年日月食典 5MCSE / 5MCLE](https://eclipse.gsfc.nasa.gov/)，接触曲线由 [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) 的几何工具计算。由于食典年代起自公元前 2000 年，更早年代无典可依，本库即按 [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) 星历自行推算，结果的经度标准差在 4.48° 到 7.30° 之间。
+本库的天文事件全表收录 [天文纪年](https://zh.wikipedia.org/zh-cn/天文计年) −3000 至 1999 年的日食 11 871 场、月食 12 046 场。日食的贝塞尔根数取自 NASA/Espenak [五千年日食典 5MCSE](https://eclipse.gsfc.nasa.gov/)，接触曲线由 [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) 的几何工具计算。由于食典年代起自公元前 2000 年，更早年代无典可依，本库即按 [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) 星历自行推算，结果的经度标准差在 4.48° 到 7.30° 之间。月食全部年代都按同一星历推算，并与五千年月食典 5MCLE 逐条核对。
 
 | 文件 | 内容 | 调用 | 条目 | 大小 |
 |---|---|---|---:|---:|
 | [`data/eclipses/README.md`](data/eclipses/README.md) | 格式说明 | — | | |
-| [`data/eclipses/solar.json`](data/eclipses/solar.json) | 日食索引 | [`js/eclipse-loader.js`](js/eclipse-loader.js) | 11 871 | 9.7 MB |
-| [`data/eclipses/lunar.json`](data/eclipses/lunar.json) | 月食索引 | [`js/eclipse-loader.js`](js/eclipse-loader.js) | 12 031 | 9.7 MB |
-| [`data/eclipses/events/`](data/eclipses/events/) `<日期>.json` | 接触曲线与贝塞尔多项式 | [`js/eclipse.js`](js/eclipse.js) | 11 871 | 386 MB |
+| [`data/eclipses/solar.json`](data/eclipses/solar.json) | 日食索引 | — | 11 871 | 9.7 MB |
+| [`data/eclipses/lunar.json`](data/eclipses/lunar.json) | 月食索引 | — | 12 046 | 12.8 MB |
+| [`data/eclipses/events/`](data/eclipses/events/) `<日期>.json` | 接触曲线与贝塞尔多项式 | [`js/eclipse.js`](js/eclipse.js) | 11 871 | 376 MB |
 | [`data/eclipses/bessel-5mcse.json`](data/eclipses/bessel-5mcse.json) | 5MCSE 贝塞尔根数 | — | 9 506 | 5.8 MB |
 | [`data/eclipses/bessel-ancient.json`](data/eclipses/bessel-ancient.json) | DE441 自算贝塞尔根数 | — | 2 365 | 2.1 MB |
+| [`data/web/eclipses/`](data/web/eclipses/) | 供页面读取的索引副本 | [`js/eclipse-loader.js`](js/eclipse-loader.js) | 23 917 | 24.1 MB |
 
 `<日期>` 为 [ISO 8601](https://web.archive.org/web/20171019211402/https://www.loc.gov/standards/datetime/ISO_DIS%208601-1.pdf) 定义的天文日期，如 `-000762-06-07`、`1931-10-11`．
 
@@ -94,14 +115,14 @@
 | 文件 | 内容 | 调用 | 条目 |
 |---|---|---|---:|
 | [`data/concordance/README.md`](data/concordance/README.md) | 格式说明 | — | |
-| [`data/concordance/gazetteer.json`](data/concordance/gazetteer.json) | 地点 | [`js/atlas.js`](js/atlas.js)、[`js/place-name.js`](js/place-name.js) | 1 100 |
-| [`data/concordance/regions.json`](data/concordance/regions.json) | 区域 | [`js/atlas.js`](js/atlas.js)、[`js/place-name.js`](js/place-name.js) | 124 |
-| [`data/concordance/civilizations.json`](data/concordance/civilizations.json) | 文明 | [`js/atlas.js`](js/atlas.js)、[`js/seal.js`](js/seal.js) | 33 |
-| [`data/concordance/persons.json`](data/concordance/persons.json) | 人物名称 | [`js/atlas.js`](js/atlas.js) | 77 |
-| [`data/concordance/organizations.json`](data/concordance/organizations.json) | 机构名称 | — | 52 |
-| [`data/concordance/terms.json`](data/concordance/terms.json) | 术语 | [`js/atlas.js`](js/atlas.js) | 86 |
-| [`data/concordance/calendars.json`](data/concordance/calendars.json) | 历法 | [`js/atlas.js`](js/atlas.js) | 15 |
-| [`data/concordance/eras.json`](data/concordance/eras.json) | 年号 | [`js/atlas.js`](js/atlas.js)、[`js/supplied.js`](js/supplied.js) | 830 |
+| [`data/concordance/gazetteer.json`](data/concordance/gazetteer.json) | 地点 | [`js/atlas.js`](js/atlas.js)、[`js/place-name.js`](js/place-name.js) | 1 998 |
+| [`data/concordance/regions.json`](data/concordance/regions.json) | 区域 | [`js/atlas.js`](js/atlas.js)、[`js/place-name.js`](js/place-name.js) | 144 |
+| [`data/concordance/civilizations.json`](data/concordance/civilizations.json) | 文明 | [`js/atlas.js`](js/atlas.js)、[`js/seal.js`](js/seal.js) | 84 |
+| [`data/concordance/persons.json`](data/concordance/persons.json) | 人物名称 | [`js/atlas.js`](js/atlas.js) | 113 |
+| [`data/concordance/organizations.json`](data/concordance/organizations.json) | 机构名称 | — | 60 |
+| [`data/concordance/terms.json`](data/concordance/terms.json) | 术语 | [`js/atlas.js`](js/atlas.js) | 165 |
+| [`data/concordance/calendars.json`](data/concordance/calendars.json) | 历法 | [`js/atlas.js`](js/atlas.js) | 20 |
+| [`data/concordance/eras.json`](data/concordance/eras.json) | 年号 | [`js/atlas.js`](js/atlas.js)、[`js/supplied.js`](js/supplied.js) | 841 |
 | [`data/concordance/xingguan.json`](data/concordance/xingguan.json) | 中国星名 | [`js/atlas.js`](js/atlas.js) | 412 |
 | [`data/concordance/bodies.json`](data/concordance/bodies.json) | 天体名称 | [`js/atlas.js`](js/atlas.js)、[`js/supplied.js`](js/supplied.js) | 8 |
 
@@ -121,13 +142,13 @@ npm start
 
 - [`index.html`](index.html)、[`js/`](js/)、[`css/`](css/)：前端页面
 - [`vendor/`](vendor/)：外部库
-- [`data/`](data/)：史料、全表、对照与多语言，格式约定见 [`data/README.md`](data/README.md)
+- [`data/`](data/)：史料、全表、对照、天球数据与多语言，格式约定见 [`data/README.md`](data/README.md)
 - [`licenses/`](licenses/)：许可全文
 - [`serve.mjs`](serve.mjs)：本地预览
 
 ## 致谢与许可
 
-本项目自有代码以 [**GNU General Public License v3.0**](LICENSE) 发布。[`data/records/`](data/records/)、[`data/eclipses/`](data/eclipses/) 与 [`data/concordance/`](data/concordance/) 以 [**CC-BY-SA 4.0**](licenses/data/CC-BY-SA-4.0.txt) 发布。第三方代码、数据与字体遵循各自的许可，署名详见 [`ATTRIBUTION.md`](ATTRIBUTION.md)．
+本项目自有代码以 [**GNU General Public License v3.0**](LICENSE) 发布。[`data/records/`](data/records/)、[`data/eclipses/`](data/eclipses/) 与 [`data/concordance/`](data/concordance/) 以 [**CC-BY-SA 4.0**](licenses/data/CC-BY-SA-4.0.txt) 发布，史料原文除外。第三方代码、数据与字体遵循各自的许可，署名详见 [`ATTRIBUTION.md`](ATTRIBUTION.md)．
 
 | 用途 | 组件（版本） | 作者或来源 | 许可 |
 |---|---|---|---|
@@ -139,6 +160,8 @@ npm start
 | 天文计算 | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 | Don Cross | MIT |
 | 日月食典 | [5MCSE / 5MCLE](https://eclipse.gsfc.nasa.gov/) | Fred Espenak（NASA GSFC） | 公有领域，须署名 |
 | 古代星历 | [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) | JPL | 公有领域 |
+| 彗星数据 | [JPL 小天体数据库](https://ssd.jpl.nasa.gov/tools/sbdb_query.html)、[NASA 行星数据系统](https://pdssbn.astro.umd.edu/holdings/ear-c-5-ddr-pcc-v1.0/) | NASA | 公有领域 |
+| 新星坐标 | [Wikidata](https://www.wikidata.org/) | Wikidata 贡献者 | CC0-1.0 |
 | 自转误差 | [Stephenson, Morrison & Hohenkerk 2016](https://doi.org/10.1098/rspa.2016.0404) | Royal Society | CC BY 4.0 |
 | 史料底本 | [维基文库](https://wikisource.org/) | Wikisource 贡献者 | CC-BY-SA 4.0 |
 | 史料底本 | [Delpher](https://www.delpher.nl/)、[Gallica](https://gallica.bnf.fr/)、[互联网档案馆](https://archive.org/)、[Chronicling America](https://chroniclingamerica.loc.gov/) 等 | 各收藏机构 | 公有领域 |
@@ -175,9 +198,28 @@ Clicking a seal on the map or an entry in the list opens **event details**. In t
   <img src="docs/demo/event_history_solar_map_en.png" width="100%">
 </p>
 
+### Web layout
+
+The site opens in the globe view, and the view button at the lower left switches to the flat map. In the globe view the Earth floats inside the celestial sphere. The sphere is drawn on gold-flecked paper. It shows the Sun, the Moon, the planets, novae, comets and other bodies at the positions computed for the selected time, set against a grid of celestial coordinates, and eight historical artefacts from around the world are drawn in the empty spaces. Selecting a record turns the sphere until the phenomenon comes into view, and a ring marks it. Novae and supernovae are drawn as fine rays. Comets are computed from their orbital elements and drawn with their tail and their path over the 45 days before and after.
+
+<p align="center">
+  <img src="docs/demo/event_history_comet_map_en.png" width="100%">
+</p>
+
+### Phone layout
+
+On a phone the site merges the timeline and the side panel into a drawer at the bottom. Dragging the drawer up or down, or tapping the grip at its top edge, switches it between three heights. Tapping a seal or an entry raises the drawer automatically and shows the full text of the record. The icon, the search box and the menus at the top then give way to the cartouche and the dial of the event.
+
+<p align="center">
+  <img src="docs/demo/phone_globe_en.png" width="36%">
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/demo/phone_record_en.png" width="36%">
+  <br>
+</p>
+
 ## Records
 
-The corpus currently holds 14,477 records of celestial phenomena, and their English translations total about 830,000 words. The records come from 797 sources in 24 languages, among them Classical Chinese, English, Dutch, French, Japanese, Arabic, Latin and Greek. They were taken from more than 20 digital libraries, including [Wikisource](https://wikisource.org/), [Delpher](https://www.delpher.nl/), [Gallica](https://gallica.bnf.fr/), the [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), the [Astronomical Society of Japan](https://www.asj.or.jp/), the [Taiwan History Digital Library](http://thdl.ntu.edu.tw/), the [Monumenta Germaniae Historica (dMGH)](https://www.dmgh.de/) and [NASA ADS](https://ui.adsabs.harvard.edu/). Every text quoted is in the public domain.
+The corpus currently holds 18,880 records of celestial phenomena, and their English translations total about 1,540,000 words. The records come from 1,420 sources in 51 languages, among them Classical Chinese, English, French, Dutch, German, Latin, Czech, Spanish, Polish and Japanese. They were taken from nearly 30 digital libraries, including [Wikisource](https://wikisource.org/), the [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) of the National Library of the Czech Republic, [Polona](https://polona.pl/) of the National Library of Poland, the [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) and the [Astronomical Society of Japan](https://www.asj.or.jp/). Every text quoted is in the public domain.
 
 ### Genres
 
@@ -185,13 +227,13 @@ By purpose and form, the records fall into four broad classes, Histories, Newspa
 
 | Class | Subgenres | Sources | Records | Share of records | English words | Share of words | Period |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Histories | 6 | 103 | 11,945 | 82.5% | 307,641 | 36.9% | 720 BCE – 1911 |
-| Newspapers | 6 | 594 | 2,031 | 14.0% | 434,821 | 52.2% | 1834 – 1941 |
-| Learned writings | 3 | 61 | 353 | 2.4% | 78,138 | 9.4% | 1218 BCE – 1943 |
-| Miscellanea | 7 | 45 | 148 | 1.0% | 12,782 | 1.5% | 2137 BCE – 1842 |
-| **Total** | **22** | **797** | **14,477** |  | **833,382** |  | **2137 BCE – 1943** |
+| Histories | 6 | 236 | 12,517 | 66.3% | 363,072 | 23.5% | 720 BCE – 1911 |
+| Newspapers | 6 | 930 | 3,689 | 19.5% | 761,927 | 49.4% | 1803 – 1945 |
+| Learned writings | 3 | 123 | 1,985 | 10.5% | 340,780 | 22.1% | 1218 BCE – 1943 |
+| Miscellanea | 7 | 146 | 689 | 3.6% | 76,689 | 5.0% | 2137 BCE – 1945 |
+| **Total** | **22** | **1,420** | **18,880** |  | **1,542,468** |  | **2137 BCE – 1945** |
 
-**Histories** are chiefly the official histories of China, Japan, Korea and Vietnam, joined by chronicles from Western Asia and Europe. Their entries run in unbroken series, are systematically classified and follow a set format; the [Treatise on Astronomy in the *History of Song*](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053) is a typical example. **Newspapers** belong to the modern era and come from many hands and points of view, ranging from lively scenes of townspeople in the street to editorials and essays that read the sky as a comment on public affairs. **Learned writings** are the work of astronomers and other scholars and go into great detail; the most consequential of them are the 1919 eclipse observations that confirmed general relativity, [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895). **Miscellanea** take in classics, historical works, poems, diaries, letters and clay tablets, such as the line of the *Classic of Poetry* rendered by Legge as "The sun was eclipsed; a thing of very evil omen." All of the earliest records belong to this class, though the dates and places assigned to many of them are disputed.
+**Histories** are chiefly the official histories of China, Japan, Korea and Vietnam, joined by chronicles from elsewhere in Asia, Europe, Africa and the Americas. Their entries run in unbroken series, are systematically classified and follow a set format; the [Treatise on Astronomy in the *History of Song*](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053) is a typical example. **Newspapers** belong to the modern era and come from many hands and points of view, ranging from lively scenes of townspeople in the street to editorials and essays that read the sky as a comment on public affairs. **Learned writings** are the work of astronomers and other scholars, mostly printed in the journals of academies and learned societies, and go into great detail; the most consequential of them are the 1919 eclipse observations that confirmed general relativity, [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895). **Miscellanea** take in classics, historical and astronomical works, poems, diaries, letters, codices, inscriptions and clay tablets, such as the line of the *Classic of Poetry* rendered by Legge as "The sun was eclipsed; a thing of very evil omen." Nearly all of the earliest records belong to this class, though the dates and places assigned to many of them are disputed.
 
 <p align="center">
   <img src="docs/demo/event_history_lunar_map_en.png" width="100%">
@@ -208,22 +250,24 @@ The record data are stored as JSONL under [`data/records/`](data/records/), grou
 | [`data/records/manifest.json`](data/records/manifest.json) | File inventory | [`js/atlas.js`](js/atlas.js) |
 | [`data/records/sources.json`](data/records/sources.json) | Source catalogue | [`js/atlas.js`](js/atlas.js) |
 | [`data/records/visibility.json`](data/records/visibility.json) | Visibility | [`js/atlas.js`](js/atlas.js) |
-| [`data/records/`](data/records/) `<phenomenon>/<civilization>.jsonl` | The records | [`js/atlas.js`](js/atlas.js) |
+| [`data/records/`](data/records/) `<phenomenon>/<civilization>.jsonl` | The records | — |
+| [`data/web/`](data/web/) `records/`, `texts/` | Copy of the records, read by the page | [`js/atlas.js`](js/atlas.js) |
 
-`<phenomenon>` is one of `solar`, `lunar`, `appulse`, `conjunction`, `guest` and `comet`, matching the six tabs of the side panel. `<civilization>` is one of 33 values such as `chinese`; see [`civilizations.json`](data/concordance/civilizations.json).
+`<phenomenon>` is one of `solar`, `lunar`, `appulse`, `conjunction`, `guest` and `comet`, matching the six tabs of the side panel. `<civilization>` is one of 84 values such as `chinese`; see [`civilizations.json`](data/concordance/civilizations.json).
 
 ## Tables
 
-The tables of astronomical events cover the years −3000 to 1999 in [astronomical year numbering](https://en.wikipedia.org/wiki/Astronomical_year_numbering), with 11,871 solar eclipses and 12,031 lunar eclipses. The Besselian elements of the solar eclipses, and the saros numbers and gamma values of the lunar eclipses, are taken from NASA/Espenak's [*Five Millennium Canon* of solar and lunar eclipses (5MCSE / 5MCLE)](https://eclipse.gsfc.nasa.gov/). The contact curves are computed with the geometry tools of [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas). The canons begin in 2000 BCE, so for the earlier years the project derives its own elements from the [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) ephemeris; the standard deviation of the resulting longitudes lies between 4.48° and 7.30°.
+The tables of astronomical events cover the years −3000 to 1999 in [astronomical year numbering](https://en.wikipedia.org/wiki/Astronomical_year_numbering), with 11,871 solar eclipses and 12,046 lunar eclipses. The Besselian elements of the solar eclipses are taken from NASA/Espenak's [*Five Millennium Canon of Solar Eclipses* (5MCSE)](https://eclipse.gsfc.nasa.gov/). The contact curves are computed with the geometry tools of [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas). The canon begins in 2000 BCE, so for the earlier years the project derives its own elements from the [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) ephemeris; the standard deviation of the resulting longitudes lies between 4.48° and 7.30°. The lunar eclipses of every year are computed from the same ephemeris and checked one by one against the lunar catalog of the same series (5MCLE).
 
 | File | Contents | Used by | Entries | Size |
 |---|---|---|---:|---:|
 | [`data/eclipses/README.md`](data/eclipses/README.md) | Format notes | — | | |
-| [`data/eclipses/solar.json`](data/eclipses/solar.json) | Solar eclipse index | [`js/eclipse-loader.js`](js/eclipse-loader.js) | 11,871 | 9.7 MB |
-| [`data/eclipses/lunar.json`](data/eclipses/lunar.json) | Lunar eclipse index | [`js/eclipse-loader.js`](js/eclipse-loader.js) | 12,031 | 9.7 MB |
-| [`data/eclipses/events/`](data/eclipses/events/) `<date>.json` | Contact curves and Besselian polynomials | [`js/eclipse.js`](js/eclipse.js) | 11,871 | 386 MB |
+| [`data/eclipses/solar.json`](data/eclipses/solar.json) | Solar eclipse index | — | 11,871 | 9.7 MB |
+| [`data/eclipses/lunar.json`](data/eclipses/lunar.json) | Lunar eclipse index | — | 12,046 | 12.8 MB |
+| [`data/eclipses/events/`](data/eclipses/events/) `<date>.json` | Contact curves and Besselian polynomials | [`js/eclipse.js`](js/eclipse.js) | 11,871 | 376 MB |
 | [`data/eclipses/bessel-5mcse.json`](data/eclipses/bessel-5mcse.json) | Besselian elements from 5MCSE | — | 9,506 | 5.8 MB |
 | [`data/eclipses/bessel-ancient.json`](data/eclipses/bessel-ancient.json) | Besselian elements computed from DE441 | — | 2,365 | 2.1 MB |
+| [`data/web/eclipses/`](data/web/eclipses/) | Copy of the indexes, read by the page | [`js/eclipse-loader.js`](js/eclipse-loader.js) | 23,917 | 24.1 MB |
 
 `<date>` is an astronomical date as defined by [ISO 8601](https://web.archive.org/web/20171019211402/https://www.loc.gov/standards/datetime/ISO_DIS%208601-1.pdf), such as `-000762-06-07` or `1931-10-11`.
 
@@ -238,14 +282,14 @@ The concordance tables unify the metadata of objects that different sources know
 | File | Contents | Used by | Entries |
 |---|---|---|---:|
 | [`data/concordance/README.md`](data/concordance/README.md) | Format notes | — | |
-| [`data/concordance/gazetteer.json`](data/concordance/gazetteer.json) | Places | [`js/atlas.js`](js/atlas.js), [`js/place-name.js`](js/place-name.js) | 1,100 |
-| [`data/concordance/regions.json`](data/concordance/regions.json) | Regions | [`js/atlas.js`](js/atlas.js), [`js/place-name.js`](js/place-name.js) | 124 |
-| [`data/concordance/civilizations.json`](data/concordance/civilizations.json) | Civilizations | [`js/atlas.js`](js/atlas.js), [`js/seal.js`](js/seal.js) | 33 |
-| [`data/concordance/persons.json`](data/concordance/persons.json) | Person names | [`js/atlas.js`](js/atlas.js) | 77 |
-| [`data/concordance/organizations.json`](data/concordance/organizations.json) | Institution names | — | 52 |
-| [`data/concordance/terms.json`](data/concordance/terms.json) | Terms | [`js/atlas.js`](js/atlas.js) | 86 |
-| [`data/concordance/calendars.json`](data/concordance/calendars.json) | Calendars | [`js/atlas.js`](js/atlas.js) | 15 |
-| [`data/concordance/eras.json`](data/concordance/eras.json) | Era names | [`js/atlas.js`](js/atlas.js), [`js/supplied.js`](js/supplied.js) | 830 |
+| [`data/concordance/gazetteer.json`](data/concordance/gazetteer.json) | Places | [`js/atlas.js`](js/atlas.js), [`js/place-name.js`](js/place-name.js) | 1,998 |
+| [`data/concordance/regions.json`](data/concordance/regions.json) | Regions | [`js/atlas.js`](js/atlas.js), [`js/place-name.js`](js/place-name.js) | 144 |
+| [`data/concordance/civilizations.json`](data/concordance/civilizations.json) | Civilizations | [`js/atlas.js`](js/atlas.js), [`js/seal.js`](js/seal.js) | 84 |
+| [`data/concordance/persons.json`](data/concordance/persons.json) | Person names | [`js/atlas.js`](js/atlas.js) | 113 |
+| [`data/concordance/organizations.json`](data/concordance/organizations.json) | Institution names | — | 60 |
+| [`data/concordance/terms.json`](data/concordance/terms.json) | Terms | [`js/atlas.js`](js/atlas.js) | 165 |
+| [`data/concordance/calendars.json`](data/concordance/calendars.json) | Calendars | [`js/atlas.js`](js/atlas.js) | 20 |
+| [`data/concordance/eras.json`](data/concordance/eras.json) | Era names | [`js/atlas.js`](js/atlas.js), [`js/supplied.js`](js/supplied.js) | 841 |
 | [`data/concordance/xingguan.json`](data/concordance/xingguan.json) | Chinese star names | [`js/atlas.js`](js/atlas.js) | 412 |
 | [`data/concordance/bodies.json`](data/concordance/bodies.json) | Celestial body names | [`js/atlas.js`](js/atlas.js), [`js/supplied.js`](js/supplied.js) | 8 |
 
@@ -265,13 +309,13 @@ Then open <http://localhost:8002> in a browser and check that the site displays 
 
 - [`index.html`](index.html), [`js/`](js/), [`css/`](css/): the front-end pages
 - [`vendor/`](vendor/): third-party libraries
-- [`data/`](data/): records, tables, concordance and localization; conventions in [`data/README.md`](data/README.md)
+- [`data/`](data/): records, tables, concordance, celestial sphere data and localization; conventions in [`data/README.md`](data/README.md)
 - [`licenses/`](licenses/): full license texts
 - [`serve.mjs`](serve.mjs): the local preview server
 
 ## Credits and license
 
-The project's own code is released under the [**GNU General Public License v3.0**](LICENSE). [`data/records/`](data/records/), [`data/eclipses/`](data/eclipses/) and [`data/concordance/`](data/concordance/) are released under [**CC-BY-SA 4.0**](licenses/data/CC-BY-SA-4.0.txt). Third-party code, data and fonts keep their own licenses, and the full attributions are in [`ATTRIBUTION.md`](ATTRIBUTION.md).
+The project's own code is released under the [**GNU General Public License v3.0**](LICENSE). [`data/records/`](data/records/), [`data/eclipses/`](data/eclipses/) and [`data/concordance/`](data/concordance/) are released under [**CC-BY-SA 4.0**](licenses/data/CC-BY-SA-4.0.txt), except the original texts. Third-party code, data and fonts keep their own licenses, and the full attributions are in [`ATTRIBUTION.md`](ATTRIBUTION.md).
 
 | Purpose | Component (version) | Author or source | License |
 |---|---|---|---|
@@ -283,6 +327,8 @@ The project's own code is released under the [**GNU General Public License v3.0*
 | Astronomical computation | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 | Don Cross | MIT |
 | Eclipse canons | [5MCSE / 5MCLE](https://eclipse.gsfc.nasa.gov/) | Fred Espenak (NASA GSFC) | Public domain, attribution requested |
 | Ancient ephemeris | [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) | JPL | Public domain |
+| Comet data | [JPL Small-Body Database](https://ssd.jpl.nasa.gov/tools/sbdb_query.html), [NASA Planetary Data System](https://pdssbn.astro.umd.edu/holdings/ear-c-5-ddr-pcc-v1.0/) | NASA | Public domain |
+| Nova coordinates | [Wikidata](https://www.wikidata.org/) | Wikidata contributors | CC0-1.0 |
 | Earth rotation | [Stephenson, Morrison & Hohenkerk 2016](https://doi.org/10.1098/rspa.2016.0404) | Royal Society | CC BY 4.0 |
 | Source texts | [Wikisource](https://wikisource.org/) | Wikisource contributors | CC-BY-SA 4.0 |
 | Source texts | [Delpher](https://www.delpher.nl/), [Gallica](https://gallica.bnf.fr/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/) and others | The holding institutions | Public domain |

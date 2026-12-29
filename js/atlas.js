@@ -25,13 +25,15 @@ const Atlas = (() => {
     SPAN = Y1 - Y0;
   const normYear = (y) => (y - Y0) / SPAN;
 
-  // ---- Dynamic LOD ----
+  // ---- Which Seals A Zoom Shows ----
 
-  // The kept set is a function of (filters, time range, zoom) alone, never the viewport: a
-  // pan must not thin one region because another came into frame. CELL is a fixed pixel grid
-  // at every zoom, so a cell's members at z stay a subset of its members at z+1 as LOD_K grows.
-  const CELL = 32; // world-pixel grid; 22px seal + badge needs a ≥32px gap
-  const LOD_K = (z) => (z <= 4 ? 1 : z <= 6 ? 2 : z <= 8 ? 3 : 5); // sites kept per cell
+  // Room a seal takes with its count, in px; two seals nearer than this both ways would touch.
+  const SEAL_W = 36,
+    SEAL_H = 31;
+  const FACE = 0.6; // of that room, what the seal takes without its count
+  const LAP = 0.45; // the same for a major city deep in records
+  const DEEP = 20; // records that make a site one of the standing ones
+  const NEAR_HOME = 80; // px from a civilization's best recorded site
 
   // Two-box hysteresis: build a marker within VIEW_MARGIN of the view, destroy it only past
   // EVICT_MARGIN, so a pan that crosses the admit edge and back reuses the DOM. Fractions of
@@ -67,21 +69,22 @@ const Atlas = (() => {
     return (SIG_W[r.sig] || 0) + (CONF_W[r.conf] || 0) + rarityW(civCount) + corrob + jitter(r.id);
   }
 
-  // Stack depth as a coarse tier, feeding the LOD ranking only: it decides whether a place
-  // is drawn, never how many other places are. Capped below SIG_W.landmark.
+  // Stack depth as a coarse tier, for the ranking of sites only. Capped below SIG_W.landmark.
   const depthW = (n) => Math.min(Math.floor(Math.log2(Math.max(1, n))) * 80, 320);
 
   // ---- Locale-Scoped Era Ribbons ----
 
+  // Each era is [name, start, end), in astronomical years.
+  const bce = (n) => 1 - n;
   const RIBBONS = {
     'zh-Hans': {
       fam: '中国朝代',
       eras: [
-        ['夏', -2070, -1600],
-        ['商', -1600, -1046],
-        ['周', -1046, -256],
-        ['秦', -221, -206],
-        ['汉', -206, 220],
+        ['夏', bce(2070), bce(1600)],
+        ['商', bce(1600), bce(1046)],
+        ['周', bce(1046), bce(255)],
+        ['秦', bce(255), bce(206)],
+        ['汉', bce(206), 220],
         ['三国', 220, 265],
         ['晋', 265, 420],
         ['南北朝', 420, 589],
@@ -98,11 +101,11 @@ const Atlas = (() => {
     'zh-Hant': {
       fam: '中國朝代',
       eras: [
-        ['夏', -2070, -1600],
-        ['商', -1600, -1046],
-        ['周', -1046, -256],
-        ['秦', -221, -206],
-        ['漢', -206, 220],
+        ['夏', bce(2070), bce(1600)],
+        ['商', bce(1600), bce(1046)],
+        ['周', bce(1046), bce(255)],
+        ['秦', bce(255), bce(206)],
+        ['漢', bce(206), 220],
         ['三國', 220, 265],
         ['晉', 265, 420],
         ['南北朝', 420, 589],
@@ -119,12 +122,15 @@ const Atlas = (() => {
     ja: {
       fam: '日本時代',
       eras: [
-        ['古墳', -100, 592],
+        ['弥生', bce(930), 250],
+        ['古墳', 250, 592],
         ['飛鳥', 592, 710],
         ['奈良', 710, 794],
         ['平安', 794, 1185],
         ['鎌倉', 1185, 1333],
+        ['建武新政', 1333, 1336],
         ['室町', 1336, 1573],
+        ['安土桃山', 1573, 1603],
         ['江戸', 1603, 1868],
         ['近代', 1868, 2000],
       ],
@@ -132,7 +138,7 @@ const Atlas = (() => {
     en: {
       fam: 'Western periods',
       eras: [
-        ['Antiquity', -800, 476],
+        ['Antiquity', bce(800), 476],
         ['Middle Ages', 476, 1400],
         ['Renaissance', 1400, 1600],
         ['Enlightenment', 1600, 1789],
@@ -143,7 +149,7 @@ const Atlas = (() => {
     fr: {
       fam: 'Périodes occidentales',
       eras: [
-        ['Antiquité', -800, 476],
+        ['Antiquité', bce(800), 476],
         ['Moyen Âge', 476, 1400],
         ['Renaissance', 1400, 1600],
         ['Lumières', 1600, 1789],
@@ -154,7 +160,7 @@ const Atlas = (() => {
     es: {
       fam: 'Periodos occidentales',
       eras: [
-        ['Antigüedad', -800, 476],
+        ['Antigüedad', bce(800), 476],
         ['Edad Media', 476, 1400],
         ['Renacimiento', 1400, 1600],
         ['Ilustración', 1600, 1789],
@@ -165,7 +171,7 @@ const Atlas = (() => {
     it: {
       fam: 'Periodi occidentali',
       eras: [
-        ['Antichità', -800, 476],
+        ['Antichità', bce(800), 476],
         ['Medioevo', 476, 1400],
         ['Rinascimento', 1400, 1600],
         ['Illuminismo', 1600, 1789],
@@ -269,7 +275,10 @@ const Atlas = (() => {
   // Fang). 會稽山 (Mount Kuaiji) stays dark, and so does 兵入 (troops enter) of an omen; 曰入
   // (says entered) quotes the verb and lights.
   const _cjkVerbs = () => [
-    '[犯掩守]',
+    // A two-graph verb lights whole, as the same word does in a translation; the 守 (keep) of
+    // an office, as in 太守 (governor), stays dark.
+    '[凌侵冲衝干]犯|掩[食蝕蚀蔽]|留守|逼近|接近|[犯掩]|(?<![太郡])守(?![将將]作)',
+    '(?<!兵)[移進进]入(?=' + STAR.cjk + ')',
     // 月食熒惑 (the Moon ate Mars) records an occultation: only 食 (eat) is the verb.
     '(?<=[日月])[食蝕蚀](?=' + STAR.cjk + ')',
     '(?<![兵出])(?<=' + STAR.pre + ')[入聚合會会]',
@@ -319,10 +328,17 @@ const Atlas = (() => {
     ')(?=\\s?[»”"])';
 
   const _gatherWords = () => [
-    '(?<!兵[将將马馬]?)(?:[移进進行皆]入|[合聚会會][于於])(?=' + STAR.cjk + ')',
+    // The mark is the verb alone, as in the source line: 于 (at) after it and 皆 (all) before
+    // it stay dark. A bare 入 (enter), 守 (keep) or 掩 (cover) needs the name right after it.
+    '(?<!兵[将將马馬]?)(?:[移進进]入|[会會]聚(?=[于於])|[合聚会會](?=[于於]))(?=[于於]?(?:' + STAR.cjk + '))',
+    '(?<!兵[将將马馬]?)(?<![没沒切深嵌陷隐隱侵抛拋])[入守](?=' + STAR.pre + ')',
+    '掩星|掩(?=行?(?:' + STAR.cjk + '))|(?<=[为為]月亮所)掩',
     '(?<=[说說説曰]「?)移入',
     '(?<=' + STAR.pre + ')(?:[会會]合|俱[会會])',
     '(?<!兵[がは][^、。]{0,8})(?<=(?:' + STAR.cjk + ')(?:の間)?[にへ])入(?:っ[たて]|り|る)',
+    // A part of the asterism may stand between its name and the verb, as in 南斗魁に (into the
+    // Dipper bowl); a star passing behind or below a disc enters nothing and stays dark.
+    '(?<!兵[がは][^、。]{0,8})(?<=(?:' + STAR.pre + ')[^、。にへが「」上下後縁側輪]{1,7}[にへ])入(?:っ[たて]|り|る)',
     '入る(?=と)',
     '(?<=(?:' + STAR.cjk + ')[でにと])会合',
     // The conjunction itself lights wherever it is named: 相合 (conjoin) and 会合 (meet), the
@@ -399,7 +415,20 @@ const Atlas = (() => {
     Object.entries((xingguanJson && xingguanJson.xingguan) || {}).forEach(([key, e]) => {
       STAR_REF[key] = [key, e];
       if (e.modern && e.modern.hip) STAR_REF[e.modern.hip] = [key, e];
+      if (!starPlaces(e).length) return;
+      for (const n of new Set([key, e.hant, e.ja, ...(e.alias || [])])) {
+        if (n) STAR_FORM[n] = n in STAR_FORM ? null : e;
+      }
     });
+  }
+
+  // Every written form of an entry that has a place in the sky; null for a form two entries share.
+  const STAR_FORM = {};
+
+  // [ra, dec] of an entry's stars, J2000 degrees.
+  function starPlaces(e) {
+    if (e.members) return e.members;
+    return e.modern && e.modern.ra != null ? [[e.modern.ra, e.modern.dec]] : [];
   }
 
   // [key, xingguan entry] by key and by HIP number, for a separation's star reference.
@@ -483,66 +512,6 @@ const Atlas = (() => {
     typeof Notes !== 'undefined' ? Notes.calendarNames(html, textLang, lang, _noteKey(lang), skip) : html;
   const _hasCJK = (s) => /[㐀-鿿぀-ヿ가-힣]/.test(String(s || ''));
 
-  // A pipe-parted line is a table row. One pipe is enough — a two-column register (a time
-  // against what happened at it) has only one gutter — and the run test below, not the pipe
-  // count, is what keeps an ordinary sentence out.
-  const _isRow = (s) => (s.match(/[|\uff5c]/g) || []).length >= 1;
-  const _cells = (s) => s.split(/\s*[|\uff5c]\s*/).map((c) => c.trim());
-
-  // A numeral in any script the corpus sets tables in; Latin digits alone would read a
-  // Chinese register's numeral-only first row as a heading.
-  const _DIGITS = /[0-9\uff10-\uff19〇一二三四五六七八九十百千两]/;
-
-  // Han numerals also stand as words in a heading (Kepler's 'two centres', 'one direction'),
-  // so a table whose readings use Arabic figures takes its first row as heads whenever that
-  // row has none.
-  const _ARABIC = /[0-9\uff10-\uff19]/;
-  const _isHead = (rows) =>
-    rows.length > 1 && _ARABIC.test(rows.slice(1).flat().join(''))
-      ? !_ARABIC.test(rows[0].join(''))
-      : !_DIGITS.test(rows[0].join(''));
-
-  // A Han, kana or hangul character or a full-width mark is one em, any other character
-  // about half.
-  const _EM_WIDE = /[\u3000-\u303f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3\uff00-\uffef]/;
-  const _ems = (s) => [...String(s || '')].reduce((w, ch) => w + (_EM_WIDE.test(ch) ? 1 : 0.5), 0);
-
-  // A column wraps only when its longest cell runs past sixteen ems. Punctuation is no test:
-  // a short remark parted by a semicolon, or a time reading with spaces, fits on one line.
-  const _WRAP_EMS = 16;
-  const _proseColumns = (rows) => {
-    const width = Math.max(...rows.map((r) => r.length));
-    return Array.from({ length: width }, (_, i) => Math.max(0, ...rows.map((r) => _ems(r[i]))) > _WRAP_EMS);
-  };
-
-  // A head up to ten ems sits on one line; only a long head (Kepler's) wraps.
-  const _HEAD_ONE_LINE = 10;
-  const _shortHead = (s) => _ems(s) <= _HEAD_ONE_LINE;
-
-  // Renders a run of pipe rows as a real table. The run's first row is column heads when it
-  // carries no numeral at all: heads are words, readings are numbers.
-  const tableHtml = (rows, render) => {
-    const head = _isHead(rows) ? rows.shift() : null;
-    const prose = _proseColumns(head ? [head, ...rows] : rows);
-    const tr = (cs, tag) =>
-      '<tr>' +
-      cs
-        .map((c, i) => {
-          const cls = prose[i] ? 'rec-tab-prose' : tag === 'th' && _shortHead(c) ? 'rec-tab-short' : '';
-          return '<' + tag + (cls ? ' class="' + cls + '"' : '') + '>' + render(c) + '</' + tag + '>';
-        })
-        .join('') +
-      '</tr>';
-    return (
-      '<div class="rec-tabwrap"><table class="rec-tab">' +
-      (head ? '<thead>' + tr(head, 'th') + '</thead>' : '') +
-      '<tbody>' +
-      rows.map((r) => tr(r, 'td')).join('') +
-      '</tbody>' +
-      '</table></div>'
-    );
-  };
-
   // ---- Mid-Article Headings ----
 
   // Shape decides a heading: short, closing on no sentence punctuation (a trailing quote is
@@ -576,11 +545,11 @@ const Atlas = (() => {
   // ("H. M. SEC.") and an initialled signature ("A. A. NIJLAND.").
   const _capsHead = (seq, i) => {
     const s = seq[i];
-    if (i + 1 >= seq.length || s.length > 45 || s.includes('|') || /\p{Ll}/u.test(s) || !/\p{Lu}/u.test(s))
+    if (i + 1 >= seq.length || s.length > 45 || RecTable.isRow(s) || /\p{Ll}/u.test(s) || !/\p{Lu}/u.test(s))
       return false;
     return (s.match(/\p{L}{2,}/gu) || []).length >= 2 && seq[i + 1].length >= 2 * s.length;
   };
-  const _shortLine = (s) => s.length <= (_MID_CJK.test(s) ? 20 : 45) && !s.includes('|');
+  const _shortLine = (s) => s.length <= (_MID_CJK.test(s) ? 20 : 45) && !RecTable.isRow(s);
 
   // ---- Line-Start And Line-End Guard ----
 
@@ -596,19 +565,33 @@ const Atlas = (() => {
   const _NO_LINE_END = /([\u00ab\u201c\u2018\uff08\u3010\u3008\u300a\u300c\u300e\u3014\uff5b])[\u0020\u3000]+/g;
   const hardenBreaks = (s) => s.replace(_NO_LINE_START, NBSP + '$1').replace(_NO_LINE_END, '$1' + NBSP);
 
+  // A line closing on a full-width mark, whose glyph carries its own blank. Curly quotes, dashes
+  // and ellipses are shared with the Western locales, so they count only after a Han or kana
+  // character or another full-width mark.
+  const _FULL_END =
+    /(?:[\u3001\u3002\u3009\u300b\u300d\u300f\u3011\u3015\uff01\uff09\uff0c\uff0e\uff1a\uff1b\uff1f\uff5d][\u2019\u201d\u2014\u2026]*|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}][\u2019\u201d\u2014\u2026]+)$/u;
+  const _endsFull = (s) => _FULL_END.test(Notes.unmark(s).split(SUP_OPEN).join('').split(SUP_CLOSE).join('').trim());
+
   // ---- Paragraphs, Tables And Heads Of One Record's Text ----
 
   // Splits the source's own paragraph breaks into separate blocks (left in one text node the
   // browser folds a break into a space) before rendering, never after: the phrase highlighter
   // emits markup, and splitting markup on a newline can cut a tag in half.
 
-  // A record's `subheads` lists the source lines the page prints as heads, read off the scan;
-  // where it is present it alone decides, and every locale marks the line at the same index.
-  // The shape tests above stand in only for records not yet read for heads.
-  function paraHtml(text, renderLine, orig, subheads) {
+  // A record's `subheads` (printed heads) and `tableNotes` (small lines under a table) are read
+  // off the scan, and every locale marks the line at the same index. The shape tests above
+  // stand in only for records not yet read for heads.
+  function paraHtml(text, renderLine, orig, subheads, tableNotes) {
     // Runs the line-start guard here, once, rather than at each of the three call sites below,
     // and before the renderer: the renderer emits markup, which the guard would misread.
     const render = (s) => fnLinks(renderLine(hardenBreaks(s)));
+
+    // `full-end` tells the folded card's one-line preview to set no space after the paragraph.
+    const para = (s, cls) => {
+      const names = [cls, _endsFull(s) && 'full-end'].filter(Boolean).join(' ');
+      return '<p' + (names ? ' class="' + names + '"' : '') + '>' + render(s) + '</p>';
+    };
+
     const split = (s) =>
       String(s || '')
         .split('\n')
@@ -631,17 +614,18 @@ const Atlas = (() => {
 
     // Two rows make a table, and so does one row that parts into three or more cells: a strip
     // of contact times printed under a photograph is a single row and is still tabular. What
-    // this refuses is the lone line holding one pipe, which is a sentence.
+    // this refuses is the lone line holding one pipe, which is a sentence and is set without it.
     const flush = () => {
-      const tabular = run.length >= 2 || (run.length === 1 && _cells(run[0].s).length >= 3);
+      const tabular = run.length >= 2 || (run.length === 1 && RecTable.cells(run[0].s).length >= 3);
       if (tabular)
         out.push(
-          tableHtml(
-            run.map((r) => _cells(r.s)),
-            render
+          RecTable.html(
+            run.map((r) => RecTable.cells(r.s)),
+            render,
+            run.every((r) => r.src && RecTable.isRow(r.src)) ? run.map((r) => RecTable.cells(r.src)) : null
           )
         );
-      else run.forEach((r) => out.push('<p>' + render(r.s) + '</p>'));
+      else run.forEach((r) => out.push(para(RecTable.cells(r.s).filter(Boolean).join(' '))));
       run = [];
     };
     const notes = [];
@@ -656,12 +640,19 @@ const Atlas = (() => {
         out.push('<p class="rec-break">' + line.replace(/[\s]/g, '') + '</p>');
         return;
       }
-      if (_isRow(line)) {
-        run.push({ s: line });
+      if (RecTable.isRow(line)) {
+        run.push({ s: line, src: src.length === lines.length ? src[i] : null });
         return;
       }
+
+      // A key to the table's marks, or a line listed as its note, hangs under it in small type.
+      // The source line decides, so every locale sets the same one.
+      const above = run.length > 1 && run[0].src ? RecTable.cells(run[0].src) : null;
       flush();
-      out.push(heads[i] ? '<p class="rec-mid">' + render(line) + '</p>' : '<p>' + render(line) + '</p>');
+      const key = above && (RecTable.isKey(src[i], above) || (tableNotes || []).includes(src[i]));
+
+      // A head with another straight under it is the upper of two levels.
+      out.push(para(line, key ? 'rec-key' : heads[i] && (heads[i + 1] ? 'rec-mid rec-over' : 'rec-mid')));
     });
     flush();
     if (notes.length) out.push('<div class="rec-fn">' + notes.join('') + '</div>');
@@ -734,22 +725,22 @@ const Atlas = (() => {
   // because they can disagree — a compiler can name cloud over a place the shadow never reached.
   const _qualified = (rec) => (!!rec.claim && rec.claim !== 'seen') || !!_SKY_GLOSS[rec.vis];
 
-  // Era-tag attributes for a record. Every case shares one frame class on purpose: a scan down
-  // the rail carries one bit ("flagged"), and the hover card says which. `cls` differs by
-  // register (rc-year for the rail, rp-year for the marker popup) and MUST fly the same flag.
+  // Era-tag attributes for a record. The frame is the source's word: dashed for a forecast,
+  // solid for a failed sighting. The dotted underline is the reckoned sky and may join either.
+  // `cls` differs by register (rc-year, rp-year) and MUST fly the same flag.
   function eraAttrs(rec, cls) {
     if (!_qualified(rec)) return ' class="' + cls + ' num"';
     const claim = rec.claim && rec.claim !== 'seen' ? _glossText('claim_' + rec.claim) : '';
     const sky = _SKY_GLOSS[rec.vis] ? _glossText(_SKY_GLOSS[rec.vis]) : '';
-    const both = claim && sky ? _glossText('status_pair', { claim, sky }) : claim || sky;
+    const both = [claim, sky].filter(Boolean).join('\n');
 
-    // The claim's term rides along so the hover card can set it in vermilion; the sky axis
-    // carries no term of its own.
+    // The claim's term heads the hover card on a line of its own; the sky axis has no head.
     const term = claim ? _glossText('claim_' + rec.claim + '.term') : '';
     const attr =
       (both ? ' data-gloss="' + both.replace(/"/g, '&quot;') + '"' : '') +
-      (term ? ' data-gloss-term="' + term.replace(/"/g, '&quot;') + '"' : '');
-    return ' class="' + cls + ' num era-quewei"' + attr;
+      (term ? ' data-gloss-head="' + term.replace(/"/g, '&quot;') + '"' : '');
+    const frame = !claim ? '' : rec.claim === 'forecast' ? ' era-forecast' : ' era-quewei';
+    return ' class="' + cls + ' num' + frame + (sky ? ' era-hidden' : '') + '"' + attr;
   }
 
   // ---- Astronomical Year From Event_date ----
@@ -875,21 +866,22 @@ const Atlas = (() => {
     return parts >= 2 ? mon + ' ' + yr : yr;
   }
 
-  // Inline ' data-gloss="…"' naming the calendar a rendered date is in. Only the converted
-  // (Julian) dates carry it: a post-reform date is plainly Gregorian and a year-only date is
-  // calendar-agnostic, so glossing either would be noise.
-  function _calGlossFor(dateStr, lang) {
+  // Hover gloss of a date: the calendar, for converted (Julian) dates only, since any other is
+  // plainly Gregorian; and, when `utDay`, that the date is the UT day beside another.
+  function _calGlossFor(dateStr, lang, utDay) {
     const ymd = _ymdFromStr(dateStr);
     if (!ymd || typeof I18n === 'undefined' || !I18n.glossAttr) return '';
     const parts = (dateStr[0] === '-' ? dateStr.slice(1) : dateStr).split('-').length;
-    if (!_civilYmd(ymd, parts).julian) return '';
+    const ut = utDay ? _glossText('ut_day') : '';
+    if (!_civilYmd(ymd, parts).julian) return ut ? _gloss('ut_day') : '';
 
     // The zh templates leave {date} flush against Han; a CE date opens with a digit, which
     // the han-latin-spacing-zh rule sets off with one space, while a BCE date opens with Han.
     const lg = lang || state.lang;
     let date = _gregEquivReadable(dateStr, lg);
     if (/^zh/.test(lg) && /^[0-9]/.test(date)) date = ' ' + date;
-    return I18n.glossAttr('cal_julian', { date });
+    const text = [_glossText('cal_julian', { date }), ut].filter(Boolean).join('\n');
+    return text ? ' data-gloss="' + text.replace(/"/g, '&quot;') + '"' : '';
   }
 
   // Canonicalize an extended-ISO date to the NASA 5MCSE display form: sign + 4-digit
@@ -920,12 +912,12 @@ const Atlas = (() => {
     return e ? e + ' · ' + yr : yr;
   }
 
-  // ---- Beijing Civil Day Of An Event ----
+  // ---- Chronicle Day Of An Event ----
 
-  // Event dates are greatest-eclipse UT days, but the chronicle registers reckon the
-  // observer's own civil day; East-8 runs eight hours ahead, so from 16:00 UT onward the
-  // event belongs to the next day in Chang'an, one day later than a UT-day reckoning.
-  function _bjCivilYmd(dateStr, peakIso) {
+  // Event dates are UT days. A solar eclipse is reckoned on the East-8 civil day, one later
+  // from 16:00 UT onward. A lunar eclipse stays on the UT day: the histories count the hours
+  // before dawn to the evening they began in, which is that day.
+  function _chronicleYmd(dateStr, peakIso, kind) {
     const ymd = _ymdFromStr(dateStr);
     if (!ymd) return ymd;
 
@@ -933,7 +925,7 @@ const Atlas = (() => {
     // ganzhi day never pinned to a date, and a Goryeosa eclipse can name one with no month at
     // all, so neither has a day here to reckon from even though both are day-level in kind.
     ymd.hasDay = (dateStr[0] === '-' ? dateStr.slice(1) : dateStr).split('-').length >= 3;
-    if (!peakIso) return ymd;
+    if (!peakIso || kind === 'lunar') return ymd;
     const t = new Date(peakIso);
     if (isNaN(t.getTime())) return ymd;
     t.setUTCHours(t.getUTCHours() + 8);
@@ -950,9 +942,9 @@ const Atlas = (() => {
   function chronicleStr(y, kind, dateStr, lang, precision, lunarMonth, peakIso) {
     if (y == null) return '';
 
-    // The CJK registers reckon on the observer's civil day, so they read the date off the
-    // East-8 shift of the computed instant; the Western branch needs only the year.
-    const ymd = _bjCivilYmd(dateStr, peakIso);
+    // The CJK registers reckon on the chronicle's own day; the Western branch needs only
+    // the year.
+    const ymd = _chronicleYmd(dateStr, peakIso, kind);
     const sino = typeof SinoCal !== 'undefined';
 
     // Reckon a ganzhi day only where a day was actually resolved (hasDay + day precision):
@@ -975,7 +967,7 @@ const Atlas = (() => {
       if (hasCal) {
         const ls = SinoCal.lunisolar(ymd.y, ymd.m, ymd.d);
         const body = (ls ? ls.label : '') + SinoCal.dayGanzhi(ymd.y, ymd.m, ymd.d).str;
-        if (kind === 'solar' || kind === 'lunar') {
+        if (peakIso && (kind === 'solar' || kind === 'lunar')) {
           const anchor = '<span class="ev-anchor">' + (kind === 'solar' ? '朔' : '望') + '</span>';
           return _esc(prefix) + (body ? _esc(body) + anchor : '');
         }
@@ -998,23 +990,17 @@ const Atlas = (() => {
     return era ? _esc(era) + ' · ' + date : date;
   }
 
-  // Line-1 tail for a jingguan transient slip: identified → 超新星 (supernova) or 彗星 (comet)
-  // with its designation, unidentified → 未确认 (unconfirmed) alone. The type word is derived
-  // from the designation itself (SN … is a supernova, anything else a comet).
+  // Line-1 tail for a jingguan transient slip: identified → 超新星 (supernova), 新星 (nova) or
+  // 彗星 (comet) with its designation, unidentified → 未确认 (unconfirmed) alone.
   function transientL1(trec, lang) {
     const id = trec && trec.ident;
     const desig = (id && id.designation) || '';
     const unconf = T('transient.unconfirmed');
-    const name = desig ? T('transient.kind.' + (/^SN\b/i.test(desig) ? 'supernova' : 'comet')) : '';
-    if (!name) return ' · <span class="ev-strip-type">' + _esc(unconf) + '</span>';
-    return (
-      ' · <span class="ev-strip-type">' +
-      _esc(name) +
-      '</span>' +
-      ' · <span class="ev-strip-mag">' +
-      _esc(desig) +
-      '</span>'
-    );
+    const name = desig ? T('transient.kind.' + SkyMarks.kindOf(desig)) : '';
+    const typed = name || unconf;
+    const shown = '<span class="ev-strip-type">' + _esc(typed.charAt(0).toUpperCase() + typed.slice(1));
+    if (!name) return ' · ' + shown + '</span>';
+    return ' · ' + shown + '</span>' + ' · <span class="ev-strip-mag">' + _esc(desig) + '</span>';
   }
 
   // An occultation whose closest approach is past this means the subject or position was
@@ -1124,7 +1110,7 @@ const Atlas = (() => {
   // year if one is selected, else the fisheye focus year. Null when this locale's
   // periodization has no band over that year (pre-Antiquity, table gaps).
   function focusEra() {
-    const sel = state.sel ? RECS.find((r) => r.id === state.sel) : null;
+    const sel = recById(state.sel);
     const yr = sel ? sel.year : focusYear();
     const es = (RIBBONS[state.lang] || RIBBONS.en).eras;
     for (const e of es) {
@@ -1136,10 +1122,12 @@ const Atlas = (() => {
   // #reccount: the fan-N-tiao (entry count) tally plus the "of which" (nei) current-era subset,
   // counted within the same currentArray() so it is a true subset. Called from both renderList
   // and the end of drawTimeline, so it tracks a focus scrub live; omitted when era is null.
+  let _reccountHtml = null;
   function updateReccount() {
     const cnt = document.getElementById('reccount');
     if (!cnt) return;
     const arr = currentArray();
+    const events = state.mode === 'events';
     const e = focusEra();
     const m = e
       ? arr.reduce((a, it) => {
@@ -1151,20 +1139,33 @@ const Atlas = (() => {
     // Empty shelf: 「未收」 reads better than the account-book 「凡零条」; era line omitted.
     // Han counts are spelled out (一万一千八百七十一) while each line fits the pane's ten
     // characters; if either line would overflow, both switch to digit-by-digit (一一八七一).
-    const lines = (fmtN) => [
-      T('atlas.count.total', { n: fmtN(arr.length) }),
-      e && m ? T('atlas.count.era', { era: e[0], n: fmtN(m) }) : '',
-    ];
+    const totalKey = (events ? 'atlas.count.events' : 'atlas.count.total') + (arr.length === 1 ? '.one' : '');
+    const eraKey = events ? 'atlas.count.era.events' : 'atlas.count.era';
+    const lines = (fmtN) => [T(totalKey, { n: fmtN(arr.length) }), e && m ? T(eraKey, { era: e[0], n: fmtN(m) }) : ''];
     let [total, eraStr] = lines(isZh(state.lang) ? cjkCount : String);
     if (isZh(state.lang) && (total.length > 10 || eraStr.length > 10)) {
       [total, eraStr] = lines(cjkDigits);
     }
-    cnt.innerHTML = arr.length
+    if (stillSearching()) eraStr = T('atlas.loading');
+    const html = arr.length
       ? '<span class="rc-total">' +
         _esc(total) +
         '</span>' +
         (eraStr ? '<span class="rc-era">' + _esc(eraStr) + '</span>' : '')
-      : '<span class="rc-total">' + _esc(T('atlas.none')) + '</span>';
+      : '<span class="rc-total">' + _esc(T(stillLoading() ? 'atlas.loading' : 'atlas.none')) + '</span>';
+
+    // A needle in motion asks on every frame, and most frames change nothing.
+    if (html !== _reccountHtml) cnt.innerHTML = _reccountHtml = html;
+  }
+
+  // Whether the list on screen is empty only because its data has not arrived yet.
+  function stillLoading() {
+    if (state.mode !== 'events') return !_loadedPh.has(state.type) || stillSearching();
+    return stillLoadingTables(state.type);
+  }
+
+  function stillLoadingTables(type) {
+    return !!EV_CATALOGUED[type] && !(window.EclipseLoader && EclipseLoader.all().length);
   }
 
   // ---- CJK numeral helpers ----
@@ -1253,26 +1254,23 @@ const Atlas = (() => {
   // 1-based rank of an eclipse among the catalogue's members of its saros series, by date.
   // Solar and lunar series share numbers, so the series key carries the kind. Rebuilt only
   // when the catalogue size changes, so a call made mid-load does not freeze a short count.
-  let _sarosRank = null;
+  const _sarosRanks = new Map(); // series → its members' dates in order
   let _sarosRankN = -1;
   function sarosOrdinal(e) {
     const all = EclipseLoader.all();
     if (all.length !== _sarosRankN) {
       _sarosRankN = all.length;
-      const groups = new Map();
-      for (const x of all) {
-        if (x.saros == null) continue;
-        const k = x._kind + '|' + x.saros;
-        if (!groups.has(k)) groups.set(k, []);
-        groups.get(k).push(x);
-      }
-      _sarosRank = new Map();
-      for (const list of groups.values()) {
-        list.sort((a, b) => a._peakMs - b._peakMs);
-        list.forEach((x, i) => _sarosRank.set(x.date + '|' + x._kind, i + 1));
-      }
+      _sarosRanks.clear();
     }
-    return _sarosRank.get(e.date + '|' + e._kind) || null;
+    const key = e._kind + '|' + e.saros;
+    if (!_sarosRanks.has(key)) {
+      const members = all.filter((x) => x.saros === e.saros && x._kind === e._kind);
+      _sarosRanks.set(
+        key,
+        members.sort((x, y) => x._peakMs - y._peakMs).map((x) => x.date)
+      );
+    }
+    return _sarosRanks.get(key).indexOf(e.date) + 1 || null;
   }
 
   // Ordinal place-value spelling for volumes and reign years, e.g. 四十九 (forty-nine).
@@ -1376,7 +1374,8 @@ const Atlas = (() => {
       marked,
       (s) => eraNames(highlightTrans(s, rec.type), shownLang || lang, lang, skip),
       rec.orig,
-      rec.subheads
+      rec.subheads,
+      rec.tableNotes
     );
     return (
       '<div class="' +
@@ -1473,6 +1472,9 @@ const Atlas = (() => {
     return html;
   }
 
+  // The historical name alone.
+  const placeName = (rec) => (rec.placeI18n ? I18n.pick(rec.placeI18n.name, state.lang) : rec.place);
+
   // Pointer type of the gesture in flight. Touch has no hover state, so a tap on an elided
   // place name carries two jobs at once (reveal the name, select the record); a mouse never
   // needs this, since hover already revealed the name before the click.
@@ -1482,38 +1484,47 @@ const Atlas = (() => {
   // one indivisible unit — half of `(now Hangzhou)` names nowhere — so it drops whole, never
   // mid-ellipsis, leaving a hairline caret and the full label on the hover card.
   function fitPlaceLabels(root) {
-    const scope = root || document;
-    scope.querySelectorAll('.rc-place, .rp-place').forEach((el) => {
-      const mod = el.querySelector('.rp-mod');
+    const rows = [...(root || document).querySelectorAll('.rc-place, .rp-place')].map((el) => ({
+      el,
+      mod: el.querySelector('.rp-mod'),
+      full: el.textContent.trim(),
+    }));
 
-      // Reset first: a re-fit has to start from the full label, not from whatever
-      // the previous pass left standing at the previous width.
+    // Write every row, then read every row: a read straight after a write lays the page out
+    // again, once per row.
+    const overflowing = (list) => list.filter(({ el }) => el.scrollWidth > el.clientWidth + 0.5);
+
+    // Reset first: a re-fit has to start from the full label, not from whatever
+    // the previous pass left standing at the previous width.
+    for (const { el, mod } of rows) {
       if (mod) mod.classList.remove('is-elided');
       el.classList.remove('has-elision');
-      const full = el.textContent.trim();
-      if (mod && el.scrollWidth > el.clientWidth + 0.5) {
-        mod.classList.add('is-elided');
-        el.classList.add('has-elision');
+    }
+    const cut = new Set(overflowing(rows));
+    const dropped = [...cut].filter((row) => row.mod);
+    for (const { el, mod } of dropped) {
+      mod.classList.add('is-elided');
+      el.classList.add('has-elision');
+    }
 
-        // The caret costs width of its own. If it alone re-overflows the row,
-        // spend that width on the name and let the ellipsis stand instead.
-        if (el.scrollWidth > el.clientWidth + 0.5) el.classList.remove('has-elision');
-      }
+    // The caret costs width of its own. If it alone re-overflows the row,
+    // spend that width on the name and let the ellipsis stand instead.
+    for (const { el } of overflowing(dropped)) el.classList.remove('has-elision');
 
-      // Two ways to withhold, and elision hides the second: once the gloss drops, the row no
-      // longer overflows, so an overflow-only test would strip the affordance the drop created.
-      const elided = !!mod && mod.classList.contains('is-elided');
-      if (elided || el.scrollWidth > el.clientWidth + 0.5) {
+    // `cut` holds both ways to withhold, the dropped gloss and the clipped name. A dropped gloss
+    // leaves its row fitting, so the overflow must be the one measured before the drop.
+    for (const row of rows) {
+      if (cut.has(row)) {
         // data-gloss, not data-tip: the card wraps, clamps to 260px and accepts the
         // pointer so the name can be dragged and copied; the .is-label chip is
         // nowrap and pointer-transparent, which a long place name outgrows.
-        el.setAttribute('data-gloss', full);
-        el.setAttribute('tabindex', '0');
+        row.el.setAttribute('data-gloss', row.full);
+        row.el.setAttribute('tabindex', '0');
       } else {
-        el.removeAttribute('data-gloss');
-        el.removeAttribute('tabindex');
+        row.el.removeAttribute('data-gloss');
+        row.el.removeAttribute('tabindex');
       }
-    });
+    }
   }
 
   // ja falls back to zh-Hant deliberately: a Chinese book title is written in its traditional
@@ -1624,7 +1635,14 @@ const Atlas = (() => {
   // The unit word belongs to the book's tradition, not the reader's language: the same graph
   // is juan in a Chinese history, gwon in a Korean one, kan in a Japanese one, romanised the
   // way the source catalogue already does.
-  const JUAN_UNIT = { chinese: 'juan', tangut: 'juan', korean: 'gwon', japanese: 'kan', vietnamese: 'quyển' };
+  const JUAN_UNIT = {
+    chinese: 'juan',
+    tangut: 'juan',
+    korean: 'gwon',
+    japanese: 'kan',
+    ryukyuan: 'kan',
+    vietnamese: 'quyển',
+  };
 
   function _hanToInt(s) {
     if (/^\d+$/.test(s)) return +s;
@@ -1884,7 +1902,13 @@ const Atlas = (() => {
   function origHtml(rec, lang) {
     const ns = cardNotes(rec, lang);
     const text = ns.length ? Notes.markOrig(rec.orig, ns) : rec.orig;
-    const html = paraHtml(text, (s) => eraNames(highlightPhrase(s, rec.type), 'orig', lang), rec.orig, rec.subheads);
+    const html = paraHtml(
+      text,
+      (s) => eraNames(highlightPhrase(s, rec.type), 'orig', lang),
+      rec.orig,
+      rec.subheads,
+      rec.tableNotes
+    );
     return ns.length ? Notes.supMarks(html, ns) : html;
   }
 
@@ -1960,7 +1984,7 @@ const Atlas = (() => {
   // The translations and the original as the card shows them, supplied brackets and note numbers
   // included, so a search finds what a copy takes. Marked in the reader's locale, memoised.
   function shownHay(rec) {
-    if (!rec.supplied && !rec.notes && !rec.marks) return rec.textHay;
+    if (!rec.supplied && !rec.notes && !rec.marks) return '';
     const lang = state.lang;
     if (rec._shownHay && rec._shownHay.lang === lang) return rec._shownHay.text;
     const ns = cardNotes(rec, lang);
@@ -2004,6 +2028,7 @@ const Atlas = (() => {
     sel: null,
     mode: 'records',
     selEv: null,
+    site: null, // {key, rec, only, q}: the place the rail lists, see listSite
     focusN: normYear(DEFAULTS.focusYear),
     range: [DEFAULTS.range[0], DEFAULTS.range[1]],
   };
@@ -2033,12 +2058,16 @@ const Atlas = (() => {
     markerLayer = null,
     markerById = {};
   let bandLayer = null; // central-band shadow overlay (total/annular eclipse path)
-  let _solarByDate = null; // lazy Map(date → solar event) for records-mode lookup
   const _bandCache = new Map(); // date → Promise<band ring | null> (see drawBands)
   let _bandToken = 0; // guards against stale async band draws
   let _viewFrom = 0,
     _viewTo = 0; // last measured on-screen card slice (see viewSlice)
   let RECS = []; // mapped records within the service window
+  let _recsRev = 0; // raised whenever RECS grows
+  const _byId = new Map(); // record id → record
+  const _byEvent = new Map(); // evKey → its records, in RECS order
+  const _byLink = new Map(); // linkKey → its records, in RECS order
+  const recById = (id) => (id && _byId.get(id)) || null;
   let MANIFEST = null; // data/records/manifest.json (file list + per-file counts)
   const _loadedPh = new Set(); // phenomena whose shards are already in RECS
   const _phLoading = new Map(); // phenomenon → in-flight load Promise, dedupes concurrent asks
@@ -2059,56 +2088,78 @@ const Atlas = (() => {
   // Flatten rather than take Object.values: a civ row may nest an `eras` array of
   // era-name overrides, and a reader who searches Norse must still reach the saga
   // records whose span name is Nordic.
-  function _civHay(civ) {
+  const _civHay = _once((civ) => {
     const row = CIV_NAMES[(civ || '').toLowerCase()];
     return row ? _flattenHay(row).join(' ') : civ || '';
+  });
+
+  // The names of a place in every locale, `modern` and `aliases` included: nested objects, which
+  // a plain join would print as "[object Object]".
+  const _placeHay = _once((key) => (GAZ[key] && GAZ[key].name ? _flattenHay(GAZ[key]).join(' ') : ''));
+
+  // Every form of a source's citation, title, romanization, English title, compiler and
+  // translator, whichever the card shows.
+  const _sourceHay = _once((key) => {
+    const se = key ? SOURCES[key] : null;
+    if (!se) return key || '';
+    const consulted = _consulted(se);
+    return [
+      Object.values(se.title || {}).join(' '),
+      (se.author || []).map((a) => a.name + ' ' + (a.rom || '')).join(' '),
+      consulted.by || '',
+      consulted.title || '',
+      se.attribution || '',
+      key,
+    ].join(' ');
+  });
+
+  const _consulted = (se) => {
+    const editions = (se && se.editions) || [];
+    return editions.find((e) => e && e.consulted === true) || editions[0] || {};
+  };
+
+  // Thousands of records share a few hundred places, sources and civilizations. The tables these
+  // read are set once, before the first record is mapped.
+  function _once(fn) {
+    const memo = new Map();
+    return (key) => {
+      if (!memo.has(key)) memo.set(key, fn(key));
+      return memo.get(key);
+    };
   }
 
-  // ---- Corpus Loading (Phenomenon-Scoped) ----
+  // ---- Corpus Loading ----
 
-  // Fetch shards per phenomenon, never the whole corpus: occultation dominates the corpus by
-  // bytes and is a register most readers never open, so loading it up front would make the
-  // reader wait to see the solar records the default view shows; the rest stream in behind it.
-  function _shardsFor(ph) {
-    return ((MANIFEST && MANIFEST.files) || []).filter((f) => f.phenomenon === ph);
-  }
+  // data/web/records/<phenomenon>.json holds of every record what the map, the timeline and the
+  // list's order need; the texts stay in data/web/texts until a card or a search asks for them.
 
-  // Fetch + project one phenomenon's shards into RECS. Idempotent, and concurrent callers
-  // share one in-flight promise, since setType() and the background sweep can both ask for
-  // the same phenomenon in the same tick.
-
-  // Must never reject, and a failure must never latch: resolve false and drop the _phLoading
-  // entry so the next ask retries. Every caller reads the result as a plain boolean (boot
-  // awaits it before building markerLayer), so a throw would take the whole map down.
+  // Never let it reject, since boot awaits it before building markerLayer, and never let a
+  // failure latch: resolve false and drop the _phLoading entry, so the next ask retries.
+  // Concurrent callers share one promise.
   function loadPhenomenon(ph) {
     if (_loadedPh.has(ph)) return Promise.resolve(false);
     if (_phLoading.has(ph)) return _phLoading.get(ph);
-    const job = Promise.all(
-      _shardsFor(ph).map((f) =>
-        fetch(`data/records/${f.path}`)
-          .then((r) => r.text())
-          .then((t) =>
-            t
-              .split('\n')
-              .filter(Boolean)
-              .map((l) => JSON.parse(l))
-          )
-          .catch(() => [])
-      )
-    )
-      .then((parts) => {
-        const mapped = parts
-          .flat()
-          .map(_map)
-          .filter((r) => r.year != null && r.year >= Y0 && r.year <= Y1);
-        RECS = RECS.concat(mapped);
+    const job = _register(ph)
+      .then(async (files) => {
+        const recs = [];
+        await _inSlices(
+          Object.entries(files).flatMap(([name, rows]) => rows.map((row) => [ph + '/' + name, row])),
+          ([file, row]) => {
+            const r = _map(row);
+            r.file = file;
+            if (r.year != null && r.year >= Y0 && r.year <= Y1) recs.push(r);
+          }
+        );
+        _addRecords(recs);
         _loadedPh.add(ph);
         _phLoading.delete(ph);
+        _registers.delete(ph);
         _rescoreImportance();
         return true;
       })
       .catch((e) => {
         _phLoading.delete(ph);
+        _registers.delete(ph);
         console.warn('[atlas] register failed to load; next ask retries:', ph, e);
         return false;
       });
@@ -2116,8 +2167,120 @@ const Atlas = (() => {
     return job;
   }
 
+  const _registers = new Map(); // phenomenon → the Promise of its file, dropped once read
+  function _register(ph) {
+    if (!_registers.has(ph)) _registers.set(ph, _json(`data/web/records/${ph}.json`));
+    return _registers.get(ph);
+  }
+
+  const _json = (url) =>
+    fetch(url).then((r) => {
+      if (!r.ok) throw new Error(r.status + ' ' + url);
+      return r.json();
+    });
+
+  // Work through a list in short stretches, handing the thread back between them, so the page
+  // keeps answering. `going` ends it early.
+  const SLICE_MS = 12;
+  async function _inSlices(list, each, going) {
+    let began = performance.now();
+    for (const item of list) {
+      if (going && !going()) return;
+      each(item);
+      if (performance.now() - began > SLICE_MS) {
+        await _yield();
+        began = performance.now();
+      }
+    }
+  }
+
+  // ---- Record Texts ----
+
+  const _textFiles = new Map(); // text file → the Promise of its records being filled in
+
+  // Fill in the texts of these records. Resolves once they are in or have failed to arrive;
+  // a failure is asked for again next time.
+  function bringTexts(recs) {
+    const files = new Set(recs.filter((r) => !r.full).map((r) => r.file));
+    return Promise.all([...files].map(_bringFile));
+  }
+
+  function _bringFile(file) {
+    if (_textFiles.has(file)) return _textFiles.get(file);
+    const job = _json(`data/web/texts/${file}.json`)
+      .then((rows) => _inSlices(rows, _fillIn))
+      .catch((e) => {
+        _textFiles.delete(file);
+        console.warn('[atlas] texts failed to load; next ask retries:', file, e);
+      });
+    _textFiles.set(file, job);
+    return job;
+  }
+
+  // The record object stays the same one: markers, lists and indexes hold on to it.
+  function _fillIn(row) {
+    const r = _byId.get(row.record_id);
+    if (!r || r.full) return;
+    Object.assign(r, _map(row), { imp: r.imp, full: true });
+    _hays.of.delete(r.id);
+  }
+
+  // A search reads every text of its phenomenon. Until they are in, it finds records by place,
+  // source, date and civilization; then the list is drawn again.
+  const FILES_AT_ONCE = 6;
+  const _searchable = new Map(); // phenomenon → {done, failed}
+  function openTexts(ph) {
+    if (_searchable.has(ph)) return _searchable.get(ph).job;
+    const task = { done: false, failed: false };
+    task.job = loadPhenomenon(ph).then(async () => {
+      const own = RECS.filter((r) => r.type === ph);
+      const files = [...new Set(own.filter((r) => !r.full).map((r) => r.file))];
+      const work = async () => {
+        while (files.length) await _bringFile(files.pop());
+      };
+      await Promise.all(Array.from({ length: FILES_AT_ONCE }, work));
+      task.done = true;
+      task.failed = !own.length || own.some((r) => !r.full);
+      _recsRev++;
+      if (!state.q.trim() || state.type !== ph) return;
+      renderList();
+      drawTimeline();
+      drawMarkers();
+    });
+    _searchable.set(ph, task);
+    return task.job;
+  }
+
+  const stillSearching = () =>
+    state.mode === 'records' && !!state.q.trim() && !(_searchable.get(state.type) || {}).done;
+
+  // A message, not a timer: browsers hold nested timers back by at least 4 ms.
+  const _channel = new MessageChannel();
+  const _waiting = [];
+  _channel.port1.onmessage = () => _waiting.shift()();
+  const _yield = () =>
+    new Promise((done) => {
+      _waiting.push(done);
+      _channel.port2.postMessage(0);
+    });
+
+  function _addRecords(recs) {
+    const file = (index, key, r) => {
+      const held = index.get(key);
+      if (held) held.push(r);
+      else index.set(key, [r]);
+    };
+    for (const r of recs) {
+      _byId.set(r.id, r);
+      file(_byEvent, evKey(r.date, r.type), r);
+      file(_byLink, linkKey(r), r);
+    }
+    RECS = RECS.concat(recs);
+    _recsRev++;
+  }
+
   // civCount comes off the manifest, so the rarity term is exact from the first
-  // frame and does not shift as later shards land. vantage is a property of the
+  // frame and does not shift as later registers land. vantage is a property of the
   // records actually held, so it is recomputed on every merge.
   function _rescoreImportance() {
     const vantage = {};
@@ -2150,22 +2313,8 @@ const Atlas = (() => {
     // edition.url (the source's single default page).
     const sk = (r.source || {}).key;
     const se = sk ? SOURCES[sk] : null;
-    const editions = (se && se.editions) || [];
-    const consulted = editions.find((e) => e && e.consulted === true) || editions[0] || {};
+    const consulted = _consulted(se);
     const srcUrl = r.source.url || _locusUrl(consulted.locus_url, r.source.locus) || consulted.url || null;
-
-    // Search matches any form of the citation — title, romanization, English title, compiler,
-    // translator — not just what the card shows.
-    const srcHay = se
-      ? [
-          Object.values(se.title || {}).join(' '),
-          (se.author || []).map((a) => a.name + ' ' + (a.rom || '')).join(' '),
-          consulted.by || '',
-          consulted.title || '',
-          se.attribution || '',
-          sk,
-        ].join(' ')
-      : sk || '';
 
     // A serial's column heading belongs to the CITATION, not to text_orig, so the citation
     // haystack is what has to carry it. Leave it out and searching "Jardin des Plantes"
@@ -2196,6 +2345,7 @@ const Atlas = (() => {
       lon: g.lon,
       orig: r.text_orig || '',
       subheads: r.subheads || null,
+      tableNotes: r.table_notes || null,
       cjk: _hasCJK(r.text_orig),
       translit,
       textMap,
@@ -2204,7 +2354,7 @@ const Atlas = (() => {
       srcKey: sk || '', // shown only when the key resolves to no sources.json entry
       srcUrl,
       locus,
-      srcHay: srcHay + ' ' + locusHay,
+      srcHay: _sourceHay(sk) + ' ' + locusHay,
       sig: r.significance || null,
       conf: r.confidence || null,
       claim: r.source_claim || null,
@@ -2215,13 +2365,8 @@ const Atlas = (() => {
       // Searching a civ by ANY of its seven names. Filled here rather than back-filled
       // after load, so a deferred shard's records are as searchable as the boot ones.
       civHay: _civHay(r.civilization),
-      // Search haystack for place names, the gazetteer's full 7-locale block plus historical
-      // aliases. `modern` and `aliases` are nested per-locale objects, not plain strings, so
-      // they need _flattenHay or they stringify to "[object Object]" instead of being searchable.
-      placeHay: placeI18n ? _flattenHay(placeI18n).join(' ') : '',
-      // Without this, translations would be unsearchable: a card renders one locale,
-      // but a reader may well search in another.
-      textHay: textMap ? Object.values(textMap).join(' ') : '',
+      placeHay: _placeHay(placeKey),
+      placeRank: g.rank,
       ident,
       datePrecision,
       lunarMonth: r.lunar_month ?? null,
@@ -2262,20 +2407,12 @@ const Atlas = (() => {
 
   // The event's type name as the ear prints it, so "Moon–Jiao appulse" or "Total solar
   // eclipse" finds its records. Memoised per record for the active locale.
-  let _eclKindMap = null;
-  let _eclKindLen = -1;
-
   function _typeHay(r) {
     const lang = state.lang;
     if (r._typeHay && r._typeHay.lang === lang) return r._typeHay.text;
     let text = '';
     if (r.type === 'solar' || r.type === 'lunar') {
-      const all = window.EclipseLoader && EclipseLoader.all ? EclipseLoader.all() : [];
-      if (_eclKindLen !== all.length) {
-        _eclKindLen = all.length;
-        _eclKindMap = new Map(all.map((e) => [e.date + '|' + e._kind, e]));
-      }
-      const e = _eclKindMap.get(r.date + '|' + r.type);
+      const e = eventIndex().get(evKey(r.date, r.type));
       const kindKey = e ? String(e.kind || '').toLowerCase() : '';
       if (kindKey) text = T('eclipse.type.' + r.type + '.' + kindKey);
       else return ''; // events may still be loading: leave the memo empty
@@ -2313,10 +2450,18 @@ const Atlas = (() => {
     return forms;
   }
 
-  // Every reading of one date token: ISO, 年月日 (year/month/day), slashed or dotted, YYYYMMDD,
-  // day or month first before the year (05/06/1912 reads both ways), 月日 (month/day) with a null
-  // year matching any year. BCE years arrive already signed from _bceToAstro. Null when not a date.
+  // Every reading of one date token. A leading "=" marks a year typed with its era, which
+  // must then match whole (see _eraToAstro).
   function _parseDateQ(tok) {
+    if (tok[0] !== '=') return _dateReadings(tok);
+    const alts = _dateReadings(tok.slice(1));
+    return alts && alts.map((d) => ({ ...d, exact: true }));
+  }
+
+  // The readings themselves: ISO, 年月日 (year/month/day), slashed or dotted, YYYYMMDD,
+  // day or month first before the year (05/06/1912 reads both ways), 月日 (month/day) with a null
+  // year matching any year. BCE years arrive already signed from _eraToAstro. Null when not a date.
+  function _dateReadings(tok) {
     const md = /^(\d{1,2})月(\d{1,2})日?$/.exec(tok);
     if (md) return [{ y: null, mo: +md[1], d: +md[2] }];
     const compact = /^(\d{4})(\d{2})(\d{2})$/.exec(tok);
@@ -2346,14 +2491,14 @@ const Atlas = (() => {
     ];
   }
 
-  // Rank of the best reading in `alts` against a parsed date, or -1 if none fits. The year is a
-  // prefix test, and the sign rides in the string, so "18" cannot reach -18. Month and day, once
-  // typed, are exact: 3 月 (March) never matches month 30-39, nor a record dated only to the year.
+  // Rank of the best reading in `alts` against a parsed date, or -1 if none fits. A year is a
+  // prefix test unless marked exact; its sign rides in the string, so "18" cannot reach -18.
+  // Month and day match whole: 3 月 (March) reaches neither month 30 nor a year-only record.
   function _dateRank(forms, alts) {
     let best = -1;
     for (const ymd of forms) {
       for (const d of alts) {
-        if (d.y != null && ymd.y.indexOf(d.y) !== 0) continue;
+        if (d.y != null && (d.exact ? ymd.y !== d.y : ymd.y.indexOf(d.y) !== 0)) continue;
         if (d.mo != null && ymd.mo !== d.mo) continue;
         if (d.d != null && ymd.d !== d.d) continue;
         const r = d.y == null ? 0 : ymd.y.length - d.y.length;
@@ -2410,7 +2555,7 @@ const Atlas = (() => {
   }
 
   // "15 Jun 763 BCE", "April 17, 1912", "avril 1912" and "17 avril" become the numeric forms
-  // _parseDateQ reads. Runs after _bceToAstro, so the year may carry its minus sign.
+  // _parseDateQ reads. Runs after _eraToAstro, so the year may carry its = and minus signs.
   function _monthsToNumeric(q) {
     _monthNames();
     if (!_monthRe) return q;
@@ -2418,23 +2563,32 @@ const Atlas = (() => {
     const M = '#M(\\d+):[^#]*#';
     const marked = q.replace(_monthRe, (_, pre, name) => pre + '#M' + n(name) + ':' + name + '#');
     return marked
-      .replace(new RegExp('(\\d{1,2})\\.?\\s+' + M + ',?\\s+(-?\\d+)', 'g'), (_, d, mo, y) => y + '-' + mo + '-' + d)
-      .replace(new RegExp(M + '\\s+(\\d{1,2}),?\\s+(-?\\d+)', 'g'), (_, mo, d, y) => y + '-' + mo + '-' + d)
-      .replace(new RegExp(M + '\\s+(-?\\d{3,})', 'g'), (_, mo, y) => y + '-' + mo)
+      .replace(new RegExp('(\\d{1,2})\\.?\\s+' + M + ',?\\s+(=?-?\\d+)', 'g'), (_, d, mo, y) => y + '-' + mo + '-' + d)
+      .replace(new RegExp(M + '\\s+(\\d{1,2}),?\\s+(=?-?\\d+)', 'g'), (_, mo, d, y) => y + '-' + mo + '-' + d)
+      .replace(new RegExp(M + '\\s+(=-?\\d+|-?\\d{3,})', 'g'), (_, mo, y) => y + '-' + mo)
       .replace(new RegExp('(\\d{1,2})\\.?\\s+' + M, 'g'), (_, d, mo) => mo + '月' + d + '日')
       .replace(/#M\d+:([^#]*)#/g, '$1');
   }
 
-  // A BCE year in any locale's written form ("763 BCE", "763 AEC", 763 after 前 (before) or
-  // 紀元前 (before the era)) becomes the astronomical year: 763 BCE → -762.
-  function _bceToAstro(q) {
-    const astro = (n) => '-' + (+n - 1);
+  // A year typed with its era, in any locale's written form, becomes "=" and the astronomical
+  // year: 763 BCE → =-762, 1919 CE → =1919. CJK sets the era before the year (公元前 before the
+  // common era, 公元 of it); the western locales set it after, and English AD on either side.
+  const BCE_AFTER =
+    'b\\.?\\s*c\\.?(?:\\s*e\\.?)?|a\\.?\\s*e\\.?\\s*[cv]\\.?|av\\.?\\s*j\\.?\\s*-?\\s*c\\.?|avant notre ère|a\\.?\\s*c\\.?';
+  const CE_AFTER =
+    'c\\.?\\s*e\\.?|a\\.?\\s*d\\.?|ap\\.?\\s*j\\.?\\s*-?\\s*c\\.?|de notre ère|[eè]\\.?\\s*[cv]\\.?|d\\.?\\s*c\\.?';
+  const eraRe = (names) => new RegExp('(^|\\s)(\\d+)\\s*(?:' + names + ')(?=[\\s,，、)]|$)', 'g');
+  const BCE_AFTER_RE = eraRe(BCE_AFTER),
+    CE_AFTER_RE = eraRe(CE_AFTER);
+
+  function _eraToAstro(q) {
+    const before = (_, pre, n) => pre + '=' + (1 - n);
+    const of = (_, pre, n) => pre + '=' + +n;
     return q
-      .replace(/(^|\s)(?:公元前|紀元前|前)\s*(\d+)/g, (_, pre, n) => pre + astro(n))
-      .replace(
-        /(^|\s)(\d+)\s*(?:b\.?\s*c\.?\s*(?:e\.?)?|a\.?\s*e\.?\s*[cv]\.?|av\.?\s*j\.?\s*-?\s*c\.?|a\.?\s*c\.?)(?=\s|$)/g,
-        (_, pre, n) => pre + astro(n)
-      );
+      .replace(/(^|\s)(?:公元前|西元前|紀元前|前)\s*(\d+)/g, before)
+      .replace(/(^|\s)(?:公元|西元|西暦|a\.?d\.?)\s*(\d+)/g, of)
+      .replace(BCE_AFTER_RE, before)
+      .replace(CE_AFTER_RE, of);
   }
 
   function _parseQuery(q) {
@@ -2452,7 +2606,7 @@ const Atlas = (() => {
       .replace(/[－−]/g, '-')
       .replace(/\s*([年月日])\s*/g, '$1')
       .trim();
-    for (const tok of _monthsToNumeric(_bceToAstro(norm)).split(/[\s,，、]+/)) {
+    for (const tok of _monthsToNumeric(_eraToAstro(norm)).split(/[\s,，、]+/)) {
       if (!tok) continue;
       const d = _parseDateQ(tok);
       if (d) dates.push(d);
@@ -2464,30 +2618,64 @@ const Atlas = (() => {
     return _parsedQ;
   }
 
+  // All a search reads of a record, in lowercase. Kept while the search box is in use, since
+  // building it takes far longer than looking through it, and dropped afterwards, since for the
+  // whole corpus it weighs more than the records do.
+  let _hays = { sig: null, of: new Map() };
+  function _hay(r) {
+    const sig = state.lang + '|' + allEvents().length;
+    if (_hays.sig !== sig) _hays = { sig, of: new Map() };
+    let hay = _hays.of.get(r.id);
+    if (hay === undefined) {
+      hay = [
+        r.id,
+        r.place,
+        r.placeHay,
+        r.srcHay,
+        r.orig,
+        // Every locale: a card shows one, but a reader may well search in another.
+        Object.values(r.textMap || {}).join(' '),
+        shownHay(r),
+        r.translit,
+        noteHay(r),
+        r.civHay,
+        r.dateVerbatim,
+        _statusHay(r),
+        _typeHay(r),
+      ]
+        .join(' ')
+        .toLowerCase();
+      _hays.of.set(r.id, hay);
+    }
+    return hay;
+  }
+
+  // Fetch and gather the texts as soon as the box takes the focus, so that the first letters
+  // typed find them ready or on their way.
+  let _searching = false;
+  async function _openSearch() {
+    if (_searching) return;
+    _searching = true;
+    const ph = state.type;
+    if ((_searchable.get(ph) || {}).failed) _searchable.delete(ph);
+    await openTexts(ph);
+    const own = RECS.filter((r) => r.type === ph);
+    await _inSlices(own, _hay, () => _searching);
+  }
+
+  function _closeSearch() {
+    _searching = false;
+    if (!state.q.trim()) _hays = { sig: null, of: new Map() };
+  }
+
   // Every token must be found as text in the record or, if it reads as a date, as its event_date.
   // The text route keeps a date-shaped token that means something else, such as a page number or
-  // the YYYYMMDD inside a record id, findable.
+  // the YYYYMMDD inside a record id, findable. A year typed with its era is only ever a date.
   function _recMatchQ(r, parsed) {
     if (!parsed.toks.length) return true;
-    const hay = [
-      r.id,
-      r.place,
-      r.placeHay,
-      r.srcHay,
-      r.orig,
-      r.textHay,
-      shownHay(r),
-      r.translit,
-      noteHay(r),
-      r.civHay,
-      r.dateVerbatim,
-      _statusHay(r),
-      _typeHay(r),
-    ]
-      .join(' ')
-      .toLowerCase();
+    const hay = _hay(r);
     for (const t of parsed.toks) {
-      if (hay.includes(t.raw)) continue;
+      if (t.raw[0] !== '=' && hay.includes(t.raw)) continue;
       if (!t.date || _dateRank(_ymdForms(r.date), t.date) < 0) return false;
     }
     return true;
@@ -2500,8 +2688,66 @@ const Atlas = (() => {
   }
 
   const inRange = (r) => r.year >= state.range[0] && r.year <= state.range[1];
-  const timelineRecords = () => RECS.filter(passFilters); // lizhou: full density, never budgeted
-  const visibleRecords = () => RECS.filter((r) => passFilters(r) && inRange(r));
+
+  // The records passing the civ, type and text filters, whatever the year range: `recs` in RECS
+  // order, `years` by year, `sorted` in reading order once asked for. Kept until a filter, the
+  // locale or the data changes; a text filter also reads the eclipse tables, which come late.
+  let _passed = { sig: null, recs: [], years: new Map(), sorted: null };
+  function passed() {
+    const q = state.q.trim();
+    const sig = [_recsRev, state.type, state.civ, state.lang, q && allEvents().length, q].join('|');
+    if (_passed.sig === sig) return _passed;
+    if (q) openTexts(state.type);
+    const recs = RECS.filter(passFilters);
+    const years = new Map();
+    for (const r of recs) {
+      const held = years.get(r.year);
+      if (held) held.push(r);
+      else years.set(r.year, [r]);
+    }
+    _passed = { sig, recs, years, sorted: null };
+    return _passed;
+  }
+
+  // First index of a sorted array whose item fails `before`.
+  function _split(arr, before) {
+    let lo = 0,
+      hi = arr.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (before(arr[mid])) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  // ---- Event Index ----
+
+  const allEvents = () => (window.EclipseLoader && EclipseLoader.all ? EclipseLoader.all() : []);
+
+  // evKey → event, rebuilt when the tables arrive.
+  let _events = { from: null, byKey: new Map() };
+  function eventIndex() {
+    const all = allEvents();
+    if (_events.from !== all) {
+      const byKey = new Map();
+      for (const e of all) {
+        const key = evKey(e.date, e._kind);
+        if (!byKey.has(key)) byKey.set(key, e);
+      }
+      _events = { from: all, byKey };
+    }
+    return _events.byKey;
+  }
+
+  // An event's astronomical year, read off its date once.
+  function _evYear(e) {
+    if (e._year === undefined) {
+      const m = /^(-?\d+)/.exec(e.date || '');
+      e._year = m ? +m[1] : null;
+    }
+    return e._year;
+  }
 
   // ---- Dynamic LOD Selection For The Map Layer ----
 
@@ -2556,53 +2802,76 @@ const Atlas = (() => {
     return lon + nearestDx(lon, GeoUtils.wrapOffsets(lon, lon), ref);
   }
 
-  // The sites this zoom is allowed to draw, world-wide. Bin by world pixels (map.project at
-  // an explicit zoom), never container pixels: a container-pixel grid re-phases on every pan,
-  // so half a cell of drag would swap each cell's representative under the reader.
-  function lodSites(all, map) {
-    const z = map.getZoom();
+  // Each site gets the least zoom at which it stands, the weightiest choosing first: a site keeps
+  // clear of those before it at every zoom that shows both, so none is held back by a lesser one.
+  // The answer depends on the filters alone, never on the view.
 
-    // A narrow time window earns +1 site per cell: the reader has already said which two
-    // centuries they care about, so the map can afford more detail.
-    const k = LOD_K(z) + (state.range[1] - state.range[0] <= 200 ? 1 : 0);
-    const keep = [];
-    const cells = new Map();
-    all.forEach((s) => {
-      // Landmark sites bypass the grid entirely rather than winning a slot in it,
-      // so a landmark never costs its cell the representative it would otherwise show.
-      if (s.sig === 'landmark') {
-        keep.push(s);
-        return;
-      }
-      const p = map.project([s.lat, s.lon], z);
-      const key = Math.floor(p.x / CELL) + '|' + Math.floor(p.y / CELL);
-      let arr = cells.get(key);
-      if (!arr) {
-        arr = [];
-        cells.set(key, arr);
-      }
-      arr.push(s);
+  // round: distances on the globe's own ground, else on the flat map's Mercator.
+  // from: the least zoom in use; step: between one laying out and the next.
+  function layOut(sites, round, from, step) {
+    const all = sites.map((s) => {
+      const lat = (s.lat * Math.PI) / 180;
+      const y = round ? lat : Math.log(Math.tan(Math.PI / 4 + Math.min(lat, 1.48) / 2));
+      return { s, x: (s.lon * Math.PI) / 180, y, wide: round ? Math.cos(lat) : 1, at: null };
     });
-    cells.forEach((arr) => {
-      arr.sort((a, b) => b.w - a.w);
-      for (let i = 0; i < arr.length && i < k; i++) keep.push(arr[i]);
-    });
-    return keep;
-  }
+    const placed = [];
 
-  // Every civilization on screen keeps at least one seal, however lightly attested: the grid
-  // ranks sites, so a tradition holding one thin site in a cell full of capitals would drop
-  // off the map. Rescue restores the civ's own highest-ranked site in view and only ever adds.
-  function rescueCivs(all, admitted, map) {
-    const shown = new Set(admitted.map((s) => s.top.civ));
-    const best = new Map();
-    all.forEach((s) => {
-      const civ = s.top.civ;
-      if (shown.has(civ) || !inViewport(map, s, VIEW_MARGIN)) return;
-      const cur = best.get(civ);
-      if (!cur || s.w > cur.w) best.set(civ, s);
-    });
-    return [...best.values()];
+    // In px to the radian, the scale of the first laying out that has room for the site.
+    const least = (256 * Math.pow(2, from)) / (2 * Math.PI);
+    const scaleFor = (p) => {
+      const room = p.s.laps ? LAP : FACE;
+      let scale = least;
+      for (const q of placed) {
+        const dy = Math.abs(p.y - q.y) / SEAL_H;
+        if (dy * scale >= room) continue;
+        const turn = Math.abs(p.x - q.x) % (2 * Math.PI);
+        const dx = (Math.min(turn, 2 * Math.PI - turn) * (p.wide + q.wide)) / 2 / SEAL_W;
+        const apart = room / Math.max(dx, dy);
+        if (apart > q.at) scale = Math.max(scale, apart);
+      }
+      return least * Math.pow(2, Math.ceil(Math.log2(scale / least) / step - 1e-6) * step);
+    };
+
+    const place = (p, at = scaleFor(p)) => {
+      p.at = at;
+      placed.push(p);
+    };
+
+    // Capitals choose first, then sites deep in records, then the other major cities.
+    all
+      .filter((p) => p.s.stands)
+      .sort((p, q) => q.s.stands - p.s.stands || q.s.recs.length - p.s.recs.length)
+      .forEach((p) => place(p));
+
+    // Every civilization gets a seal of its own, the best recorded choosing first: at its home,
+    // the site with most records, or near by, or wherever it can stand soonest.
+    const byCiv = new Map();
+    for (const p of all) {
+      const civ = p.s.top.civ;
+      if (!byCiv.has(civ)) byCiv.set(civ, { own: [], n: 0 });
+      byCiv.get(civ).own.push(p);
+      byCiv.get(civ).n += p.s.recs.length;
+    }
+    for (const { own } of [...byCiv.values()].sort((p, q) => q.n - p.n)) {
+      const seated = Math.min(...own.map((p) => p.at || Infinity));
+      if (seated === least) continue;
+      const home = own.reduce((p, q) => (q.s.recs.length > p.s.recs.length ? q : p));
+      const far = (p) => Math.hypot((p.x - home.x) * home.wide, p.y - home.y) * least >= NEAR_HOME;
+      const best = own
+        .filter((p) => !p.at)
+        .map((p) => ({ p, at: scaleFor(p) }))
+        .sort((a, b) => a.at - b.at || (b.p === home) - (a.p === home) || far(a.p) - far(b.p) || b.p.s.w - a.p.s.w)[0];
+      if (best && best.at < seated) place(best.p, best.at);
+    }
+
+    all
+      .filter((p) => !p.at)
+      .sort((p, q) => q.s.w - p.s.w)
+      .forEach((p) => place(p));
+    return (zoom) => {
+      const scale = least * Math.pow(2, Math.max(0, zoom - from)) * (1 + 1e-6);
+      return placed.filter((p) => p.at <= scale).map((p) => p.s);
+    };
   }
 
   // ---- Site Stacks: One Marker Per Coordinate ----
@@ -2611,6 +2880,55 @@ const Atlas = (() => {
   // plus a count badge; clicking fans the members out (spiderfy) with year labels.
   function siteKey(r) {
     return r.lat.toFixed(4) + ',' + r.lon.toFixed(4);
+  }
+
+  // How far a civilization is at home by a place: its sites within HOME_DEG, times the share they
+  // make of all its sites. An expedition's nation, with sites the world over, scores low.
+  const HOME_DEG = 4;
+  let _homes = { recs: null, rows: null, total: null, at: null };
+
+  function homeScores(lat, lon) {
+    if (_homes.recs !== RECS) {
+      _homes = { recs: RECS, rows: new Map(), total: new Map(), at: new Map() };
+      const seen = new Set();
+      for (const r of RECS) {
+        if (r.lat == null || r.lon == null) continue;
+        const id = siteKey(r) + r.civ;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const row = Math.floor(r.lat / HOME_DEG);
+        if (!_homes.rows.has(row)) _homes.rows.set(row, []);
+        _homes.rows.get(row).push(r);
+        _homes.total.set(r.civ, (_homes.total.get(r.civ) || 0) + 1);
+      }
+    }
+    const key = siteKey({ lat, lon });
+    let scores = _homes.at.get(key);
+    if (scores) return scores;
+    scores = new Map();
+    const wide = Math.cos((lat * Math.PI) / 180);
+    const row = Math.floor(lat / HOME_DEG);
+    for (let i = row - 1; i <= row + 1; i++) {
+      for (const r of _homes.rows.get(i) || []) {
+        const turn = Math.abs(r.lon - lon);
+        if (Math.hypot(Math.min(turn, 360 - turn) * wide, r.lat - lat) > HOME_DEG) continue;
+        scores.set(r.civ, (scores.get(r.civ) || 0) + 1);
+      }
+    }
+    for (const [civ, n] of scores) scores.set(civ, (n * n) / _homes.total.get(civ));
+    _homes.at.set(key, scores);
+    return scores;
+  }
+
+  // The civilization whose seal a site wears: the one with most records there, and of equals the
+  // one at home. native: no other civilization is more at home there.
+  function sealOf(s) {
+    const count = new Map();
+    for (const r of s.recs) count.set(r.civ, (count.get(r.civ) || 0) + 1);
+    const scores = homeScores(s.lat, s.lon);
+    const home = (civ) => scores.get(civ) || 0;
+    const [civ] = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || home(b) - home(a));
+    return { civ, native: home(civ) >= Math.max(...scores.values()) };
   }
 
   function groupBySite(recs) {
@@ -2626,89 +2944,72 @@ const Atlas = (() => {
     });
     sites.forEach((s) => {
       s.recs.sort((a, b) => b.imp - a.imp);
-      s.top = s.recs[0];
-      s.imp = s.top.imp;
+      const { civ, native } = sealOf(s);
+      s.top = s.recs.find((r) => r.civ === civ);
+      s.native = native;
 
-      // a landmark member makes the whole stack landmark (keeps the LOD reserve)
-      s.sig = s.recs.some((r) => r.sig === 'landmark') ? 'landmark' : s.top.sig;
-
-      // w ranks the site against its cell neighbours; imp stays the record-level
-      // score that markerZ() stacks by. Keep them separate: folding depth into imp
-      // would push deep capitals above everything else in the paint order too.
-      s.w = s.imp + depthW(s.recs.length);
+      // w ranks the site for room on the map; siteZ() says which of two seals lies on top.
+      s.w = s.recs[0].imp + depthW(s.recs.length);
+      const rank = Math.min(...s.recs.map((r) => r.placeRank || 3));
+      const deep = s.recs.length >= DEEP;
+      s.laps = deep && rank < 3;
+      s.stands = rank === 1 ? (deep ? 4 : 3) : deep ? 2 : rank === 2 ? 1 : 0;
     });
     return [...sites.values()];
   }
 
-  let _sitesMemo = { sig: null, sites: [] };
+  // The sites the filters leave, and how they are laid out on each of the two maps.
+  let _sitesMemo = { sig: null, sites: [], flat: null, globe: null };
 
-  function selectForView() {
-    const withGeo = (r) => r.lat != null && r.lon != null;
+  function currentSites() {
+    const sig = [state.selEv, state.sel, state.range[0], state.range[1], passed().sig].join('|');
+    if (_sitesMemo.sig === sig) return _sitesMemo;
+    const placed = (r) => r.lat != null && r.lon != null;
+    const sel = recById(state.sel);
+    let recs;
 
     // Event selected → the map shows ONLY that event's records (every vantage),
     // regardless of civ / query / range filters. Parse state.selEv directly: it is
     // set before EclipseLoader.selected() updates during a record select.
-    let base;
     if (state.selEv) {
       const bar = state.selEv.lastIndexOf('|');
-      const rec = state.sel ? RECS.find((r) => r.id === state.sel) : null;
-      const group = rec ? siblingRecords(rec) : recordsForEvent(state.selEv.slice(0, bar), state.selEv.slice(bar + 1));
-      base = group.filter(withGeo);
-    } else {
-      base = RECS.filter((r) => withGeo(r) && passFilters(r) && inRange(r));
-    }
+      recs = sel ? siblingRecords(sel) : recordsForEvent(state.selEv.slice(0, bar), state.selEv.slice(bar + 1));
+      recs = recs.filter(placed);
+    } else recs = passed().recs.filter((r) => placed(r) && inRange(r));
+    const sites = groupBySite(recs);
 
-    // Group the whole filtered corpus, not just what is on screen, and memoise it on the
-    // filter signature since a pan changes neither. state.lang belongs in the signature
-    // because a query also matches the observation flags' head words in the active locale.
-    const sig = [
-      state.selEv,
-      state.sel,
-      state.civ,
-      state.type,
-      state.q,
-      state.lang,
-      state.range[0],
-      state.range[1],
-      RECS.length,
-    ].join('|');
-    if (_sitesMemo.sig !== sig) _sitesMemo = { sig, sites: groupBySite(base) };
-    let keep = map ? lodSites(_sitesMemo.sites, map) : _sitesMemo.sites;
+    // The selected record's own site stands before all others.
+    const own = sel && placed(sel) && sites.find((s) => s.key === siteKey(sel));
+    if (own) own.w = own.stands = own.laps = Infinity;
+    return (_sitesMemo = { sig, sites, flat: null, globe: null });
+  }
 
-    // Always keep the selected record's stack alive so a list-click can open
-    // its popup even when LOD/viewport would otherwise thin it out.
-    if (state.sel && !keep.some((s) => s.recs.some((r) => r.id === state.sel))) {
-      const sel = RECS.find((r) => r.id === state.sel);
-      if (sel && withGeo(sel)) {
-        const own = base.filter((r) => siteKey(r) === siteKey(sel));
-        keep = keep.concat(groupBySite(own.length ? own : [sel]));
-      }
-    }
-
-    // `keep` is what this zoom may draw anywhere; `admit` is what it draws now, viewport-
-    // filtered. drawMarkers needs both: a marker outside admit but still inside keep is
-    // off-screen, not gone, and is retained rather than rebuilt when the reader pans back.
-    if (!map) return { keep, admit: keep };
-    const admit = keep.filter((s) => inViewport(map, s, VIEW_MARGIN));
-    const rescued = rescueCivs(_sitesMemo.sites, admit, map);
-
-    // Rescued sites join keep as well as admit, or the ledger would read them as
-    // strangers and rebuild their markers on the next pan instead of retaining them.
-    return rescued.length ? { keep: keep.concat(rescued), admit: admit.concat(rescued) } : { keep, admit };
+  // `keep` is what this zoom may draw anywhere; `admit` is what it draws now, viewport-
+  // filtered. drawMarkers needs both: a marker outside admit but still inside keep is
+  // off-screen, not gone, and is retained rather than rebuilt when the reader pans back.
+  function selectForView() {
+    const memo = currentSites();
+    memo.flat = memo.flat || layOut(memo.sites, false, map.getMinZoom(), 1);
+    const keep = memo.flat(map.getZoom());
+    return { keep, admit: keep.filter((s) => inViewport(map, s, VIEW_MARGIN)) };
   }
 
   // ---- Map markers ----
 
-  const POPUP_OPTS = { className: 'records-popup', closeButton: true, maxWidth: 300, autoPan: false };
-
   // The rail's open/closed state is a per-viewer layout preference kept in localStorage.
   const RAIL_KEY = 'fme.rail';
+
+  // On a phone the rail is a sheet over the map, and a record is read there (js/sheet.js).
+  const onPhone = () => !!window.Sheet && Sheet.isOn();
   function railOpen() {
     const lib = document.getElementById('library');
-    return !!lib && !lib.classList.contains('hidden');
+    return onPhone() || (!!lib && !lib.classList.contains('hidden'));
   }
 
-  function popupHtml(rec) {
+  // In place of a text still on its way; shows itself only when the wait grows long.
+  const waitHtml = (cls) => '<div class="' + cls + ' txt-wait"><p>' + _esc(T('atlas.loading')) + '</p></div>';
+
+  function recordHtml(rec) {
     const head =
       '<div class="rp-head">' +
       Seal.svg(rec.civ, 16, Seal.name(rec.civ, state.lang, rec.year)) +
@@ -2722,6 +3023,7 @@ const Atlas = (() => {
       yearLabel(state.lang, rec.year) +
       noteMark(rec, state.lang, 'year') +
       '</span></div>';
+    if (!rec.full) return '<div class="rp">' + head + waitHtml('rp-trans') + '</div>';
     return (
       '<div class="rp">' +
       head +
@@ -2735,88 +3037,165 @@ const Atlas = (() => {
       sourceLabel(rec, state.lang) +
       noteMark(rec, state.lang, 'source') +
       '</div>' +
+      noEventLine(rec) +
       noteList(rec, state.lang, 'rp-note') +
       '</div>'
     );
   }
 
-  // Open (or refresh) a record's marker popup and remember which record it belongs to, so
-  // drawMarkers()'s teardown can reopen it afterwards. markerById[id] may point at a shared
-  // stack marker with no static popup of its own, so set this record's content at open time.
-  let _popupRecId = null; // id of the record whose marker popup is currently open
-  function openRecPopup(id) {
-    const rec = RECS.find((r) => r.id === id);
-    if (!rec) return;
-    const m = markerById[id];
-    if (!m) return;
-    if (m.getPopup()) m.setPopupContent(popupHtml(rec));
-    else m.bindPopup(popupHtml(rec), POPUP_OPTS);
+  // ---- The Record's Card On The Map ----
 
-    // The marker's own click handler opens the popup; drop Leaflet's bound-popup click
-    // toggle, which would otherwise close it again in the same click.
-    m.off('click', m._openPopup, m);
-    m.openPopup();
-    _popupRecId = id;
+  // Up only while the rail does not show the record itself, and always in the same corner,
+  // tied to its place by a hairline.
+  let _dockId = null; // the chosen record, until its card is closed
+  let _dock = null,
+    _tie = null;
+
+  function railShows(id) {
+    if (onPhone()) return true;
+    if (state.mode !== 'records' || !railOpen()) return false;
+    return !!document.querySelector('#list .reccard[data-id="' + CSS.escape(id) + '"]');
   }
 
-  // The shu'er and its ruled slat float above every popup; pan the map down just far enough
-  // to clear a popup that runs under either one, never so far the marker leaves the map.
-  // Called once after a rail toggle settles, never on every moveend or a deliberate pan reverts.
-  function clearEarForPopup() {
-    const m = _popupRecId && markerById[_popupRecId];
-    const pop = m && m.getPopup();
-    const el = map && pop && pop.isOpen() && pop.getElement();
-    if (!el) return;
-    const box = el.getBoundingClientRect();
-    let bottom = -Infinity;
-    for (const id of ['ev-strip', 'ev-scrub']) {
-      const o = document.getElementById(id);
-      if (!o || !o.offsetHeight) continue;
-      const r = o.getBoundingClientRect();
-      if (r.right > box.left && r.left < box.right) bottom = Math.max(bottom, r.bottom);
+  function buildDock() {
+    _dock = document.createElement('div');
+    _dock.id = 'rec-dock';
+    _dock.className = 'grain';
+    _tie = document.createElement('div');
+    _tie.id = 'rec-tie';
+    document.getElementById('mapwrap').append(_tie, _dock);
+    _dock.addEventListener('click', (ev) => {
+      if (!ev.target.closest('.dock-close')) return;
+      _dockId = null;
+      syncDock();
+    });
+  }
+
+  function syncDock() {
+    const rec = _dockId && _dockId === state.sel ? recById(_dockId) : null;
+    const up = !!rec && !railShows(rec.id);
+    if (up && !_dock) buildDock();
+    if (!_dock) return;
+    _dock.hidden = !up;
+    const key = up ? [rec.id, state.lang, allEvents().length, rec.full].join('|') : '';
+    if (up && _dock.dataset.key !== key) {
+      const label = _esc(T('ear.close'));
+      _dock.innerHTML =
+        recordHtml(rec) + '<button type="button" class="dock-close" aria-label="' + label + '">×</button>';
+      fitPlaceLabels(_dock);
     }
-    const need = bottom + 8 - box.top;
-    if (!(need > 0)) return;
-    const room = map.getSize().y - 24 - map.latLngToContainerPoint(m.getLatLng()).y;
-    const dy = Math.min(need, room);
-    if (dy > 0) map.panBy([0, -dy]);
+    _dock.dataset.key = key;
+    if (!up) tieCard(null);
+    else if (globeOn()) Globe.redraw();
+    else tieFlat();
   }
 
-  // The map centre that frames a record popup in one move: the marker lands at the centre
-  // unless the popup above it would run under the ear, in which case it sits low enough for
-  // the popup to clear it. Measured from the open popup, so the fly needs no correction after.
-  function popupFrameCenter(latlng, zoom, el, markerPt) {
-    const box = el.getBoundingClientRect();
-    const mapBox = map.getContainer().getBoundingClientRect();
-    const lift = markerPt.y - (box.top - mapBox.top);
-    const size = map.getSize();
-    const left = mapBox.left + size.x / 2 - (markerPt.x - (box.left - mapBox.left));
-    const right = left + box.width;
-    let bottom = -Infinity;
-    for (const id of ['ev-strip', 'ev-scrub']) {
-      const o = document.getElementById(id);
-      if (!o || !o.offsetHeight) continue;
-      const r = o.getBoundingClientRect();
-      if (r.right > left && r.left < right) bottom = Math.max(bottom, r.bottom - mapBox.top);
+  // p: the place on the map's container in px, or null while it is out of sight.
+  function tieCard(p) {
+    if (!_tie) return;
+    const end = (at, lo, size) => Math.max(lo, Math.min(at, lo + size));
+    const up = p && !_dock.hidden;
+    const dx = up ? end(p.x, _dock.offsetLeft, _dock.offsetWidth) - p.x : 0,
+      dy = up ? end(p.y, _dock.offsetTop, _dock.offsetHeight) - p.y : 0;
+    const length = Math.hypot(dx, dy) - TIE_GAP;
+    _tie.hidden = length <= 0;
+    if (length <= 0) return;
+    _tie.style.width = length.toFixed(1) + 'px';
+    _tie.style.transform =
+      'translate(' +
+      p.x.toFixed(1) +
+      'px,' +
+      p.y.toFixed(1) +
+      'px) rotate(' +
+      Math.atan2(dy, dx) +
+      'rad)' +
+      ' translateX(' +
+      TIE_GAP +
+      'px)';
+  }
+
+  const TIE_GAP = 17; // px from the place to the line, clear of a chosen seal
+
+  function dockedPlace() {
+    return _dock && !_dock.hidden ? selectedPlace() : null;
+  }
+
+  function tieFlat() {
+    if (globeOn()) return;
+    const at = dockedPlace();
+    tieCard(at && map.latLngToContainerPoint([at.lat, nearestLon(at.lng, null)]));
+  }
+
+  // ---- Keeping A Place In View ----
+
+  const globeOn = () => !!window.Globe && Globe.isOn();
+  const CLEAR = 26; // px kept free round a seal
+
+  // What stands on the map, each grown by a margin: [{x0, x1, y0, y1}] in px of its container.
+  function slips(margin) {
+    const base = map.getContainer().getBoundingClientRect();
+    return (onPhone() ? [] : ['ev-strip', 'ev-scrub', 'rec-dock'])
+      .map((id) => document.getElementById(id))
+      .filter((el) => el && el.offsetHeight)
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          x0: r.left - base.left - margin,
+          x1: r.right - base.left + margin,
+          y0: r.top - base.top - margin,
+          y1: r.bottom - base.top + margin,
+        };
+      });
+  }
+
+  // The point nearest to pt that lies inside the frame and clear of whatever stands on the
+  // map, in px of the map's container; pt itself when it already does.
+  function clearSpot(pt) {
+    const { clientWidth, clientHeight } = map.getContainer();
+    const open = onPhone() ? Sheet.open() : { top: 0, bottom: clientHeight };
+    const x0 = CLEAR,
+      x1 = clientWidth - CLEAR,
+      y0 = open.top + CLEAR,
+      y1 = open.bottom - CLEAR;
+    const over = slips(CLEAR);
+    const isClear = (x, y) =>
+      x >= x0 && x <= x1 && y >= y0 && y <= y1 && !over.some((r) => x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1);
+    if (isClear(pt.x, pt.y)) return pt;
+
+    // The nearest clear point lies level with pt or on an edge of the frame or of a slip.
+    const xs = [Math.max(x0, Math.min(pt.x, x1)), ...over.flatMap((r) => [r.x0, r.x1])];
+    const ys = [Math.max(y0, Math.min(pt.y, y1)), ...over.flatMap((r) => [r.y0, r.y1])];
+    let best = null,
+      least = Infinity;
+    for (const x of xs) {
+      for (const y of ys) {
+        const away = Math.hypot(x - pt.x, y - pt.y);
+        if (away >= least || !isClear(x, y)) continue;
+        least = away;
+        best = { x, y };
+      }
     }
-    const y = Math.min(Math.max(size.y / 2, bottom + 8 + lift), size.y - 24);
-    const pt = map.project(latlng, zoom).subtract([0, y - size.y / 2]);
-    return map.unproject(pt, zoom);
+    return best || { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
   }
 
-  // Once the map cell has been resized, reframe the open record popup clear of the ear.
-  function reopenRecPopup() {
-    if (!_popupRecId) return;
-    openRecPopup(_popupRecId);
-    clearEarForPopup();
+  // Bring a place into the clear by the shortest move and at the zoom in use. One already in
+  // the clear moves nothing.
+  function reveal(lat, lng) {
+    if (globeOn()) return Globe.reveal(lat, lng);
+    const pt = map.latLngToContainerPoint([lat, nearestLon(lng, null)]);
+    const to = clearSpot(pt);
+    if (to === pt) return;
+    const { x, y } = map.getSize();
+    const center = map.containerPointToLatLng([x / 2 + pt.x - to.x, y / 2 + pt.y - to.y]);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    map.setView(center, map.getZoom(), { animate: !still, pan: { duration: 0.45 } });
   }
 
   // ---- Marker Stacking Order ----
 
   // Leaflet stacks markers by latitude alone, so every record marker instead names its own
-  // band, 100k apart: observer > hovered > selected > open fan > stack > lone record. Inside
-  // a band the order is importance (imp) first, then older over younger.
-  const Z = { site: 0, stack: 100000, fan: 300000, sel: 500000, hover: 800000, observer: 900000 };
+  // band, 100k apart: observer > hovered > selected > open fan > site.
+  const Z = { site: 0, fan: 300000, sel: 500000, hover: 800000, observer: 900000 };
 
   // Age bonus, coarse on purpose: it only ever breaks ties between records of
   // equal importance, so four eras are enough resolution.
@@ -2824,17 +3203,116 @@ const Atlas = (() => {
     return year < 0 ? 3 : year < 1000 ? 2 : year < 1800 ? 1 : 0;
   }
 
+  // Of two sites the one with more records lies on top, of equals the one whose seal is at home.
+  function siteZ(stack, selRec) {
+    const n = Math.min(stack.recs.length, 9999);
+    return (selRec ? Z.sel : Z.site) + n * 8 + (stack.native ? 4 : 0) + ageZ(stack.top.year);
+  }
+
+  // Leaflet adds a marker's height on the screen to its band, which would outweigh the records.
+  const SiteMarker = L.Marker.extend({
+    _setPos(pos) {
+      L.Marker.prototype._setPos.call(this, pos);
+      this._zIndex = this.options.zIndexOffset;
+      this._resetZIndex();
+    },
+  });
+
   // markerZ: imp is multiplied so the age bonus lands strictly below it — an
   // importance step must always outrank an era step.
   function markerZ(band, rec, imp) {
     return band + Math.round(Math.min(imp || 0, 2000)) * 4 + ageZ(rec ? rec.year : 0);
   }
 
+  // The globe's seals: what each site wears at a zoom, and the members its fan shows.
+  // js/globe.js places them; it holds no records of its own. rest: the zoom of the globe at
+  // its smallest.
+  const GLOBE_STEP = 0.25;
+  function globeSites(z, rest) {
+    const memo = currentSites();
+    const from = Math.floor(rest / GLOBE_STEP) * GLOBE_STEP;
+    if (!memo.globe || memo.globe.from !== from) {
+      memo.globe = { from, at: layOut(memo.sites, true, from, GLOBE_STEP) };
+    }
+    return memo.globe.at(z).map((stack) => {
+      const selRec = state.sel ? stack.recs.find((r) => r.id === state.sel) : null;
+      const top = selRec || stack.top;
+      const n = stack.recs.length;
+      const icon = stackIcon(top.civ, n, selRec).options;
+      return {
+        key: stack.key,
+        lat: stack.lat,
+        lng: stack.lon,
+        id: top.id,
+        n,
+        html: icon.html,
+        size: icon.iconSize[0],
+        z: siteZ(stack, selRec),
+        tip: placeLabel(top, state.lang),
+        list: n > SPIDER_MAX ? () => openSite(stack) : null,
+        fan: () => {
+          const shown = fanMembers(stack);
+          return spiderOffsets(shown.length).map(([dx, dy], i) => {
+            const legIcon = spiderIcon(shown[i], state.sel === shown[i].id, dx, dy).options;
+            return { id: shown[i].id, dx, dy, html: legIcon.html, size: legIcon.iconSize[0] };
+          });
+        },
+      };
+    });
+  }
+
+  function selectedPlace() {
+    const rec = recById(state.sel);
+    return rec && rec.lat != null ? { lat: rec.lat, lng: rec.lon } : null;
+  }
+
+  // Noon of the selected record's day, or null where the record does not know its day.
+  function selectedDay() {
+    const rec = recById(state.sel);
+    return rec && /\d-\d\d-\d\d$/.test(rec.date || '') ? _dateFromStr(rec.date) : null;
+  }
+
+  // What js/sky-marks.js needs to find the selected transient in the sky, null for an eclipse.
+  // name: its designation. bodies and stars: of a close approach. field: stars of the asterism the
+  // source puts an unidentified one in, where it names that asterism and nothing beside it.
+  function skyEvent() {
+    const rec = recById(state.sel) || (state.selEv ? recordByKey(...state.selEv.split('|')) : null);
+    if (!rec || _isEclipse(rec.type)) return null;
+    const m = /^(-?\d+)(?:-(\d\d))?(?:-(\d\d))?$/.exec(rec.date || '');
+    if (!m) return null;
+    const sep = rec.sep;
+    const ev = {
+      key: rec.id,
+      when: { year: +m[1], month: +m[2] || 0, day: +m[3] || 0 },
+      lat: rec.lat,
+      lng: rec.lon,
+      name: (rec.ident && rec.ident.designation) || '',
+      ref: (sep && sep.star) || null,
+      bodies: [],
+      stars: [],
+      field: null,
+    };
+    if (rec.type === 'appulse' || rec.type === 'conjunction') {
+      if (sep && sep.event && !sepTrusted(sep)) return null; // subject or place misread
+      ev.bodies = (sep && sep.bodies) || ((rec.ident && rec.ident.key) || '').split('_and_');
+      if (sep && STAR_REF[sep.star]) ev.stars = starPlaces(STAR_REF[sep.star][1]);
+    } else {
+      const named = rec.skyPos.replace(/(.)(?:宿|星)?(?:度?[中內内]|上)?$/, '$1');
+      const e = STAR_FORM[rec.skyPos] || STAR_FORM[named];
+      if (e) ev.field = starPlaces(e);
+      if (e) ev.ref = Object.values(STAR_REF).find((entry) => entry[1] === e)[0];
+    }
+    return ev;
+  }
+
   // Seal divIcon + count badge (mirrors Seal.icon's wrapper so selected pulse
   // and drop-shadow stay identical; the badge is atlas-side, not seal-side).
-  function stackIcon(civ, count, isSel) {
-    const sz = isSel ? 30 : 22;
-    const pulse = isSel ? '<div class="mk-pulse"></div>' : '';
+  function stackIcon(civ, count, selRec) {
+    const sz = selRec ? 30 : 22;
+    const pulse = selRec ? '<div class="mk-pulse"></div>' : '';
+    const name = selRec
+      ? '<span class="mk-name">' + _esc(placeName(selRec)) + ' · ' + _esc(displayYear(selRec.year)) + '</span>'
+      : '';
     const badge = count > 1 ? '<span class="mk-count num">' + (count > 99 ? '99+' : count) + '</span>' : '';
     const html =
       '<div style="position:relative;width:' +
@@ -2846,11 +3324,14 @@ const Atlas = (() => {
       pulse +
       Seal.svg(civ, sz) +
       badge +
+      name +
       '</div>';
     return L.divIcon({ className: 'rec-mk', html: html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
   }
 
-  function spiderIcon(rec, isSel) {
+  // The year stands on the leg's outer side.
+  function spiderIcon(rec, isSel, dx, dy) {
+    const side = Math.abs(dx) > 8 ? (dx > 0 ? 'e' : 'w') : dy > 0 ? 's' : 'n';
     const sz = isSel ? 26 : 20;
     const pulse = isSel ? '<div class="mk-pulse"></div>' : '';
     const html =
@@ -2862,42 +3343,45 @@ const Atlas = (() => {
       'filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))">' +
       pulse +
       Seal.svg(rec.civ, sz) +
-      '<span class="mk-yr num">' +
+      '<span class="mk-yr num at-' +
+      side +
+      '">' +
       _esc(displayYear(rec.year)) +
       '</span></div>';
-    return L.divIcon({ className: 'rec-mk', html: html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
+    return L.divIcon({ className: 'rec-mk in-fan', html: html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
   }
 
   // ---- Spiderfy (Self-Implemented) ----
 
-  // ≤8 members fan on a circle, more on an Archimedean spiral, capped at SPIDER_MAX; a
-  // deeper stack fans its most important members and leaves the rest reachable through the
-  // record list. Rebuilt on every drawMarkers pass so zoom/filter/selection keep it live.
-  const SPIDER_MAX = 24;
+  // Up to SPIDER_MAX members fan out on a circle; a deeper site lists its records in the rail
+  // (openSite). Rebuilt on every drawMarkers pass so zoom/filter/selection keep it live.
+  const SPIDER_MAX = 8;
   let spider = null; // { key, dx, layer } — at most one site fanned at a time
   function spiderOffsets(n) {
-    const pts = [];
-    if (n <= 8) {
-      const r = 38,
-        start = -Math.PI / 2;
-      for (let i = 0; i < n; i++) {
-        const a = start + (i * 2 * Math.PI) / n;
-        pts.push([r * Math.cos(a), r * Math.sin(a)]);
-      }
-    } else {
-      let th = 0;
-      for (let i = 0; i < n; i++) {
-        const r = 26 + 5.5 * th;
-        pts.push([r * Math.cos(th), r * Math.sin(th)]);
-        th += 27 / r;
-      }
-    }
-    return pts;
+    const r = Math.max(38, 6 * n);
+    return Array.from({ length: n }, (_, i) => {
+      const a = (i * 2 * Math.PI) / n - Math.PI / 2;
+      return [r * Math.cos(a), r * Math.sin(a)];
+    });
+  }
+
+  // Laid out chronologically: the fan then reads as a clock of eras around the site.
+  function fanMembers(stack) {
+    return stack.recs.slice().sort((a, b) => a.year - b.year);
+  }
+
+  // While a fan is open the other seals recede (.fan-open in css/app.css).
+  function markFan(on) {
+    map.getPane('markerPane').classList.toggle('fan-open', on);
+    const hub = spider && _drawn.get(spider.key + '@' + spider.dx);
+    const el = hub && hub.m.getElement();
+    if (el) el.classList.toggle('in-fan', on);
   }
 
   function unspiderfy() {
     if (!spider) return;
-    if (map) map.removeLayer(spider.layer);
+    markFan(false);
+    map.removeLayer(spider.layer);
     spider = null;
   }
 
@@ -2910,14 +3394,11 @@ const Atlas = (() => {
     const layer = L.layerGroup().addTo(map);
     const center = L.latLng(stack.lat, stack.lon + (dx || 0));
 
-    // keep the most important members, but LAY OUT chronologically — the fan
-    // then reads as a clock of eras around the site.
-    const shown = stack.recs
-      .slice(0, SPIDER_MAX)
-      .slice()
-      .sort((a, b) => a.year - b.year);
+    const shown = fanMembers(stack);
     spider = { key: stack.key, dx: dx || 0, layer, center, sig: spiderSig(shown), legs: [] };
+    markFan(true);
     const ink = cssvar('--ink-3') || '#8B8F8C';
+    const tips = spiderOffsets(shown.length);
     spiderLegPoints(center, shown.length).forEach((ll, i) => {
       const r = shown[i];
       const line = L.polyline([center, ll], {
@@ -2928,22 +3409,21 @@ const Atlas = (() => {
         interactive: false,
       }).addTo(layer);
       const m = L.marker(ll, {
-        icon: spiderIcon(r, state.sel === r.id),
+        icon: spiderIcon(r, state.sel === r.id, ...tips[i]),
         riseOnHover: true,
         riseOffset: Z.hover,
         zIndexOffset: markerZ(state.sel === r.id ? Z.sel : Z.fan, r, r.imp),
       });
       m.bindTooltip(placeLabel(r, state.lang), { sticky: true, className: 'eclipse-curve-tooltip', offset: [0, -8] });
       m._spiderSel = state.sel === r.id;
-      m.bindPopup(popupHtml(r), POPUP_OPTS);
       m.on('click', () => select(r.id));
       layer.addLayer(m);
-      markerById[r.id] = m; // select() opens popups on the fanned marker
+      markerById[r.id] = m;
       spider.legs.push({ r, m, line });
     });
   }
 
-  // The legs' tooltips and popups are baked in the interface language, so a language
+  // The legs' tooltips are baked in the interface language, so a language
   // switch counts as a change of fan and rebuilds it.
   function spiderSig(shown) {
     return shown.map((r) => r.id).join('|') + '|' + state.lang;
@@ -2962,22 +3442,20 @@ const Atlas = (() => {
   function respiderfy(stacks) {
     if (!spider || !map) return;
     const stack = stacks.find((s) => s.key === spider.key);
-    if (!stack || stack.recs.length < 2) {
+    if (!stack || stack.recs.length < 2 || stack.recs.length > SPIDER_MAX) {
       unspiderfy();
       return;
     }
-    const shown = stack.recs
-      .slice(0, SPIDER_MAX)
-      .slice()
-      .sort((a, b) => a.year - b.year);
+    const shown = fanMembers(stack);
     if (spiderSig(shown) !== spider.sig) {
       spiderfy(stack, spider.dx);
       return;
     }
 
-    // Same members: move and restyle the existing legs in place. Rebuilding them
-    // would close the popup open on a leg and reopen it on a new marker, which the
-    // reader sees as a flicker at the end of every fly or zoom.
+    markFan(true); // the site's icon may be new
+
+    // Same members: move and restyle the existing legs in place, or they flicker at the end
+    // of every zoom.
     spiderLegPoints(spider.center, spider.legs.length).forEach((ll, i) => {
       const { r, m, line } = spider.legs[i];
       m.setLatLng(ll);
@@ -2985,21 +3463,63 @@ const Atlas = (() => {
       const sel = state.sel === r.id;
       if (m._spiderSel !== sel) {
         m._spiderSel = sel;
-        m.setIcon(spiderIcon(r, sel));
+        m.setIcon(spiderIcon(r, sel, ...spiderOffsets(spider.legs.length)[i]));
         m.setZIndexOffset(markerZ(sel ? Z.sel : Z.fan, r, r.imp));
       }
       markerById[r.id] = m;
     });
   }
 
+  // ---- One Place In The Rail ----
+
+  // A site too deep to fan lists its records in the rail, under a bar with its name. Opened
+  // while an event is selected, it lists that event's alone, as its seal counts them.
+  function openSite(stack) {
+    if (state.site && state.site.key === stack.key) return closeSite();
+    listSite({ key: stack.key, rec: stack.top, only: state.selEv ? new Set(stack.recs) : null });
+  }
+
+  // q: the search it was opened under. An event's records are listed whole, whatever that search
+  // leaves of them, and only another search narrows them.
+  function listSite(site) {
+    unspiderfy();
+    state.site = { ...site, q: state.q };
+    if (state.mode !== 'records') setMode('records');
+    if (!railOpen()) document.getElementById('libtab').click();
+    renderList();
+    if (window.Sheet) Sheet.list();
+  }
+
+  // Whether a record is among those of the place the rail lists.
+  function atSite(r) {
+    const { key, only } = state.site;
+    return only ? only.has(r) : r.lat != null && siteKey(r) === key;
+  }
+
+  function closeSite() {
+    if (!state.site) return;
+    state.site = null;
+    renderList();
+    syncDock();
+  }
+
+  function syncSiteBar() {
+    const bar = document.getElementById('sitebar');
+    if (!bar) return;
+    bar.hidden = !state.site || state.mode !== 'records';
+    if (bar.hidden) return;
+    bar.querySelector('.site-name').innerHTML = placeLabel(state.site.rec, state.lang);
+    bar.querySelector('button').onclick = closeSite;
+  }
+
   // ---- Incremental Marker Ledger ----
 
   // Keyed "siteKey@dx", one entry per site per drawn world copy. A pass reconciles this
   // ledger against the LOD verdict instead of tearing the layer down: a seal the reader can
-  // already see keeps its DOM node, popup and fan, and only genuine arrivals/departures animate.
+  // already see keeps its DOM node and fan, and only genuine arrivals/departures animate.
   let _drawn = new Map();
 
-  // Everything about an entry that the icon, tooltip, popup and paint order read.
+  // Everything about an entry that the icon, tooltip and paint order read.
   // Rebuild those only when this string changes — setIcon() replaces the element,
   // which would restart a fade and drop the band-hover class mid-hover.
   function markerSig(stack, top, selRec) {
@@ -3047,13 +3567,13 @@ const Atlas = (() => {
   // the stack object, so a later pass can repoint the entry at a fresh stack without
   // detaching and re-attaching listeners on every pan.
   function makeMarker(entry) {
-    const m = L.marker([entry.stack.lat, entry.stack.lon + entry.dx], { riseOnHover: true, riseOffset: Z.hover });
+    const m = new SiteMarker([entry.stack.lat, entry.stack.lon + entry.dx], { riseOnHover: true, riseOffset: Z.hover });
     entry.m = m;
     m.on('click', () => {
       const st = entry.stack;
       st.recs.forEach((r) => (markerById[r.id] = m));
-      if (st.recs.length > 1) {
-        if (m.closePopup) m.closePopup();
+      if (st.recs.length > SPIDER_MAX) openSite(st);
+      else if (st.recs.length > 1) {
         if (spider && spider.key === st.key) unspiderfy();
         else spiderfy(st, entry.dx);
       } else {
@@ -3063,9 +3583,7 @@ const Atlas = (() => {
     return entry;
   }
 
-  // Repaint an entry to match its stack's current state — icon, tooltip, paint band,
-  // and whether it carries a popup of its own (a multi-record stack does not: its
-  // click opens the fan instead).
+  // Repaint an entry to match its stack's current state: icon, tooltip and paint band.
   function dressMarker(entry) {
     const stack = entry.stack;
     const selRec = state.sel ? stack.recs.find((r) => r.id === state.sel) : null;
@@ -3073,26 +3591,37 @@ const Atlas = (() => {
     const sig = markerSig(stack, top, selRec);
     if (entry.sig === sig) return;
     entry.sig = sig;
-    const multi = stack.recs.length > 1;
-    entry.m.setIcon(stackIcon(top.civ, stack.recs.length, !!selRec));
-    entry.m.setZIndexOffset(markerZ(selRec ? Z.sel : multi ? Z.stack : Z.site, top, stack.imp));
+    entry.m.setIcon(stackIcon(top.civ, stack.recs.length, selRec));
+    entry.m.setZIndexOffset(siteZ(stack, selRec));
     entry.m.unbindTooltip();
     entry.m.bindTooltip(placeLabel(top, state.lang), {
       sticky: true,
       className: 'eclipse-curve-tooltip',
       offset: [0, -8],
     });
-    if (multi) entry.m.unbindPopup();
-    else entry.m.bindPopup(popupHtml(top), POPUP_OPTS);
     stampMarker(entry); // setIcon built a new element — re-stamp it
   }
 
   function drawMarkers() {
     if (!markerLayer) return;
 
-    // A marker whose popup this pass rebuilds fires popupclose, which nulls the
-    // module-level _popupRecId; capture it first and reopen afterwards.
-    const reopen = _popupRecId;
+    // The globe hides the flat map and draws its own seals; js/globe.js calls here again on
+    // the way back.
+    if (!globeOn()) drawFlatSeals();
+    syncDock();
+
+    // Permalink sync chokepoint: drawMarkers runs after nearly every state
+    // change (civ/type/q filters, record/event select+clear, map move/zoom), so
+    // one touch() here keeps the shareable URL current for all of them.
+    if (window.Permalink) Permalink.touch();
+
+    // Selecting or clearing an event switches WHICH clock downstream readers follow
+    // (the event's instant vs. the needle's year), and a clear moves neither the
+    // needle nor TimeState — so the same chokepoint has to announce it.
+    _notifyFocus();
+  }
+
+  function drawFlatSeals() {
     markerById = {};
     const { keep, admit } = selectForView();
     const keepByKey = new Map(keep.map((s) => [s.key, s]));
@@ -3100,7 +3629,7 @@ const Atlas = (() => {
     admit.forEach((stack) => {
       // One seal per visible world copy. A rebuild resets which copy markerById points at,
       // so the default claim goes to the copy nearest the view centre, never whichever copy
-      // happened to be built first (which would reopen the popup a world away).
+      // happened to be built first.
       const offs = wrapOffsetsFor(stack.lon);
       const home = nearestDx(stack.lon, offs);
       offs.forEach((dx) => {
@@ -3135,7 +3664,6 @@ const Atlas = (() => {
         entry.stack = live;
         return;
       }
-      if (entry.m.isPopupOpen && entry.m.isPopupOpen()) return; // never yank an open card
       fadeOut(entry);
     });
 
@@ -3150,21 +3678,6 @@ const Atlas = (() => {
 
     // rebuild an active fan against the fresh markers/zoom/filters
     respiderfy(admit);
-
-    // Reopen the record popup a repaint closed, after respiderfy so a fanned marker exists in
-    // markerById; if LOD dropped it, no reopen happens, which is correct. A popup this pass
-    // left open is not rewritten, since resetting its content would reflow it on screen.
-    if (reopen && markerById[reopen] && !markerById[reopen].isPopupOpen()) openRecPopup(reopen);
-
-    // Permalink sync chokepoint: drawMarkers runs after nearly every state
-    // change (civ/type/q filters, record/event select+clear, map move/zoom), so
-    // one touch() here keeps the shareable URL current for all of them.
-    if (window.Permalink) Permalink.touch();
-
-    // Selecting or clearing an event switches WHICH clock downstream readers follow
-    // (the event's instant vs. the needle's year), and a clear moves neither the
-    // needle nor TimeState — so the same chokepoint has to announce it.
-    _notifyFocus();
   }
 
   // ---- Click-A-Point Local Observation Popup ----
@@ -3176,7 +3689,34 @@ const Atlas = (() => {
   // Leaflet clamps popup content to [minWidth, maxWidth], so these straddle the observe
   // card's own widths in css/app.css: the ceiling clear of the widest figure-bearing card, the
   // floor under the figure-less not-visible card; a lower ceiling would squeeze content back down.
-  const OBS_POPUP_OPTS = { className: 'observe-popup', closeButton: true, maxWidth: 600, minWidth: 240, autoPan: true };
+  const OBS_POPUP_OPTS = {
+    className: 'observe-popup',
+    closeButton: true,
+    maxWidth: 600,
+    minWidth: 240,
+    autoPan: true,
+    closeOnEscapeKey: false,
+  };
+
+  // The breakpoint below which css/app.css sets the ear across the whole map.
+  const NARROW = '(max-width: 955.98px)';
+
+  // There the ear spans the map, so the card stays within the map's width and pans to
+  // below the ear and its scrubber.
+  function narrowObsOpts() {
+    if (onPhone()) return { autoPan: false };
+    if (!window.matchMedia(NARROW).matches) return null;
+    const mapTop = map.getContainer().getBoundingClientRect().top;
+    const bottoms = ['ev-strip', 'ev-scrub'].map((id) => {
+      const o = document.getElementById(id);
+      return o && o.offsetHeight ? o.getBoundingClientRect().bottom - mapTop : 0;
+    });
+    return {
+      maxWidth: Math.min(OBS_POPUP_OPTS.maxWidth, map.getSize().x - 16),
+      autoPanPaddingTopLeft: [5, Math.max(...bottoms) + 8],
+    };
+  }
+
   function observerIcon() {
     return L.divIcon({
       className: 'observer-pin',
@@ -3190,11 +3730,14 @@ const Atlas = (() => {
   // autoPan:false because its own setView is the framing the link promised, and
   // autoPan's pan animation lands after that setView and would drag it off.
   function showObservation(latlng, opts) {
+    settle();
     const sel = window.EclipseLoader && EclipseLoader.selected && EclipseLoader.selected();
     if (!sel || !window.ObservePanel) return;
     const lat = latlng.lat;
     const lng = ((latlng.lng + 540) % 360) - 180; // wrap world-copy lng into −180…180 for geometry
     const html = ObservePanel.htmlFor(sel, sel._kind, lat, lng);
+    _dockId = null; // one card on the map at a time
+    syncDock();
     if (!_obsMarker) {
       _obsMarker = L.marker(latlng, {
         icon: observerIcon(),
@@ -3213,8 +3756,15 @@ const Atlas = (() => {
     } else {
       _obsMarker.setLatLng(latlng);
     }
-    _obsMarker.bindPopup(html, opts ? Object.assign({}, OBS_POPUP_OPTS, opts) : OBS_POPUP_OPTS).openPopup();
+    _obsMarker.bindPopup(html, Object.assign({}, OBS_POPUP_OPTS, narrowObsOpts(), opts)).openPopup();
     if (window.Permalink) Permalink.touch();
+
+    // The event's own Besselian elements may come in after the card is drawn.
+    const marker = _obsMarker;
+    eclipseCtl.prepare(sel).then(() => {
+      if (marker !== _obsMarker || !marker.isPopupOpen() || !marker.getLatLng().equals(latlng)) return;
+      if (ObservePanel.htmlFor(sel, sel._kind, lat, lng) !== html) showObservation(latlng, { ...opts, autoPan: false });
+    });
   }
 
   // The observed point, for Permalink; null unless the card is actually open, so a dismissed
@@ -3236,26 +3786,8 @@ const Atlas = (() => {
           k = el.getAttribute('data-ecl-kind');
         if (!d) return;
         clearObservation();
-        if (k && k !== state.type) {
-          state.type = k;
-          renderAll();
-        }
+        if (k && k !== state.type) setType(k);
 
-        // Intentional jump: auto-expand the handle window to include the target year
-        // so the event appears in the list and map after selection.
-        const fy = parseInt(d, 10);
-        if (!isNaN(fy)) {
-          let changed = false;
-          if (fy < state.range[0]) {
-            state.range[0] = fy;
-            changed = true;
-          }
-          if (fy > state.range[1]) {
-            state.range[1] = fy;
-            changed = true;
-          }
-          if (changed) heavyRefreshNow();
-        }
         selectEvent(d, k);
       };
       el.onclick = go;
@@ -3290,11 +3822,10 @@ const Atlas = (() => {
       selDate = state.selEv.slice(0, bar);
       selKind = state.selEv.slice(bar + 1);
     }
-    const selKey = on ? selectedLinkKey() : null;
     list.classList.toggle('event-focus', on);
     list.querySelectorAll('.reccard').forEach((c) => {
-      const rec = c.dataset.id ? RECS.find((r) => r.id === c.dataset.id) : null;
-      const match = on && rec && linkKey(rec) === selKey;
+      const rec = recById(c.dataset.id);
+      const match = on && rec && inFocus(rec);
       c.classList.toggle('dimmed', on && !match);
       c.classList.toggle('linked', on && match);
     });
@@ -3314,6 +3845,19 @@ const Atlas = (() => {
   // with a fisheye flank whose slope stays continuous at the edge, keeping yearFromX(tlX(y)) exact.
   const PPY = 6; // plateau resolution, px per year
   const W_YR = 12; // plateau half-width, years
+
+  // Ticks stand on round years of the historical count, where 500 BCE is −500 and no year is
+  // 0: roundYear puts such a count on the axis, histYear reads it back.
+  const roundYear = (h) => (h < 0 ? h + 1 : h);
+  const histYear = (y) => (y <= 0 ? y - 1 : y);
+
+  // The nearest multiple of `step` beyond axis year y, going later (dir 1) or earlier (−1).
+  function nextTick(y, step, dir) {
+    for (let h = Math.floor(y / step) * step - dir * step; ; h += dir * step) {
+      if (h !== 0 && (roundYear(h) - y) * dir > 0) return roundYear(h);
+    }
+  }
+
   const TICK_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500]; // fine-tick step tiers, coarsest last
   const MIN_GAP = 28; // px — legibility floor between adjacent fine-tick labels
   const fxSB = (u, d) => ((d + 1) * u) / (d * u + 1); // Sarkar–Brown response
@@ -3446,18 +3990,70 @@ const Atlas = (() => {
       schedule();
     });
 
+  // Three layers: what lies under the event dots, the dots, and what lies over them. The lens
+  // moves every mark along the strip, so the under and over layers, a hundred-odd nodes, are
+  // drawn afresh each frame, while the thousands of dots keep theirs and only shift.
+  let _tlLayers = null;
+  let _dots = { sig: null, years: [], sel: null };
+
+  // One group per year, fanning UPWARD from the dotY baseline, capped at FAN_CAP.
+  function drawDots(layer) {
+    const { sig, years } = passed();
+    if (_dots.sig !== sig) {
+      layer.replaceChildren();
+      _dots = { sig, years: [], sel: null };
+      for (const year of [...years.keys()].sort((a, b) => a - b)) {
+        const recs = years.get(year).slice(0, FAN_CAP);
+        const g = mk('g', { class: 'tl-year' });
+        if (recs.length > 1)
+          g.appendChild(mk('line', { class: 'tl-stem', y1: dotY - (recs.length - 1) * FAN_PITCH, y2: dotY }));
+        recs.forEach((rec, i) => {
+          const dot = mk('circle', { class: 'tl-dot', cy: dotY - i * FAN_PITCH, r: 3.2, fill: Seal.color(rec.civ) });
+          dot.dataset.id = rec.id;
+          g.appendChild(dot);
+        });
+        layer.appendChild(g);
+        _dots.years.push({ year, g, x: null, out: false });
+      }
+    }
+    if (_dots.sel !== state.sel) {
+      const dotOf = (id) => id && layer.querySelector('.tl-dot[data-id="' + CSS.escape(id) + '"]');
+      const was = dotOf(_dots.sel),
+        now = dotOf(state.sel);
+      if (was) was.setAttribute('r', 3.2);
+      if (now) now.setAttribute('r', 4.6);
+      _dots.sel = state.sel;
+    }
+    for (const y of _dots.years) {
+      const x = tlX(y.year),
+        out = y.year < state.range[0] || y.year > state.range[1];
+
+      // Far from the lens a frame moves a year by less than the eye can tell.
+      if (y.x === null || Math.abs(x - y.x) > 0.1) y.g.setAttribute('transform', 'translate(' + (y.x = x) + ' 0)');
+      if (out !== y.out) y.g.classList.toggle('out', (y.out = out));
+    }
+  }
+
   function drawTimeline() {
     const svg = tl();
     if (!svg) return;
-    const r = svg.getBoundingClientRect();
-    tlW = r.width || 800;
-    svg.setAttribute('viewBox', '0 0 ' + tlW + ' ' + H);
-    svg.setAttribute('height', H);
-    svg.innerHTML = '';
+    const width = svg.getBoundingClientRect().width || 800;
+    if (!_tlLayers || width !== tlW) {
+      tlW = width;
+      svg.setAttribute('viewBox', '0 0 ' + tlW + ' ' + H);
+      svg.setAttribute('height', H);
+    }
+    if (!_tlLayers) {
+      _tlLayers = { under: mk('g'), dots: mk('g'), over: mk('g') };
+      svg.replaceChildren(_tlLayers.under, _tlLayers.dots, _tlLayers.over);
+      _tlLayers.dots.addEventListener('click', (ev) => {
+        const dot = ev.target.closest('.tl-dot');
+        if (dot) select(dot.dataset.id);
+      });
+    }
 
-    // Exactly one computed-style read per frame, and every frame: reading it each
-    // frame is the skin-follow contract, but the whole palette comes out of a single
-    // parse rather than one per token.
+    // One computed-style read per frame: the whole palette comes out of a single parse rather
+    // than one per token.
     const cs = getComputedStyle(document.body),
       cv = (n) => cs.getPropertyValue(n).trim();
     const panel = cv('--panel'),
@@ -3469,19 +4065,23 @@ const Atlas = (() => {
       accentInk = cv('--accent-ink'),
       accentDeep = cv('--accent-deep'),
       spark = cv('--spark'),
-      lunar = cv('--lunar'),
-      card = cv('--card');
+      lunar = cv('--lunar');
     const iw = tlW - padL - padR;
 
+    // Cleared only now: reading a style after a change makes the browser restyle the page.
+    const { under, dots, over } = _tlLayers;
+    under.replaceChildren();
+    over.replaceChildren();
+
     // 1 · band ground — one full-height body, square corners (R16)
-    svg.appendChild(
+    under.appendChild(
       mk('rect', { x: 0, y: bandTop, width: tlW, height: bandBot - bandTop, fill: 'rgba(' + panel + ', .88)' })
     );
 
     // 1b · register divider: event seals (above) share the band with the
     // dynasty names (below) at no gap, but a tinted rule keeps the two
     // registers legible — distinct from the neutral --hair dynasty-column rules.
-    svg.appendChild(
+    under.appendChild(
       mk('line', {
         x1: padL,
         y1: dividerY,
@@ -3504,10 +4104,10 @@ const Atlas = (() => {
       const ew = ex2 - ex1;
       if (ew <= 1) return;
       if (i % 2 === 0)
-        svg.appendChild(
+        under.appendChild(
           mk('rect', { x: ex1, y: bandTop, width: ew, height: bandBot - bandTop, fill: paperDeep, 'fill-opacity': 0.5 })
         );
-      svg.appendChild(
+      under.appendChild(
         mk('line', {
           x1: ex1,
           y1: bandTop,
@@ -3519,7 +4119,7 @@ const Atlas = (() => {
         })
       );
       if (i === rib.eras.length - 1)
-        svg.appendChild(
+        under.appendChild(
           mk('line', {
             x1: ex2,
             y1: bandTop,
@@ -3538,7 +4138,7 @@ const Atlas = (() => {
       rx1 = tlX(state.range[1]);
     const loA = 'start'; // always right of handle — text grows inward
     const hiA = 'end'; // always left of handle — text grows inward
-    svg.appendChild(
+    under.appendChild(
       mk('rect', {
         x: Math.min(rx0, rx1),
         y: bandTop,
@@ -3548,7 +4148,7 @@ const Atlas = (() => {
         'fill-opacity': 0.08,
       })
     );
-    svg.appendChild(
+    under.appendChild(
       mk('rect', {
         x: padL,
         y: bandTop,
@@ -3558,7 +4158,7 @@ const Atlas = (() => {
         'fill-opacity': 0.06,
       })
     );
-    svg.appendChild(
+    under.appendChild(
       mk('rect', {
         x: rx1,
         y: bandTop,
@@ -3575,9 +4175,10 @@ const Atlas = (() => {
 
     // 4 · 500-yr grid lines; millennium labels become top-register candidates
     const millCands = [];
-    for (let y = -3000; y <= 2000; y += 500) {
+    for (let h = -3000; h <= 2000; h += 500) {
+      const y = roundYear(h);
       const xx = tlX(y);
-      svg.appendChild(
+      under.appendChild(
         mk('line', {
           x1: xx,
           y1: bandTop,
@@ -3588,7 +4189,7 @@ const Atlas = (() => {
           'stroke-opacity': 0.6,
         })
       );
-      if (y % 1000 !== 0) continue;
+      if (h === 0 || h % 1000 !== 0) continue;
       millCands.push({ x: xx, text: bceTxt(y) });
     }
 
@@ -3598,7 +4199,7 @@ const Atlas = (() => {
       if (textW(n.name, eraFont) + 8 <= n.w) {
         const t = mk('text', { x: n.cx, y: eraNameY, 'text-anchor': 'middle', class: 'tl-era', fill: inkNote });
         t.textContent = n.name;
-        svg.appendChild(t);
+        under.appendChild(t);
       }
     });
 
@@ -3615,8 +4216,7 @@ const Atlas = (() => {
         // arbitrary phase offset between yF and the grid over-escalate right near the focus.
         while (stepIdx < TICK_STEPS.length - 1 && Math.abs(tlX(y + dir * TICK_STEPS[stepIdx]) - tlX(y)) < MIN_GAP)
           stepIdx++;
-        const step = TICK_STEPS[stepIdx];
-        const ny = dir > 0 ? (Math.floor(y / step) + 1) * step : (Math.ceil(y / step) - 1) * step;
+        const ny = nextTick(y, TICK_STEPS[stepIdx], dir);
         if (ny < Y0 || ny > Y1) return ys; // domain edge — this direction is done
         y = ny;
         ys.push(y);
@@ -3627,10 +4227,10 @@ const Atlas = (() => {
     const fineCands = [];
     for (let i = 0; i < right.length || i < left.length; i++) {
       [right[i], left[i]].forEach((y) => {
-        if (y == null || y % 1000 === 0) return; // %1000===0 already a millCands label
+        if (y == null || histYear(y) % 1000 === 0) return; // already a millCands label
         const xx = tlX(y);
-        if (y % 500 !== 0)
-          svg.appendChild(
+        if (histYear(y) % 500 !== 0)
+          under.appendChild(
             mk('line', {
               x1: xx,
               y1: bandTop,
@@ -3645,65 +4245,15 @@ const Atlas = (() => {
       });
     }
 
-    // 7 · event seals — fan stacks UPWARD from the dotY baseline, cap FAN_CAP.
-    // The by-year index is module-cached so the hover tip reads it without a
-    // redraw (rebuilt here on every draw, which every data change goes through).
-    const recs = timelineRecords();
-    _byYear = {};
-    const byYear = _byYear;
-    recs.forEach((rec) => {
-      (byYear[rec.year] = byYear[rec.year] || []).push(rec);
-    });
-    Object.keys(byYear).forEach((yr) => {
-      const grp = byYear[yr],
-        xx = tlX(+yr),
-        inWin = +yr >= state.range[0] && +yr <= state.range[1];
-      const cap = Math.min(grp.length, FAN_CAP);
-      if (grp.length > 1) {
-        const ys = [];
-        for (let i = 0; i < cap; i++) ys.push(dotY - i * FAN_PITCH);
-        svg.appendChild(
-          mk('line', {
-            x1: xx,
-            y1: Math.min.apply(null, ys),
-            x2: xx,
-            y2: Math.max.apply(null, ys),
-            stroke: accent,
-            'stroke-width': 1,
-            'stroke-dasharray': '1.5 2.5',
-            'stroke-opacity': inWin ? 0.7 : 0.22,
-          })
-        );
-      }
-      grp.slice(0, cap).forEach((rec, i) => {
-        const cy = dotY - i * FAN_PITCH,
-          isSel = state.sel === rec.id;
-        const g = mk('g', {});
-        g.style.cursor = 'pointer';
-        g.setAttribute('opacity', inWin ? 1 : 0.28);
-        g.setAttribute('pointer-events', inWin ? 'all' : 'none');
-        g.appendChild(
-          mk('circle', {
-            cx: xx,
-            cy: cy,
-            r: isSel ? 4.6 : 3.2,
-            fill: Seal.color(rec.civ),
-            stroke: card,
-            'stroke-width': 1,
-          })
-        );
-        g.addEventListener('click', () => select(rec.id));
-        svg.appendChild(g);
-      });
-    });
+    // 7 · event seals
+    drawDots(dots);
 
-    // 8 · needles + yuwei alignment marks (bare <path> — never <g>: the gesture
-    // code's closest('g') guard must keep matching dots only)
+    // 8 · needles + yuwei alignment marks
     const fx = padL + state.focusN * iw;
-    svg.appendChild(
+    over.appendChild(
       mk('line', { x1: fx, y1: bandTop, x2: fx, y2: bandBot, stroke: lunar, 'stroke-width': 1, 'stroke-opacity': 0.55 })
     );
-    svg.appendChild(
+    over.appendChild(
       mk('path', {
         d: YUWEI,
         transform: 'translate(' + fx + ' ' + (bandTop - 8) + ')',
@@ -3713,13 +4263,13 @@ const Atlas = (() => {
     );
     let selX = null;
     if (state.sel) {
-      const rec = RECS.find((rr) => rr.id === state.sel);
+      const rec = recById(state.sel);
       if (rec) {
         selX = tlX(rec.year);
-        svg.appendChild(
+        over.appendChild(
           mk('line', { x1: selX, y1: bandTop, x2: selX, y2: bandBot, stroke: spark, 'stroke-width': 1.4 })
         );
-        svg.appendChild(
+        over.appendChild(
           mk('path', { d: YUWEI, transform: 'translate(' + selX + ' ' + (bandTop - 8) + ')', fill: spark })
         );
       }
@@ -3737,8 +4287,8 @@ const Atlas = (() => {
         fill: 'transparent',
       });
       hit.style.cursor = 'ew-resize';
-      svg.appendChild(hit);
-      svg.appendChild(
+      over.appendChild(hit);
+      over.appendChild(
         mk('rect', {
           x: xx - 3,
           y: bandTop - 3,
@@ -3783,7 +4333,7 @@ const Atlas = (() => {
     const drawLabel = (x, anchor, text, cls, fill) => {
       const t = mk('text', { x: x, y: regY, 'text-anchor': anchor, class: cls, fill: fill });
       t.textContent = text;
-      svg.appendChild(t);
+      over.appendChild(t);
     };
     const F = tlFonts();
     if (rx1 - rx0 < 72) {
@@ -3803,7 +4353,7 @@ const Atlas = (() => {
         fill: accentInk,
       });
       rangeEl0.textContent = txt;
-      svg.appendChild(rangeEl0);
+      over.appendChild(rangeEl0);
       ledger.push(interval(lx, a, w));
     } else {
       const loTxt = displayYear(state.range[0]),
@@ -3819,7 +4369,7 @@ const Atlas = (() => {
         fill: accentInk,
       });
       loEl.textContent = loTxt;
-      svg.appendChild(loEl);
+      over.appendChild(loEl);
       ledger.push(interval(rx0 - 1, loA, textW(loTxt, F.range)));
       const hiEl = mk('text', {
         x: rx1 + 4,
@@ -3829,7 +4379,7 @@ const Atlas = (() => {
         fill: accentInk,
       });
       hiEl.textContent = hiTxt;
-      svg.appendChild(hiEl);
+      over.appendChild(hiEl);
       ledger.push(interval(rx1 + 1, hiA, textW(hiTxt, F.range)));
     }
 
@@ -3854,7 +4404,7 @@ const Atlas = (() => {
         fill: accentInk,
       });
       nowEl.textContent = nowTxt;
-      svg.appendChild(nowEl);
+      over.appendChild(nowEl);
       ledger.push(nowIv);
     } else {
       const fxR = [fx - 6, fx + 6];
@@ -3894,7 +4444,6 @@ const Atlas = (() => {
   // side calls them.
   let raf = null,
     dragging = null;
-  let _byYear = {}; // year → records index, rebuilt by drawTimeline
   function schedule() {
     if (!raf)
       raf = requestAnimationFrame(() => {
@@ -3946,7 +4495,7 @@ const Atlas = (() => {
       box.appendChild(_tip);
     }
     const year = yearFromX(mx);
-    const grp = _byYear[year];
+    const grp = passed().years.get(year);
     let txt = displayYear(year);
     if (grp && grp.length) {
       txt += ' · ' + grp.length;
@@ -4010,9 +4559,8 @@ const Atlas = (() => {
       if (h) {
         dragging = h;
       } else {
-        // Dot <g> elements own their clicks — a redraw here would destroy the
-        // element before its click event fires, breaking dot selection.
-        if (ev.target.closest('g')) return;
+        // Dots own their clicks: capturing the pointer here would send the click to the strip.
+        if (ev.target.closest('.tl-dot')) return;
 
         // A click outside the filter-handle window is ignored (needle stays
         // put), mirroring the pointermove clamp so click and drag share one
@@ -4121,8 +4669,28 @@ const Atlas = (() => {
   // ---- Shared List Pager ----
 
   // The current mode's full sorted array; only a [winStart,winEnd) slice renders.
-  const recsSorted = () =>
-    visibleRecords().sort((a, b) => a.year - b.year || (a.date || '').localeCompare(b.date || ''));
+  function recsSorted() {
+    const p = passed();
+    const [lo, hi] = state.range;
+
+    // Dates of one year are written alike, so plain order is calendar order.
+    const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+    const byDate = (recs) => [...recs].sort((a, b) => a.year - b.year || cmp(a.date || '', b.date || ''));
+    if (!p.sorted) p.sorted = byDate(p.recs);
+    let list = p.sorted;
+    if (state.site) {
+      if (p.site !== state.site) {
+        p.site = state.site;
+        const { only, q } = state.site;
+        p.atSite = only && q === state.q ? byDate(only) : p.sorted.filter(atSite);
+      }
+      list = p.atSite;
+    }
+    return list.slice(
+      _split(list, (r) => r.year < lo),
+      _split(list, (r) => r.year <= hi)
+    );
+  }
   const currentArray = () => (state.mode === 'events' ? evAll() : recsSorted());
   const yearOf = (item) => (state.mode === 'events' ? _eventYear(item.date) : item.year);
 
@@ -4132,7 +4700,7 @@ const Atlas = (() => {
   function seedKeyNow() {
     return state.mode === 'events'
       ? 'ev|' + state.type + '|' + state.q
-      : 'rec|' + state.type + '|' + state.civ + '|' + state.q + '|' + state.range.join(',');
+      : ['rec', state.type, state.civ, state.q, state.range, state.site && state.site.key].join('|');
   }
 
   function seedWindow(arr) {
@@ -4273,9 +4841,75 @@ const Atlas = (() => {
     if (card) list.scrollTop = card.offsetTop - list.clientTop;
   }
 
+  // A card's markup, kept while the locale and the event tables stand: marking up a long
+  // newspaper piece takes longer than the rest of a redraw together.
+  const CARDS_KEPT = 200;
+  let _cards = { sig: null, html: new Map() };
+  function cardHtml(rec) {
+    const sig = state.lang + '|' + allEvents().length;
+    if (_cards.sig !== sig || _cards.html.size > CARDS_KEPT) _cards = { sig, html: new Map() };
+    if (_cards.html.has(rec.id)) return _cards.html.get(rec.id);
+
+    // The marks for a forecast or an unwitnessed sighting ride on the era tag (see eraAttrs).
+    // It stays on the always-visible rc-top row rather than the folded detail, so an
+    // unlit contact path never reads as a bug on a collapsed card.
+    const head =
+      '<div class="rc-top">' +
+      Seal.svg(rec.civ, 18, Seal.name(rec.civ, state.lang, rec.year)) +
+      '<span class="rc-place">' +
+      placeLabel(rec, state.lang) +
+      noteMark(rec, state.lang, 'place') +
+      '</span>' +
+      '<span' +
+      eraAttrs(rec, 'rc-year') +
+      '>' +
+      yearLabel(state.lang, rec.year) +
+      noteMark(rec, state.lang, 'year') +
+      '</span></div>';
+    if (!rec.full) return head + waitHtml('rc-trans');
+    const trans = transLine(rec, state.lang, 'rc-trans');
+    const html =
+      head +
+      trans +
+      '<div class="rc-orig ' +
+      (rec.cjk ? '' : 'multi') +
+      // No translation line means the original IS the viewer's language. The collapsed
+      // card hides .rc-orig, so it would come up with nothing but seal/place/year —
+      // `solo` lets it stand in for the missing preview, set in the translation's style.
+      (trans ? '' : ' solo') +
+      '">' +
+      origHtml(rec, state.lang) +
+      '</div>' +
+      '<div class="rc-src">' +
+      sourceLabel(rec, state.lang) +
+      noteMark(rec, state.lang, 'source') +
+      '</div>' +
+      noEventLine(rec) +
+      noteList(rec, state.lang, 'rc-note');
+    _cards.html.set(rec.id, html);
+    return html;
+  }
+
+  // Give the cards on show the texts that have come in since they were drawn.
+  function fillCards() {
+    const list = document.getElementById('list');
+    if (!list || state.mode !== 'records') return;
+    let filled = false;
+    list.querySelectorAll('.reccard.bare').forEach((card) => {
+      const rec = recById(card.dataset.id);
+      if (!rec || !rec.full) return;
+      card.classList.remove('bare');
+      card.innerHTML = cardHtml(rec);
+      filled = true;
+      if (card.classList.contains('sel')) scrollListTo(list, card);
+    });
+    if (filled) fitPlaceLabels(list);
+  }
+
   function renderList() {
     // all-events mode owns #list too — branch here so every renderList() caller
     // (renderAll, type toggle, heavyRefresh, search, locale change) routes right.
+    syncSiteBar();
     if (state.mode === 'events') return renderEventList();
     const list = document.getElementById('list');
     if (!list) return;
@@ -4289,45 +4923,18 @@ const Atlas = (() => {
 
     // Empty shelf (a type not yet collected, or filters/search matching nothing):
     // a quiet centered note rather than a blank leaf. Loop below no-ops.
-    if (!recs.length) list.innerHTML = '<div class="list-empty">' + _esc(T('atlas.empty')) + '</div>';
+    if (!recs.length) {
+      list.innerHTML = stillLoading()
+        ? '<div class="ev-loading">' + _esc(T('atlas.loading')) + '</div>'
+        : '<div class="list-empty">' + _esc(T('atlas.empty')) + '</div>';
+    }
     for (let i = winStart; i < winEnd; i++) {
       const rec = recs[i];
       const card = document.createElement('div');
-      card.className = 'reccard' + (state.sel === rec.id ? ' sel' : '');
+      card.className = 'reccard' + (state.sel === rec.id ? ' sel' : '') + (rec.full ? '' : ' bare');
       card.dataset.id = rec.id;
 
-      // The quewei frame for an unwitnessed sighting rides on the era tag (see eraAttrs).
-      // It stays on the always-visible rc-top row rather than the folded detail, so an
-      // unlit contact path never reads as a bug on a collapsed card.
-      const trans = transLine(rec, state.lang, 'rc-trans');
-      card.innerHTML =
-        '<div class="rc-top">' +
-        Seal.svg(rec.civ, 18, Seal.name(rec.civ, state.lang, rec.year)) +
-        '<span class="rc-place">' +
-        placeLabel(rec, state.lang) +
-        noteMark(rec, state.lang, 'place') +
-        '</span>' +
-        '<span' +
-        eraAttrs(rec, 'rc-year') +
-        '>' +
-        yearLabel(state.lang, rec.year) +
-        noteMark(rec, state.lang, 'year') +
-        '</span></div>' +
-        trans +
-        '<div class="rc-orig ' +
-        (rec.cjk ? '' : 'multi') +
-        // No translation line means the original IS the viewer's language. The collapsed
-        // card hides .rc-orig, so it would come up with nothing but seal/place/year —
-        // `solo` lets it stand in for the missing preview, set in the translation's style.
-        (trans ? '' : ' solo') +
-        '">' +
-        origHtml(rec, state.lang) +
-        '</div>' +
-        '<div class="rc-src">' +
-        sourceLabel(rec, state.lang) +
-        noteMark(rec, state.lang, 'source') +
-        '</div>' +
-        noteList(rec, state.lang, 'rc-note');
+      card.innerHTML = cardHtml(rec);
 
       // A drag to select the source text (or a click on the citation link) must
       // NOT be hijacked into a card-select: that redraws the list and would wipe
@@ -4354,6 +4961,7 @@ const Atlas = (() => {
     fitPlaceLabels(list); // must follow appendChild — an unattached row measures 0
     drawBands(); // central-band shadows for the visible records' solar events
     applyEventFocus();
+    if (list.querySelector('.reccard.bare')) bringTexts(recs.slice(winStart, winEnd)).then(fillCards);
   }
 
   // ---- All-Events (Every Eclipse, Paged) ----
@@ -4395,16 +5003,22 @@ const Atlas = (() => {
     return rank;
   }
 
+  let _evMemo = { sig: null, from: null, list: [], ranked: false };
   function evAll() {
     const [lo, hi] = state.range;
+    const src = allEvents();
+    const sig = [state.type, lo, hi, state.lang, state.q.trim()].join('|');
+    if (_evMemo.sig === sig && _evMemo.from === src) {
+      evQueryRanked = _evMemo.ranked;
+      return _evMemo.list;
+    }
     const parsed = _parseQuery(state.q.trim());
-    const src = window.EclipseLoader && EclipseLoader.all ? EclipseLoader.all() : [];
     const hits = [];
     let ranked = false;
     for (const e of src) {
       if (e._kind !== state.type) continue;
-      const m = /^(-?\d+)/.exec(e.date || '');
-      if (!m || +m[1] < lo || +m[1] > hi) continue;
+      const y = _evYear(e);
+      if (y == null || y < lo || y > hi) continue;
       const rank = evMatchQ(e, parsed);
       if (rank < 0) continue;
       if (rank > 0) ranked = true;
@@ -4416,15 +5030,29 @@ const Atlas = (() => {
     // stands. Skipped entirely when nothing outranks anything (no date token, or
     // a fully typed year), leaving the plain chronological list untouched.
     if (ranked) hits.sort((a, b) => a.rank - b.rank);
-    return hits.map((h) => h.e);
+    _evMemo = { sig, from: src, list: hits.map((h) => h.e), ranked };
+    return _evMemo.list;
   }
+
+  // Label and gloss keys of the magnitude an event states: the penumbral one for a lunar
+  // eclipse that misses the umbra.
+  const magKeys = (e) =>
+    e && e._kind === 'lunar' && e.kind === 'Penumbral'
+      ? ['eclipse.card.penmag', 'ecl_pmag']
+      : ['eclipse.card.magnitude', 'ecl_magnitude'];
 
   function renderEventList() {
     const list = document.getElementById('list');
     if (!list) return;
     const kind = state.type;
     if (!EV_CATALOGUED[kind]) {
-      list.innerHTML = '<div class="list-empty">' + _esc(T('atlas.empty')) + '</div>';
+      list.innerHTML =
+        '<div class="list-empty">' +
+        _esc(T('atlas.no_table')) +
+        '<button type="button" class="list-goto">' +
+        _esc(T('atlas.view_records')) +
+        '</button></div>';
+      list.querySelector('.list-goto').onclick = () => setMode('records');
       updateReccount();
       updateLoadBtns(0);
       return;
@@ -4432,9 +5060,9 @@ const Atlas = (() => {
 
     // Boot-race check uses the raw (unfiltered) catalogue: a zero-length result
     // here means the catalogue hasn't arrived yet, not that the range is empty.
-    const raw = (window.EclipseLoader && EclipseLoader.all ? EclipseLoader.all() : []).filter((e) => e._kind === kind);
-    if (!raw.length) {
+    if (!allEvents().some((e) => e._kind === kind)) {
       list.innerHTML = '<div class="ev-loading">' + _esc(T('atlas.loading')) + '</div>';
+      updateReccount();
       updateLoadBtns(0);
       clearTimeout(renderEventList._t);
       renderEventList._t = setTimeout(() => {
@@ -4448,6 +5076,7 @@ const Atlas = (() => {
     const all = evAll();
     if (!all.length) {
       list.innerHTML = '<div class="list-empty">' + _esc(T('atlas.empty')) + '</div>';
+      updateReccount();
       updateLoadBtns(0);
       return;
     }
@@ -4456,64 +5085,13 @@ const Atlas = (() => {
     list.innerHTML = '';
     for (let i = winStart; i < winEnd; i++) {
       const e = all[i];
-      const kindKey = String(e.kind || '').toLowerCase();
-      const mag = e.magnitude == null || !isFinite(+e.magnitude) ? '—' : (+e.magnitude).toFixed(3);
-      const recs = recordsForEvent(e.date, kind);
-      const n = recs.length;
-
-      // Deduplicate to one seal per civilization and render inline right of the date.
-      const civs = [...new Set(recs.map((r) => r.civ).filter(Boolean))];
-      const sealsHtml =
-        civs.length && window.Seal
-          ? '<span class="ec-seals">' +
-            civs
-              .map((c) => {
-                const lbl = Seal.name(c, typeof I18n !== 'undefined' ? I18n.getLocale() : 'en', _eventYear(e.date));
-                return Seal.svg(c, 15, lbl);
-              })
-              .join('') +
-            '</span>'
-          : '';
-      const glyph =
-        typeof EclipseGlyph !== 'undefined' && EclipseGlyph.render
-          ? EclipseGlyph.render(e, { size: 48, idPrefix: 'ev-' + kind + '-' + e.date })
-          : '';
       const isSel = state.selEv === evKey(e.date, kind);
       const card = document.createElement('div');
-      card.className = 'evcard' + (isSel ? ' sel expanded' : '') + (n ? '' : ' ev-norec');
+      card.className =
+        'evcard' + (isSel ? ' sel expanded' : '') + (recordsForEvent(e.date, kind).length ? '' : ' ev-norec');
       card.dataset.date = e.date;
       card.dataset.kind = kind;
-
-      // .ec-detail holds the inline science/records body, filled only when selected;
-      // js/event-panel.js builds that HTML.
-      const peakLine = window.Sidebar && Sidebar.peakLineHtml ? Sidebar.peakLineHtml(e, kind) : '';
-      card.innerHTML =
-        '<span class="ec-glyph">' +
-        glyph +
-        '</span>' +
-        '<div class="ec-body">' +
-        '<div class="ec-row1"><span class="ec-date num"' +
-        _calGlossFor(e.date, state.lang) +
-        '>' +
-        _esc(_sciDate(e.date, state.lang)) +
-        '</span>' +
-        sealsHtml +
-        '</div>' +
-        (peakLine ? '<div class="ec-peak">' + peakLine + '</div>' : '') +
-        '<div class="ec-row2"><span class="ec-kind"' +
-        _gloss('ecl_type_' + kind + '_' + kindKey) +
-        '>' +
-        _esc(T('eclipse.type.' + kind + '.' + kindKey)) +
-        '</span> · <span class="ec-magk"' +
-        _gloss('ecl_magnitude') +
-        '>' +
-        _esc(T('eclipse.card.magnitude')) +
-        '</span> <span class="num">' +
-        mag +
-        '</span></div>' +
-        '</div>' +
-        '<div class="ec-detail"></div>';
-      if (isSel) fillEventDetail(card, e, kind);
+      fillEventCard(card, e, kind);
 
       // Click the summary area toggles selection (re-click collapses); clicks
       // inside .ec-detail (nav / records / contacts) handle themselves.
@@ -4535,31 +5113,131 @@ const Atlas = (() => {
     applyFocusScroll(list);
     drawBands(); // central-band shadows for the visible solar events
     applyEventFocus();
+    const bare = all.slice(winStart, winEnd).filter((e) => !e._full);
+    if (!bare.length) return;
+    EclipseLoader.details(bare).then(() => {
+      list.querySelectorAll('.evcard.bare').forEach((card) => {
+        const e = eventByKey(card.dataset.date, card.dataset.kind);
+        if (e && e._full) fillEventCard(card, e, card.dataset.kind);
+      });
+    });
+  }
+
+  // An event card's content; without its figure and place while the event's details are out.
+  function fillEventCard(card, e, kind) {
+    const kindKey = String(e.kind || '').toLowerCase();
+    const mag = e.magnitude == null || !isFinite(+e.magnitude) ? '—' : (+e.magnitude).toFixed(3);
+    const [magLabel, magGloss] = magKeys(e);
+
+    // Deduplicate to one seal per civilization and render inline right of the date.
+    const civs = [...new Set(recordsByCiv(e.date, kind).map((r) => r.civ))].filter(Boolean);
+    const sealsHtml =
+      civs.length && window.Seal
+        ? '<span class="ec-seals">' +
+          civs.map((c) => Seal.svg(c, 15, Seal.name(c, state.lang, _eventYear(e.date)))).join('') +
+          '</span>'
+        : '';
+    const glyph =
+      e._full && typeof EclipseGlyph !== 'undefined' && EclipseGlyph.render
+        ? EclipseGlyph.render(e, { size: 48, idPrefix: 'ev-' + kind + '-' + e.date })
+        : '';
+
+    // .ec-detail holds the inline science/records body, filled only when selected;
+    // js/event-panel.js builds that HTML.
+    const peakLine = !e._full ? '&nbsp;' : window.Sidebar && Sidebar.peakLineHtml ? Sidebar.peakLineHtml(e, kind) : '';
+    card.classList.toggle('bare', !e._full);
+    card.innerHTML =
+      '<span class="ec-glyph">' +
+      glyph +
+      '</span>' +
+      '<div class="ec-body">' +
+      '<div class="ec-row1"><span class="ec-date num"' +
+      _calGlossFor(e.date, state.lang) +
+      '>' +
+      _esc(_sciDate(e.date, state.lang)) +
+      '</span>' +
+      sealsHtml +
+      '</div>' +
+      (peakLine ? '<div class="ec-peak">' + peakLine + '</div>' : '') +
+      '<div class="ec-row2"><span class="ec-kind"' +
+      _gloss('ecl_type_' + kind + '_' + kindKey) +
+      '>' +
+      _esc(T('eclipse.type.' + kind + '.' + kindKey)) +
+      '</span> · <span class="ec-magk"' +
+      _gloss(magGloss) +
+      '>' +
+      _esc(T(magLabel)) +
+      '</span> <span class="num">' +
+      mag +
+      '</span></div>' +
+      '</div>' +
+      '<div class="ec-detail"></div>';
+    if (state.selEv === evKey(e.date, kind)) fillEventDetail(card, e, kind);
   }
 
   // Resolve the full loader event (with science fields) for an inline detail fill.
   function eventByKey(dateStr, kind) {
-    if (!window.EclipseLoader || !EclipseLoader.all) return null;
-    return EclipseLoader.all().find((e) => e.date === dateStr && e._kind === kind) || null;
+    return eventIndex().get(evKey(dateStr, kind)) || null;
   }
+
+  // Whether an eclipse record names a day on which no eclipse of its kind took place.
+  // False until the tables have loaded.
+  function lacksEvent(dateStr, kind) {
+    if (!EV_CATALOGUED[kind] || !window.EclipseLoader || !EclipseLoader.all().length) return false;
+    return !eventByKey(dateStr, kind);
+  }
+
+  const noEventLine = (rec) =>
+    lacksEvent(rec.date, rec.type) ? '<div class="no-event">' + _esc(T('atlas.no_event')) + '</div>' : '';
 
   // The loaded record for a (date, phenomenon) selEv key. Guest stars / comets have
   // no eclipse event, so the jingguan strip reads their identification + date_precision
   // from the record itself.
   function recordByKey(dateStr, kind) {
-    return RECS.find((r) => r.date === dateStr && r.type === kind) || null;
+    return (_byEvent.get(evKey(dateStr, kind)) || [])[0] || null;
   }
 
-  // Switch the rail mode (records records / all-events events) and sync the segment button.
+  // Light the one button of a segmented control whose data-<attr> is `val`.
+  function markSeg(sel, attr, val) {
+    document.querySelectorAll(sel + ' button').forEach((b) => {
+      const on = b.dataset[attr] === val;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  // Switch the rail between records and all events. Only the rail changes, so only the list
+  // is redrawn; seedKeyNow carries the mode, so the window re-seeds on the focus.
   function setMode(m) {
     if (state.mode === m) return;
     state.mode = m;
-    document.querySelectorAll('#modeseg button').forEach((x) => {
-      const on = x.dataset.m === m;
-      x.classList.toggle('on', on);
-      x.setAttribute('aria-pressed', String(on));
-    });
+    markSeg('#modeseg', 'm', m);
+    syncSearchTip();
     renderList();
+    syncDock();
+    if (window.Permalink) Permalink.touch(); // the list alone never writes the URL
+  }
+
+  // Switch the phenomenon on show, from the type slips or from a forecast row.
+  function setType(kind) {
+    // Solar's shadow, curves and disks share one layer with the lunar veil, and only a
+    // teardown, not a re-render, removes them.
+    clearEventSel();
+    state.site = null;
+    state.type = kind;
+    markSeg('#typeseg', 't', kind);
+
+    // The new phenomenon's shards may not be in yet. Render immediately with whatever
+    // is held, then render again when loadPhenomenon resolves (a no-op if already in).
+    const redraw = () => {
+      renderList();
+      drawTimeline();
+      drawMarkers();
+    };
+    redraw();
+    loadPhenomenon(kind).then((added) => {
+      if (added) redraw();
+    });
   }
 
   // Corner-nav glyphs: prev/next chevrons + close cross, all drawn on one 24×24 viewBox with a
@@ -4584,15 +5262,9 @@ const Atlas = (() => {
     if (!strip) {
       strip = document.createElement('div');
       strip.id = 'ev-strip';
-      (document.getElementById('map') || document.body).appendChild(strip);
 
-      // The strip lives inside the Leaflet container so it anchors to the map, which means a
-      // mousedown on its text would bubble into Leaflet's own drag handler as a map pan.
-      // disableClickPropagation/disableScrollPropagation stop that so the strip stays selectable.
-      if (window.L && L.DomEvent) {
-        L.DomEvent.disableClickPropagation(strip);
-        L.DomEvent.disableScrollPropagation(strip);
-      }
+      // Beside the map, not in it: the phone layout shifts the map under its sheet.
+      document.getElementById('mapwrap').appendChild(strip);
 
       // Delegated click: ‹ / × / › buttons share one handler on the container.
       strip.addEventListener('click', (ev) => {
@@ -4619,7 +5291,7 @@ const Atlas = (() => {
     // recordByKey is a coarser fallback for the rare case where sel lags behind selEv.
     const trec = isTransient
       ? state.sel
-        ? RECS.find((r) => r.id === state.sel) || recordByKey(dateStr, kind)
+        ? recById(state.sel) || recordByKey(dateStr, kind)
         : recordByKey(dateStr, kind)
       : null;
     const e = isTransient ? null : eventByKey(dateStr, kind);
@@ -4647,8 +5319,8 @@ const Atlas = (() => {
 
       // Magnitude (magnitude): 3 decimals with its label so the bare number reads clearly.
       const rawMag = e ? e.magnitude : null;
-      const magStr =
-        rawMag != null && isFinite(+rawMag) ? T('eclipse.card.magnitude') + ' ' + (+rawMag).toFixed(3) : '';
+      const [magLabel, magGloss] = magKeys(e);
+      const magStr = rawMag != null && isFinite(+rawMag) ? T(magLabel) + ' ' + (+rawMag).toFixed(3) : '';
       l1extra =
         (typeLabel
           ? ' · <span class="ev-strip-type"' +
@@ -4657,7 +5329,14 @@ const Atlas = (() => {
             _esc(typeLabel) +
             '</span>'
           : '') +
-        (magStr ? ' · <span class="ev-strip-mag"' + _gloss('ecl_magnitude') + '>' + _esc(magStr) + '</span>' : '');
+        (magStr
+          ? '<span class="ev-strip-tail"> · <span class="ev-strip-mag"' +
+            _gloss(magGloss) +
+            '>' +
+            _esc(magStr) +
+            '</span></span>'
+          : '');
+      if (lacksEvent(dateStr, kind)) l1extra = ' · ' + _esc(T('atlas.no_event'));
     }
 
     // Saros cells flush right: series number over this eclipse's rank in its series, Han
@@ -4711,8 +5390,11 @@ const Atlas = (() => {
     // CJK opens l1 with the date; Western moved it to l2 (see chronicleStr), so l1 drops
     // the leading separator.
     const cjk = isZh(state.lang) || state.lang === 'ja';
+    const own = _ymdFromStr(dateStr);
+    const reckoned = _chronicleYmd(dateStr, peakIso, kind);
+    const utDay = cjk && own && reckoned && own.d !== reckoned.d;
     const l1 = cjk
-      ? '<b' + _calGlossFor(dateStr, state.lang) + '>' + _esc(_sciDate(dateStr, state.lang)) + '</b>' + l1extra
+      ? '<b' + _calGlossFor(dateStr, state.lang, utDay) + '>' + _esc(_sciDate(dateStr, state.lang)) + '</b>' + l1extra
       : l1extra.replace(/^ · /, '');
 
     // shu'er label: CJK/ja keep the upright vertical jingguan; Western get a short spine label
@@ -4736,7 +5418,9 @@ const Atlas = (() => {
       '</span>' +
       '<span class="ev-strip-lines">' +
       '<span class="ev-strip-row">' +
-      '<span class="ev-strip-l1">' +
+      '<span class="ev-strip-l1' +
+      (cjk ? ' is-dated' : '') +
+      '">' +
       l1 +
       '</span>' +
       (sarosL1 ? '<span class="ev-strip-l1 ev-strip-saros"' + sarosGloss + '>' + _esc(sarosL1) + '</span>' : '') +
@@ -4754,15 +5438,21 @@ const Atlas = (() => {
       '<span class="ev-strip-nav">' +
       '<button data-nav="-1"' +
       (canPrev ? '' : ' disabled') +
-      ' aria-label="prev">' +
+      ' aria-label="' +
+      _esc(T('ear.prev')) +
+      '">' +
       NAV_GLYPH.prev +
       '</button>' +
       '<button data-nav="1"' +
       (canNext ? '' : ' disabled') +
-      ' aria-label="next">' +
+      ' aria-label="' +
+      _esc(T('ear.next')) +
+      '">' +
       NAV_GLYPH.next +
       '</button>' +
-      '<button data-nav="close" aria-label="close">' +
+      '<button data-nav="close" aria-label="' +
+      _esc(T('ear.close')) +
+      '">' +
       NAV_GLYPH.close +
       '</button>' +
       '</span>';
@@ -4780,14 +5470,20 @@ const Atlas = (() => {
     if (!card) return;
     const box = card.querySelector('.ec-detail');
     if (!box) return;
+    if (e && !e._full) {
+      EclipseLoader.details([e]).then(() => e._full && refreshEventDetail());
+      return;
+    }
     box.innerHTML = window.Sidebar && Sidebar.detailHtml ? Sidebar.detailHtml(e, domain) : '';
 
-    // Linked-record rows → switch to records mode (so the record card is visible), select.
+    // A place → its records in the rail, the first of them selected.
     box.querySelectorAll('.ep-rec').forEach((r) => {
       const go = (ev) => {
         if (ev) ev.stopPropagation();
-        setMode('records');
-        select(r.dataset.id);
+        const [first, ...more] = r.dataset.ids.split(' ').map(recById);
+        if (more.length) listSite({ key: siteKey(first), rec: first, only: new Set([first, ...more]) });
+        else setMode('records');
+        select(first.id);
       };
       r.onclick = go;
       r.onkeydown = (ev) => {
@@ -4797,6 +5493,12 @@ const Atlas = (() => {
         }
       };
     });
+  }
+
+  // The selected event's details have come in after it was drawn.
+  function eventArrived() {
+    updateEvStrip();
+    refreshEventDetail();
   }
 
   // Re-render the currently expanded event card's detail (locale switch / boot
@@ -4849,17 +5551,45 @@ const Atlas = (() => {
     winSeedKey = null;
   }
 
-  // Select an event (record or not): drive the engine's contact curves via EclipseLoader
-  // (which also flies the map to the greatest-eclipse point), glide the lens, and move the
-  // .sel highlight in place, without a list rebuild, so scroll and text selection survive.
-  function selectEvent(dateStr, kind) {
+  // ---- What Follows A Selection ----
+
+  // The chosen seal and its text show at once. The eclipse's figure, the ear and any move of
+  // the map take far longer, so they follow once those have been painted.
+  let _follow = null;
+  const FIGURE_WAIT = 250; // ms allowed for the curves and the text
+
+  function followWith(run, { event, rec, now }) {
+    const step = () => {
+      if (_follow !== step) return;
+      _follow = null;
+      run();
+      if (window.Sheet) Sheet.selected(true);
+      if (globeOn()) Globe.redraw(); // its sky has waited for this
+    };
+    _follow = step;
+    if (now) return step();
+
+    // The step waits for the event's details however long they take, and a little for the rest.
+    const rest = Promise.all([event && eclipseCtl.prepare(event), rec && bringTexts([rec])]);
+    const late = () => new Promise((done) => setTimeout(done, FIGURE_WAIT));
+    const ready = (event ? EclipseLoader.details([event]) : Promise.resolve()).then(() => Promise.race([rest, late()]));
+    requestAnimationFrame(() => setTimeout(() => ready.then(step), 0));
+  }
+
+  // Whatever reads the selected eclipse calls this first.
+  function settle() {
+    if (_follow) _follow();
+  }
+
+  // Select an event (record or not) and move the .sel highlight in place, without a list
+  // rebuild, so scroll and text selection survive. opts.now: leave nothing for later.
+  function selectEvent(dateStr, kind, opts) {
     clearObservation(); // a prior point's read-out was for the old event
+    reachYear(parseInt(dateStr, 10));
     state.selEv = evKey(dateStr, kind);
+    _dockId = null;
     const y = _eventYear(dateStr);
     if (y != null) setFocusTarget(normYear(y));
-    if (window.EclipseLoader && EclipseLoader.selectByDate) {
-      EclipseLoader.selectByDate(dateStr, kind); // curves + TimeState + fly to peak
-    }
 
     // all-events window centering, only meaningful when all-events is already the active
     // view (see centerEventWindow's own comment for the cross-mode case).
@@ -4872,11 +5602,34 @@ const Atlas = (() => {
     state.sel = linkedRecs.length ? linkedRecs[0].id : null;
     if (state.sel && centerRecordsWindow(state.sel)) renderList();
     highlightEventCard(dateStr, kind);
-    updateEvStrip();
-    drawTimeline();
+    schedule();
     drawBands(); // hide other bands while this event is selected
     drawMarkers(); // narrow map markers to this event's records
     applyEventFocus(); // dim other events' cards, light this one's siblings
+
+    const event = eventByKey(dateStr, kind);
+    const draw = () => {
+      if (window.EclipseLoader) EclipseLoader.selectByDate(dateStr, kind);
+      updateEvStrip();
+
+      // Only on the globe can a lunar eclipse's figure lie wholly out of sight.
+      const lunar = event && globeOn() && event.contactPoints;
+      const at = event && (kind === 'solar' ? event.peak : lunar && lunar.peak);
+      if (at) reveal(at.lat, at.lng);
+    };
+    followWith(draw, { event, now: opts && opts.now });
+  }
+
+  // Bring a card into view by scrolling the list alone. scrollIntoView moves every scrolling
+  // ancestor, and in a narrow window that is the page, which would carry the map away.
+  function scrollListTo(list, card, { center = false, behavior = 'auto' } = {}) {
+    const lr = list.getBoundingClientRect(),
+      cr = card.getBoundingClientRect();
+    const above = cr.top - lr.top,
+      below = cr.bottom - lr.bottom;
+    let top = above < 0 ? above : below > 0 ? Math.min(below, above) : 0;
+    if (center) top = above - (lr.height - cr.height) / 2;
+    if (top) list.scrollBy({ top, behavior });
   }
 
   // Move the .sel/.expanded highlight to the given event's rail card, filling its inline
@@ -4902,7 +5655,7 @@ const Atlas = (() => {
     if (card) {
       card.classList.add('sel', 'expanded');
       fillEventDetail(card, eventByKey(dateStr, kind), kind);
-      card.scrollIntoView({ block: 'center' });
+      scrollListTo(list, card, { center: true });
     }
   }
 
@@ -4910,8 +5663,9 @@ const Atlas = (() => {
   function clearEventSel() {
     state.selEv = null;
     state.sel = null; // drop any record selection too, so × fully clears
+    _follow = _dockId = null;
     clearObservation();
-    if (map) map.closePopup(); // close the selected record's marker popup if open
+    if (state.site && state.site.only) closeSite();
 
     // Tear down the engine's live footprint + selected curves.
     if (window.EclipseLoader && EclipseLoader.deselect) EclipseLoader.deselect();
@@ -4928,12 +5682,14 @@ const Atlas = (() => {
     drawMarkers(); // restore the full filtered marker set
     drawTimeline(); // clear the selected record's dot highlight on the lizhou
     applyEventFocus(); // clear the library dimming and linkage
+    if (window.Sheet) Sheet.selected(false);
   }
 
   // Step the selection to the previous/next eclipse OF THE SAME DOMAIN, walking
   // EclipseLoader's peak-sorted catalogue. dir = -1 (earlier) / +1 (later).
   // opts.peek → just return the neighbour (button enable/disable), no select.
   function stepEvent(dir, opts) {
+    settle();
     const L = window.EclipseLoader;
     if (!L || !L.all || !L.selected) return null;
     const cur = L.selected();
@@ -4942,9 +5698,8 @@ const Atlas = (() => {
     // Constrain stepping to the current handle window so ‹ › never leave state.range.
     const [lo, hi] = state.range;
     const all = L.all().filter((e) => {
-      if (e._kind !== cur._kind) return false;
-      const m = /^(-?\d+)/.exec(e.date || '');
-      return m && +m[1] >= lo && +m[1] <= hi;
+      const y = _evYear(e);
+      return e._kind === cur._kind && y != null && y >= lo && y <= hi;
     });
     if (!all.length) return null;
     const i = all.indexOf(cur);
@@ -4995,18 +5750,6 @@ const Atlas = (() => {
   // screen in the rail, interactive: hover cross-highlights the card and its markers, click
   // jumps to the event.
   const CENTRAL_KINDS = { Total: 1, Annular: 1, Hybrid: 1 };
-  function solarByDate(date) {
-    // Build lazily, but NOT while EclipseLoader is still loading (boot race:
-    // caching an empty map here would strand records-mode bands forever).
-    if (!_solarByDate || !_solarByDate.size) {
-      const all = window.EclipseLoader && EclipseLoader.all ? EclipseLoader.all() : [];
-      if (all.length) {
-        _solarByDate = new Map();
-        for (const e of all) if (e._kind === 'solar' && !_solarByDate.has(e.date)) _solarByDate.set(e.date, e);
-      }
-    }
-    return (_solarByDate && _solarByDate.get(date)) || null;
-  }
 
   // The cards intersecting #list's scroll viewport, as absolute indices into the current
   // mode's sorted array. Slice the bands by this, never the pager's [winStart, winEnd), which
@@ -5080,7 +5823,7 @@ const Atlas = (() => {
       for (const r of recs) {
         if (r.type !== 'solar' || seen.has(r.date)) continue;
         seen.add(r.date);
-        const e = solarByDate(r.date);
+        const e = eventByKey(r.date, 'solar');
         if (e) evs.push(e);
       }
     }
@@ -5094,9 +5837,18 @@ const Atlas = (() => {
     return ann ? '#B0703C' : '#A8324A';
   }
 
-  const BAND_FILL_OP = 0.07,
-    BAND_HL_FILL_OP = 0.2,
+  const BAND_FILL_OP = 0.16,
+    BAND_EDGE_OP = 0.12,
+    BAND_HL_FILL_OP = 0.28,
     SPARK = '#CE564C'; // yanzhi (== --spark)
+  let _bandsUp = []; // [{ring, date, color}], the overview as drawn, for the globe
+  let _bandLinesUp = []; // the central lines of those bands
+  function clearBands() {
+    bandLayer.clearLayers();
+    _bandsUp = [];
+    _bandLinesUp = [];
+  }
+
   function drawBands() {
     if (!bandLayer || !map) return;
 
@@ -5113,13 +5865,13 @@ const Atlas = (() => {
     // Promise.all would still pass its token check and repaint on top of the cached curves.
     if (state.selEv) {
       ++_bandToken;
-      bandLayer.clearLayers();
+      clearBands();
       return;
     }
     const token = ++_bandToken;
     const evs = visibleCentralEvents();
     if (!evs.length) {
-      bandLayer.clearLayers();
+      clearBands();
       return;
     }
 
@@ -5139,30 +5891,59 @@ const Atlas = (() => {
       })
     ).then((results) => {
       if (token !== _bandToken) return; // a newer drawBands superseded this one
-      bandLayer.clearLayers();
+      clearBands();
       for (const { e, r } of results) {
         // Draw EVERY ring an event yields, not just the first: a band clipped by the
         // terminator arrives as separate closed loops, and the rest are the gaps.
         if (!r || !r.ok || !r.rings) continue;
-        for (const ring of r.rings) drawBandRing(ring, e, bandColor(e.kind));
+        for (const ring of r.rings) {
+          drawBandRing(ring, e, bandColor(e.kind));
+          _bandsUp.push({ ring, date: e.date, color: bandColor(e.kind) });
+        }
+        _bandLinesUp.push(r.line);
       }
+
+      // Over every band, so that no wash lies on a line.
+      for (const line of _bandLinesUp) eclipseCtl.drawBandLine(line, bandLayer);
+      _notifyFocus();
     });
   }
 
-  // One band ring → an L.polygon in every world copy that overlaps −200…520
-  // (same wMin/wMax derivation the engine's addBandPolygon uses).
-  function drawBandRing(ring, e, color) {
-    const base = {
+  function bandStyle(color) {
+    return {
       pane: 'atlas-bands',
       smoothFactor: 0,
       interactive: true,
       color: color,
       weight: 1,
-      opacity: 0.4,
+      opacity: BAND_EDGE_OP,
       fill: true,
       fillColor: color,
       fillOpacity: BAND_FILL_OP,
     };
+  }
+
+  // Records mode jumps to the event's record card, all-events expands its event card;
+  // re-clicking the selected band closes it.
+  function pickBand(date) {
+    if (state.selEv === evKey(date, 'solar')) {
+      clearEventSel();
+      return;
+    }
+    if (state.mode === 'records') {
+      const rs = recordsForEvent(date, 'solar');
+      if (rs.length) {
+        select(rs[0].id);
+        return;
+      }
+    }
+    selectEvent(date, 'solar');
+  }
+
+  // One band ring → an L.polygon in every world copy that overlaps −200…520
+  // (same wMin/wMax derivation the engine's addBandPolygon uses).
+  function drawBandRing(ring, e, color) {
+    const base = bandStyle(color);
     const LNG_WEST = -200,
       LNG_EAST = 520;
     let lo = Infinity,
@@ -5190,23 +5971,11 @@ const Atlas = (() => {
       const _bandTip = [_bandTipDate, _bandTipKind].filter(Boolean).join(' · ');
       if (_bandTip) poly.bindTooltip(_bandTip, { sticky: true, className: 'eclipse-curve-tooltip' });
 
-      // Click a shadow: re-click the selected one closes it; records mode jumps to the
-      // event's record card, all-events expands its event card. Stop the click bubbling to
-      // the map's own handler, or it would open the local-observation popup here too.
+      // Stop the click bubbling to the map's own handler, or it would open the
+      // local-observation popup here too.
       poly.on('click', (domEvt) => {
         L.DomEvent.stopPropagation(domEvt);
-        if (state.selEv === evKey(e.date, 'solar')) {
-          clearEventSel();
-          return;
-        }
-        if (state.mode === 'records') {
-          const rs = recordsForEvent(e.date, 'solar');
-          if (rs.length) {
-            select(rs[0].id);
-            return;
-          }
-        }
-        selectEvent(e.date, 'solar');
+        pickBand(e.date);
       });
     }
   }
@@ -5225,7 +5994,13 @@ const Atlas = (() => {
         l.setStyle(
           on
             ? { color: SPARK, weight: 1.5, opacity: 0.95, fillColor: l._baseColor, fillOpacity: BAND_HL_FILL_OP }
-            : { color: l._baseColor, weight: 1, opacity: 0.4, fillColor: l._baseColor, fillOpacity: BAND_FILL_OP }
+            : {
+                color: l._baseColor,
+                weight: 1,
+                opacity: BAND_EDGE_OP,
+                fillColor: l._baseColor,
+                fillOpacity: BAND_FILL_OP,
+              }
         );
       });
     }
@@ -5247,25 +6022,59 @@ const Atlas = (() => {
     }
   }
 
-  // Wait until a record is actually held, fetching registers until it turns up: boot loads
-  // only the register on screen, so a link into one still streaming in would otherwise arrive
-  // before its shards do. The active register is tried first since a permalink names it in `type`.
+  // Wait for everything select() needs and boot may still be streaming in: the record,
+  // fetching registers until it turns up (the active one first, since a permalink names it
+  // in `type`), then the tables its eclipse is drawn from.
   async function ensureRecord(id) {
-    const held = () => RECS.some((r) => r.id === id);
-    if (held()) return true;
+    const held = () => recById(id);
     const all = [...new Set(((MANIFEST && MANIFEST.files) || []).map((f) => f.phenomenon))];
     for (const ph of [state.type, ...all.filter((p) => p !== state.type)]) {
+      if (held()) break;
       await loadPhenomenon(ph);
-      if (held()) return true;
     }
-    return false;
+    const rec = held();
+    if (!rec) return false;
+    const event = EV_CATALOGUED[rec.type] ? EclipseLoader.find(rec.date, rec.type) : null;
+    await Promise.all([bringTexts([rec]), event]);
+    return true;
   }
 
-  // ---- SELECT (ORBIS: pan + popup + REAL contact curves + time baseline) ----
+  // Real geometry: select the record's eclipse so the engine draws its contact curves,
+  // baselining TimeState on that event's peak so the static umbra sits at greatest eclipse.
+  function drawRecordEvent(rec) {
+    const d = _dateFromStr(rec.date);
+    let ev = null;
 
-  function select(id) {
-    const rec = RECS.find((r) => r.id === id);
+    // Only a record whose own eclipse is in the tables draws one. Any other record clears
+    // the figure left by the previous selection.
+    if (window.EclipseLoader) {
+      if (EV_CATALOGUED[rec.type] && EclipseLoader.selectByDate(rec.date, rec.type)) ev = EclipseLoader.selected();
+      else EclipseLoader.deselect();
+    }
+    const peak = ev && EclipseLoader.peakMs ? EclipseLoader.peakMs(ev) : d ? d.getTime() : null;
+    if (peak != null && !isNaN(peak) && TS) TS.resetTo(new Date(peak));
+    updateEvStrip(); // record selection drives the top strip too
+  }
+
+  // ---- Selecting A Record ----
+
+  // Widen the span between the lizhou's handles to hold a year, so that what is selected
+  // there stands in the list and on the map.
+  function reachYear(year) {
+    const [lo, hi] = state.range;
+    if (isNaN(year) || (year >= lo && year <= hi)) return;
+    state.range = [Math.min(lo, year), Math.max(hi, year)];
+    heavyRefreshNow();
+  }
+
+  // opts.now: leave nothing for later.
+  function select(id, opts) {
+    const rec = recById(id);
     if (!rec) return;
+
+    // The rail lists one phenomenon at a time; a selected record has to be in that list.
+    if (rec.type !== state.type) setType(rec.type);
+    reachYear(rec.year);
     state.sel = id;
     setFocusTarget(normYear(rec.year)); // glide the lens to the record's year
 
@@ -5273,11 +6082,13 @@ const Atlas = (() => {
     // map narrows to this event's records, other cards dim, and a click opens the observe popup.
     clearObservation();
     state.selEv = evKey(rec.date, rec.type);
+    _dockId = id;
 
     // A record chosen from a map marker/timeline dot/event panel may fall outside the current
     // page: re-seed the window and rebuild so its card exists. A click on an in-window card
     // skips this, keeping the in-place .sel toggle that preserves any text selection.
     if (state.mode === 'records') {
+      if (state.site && !atSite(rec)) closeSite();
       const recs = recsSorted();
       const idx = recs.findIndex((r) => r.id === id);
       if (idx >= 0 && (idx < winStart || idx >= winEnd)) {
@@ -5297,7 +6108,6 @@ const Atlas = (() => {
     }
     drawBands();
     drawMarkers();
-    drawTimeline();
     applyEventFocus();
 
     // Move the .sel highlight in place rather than rebuilding the list — a full
@@ -5309,61 +6119,31 @@ const Atlas = (() => {
       const card = list.querySelector('.reccard[data-id="' + esc + '"]');
       if (card) {
         card.classList.add('sel');
-        card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        scrollListTo(list, card, { behavior: 'smooth' });
       }
     }
 
-    // Real geometry: select the matching eclipse so the engine draws its contact curves,
-    // baselining TimeState on that event's peak so the static umbra sits at greatest eclipse.
-    // Pass noFly so selectEvent does not also fly to the peak.
-    const d = _dateFromStr(rec.date);
-    let ev = null;
+    const show = () => {
+      drawRecordEvent(rec);
+      if (rec.lat != null) reveal(rec.lat, rec.lon);
+    };
 
-    // Only eclipse records hook the geometry engine; without this guard a guest-star or
-    // comet record would snap selectNearest to a bogus nearest eclipse.
-    if (window.EclipseLoader && (rec.type === 'solar' || rec.type === 'lunar')) {
-      if (!EclipseLoader.selectByDate(rec.date, rec.type, { noFly: true }) && d)
-        EclipseLoader.selectNearest(d, { noFly: true });
-      ev = EclipseLoader.selected && EclipseLoader.selected();
+    // A card can be clicked before the eclipse tables are in: draw again once they are,
+    // unless the reader has moved on.
+    if (stillLoadingTables(rec.type)) {
+      EclipseLoader.whenReady().then(() => {
+        if (state.sel !== id) return;
+        show();
+        if (window.Sheet) Sheet.selected(true); // the slat has come, and the map makes room
+      });
     }
-    const peak = ev && EclipseLoader.peakMs ? EclipseLoader.peakMs(ev) : d ? d.getTime() : null;
-    if (peak != null && !isNaN(peak) && TS) TS.resetTo(new Date(peak));
-    updateEvStrip(); // record selection drives the top strip too
-
-    // Open the popup first and measure it, then fly once to the framing that already leaves
-    // room for it (autoPan stays disabled so nothing shifts the view a second time). Runs
-    // after the strip update above, since a record from another event resizes the strip/scrub bar.
-    if (map && rec.lat != null) {
-      const zoom = Math.max(map.getZoom(), 4);
-      let target = null;
-      if (markerById[id]) {
-        openRecPopup(id);
-        const m = markerById[id];
-
-        // A fanned record's popup stands on its leg, a fixed pixel offset from the site,
-        // so frame the site and measure the popup against the site's own point.
-        const site = spider && spider.layer.hasLayer(m) ? spider.center : m.getLatLng();
-        const at = L.latLng(site.lat, nearestLon(rec.lon, site.lng));
-        const el = m.getPopup().getElement();
-        if (el) target = popupFrameCenter(at, zoom, el, map.latLngToContainerPoint(site));
-      } else {
-        // The marker is not built yet, so measure the same content in a stand-in popup
-        // at the site and drop it before the fly.
-        const at = L.latLng(rec.lat, nearestLon(rec.lon, null));
-        const tmp = L.popup(POPUP_OPTS).setLatLng(at).setContent(popupHtml(rec)).openOn(map);
-        const el = tmp.getElement();
-        if (el) target = popupFrameCenter(at, zoom, el, map.latLngToContainerPoint(at));
-        map.closePopup(tmp);
-
-        // Flying to a record outside the pre-fly viewport means drawMarkers() hasn't built
-        // its marker yet; redraw once the fly settles, then open.
-        map.once('moveend', () => {
-          drawMarkers();
-          openRecPopup(id);
-        });
-      }
-      const mk = markerById[id];
-      map.flyTo(target || [rec.lat, nearestLon(rec.lon, mk ? mk.getLatLng().lng : null)], zoom);
+    const event = EV_CATALOGUED[rec.type] ? eventByKey(rec.date, rec.type) : null;
+    followWith(show, { event, rec, now: opts && opts.now });
+    if (!rec.full) {
+      bringTexts([rec]).then(() => {
+        fillCards();
+        syncDock();
+      });
     }
   }
 
@@ -5443,56 +6223,12 @@ const Atlas = (() => {
   }
 
   function wireChrome() {
-    // The seam toggles are <button>s; keep aria-pressed in sync with .on so the
-    // dual-toggle layout affordance is also exposed to assistive tech (R13).
-    const syncPressed = (sel) =>
-      document
-        .querySelectorAll(sel + ' button')
-        .forEach((x) => x.setAttribute('aria-pressed', String(x.classList.contains('on'))));
-
-    // type toggle (solar / lunar exclusive) — re-seeds the all-events window (evSeedKey)
-    document.querySelectorAll('#typeseg button').forEach(
-      (b) =>
-        (b.onclick = () => {
-          document.querySelectorAll('#typeseg button').forEach((x) => x.classList.remove('on'));
-          b.classList.add('on');
-          syncPressed('#typeseg');
-
-          // Tear down the previous layer's selection before switching type: solar's shadow,
-          // curves and disks share one soloLayer/curvesLayer with the lunar veil, and only a
-          // teardown, not a re-render, removes them.
-          clearEventSel();
-          state.type = b.dataset.t;
-
-          // The new phenomenon's shards may not be in yet. Render immediately with whatever
-          // is held, then render again when loadPhenomenon resolves (a no-op if already in).
-          const redraw = () => {
-            renderList();
-            drawTimeline();
-            drawMarkers();
-          };
-          redraw();
-          loadPhenomenon(state.type).then((added) => {
-            if (added) redraw();
-          });
-        })
-    );
-
-    // mode toggle (records records / all-events events exclusive). Only the rail content
-    // changes — map + timeline untouched — so just re-render the list. seedKeyNow
-    // carries the mode prefix, so the switch re-seeds the window on the focus.
-    document.querySelectorAll('#modeseg button').forEach(
-      (b) =>
-        (b.onclick = () => {
-          document.querySelectorAll('#modeseg button').forEach((x) => x.classList.remove('on'));
-          b.classList.add('on');
-          syncPressed('#modeseg');
-          state.mode = b.dataset.m;
-          syncSearchTip();
-          renderList();
-          if (window.Permalink) Permalink.touch(); // mode is renderList-only (no drawMarkers)
-        })
-    );
+    document.querySelectorAll('#typeseg button').forEach((b) => {
+      b.onclick = () => setType(b.dataset.t);
+    });
+    document.querySelectorAll('#modeseg button').forEach((b) => {
+      b.onclick = () => setMode(b.dataset.m);
+    });
 
     // pager chevrons (both modes)
     const eb = document.getElementById('ec-earlier');
@@ -5535,7 +6271,7 @@ const Atlas = (() => {
       } catch (_) {}
       afterSlide('grid-template-columns', () => {
         if (map) map.invalidateSize();
-        reopenRecPopup();
+        syncDock();
       });
     };
     const lc = document.getElementById('lib-close');
@@ -5551,14 +6287,22 @@ const Atlas = (() => {
 
     // search — results are a list, so typing brings a folded rail back
     const q = document.getElementById('q');
-    if (q)
+    if (q) {
+      // One redraw per pause in the typing, not one per letter.
+      let typing = 0;
       q.oninput = (e) => {
         state.q = e.target.value;
-        if (!railOpen()) toggleRail(true);
-        renderList();
-        drawTimeline();
-        drawMarkers();
+        clearTimeout(typing);
+        typing = setTimeout(() => {
+          if (!railOpen()) toggleRail(true);
+          renderList();
+          drawTimeline();
+          drawMarkers();
+        }, 90);
       };
+      q.addEventListener('focus', _openSearch);
+      q.addEventListener('blur', _closeSearch);
+    }
 
     // timeline show/hide. Toggling it resizes the inset map (via
     // body:has(#timeline.hidden) #map), so Leaflet must re-measure its container
@@ -5574,24 +6318,21 @@ const Atlas = (() => {
     const tt = document.getElementById('tltab');
     if (tt) tt.onclick = () => toggleTimeline(true);
 
-    // language: I18n owns the dropdown (ui.js). An open popup holds locale-baked HTML, so
-    // reopen both the selected record marker and the observe card, which branches CJK shichen
-    // vs Western hora and would otherwise show the wrong reckoning, not just an untranslated word.
+    // A phone on its side has no height to spare for it.
+    if (!onPhone() && window.matchMedia('(max-height: 480px)').matches) toggleTimeline(false);
+
+    // language: I18n owns the dropdown (ui.js). The observe card holds locale-baked HTML and
+    // branches CJK shichen vs Western hora, so it is built again.
     if (typeof I18n !== 'undefined' && I18n.subscribe) {
       I18n.subscribe(() => {
         state.lang = I18n.getLocale();
         renderAll();
         updateEvStrip();
-        if (state.sel && markerById[state.sel]) markerById[state.sel].openPopup();
         if (_obsMarker && _obsMarker.isPopupOpen()) showObservation(_obsMarker.getLatLng());
 
         // The place row has to be re-fitted for the new locale; only the rail gets that free
-        // from renderList. Ask again for the whole document once laid out, and clear the ear
-        // against the reopened popup's new height.
-        requestAnimationFrame(() => {
-          fitPlaceLabels();
-          clearEarForPopup();
-        });
+        // from renderList. Ask again for the whole document once laid out.
+        requestAnimationFrame(() => fitPlaceLabels());
       });
     }
 
@@ -5601,6 +6342,7 @@ const Atlas = (() => {
       drawTimeline();
       fitPlaceLabels();
       if (map) map.invalidateSize();
+      syncDock();
     });
     document.addEventListener(
       'pointerdown',
@@ -5611,10 +6353,6 @@ const Atlas = (() => {
     );
     document.addEventListener('click', onNoteLink);
 
-    // Popup markup is inserted only when the popup opens, so the place row cannot
-    // be measured any earlier than this.
-    if (map) map.on('popupopen', (ev) => fitPlaceLabels(ev.popup.getElement()));
-
     // Webfonts land after first paint and change every advance width. Listen for every
     // batch, not just the first, since faces split by weight and unicode-range: `ready`
     // covers the already-cached run, `loadingdone` covers each later one.
@@ -5624,12 +6362,25 @@ const Atlas = (() => {
     }
   }
 
+  // The page has changed between its phone and its wide layout.
+  function relayout() {
+    updateEvStrip();
+    if (map) map.invalidateSize();
+    drawTimeline();
+    renderList();
+    syncDock();
+  }
+
   // ---- Boot ----
 
   async function init(mapInstance, ctl) {
     map = mapInstance;
+    if (window.Sheet) Sheet.attach(map);
     eclipseCtl = ctl;
     if (typeof I18n !== 'undefined' && I18n.getLocale) state.lang = I18n.getLocale();
+
+    // Asked for along with the tables, though it can be read only after them.
+    _register(state.type).catch(() => {});
 
     // GAZ and SOURCES must be loaded before _map() runs. Never pass a cache override
     // here: no-store re-downloads the whole corpus on every reload.
@@ -5775,12 +6526,9 @@ const Atlas = (() => {
       });
     });
 
-    // Forget the reopen-target when a popup closes for any reason other than our own rebuild,
-    // so drawMarkers() won't resurrect a popup the reader deliberately dismissed. The
-    // rebuild's own reopen reads a captured local, not this, so it is unaffected.
-    map.on('popupclose', () => {
-      _popupRecId = null;
-    });
+    // The hairline follows the map; through a zoom, which moves the seals by CSS, it is put away.
+    map.on('move zoomend', tieFlat);
+    map.on('zoomstart', () => tieCard(null));
 
     // Background click: fold an open spiderfy; when an event is selected, also
     // open the local observation popup at the clicked point.
@@ -5788,13 +6536,26 @@ const Atlas = (() => {
       unspiderfy();
       if (state.selEv) showObservation(ev.latlng);
     });
+
+    // Escape closes the topmost thing open: the fan, then the observation card, then the
+    // selection. A field or a menu keeps the key for itself.
     document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') unspiderfy();
+      if (ev.key !== 'Escape' || ev.defaultPrevented) return;
+      if (ev.target.closest && ev.target.closest('input, select, textarea, .iconselect')) return;
+      if (spider) unspiderfy();
+      else if (observePoint()) clearObservation();
+      else if (state.selEv) clearEventSel();
+      else closeSite();
     });
+
+    // css/app.css caps the height of the cards on the map by the map's own.
+    const mapWrap = document.getElementById('mapwrap');
+    const publishMapHeight = () => mapWrap.style.setProperty('--map-h', map.getSize().y + 'px');
+    map.on('resize', publishMapHeight);
+    publishMapHeight();
 
     // Grid layout drives the map's pixel size, and Leaflet caches that size, so re-measure
     // whenever #mapwrap's box changes: mount, window resize, or the lizhou folding.
-    const mapWrap = document.getElementById('mapwrap');
 
     // The lizhou reads its width only when drawn, and folding the rail changes it
     // without a window resize.
@@ -5847,9 +6608,19 @@ const Atlas = (() => {
     // the reader can already read and click. Every phenomenon, nothing excluded: Permalink
     // restores state.type from the URL only afterwards, and filtering here would starve it.
     const rest = [...new Set(((MANIFEST && MANIFEST.files) || []).map((f) => f.phenomenon))];
+
+    // A phenomenon named by the link is still awaited by the list when its register lands.
+    const bring = (ph) =>
+      loadPhenomenon(ph).then(() => {
+        if (ph !== state.type || !document.querySelector('#list .ev-loading')) return;
+        renderList();
+        drawTimeline();
+        drawMarkers();
+      });
+
     const sweep = () =>
       rest
-        .reduce((chain, ph) => chain.then(() => loadPhenomenon(ph)), Promise.resolve())
+        .reduce((chain, ph) => chain.then(() => bring(ph)), Promise.resolve())
         .then(() => {
           drawMarkers();
 
@@ -5859,6 +6630,7 @@ const Atlas = (() => {
           if (document.querySelector('#list .list-empty')) renderList();
           if (window.Sidebar && Sidebar.refreshRecords) Sidebar.refreshRecords();
         });
+    if (typeof BodyMarkers !== 'undefined') BodyMarkers.warm();
     if (window.requestIdleCallback) requestIdleCallback(sweep, { timeout: 3000 });
     else setTimeout(sweep, 0);
   }
@@ -5866,35 +6638,80 @@ const Atlas = (() => {
   // Reverse binding for the event panel: all records observing this event.
   // Forward binding (record → event) lives in select() via EclipseLoader.
   function recordsForEvent(dateStr, kind) {
-    return RECS.filter((r) => r.date === dateStr && r.type === kind);
+    return (_byEvent.get(evKey(dateStr, kind)) || []).slice();
+  }
+
+  // The same records grouped by civilization, the one with most records first; equals stand in
+  // the order of the table in js/seal.js.
+  function recordsByCiv(dateStr, kind) {
+    const groups = new Map();
+    for (const r of recordsForEvent(dateStr, kind)) {
+      if (!groups.has(r.civ)) groups.set(r.civ, []);
+      groups.get(r.civ).push(r);
+    }
+    const place = (civ) => PRESENT_CIVS.indexOf(civ);
+    return [...groups]
+      .sort(([a, own], [b, other]) => other.length - own.length || place(a) - place(b))
+      .flatMap(([, recs]) => recs);
+  }
+
+  // What an event card lists: [{civ, label, recs}], a civilization's records of one place
+  // together, the place with most first. The sites of one town are one place; towns that only
+  // share a name are not.
+  const ONE_TOWN = 0.25; // degrees
+  function eventPlaces(dateStr, kind) {
+    const near = (a, b) =>
+      a.lat == null || b.lat == null
+        ? a.lat === b.lat
+        : Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) < ONE_TOWN;
+    const byCiv = new Map();
+    for (const r of recordsByCiv(dateStr, kind)) {
+      if (!byCiv.has(r.civ)) byCiv.set(r.civ, []);
+      const places = byCiv.get(r.civ);
+      const label = placeLabel(r, state.lang);
+      const held = places.find((p) => p.label === label && near(p.recs[0], r));
+      if (held) held.recs.push(r);
+      else places.push({ civ: r.civ, label, recs: [r] });
+    }
+    return [...byCiv.values()].flatMap((places) => places.sort((a, b) => b.recs.length - a.recs.length));
   }
 
   // Phenomena whose event_date is assigned from the computed eclipse catalogue, so date+kind
   // names one event many observers can share. Every other phenomenon takes its date from the
   // source text, where it carries no identity.
   const CATALOGUE_KINDS = new Set(['solar', 'lunar']);
+  const NAMED_KINDS = new Set(['comet', 'guest']);
 
-  // The group a record belongs to for cross-highlighting, three tiers, most trustworthy
-  // first: k = a hand-written event_key, d = a catalogue-derived date, r = the record is its
-  // own event. A non-catalogue record must never be grouped by date: those dates carry no identity.
+  // The group a record belongs to for cross-highlighting, most trustworthy first: k = a
+  // hand-written event_key, d = a catalogue-derived date, n = an identified comet or new star, r =
+  // the record is its own event. Never group a non-catalogue record by its date alone.
   function linkKey(rec) {
     if (rec.ekey) return 'k:' + rec.ekey;
     if (CATALOGUE_KINDS.has(rec.type)) return 'd:' + rec.date + '|' + rec.type;
+    if (NAMED_KINDS.has(rec.type) && rec.ident && rec.ident.designation) {
+      return 'n:' + rec.ident.designation + '|' + rec.type;
+    }
     return 'r:' + rec.id;
+  }
+
+  // A periodic comet keeps its name from return to return. No return is seen for longer than
+  // ONE_RETURN, and none follows another as closely (2P/Encke, 3.3 years).
+  const ONE_RETURN = 2; // years
+  function linked(a, b) {
+    const key = linkKey(a);
+    return key === linkKey(b) && (key[0] !== 'n' || Math.abs(a.year - b.year) <= ONE_RETURN);
   }
 
   // Records the corpus can honestly call the same phenomenon as `rec`.
   function siblingRecords(rec) {
-    const key = linkKey(rec);
-    return RECS.filter((r) => linkKey(r) === key);
+    return (_byLink.get(linkKey(rec)) || [rec]).filter((r) => linked(r, rec));
   }
 
-  // The link group currently in focus. A selection made from the all-events rail sets only
-  // state.selEv, and that rail is catalogue-only, so the 'd:' form reconstructs it exactly.
-  function selectedLinkKey() {
-    const rec = state.sel ? RECS.find((r) => r.id === state.sel) : null;
-    if (rec) return linkKey(rec);
-    return state.selEv ? 'd:' + state.selEv : null;
+  // Whether a record belongs to the event in focus. A selection made from the all-events rail sets
+  // only state.selEv, and that rail is catalogue-only, so the 'd:' form reconstructs it exactly.
+  function inFocus(rec) {
+    const sel = recById(state.sel);
+    return sel ? linked(rec, sel) : linkKey(rec) === 'd:' + state.selEv;
   }
 
   // selectEvent/refresh (= renderAll) are exposed for Permalink restore. sciDate is exported
@@ -5906,21 +6723,38 @@ const Atlas = (() => {
     ensureRecord,
     selectEvent,
     refresh: renderAll,
+    relayout,
     reseedList,
     state,
-    recordsForEvent,
+    eventPlaces,
     focusYear,
     DEFAULTS,
     subscribeFocus,
     yearLabel,
-    placeLabel,
     stepEvent,
     clearEventSel,
     refreshEventDetail,
+    eventArrived,
     sciDate: (dateStr, lang) => _sciDate(dateStr, lang || state.lang),
     calGloss: (dateStr) => _calGlossFor(dateStr),
     observePoint,
     showObservation: (lat, lng, opts) => showObservation(L.latLng(lat, lng), opts),
+
+    // The globe's side: js/globe.js.
+    globeSites,
+    drawMarkers,
+    clearSpot,
+    slips,
+    isFollowing: () => !!_follow,
+    dockedPlace,
+    tieCard,
+    globeBandLines: () => _bandLinesUp,
+    globeBands: () => _bandsUp.map((b) => Object.assign({ style: bandStyle(b.color) }, b)),
+    pickBand,
+    selectedPlace,
+    selectedDay,
+    skyEvent,
+    starName,
   };
 })();
 window.Atlas = Atlas;

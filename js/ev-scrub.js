@@ -5,6 +5,7 @@
  * playhead drives TimeState across the event's global [P1, P4] window so the umbra
  * redraws frame-by-frame without touching geometry code.
  */
+
 const EvScrub = (() => {
   'use strict';
 
@@ -169,12 +170,6 @@ const EvScrub = (() => {
     _el.appendChild(_svg);
     parent.appendChild(_el);
 
-    // The slat lives inside the Leaflet container; stop pointer/scroll from
-    // bubbling into the map's own drag/zoom handlers (same fix the strip uses).
-    if (window.L && L.DomEvent) {
-      L.DomEvent.disableClickPropagation(_el);
-      L.DomEvent.disableScrollPropagation(_el);
-    }
     wireDrag();
   }
 

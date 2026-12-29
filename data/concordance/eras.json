@@ -1,21 +1,41 @@
 {
   "_meta": {
-    "title": "Era names of the calendars that date the records: Chinese, Japanese, Vietnamese, Western Xia and Korean",
-    "scope": "The era and reign names that data/records names or prints, in seven lines. Four of them, zh, ja, vi and xx, are year tables, each along one court's succession; ko, ja-other and zh-other only name the reigns and eras the records print and carry no year.",
-    "yearSpace": "Astronomical year numbering, which includes a year 0, so a year N BCE is written as 1 - N.",
-    "fields": "lines = one object per line, each with title, scope, line (the succession followed), unit (the English word after the name: reign or era) and eras (the entries, one per line of the file). y = the calendar year this entry takes effect; where a line has year tables the era in force in a year is the last entry with y not greater than that year, and the ordinal year counts from s when present, otherwise from y. s = the year the era itself began, present only when it differs from y. m = the lunar month in which the era takes effect, present only when it is not the first (vi, xx). gap = true means no era is in use from this year until the year given by the next entry. d/dt = dynasty in Simplified and Traditional Chinese. n/nt = era name in Simplified and Traditional Chinese. ja = the Japanese form of the name, present only where it differs from nt (in the ja line it is the name as Japanese writes it today). rom = the Latin-script name the fr, es and it locales print and the en locale prints before the line's unit: toneless pinyin for a Chinese name, Hepburn for a Japanese one, Revised Romanization for a Korean one, quốc ngữ for a Vietnamese one. forms = other spellings of nt that a printed history may set, such as the variant glyph 甯 for 寧, kept as printed. errata = misprints and wrong conversion glyphs found in the base texts, such as 太中祥符 for 大中祥符 and 鹹 for 咸, which a reader's text corrects to nt. A record's supplied token era=<key> names the entry whose rom, lowercased and stripped of diacritics, is the key.",
-    "provenance": "Compiled and checked by hand against the standard Chinese, Japanese and Vietnamese calendar concordances; the Vietnamese line from the era names and Chinese cross-reference years printed in the year headings of the Đại Việt sử ký toàn thư (Wikisource edition), the Xia line from those of the Xixia Shushi. For 1069-1089 the chronicle and the standard chronology count one year later than some modern lists, and the xx line follows the chronicle. The romanisations come from the build tables of build/lib/era_roman.py and agree with what the translations of the records print. Historical chronology is not itself copyrightable; the choice of the lines, the field design and the transcription are original to this project.",
+    "title": "East Asian era names and regnal names",
+    "scope": "Era names and regnal names of China, Japan, Korea, Vietnam and Western Xia, grouped into lines. The lines zh, ja, vi and xx are chronological tables, each following a single line of succession. The lines ko, ja-other and zh-other are undated lists of names cited in the records.",
+    "yearSpace": "Astronomical year numbering, including a year 0: N BCE = 1 − N.",
+    "fields": {
+      "<key>": "Line identifier.",
+      "title": "Title of the line.",
+      "scope": "Coverage of the line.",
+      "line": "Succession followed.",
+      "unit": "English term printed after the name: reign | era",
+      "eras[]": "Entries of the line; in chronological tables, ordered by y.",
+      "y": "Year in which the era takes effect (chronological tables only).",
+      "s": "First year of the era, from which its years are counted; given where it differs from y (optional).",
+      "m": "Lunar month in which the era takes effect; the first month if omitted (vi and xx only).",
+      "gap": "true where no era name is in use until the next entry (optional).",
+      "d": "Dynasty, in Simplified Chinese (zh, vi and xx only).",
+      "dt": "Dynasty, in Traditional Chinese (zh, vi and xx only).",
+      "n": "Name in Simplified Chinese.",
+      "nt": "Name in Traditional Chinese.",
+      "ja": "Name in Japanese, where it differs from nt (optional).",
+      "rom": "Romanised name: pinyin without tone marks (Chinese), Hepburn (Japanese), Revised Romanization (Korean) or quốc ngữ (Vietnamese).",
+      "k": "Identifier used in era=<key> of the record field supplied, where names share a romanisation (optional). The default identifier is rom in lower case without diacritics.",
+      "forms": "Variant spellings of nt found in printed editions (optional).",
+      "errata": "Misprints of nt found in the source texts (optional)."
+    },
+    "provenance": "Compiled manually and checked against standard chronological tables of Chinese, Japanese and Vietnamese history. The Vietnamese line follows the year headings of the Đại Việt sử ký toàn thư (Wikisource edition) and the Đại Nam thực lục. The Western Xia line follows the Xixia Shushi, whose dates for 1069–1089 are one year later than those of some modern tables.",
     "count": {
       "lines": 7
     },
     "license": "CC-BY-SA-4.0",
-    "updated": "2026-10-01"
+    "updated": "2026-12-28"
   },
   "lines": {
     "zh": {
-      "title": "Chinese reign eras along a single dynastic line",
-      "scope": "330 era names covering 140 BCE to 1911 CE, from Jianyuan to the third year of Xuantong. One era name is given for each year, taken from a single line of succession; contending regimes are omitted.",
-      "line": "Western Han, Xin, Gengshi, Eastern Han, Wei, Jin, the southern Song, Qi, Liang and Chen, Sui, Tang (with the Wu Zhou interval as Zhou), the Five Dynasties, Song, Yuan, Ming, Qing. The Sixteen Kingdoms, Liao, Jin, Western Xia, the Ten Kingdoms and the Southern Ming are not collected.",
+      "title": "Chinese era names",
+      "scope": "Era names from Jianyuan (140 BCE) to Xuantong (1911 CE). Concurrent regimes are excluded.",
+      "line": "Western Han, Xin, Gengshi, Eastern Han, Wei, Jin, Liu Song, Southern Qi, Liang, Chen, Sui, Tang (including Wu Zhou), Five Dynasties, Song, Yuan, Ming, Qing.",
       "unit": "reign",
       "eras": [
         {"y": -139, "d": "汉", "dt": "漢", "n": "建元", "nt": "建元", "rom": "Jianyuan"},
@@ -351,15 +371,16 @@
       ]
     },
     "zh-other": {
-      "title": "Chinese era names outside the single line",
-      "scope": "Era names and reign names of Chinese regimes that the single line leaves out (Liao, Jin, Northern Wei, Northern Qi, Northern Zhou and others), and the Lu dukes of the Chunqiu, as the translations of the records print them. The list has no year: it names the eras the records use.",
-      "line": "Parallel regimes, in no order; an era name that two regimes bore is one entry.",
+      "title": "Chinese era names and regnal names of other regimes",
+      "scope": "Era names and regnal names cited in the records but not included in the line zh, among them those of Liao, Jin, Northern Wei, Northern Qi and Northern Zhou, and of the dukes of Lu.",
+      "line": "Not chronological. An era name shared by two regimes has one entry.",
       "unit": "reign",
       "eras": [
         {"n": "哀公", "nt": "哀公", "rom": "Ai"},
         {"n": "保定", "nt": "保定", "rom": "Baoding"},
         {"n": "成公", "nt": "成公", "rom": "Cheng"},
         {"n": "承安", "nt": "承安", "rom": "Cheng'an"},
+        {"n": "崇德", "nt": "崇德", "ja": "崇徳", "rom": "Chongde"},
         {"n": "重熙", "nt": "重熙", "rom": "Chongxi"},
         {"n": "大安", "nt": "大安", "rom": "Da'an"},
         {"n": "大定", "nt": "大定", "rom": "Dading"},
@@ -386,11 +407,13 @@
         {"n": "太平真君", "nt": "太平真君", "rom": "Taiping-zhenjun"},
         {"n": "太延", "nt": "太延", "rom": "Taiyan"},
         {"n": "天保", "nt": "天保", "rom": "Tianbao", "k": "tianbao-2"},
+        {"n": "天聪", "nt": "天聰", "ja": "天聡", "rom": "Tiancong"},
         {"n": "天德", "nt": "天德", "ja": "天徳", "rom": "Tiande"},
         {"n": "天辅", "nt": "天輔", "rom": "Tianfu", "k": "tianfu-3"},
         {"n": "天和", "nt": "天和", "rom": "Tianhe"},
         {"n": "天会", "nt": "天會", "ja": "天会", "rom": "Tianhui"},
         {"n": "天眷", "nt": "天眷", "rom": "Tianjuan"},
+        {"n": "天命", "nt": "天命", "rom": "Tianming"},
         {"n": "天平", "nt": "天平", "rom": "Tianping"},
         {"n": "天统", "nt": "天統", "rom": "Tiantong"},
         {"n": "天兴", "nt": "天興", "rom": "Tianxing"},
@@ -422,8 +445,8 @@
     },
     "ko": {
       "title": "Korean regnal names",
-      "scope": "The regnal names, Silla titles and posthumous names of the kings of the Korean states that the translations of the records print as a reign. The line has no year: a record's own text fixes the reign, so the entries only name it.",
-      "line": "Silla, Goguryeo, Baekje, Goryeo and Joseon, in no order; a name that two kings bore is one entry.",
+      "scope": "Royal titles and posthumous names cited in the records for kings of Silla, Goguryeo, Baekje, Goryeo and Joseon.",
+      "line": "Not chronological. A name shared by two kings has one entry.",
       "unit": "reign",
       "eras": [
         {"n": "阿达罗尼师今", "nt": "阿達羅尼師今", "rom": "Adalla Isageum"},
@@ -497,8 +520,8 @@
     },
     "ja": {
       "title": "Japanese era names",
-      "scope": "241 entries covering 645 CE to the present, from Taika to Reiwa, of which two mark gaps when no era name was in use. Reckoning runs continuously under one imperial line.",
-      "line": "A single continuous line with no dynastic divisions. For the period of the two courts, 1331 to 1392, the northern line is followed and the era names of the southern court are not collected.",
+      "scope": "Era names from Taika (645 CE) to Reiwa. Intervals without an era name are marked by gap.",
+      "line": "Imperial line; the Northern Court for 1331 to 1392.",
       "unit": "era",
       "eras": [
         {"y": 645, "n": "大化", "nt": "大化", "rom": "Taika"},
@@ -745,9 +768,9 @@
       ]
     },
     "ja-other": {
-      "title": "Japanese emperors named as a reign",
-      "scope": "The emperors of Japan whose reign the translations of the records print in place of an era name, for the years before eras were in steady use. The line has no year: a record's own text fixes the reign, so the entries only name it.",
-      "line": "Emperors of Japan, in no order.",
+      "title": "Japanese regnal names",
+      "scope": "Emperors whose reigns are cited in the records in place of an era name.",
+      "line": "Not chronological.",
       "unit": "reign",
       "eras": [
         {"n": "持统", "nt": "持統", "rom": "Jitō"},
@@ -755,9 +778,9 @@
       ]
     },
     "vi": {
-      "title": "Vietnamese era names along the court line of the Đại Việt sử ký toàn thư",
-      "scope": "101 entries from Hưng Thống (989) to Chiêu Thống (1787), the era names the chronicle uses as the running year heading, with gap entries where it names none. Contending regimes are omitted.",
-      "line": "Former Lê, Lý, Trần (with the Dương Nhật Lễ era Đại Định), the Later Trần, and the Later Lê (Early Lê and Restored Lê as one line). The Hồ, the Mạc, the Tây Sơn, the rebel eras inside these reigns and the Ming occupation years are not collected; gap entries mark 1400–1406, 1414–1427 and 1527–1532, where the chronicle either heads its years with a rival regime or has no Vietnamese era.",
+      "title": "Vietnamese era names",
+      "scope": "Era names from Hưng Thống (989 CE) to Đồng Khánh (1886 CE), as used in the year headings of the Đại Việt sử ký toàn thư and the Đại Nam thực lục. Concurrent regimes are excluded.",
+      "line": "Former Lê, Lý, Trần (including Dương Nhật Lễ), Later Trần, Later Lê, Nguyễn. The Hồ, Mạc and Tây Sơn dynasties and the Ming occupation are excluded; 1400–1406, 1414–1427, 1527–1532 and 1789–1801 are marked by gap.",
       "unit": "era",
       "eras": [
         {"y": 989, "d": "前黎", "dt": "前黎", "n": "兴统", "nt": "興統", "rom": "Hưng Thống"},
@@ -860,13 +883,21 @@
         {"y": 1732, "m": 8, "d": "后黎", "dt": "後黎", "n": "龙德", "nt": "龍德", "ja": "竜徳", "rom": "Long Đức"},
         {"y": 1735, "m": 4, "d": "后黎", "dt": "後黎", "n": "永佑", "nt": "永佑", "rom": "Vĩnh Hựu"},
         {"y": 1740, "m": 5, "d": "后黎", "dt": "後黎", "n": "景兴", "nt": "景興", "rom": "Cảnh Hưng"},
-        {"y": 1787, "d": "后黎", "dt": "後黎", "n": "昭统", "nt": "昭統", "rom": "Chiêu Thống"}
+        {"y": 1787, "d": "后黎", "dt": "後黎", "n": "昭统", "nt": "昭統", "rom": "Chiêu Thống"},
+        {"y": 1789, "gap": true},
+        {"y": 1802, "d": "阮", "dt": "阮", "n": "嘉隆", "nt": "嘉隆", "rom": "Gia Long"},
+        {"y": 1820, "d": "阮", "dt": "阮", "n": "明命", "nt": "明命", "rom": "Minh Mạng"},
+        {"y": 1841, "d": "阮", "dt": "阮", "n": "绍治", "nt": "紹治", "rom": "Thiệu Trị"},
+        {"y": 1848, "d": "阮", "dt": "阮", "n": "嗣德", "nt": "嗣德", "ja": "嗣徳", "rom": "Tự Đức"},
+        {"y": 1884, "d": "阮", "dt": "阮", "n": "建福", "nt": "建福", "rom": "Kiến Phúc"},
+        {"y": 1885, "d": "阮", "dt": "阮", "n": "咸宜", "nt": "咸宜", "rom": "Hàm Nghi"},
+        {"y": 1886, "d": "阮", "dt": "阮", "n": "同庆", "nt": "同慶", "rom": "Đồng Khánh"}
       ]
     },
     "xx": {
-      "title": "Western Xia era names as the Xixia Shushi counts them",
-      "scope": "27 era names from Tianshou Lifa Yanzuo (1038) to Qianding (1224), the Xia self-eras the chronicle names in its year headings. Each year of the chronicle is headed by a Song era; the Xia era follows it in the first entry of the year.",
-      "line": "A single line of succession from Jingzong to Modi. The earlier eras Xiandao, Kaiyun, Guangyun and the first Daqing (1032–1037), and the last era Baoyi (1227), are not collected.",
+      "title": "Western Xia era names",
+      "scope": "Era names from Tianshou Lifa Yanzuo (1038 CE) to Qianding (1224 CE), as dated in the Xixia Shushi.",
+      "line": "Emperors Jingzong to Modi. The eras of 1032–1037 (Xiandao, Kaiyun, Guangyun and the first Daqing) and Baoyi (1227) are excluded.",
       "unit": "reign",
       "eras": [
         {"y": 1038, "d": "夏", "dt": "夏", "n": "天授礼法延祚", "nt": "天授禮法延祚", "ja": "天授礼法延祚", "rom": "Tianshou-lifa-yanzuo"},

@@ -9,6 +9,7 @@
  * this file is presentation only. Forecast rows carry data-ecl-date/data-ecl-kind for
  * Atlas.selectEvent on popupopen.
  */
+
 window.ObservePanel = (function () {
   'use strict';
 
@@ -101,9 +102,8 @@ window.ObservePanel = (function () {
   // Decimal hour-of-day (from localApparentHour) → "HH:MM", shared by the shichen
   // and hora cells so both name the same instant the same way.
   function hourFracToHHMM(h) {
-    return (
-      String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.round((h - Math.floor(h)) * 60) % 60).padStart(2, '0')
-    );
+    const min = Math.round(h * 60) % 1440;
+    return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
   }
 
   function shichenIndex(h) {
@@ -308,6 +308,29 @@ window.ObservePanel = (function () {
     return durStrip(items);
   }
 
+  // The figure's own numbers in its upper corners: gamma on the left, the umbral and
+  // penumbral magnitudes on the right. A penumbral eclipse has no umbral one.
+  function lunarParams(event) {
+    const st = window.EclipseGlyph && EclipseGlyph.lunarStats ? EclipseGlyph.lunarStats(event) : {};
+    const f3 = (v) => (v != null && isFinite(v) ? (+v).toFixed(3) : null);
+    const row = (slug, k, v) =>
+      v == null ? '' : '<div' + gAttr(slug) + '><span>' + esc(k) + '</span> <span>' + esc(v) + '</span></div>';
+
+    const gamma = f3(st.gamma == null ? null : Math.abs(st.gamma));
+    const mags =
+      event.kind === 'Penumbral'
+        ? row('ecl_pmag', T('eclipse.card.penmag'), f3(event.magnitude))
+        : row('ecl_umag', T('eclipse.card.magnitude'), f3(event.magnitude)) +
+          row('ecl_pmag', T('eclipse.card.penmag'), f3(st.penumbralMag));
+    return (
+      '<div class="op-fig-gamma">' +
+      row('ecl_gamma', 'γ', gamma && (st.gamma < 0 ? '−' : '+') + gamma) +
+      '</div><div class="op-fig-mag op-fig-mag--lunar">' +
+      mags +
+      '</div>'
+    );
+  }
+
   // The local-hour cell (shichen for CJK, hora for Western), text + its hover gloss; the
   // shared mechanism explanation lives once on the column header (see contactTable).
   // `events` (Western only) is the day's sun crossings, computed once per card.
@@ -365,7 +388,7 @@ window.ObservePanel = (function () {
         // every locale the site ships, and two characters is all the column can spare.
         const day = shift ? '<i class="op-ct-day">' + (shift > 0 ? '+' : '−') + Math.abs(shift) + '</i>' : '';
 
-        // Same gloss on the pk cell (P1…P4) as on its name — a reader may hover
+        // Same gloss on the pk cell (C1, U2…) as on its name — a reader may hover
         // either.
         const descGloss = gAttr(CONTACT_DESC_GLOSS[labelKey]);
         return (
@@ -493,15 +516,14 @@ window.ObservePanel = (function () {
       (lc.maxPhase === 'total' || lc.maxPhase === 'annular') && lc.c2 instanceof Date && lc.c3 instanceof Date;
     const phaseName = T('eclipse.type.solar.' + String(lc.maxPhase || '').toLowerCase());
 
-    // This observer's own contacts, not the global external/internal tangency contacts
-    // (which belong to no observer).
+    // C1–C4 are this observer's own contacts; P1–P4 name the penumbra's on the whole Earth.
     const ann = lc.maxPhase === 'annular';
     const defs = [
-      ['P1', 'eclipse.contact.solar_c1.label', lc.c1],
-      ['P2', ann ? 'eclipse.contact.solar_c2_annular.label' : 'eclipse.contact.solar_c2.label', lc.c2],
+      ['C1', 'eclipse.contact.solar_c1.label', lc.c1],
+      ['C2', ann ? 'eclipse.contact.solar_c2_annular.label' : 'eclipse.contact.solar_c2.label', lc.c2],
       ['G', 'eclipse.contact.greatest.label', lc.maxTime],
-      ['P3', ann ? 'eclipse.contact.solar_c3_annular.label' : 'eclipse.contact.solar_c3.label', lc.c3],
-      ['P4', 'eclipse.contact.solar_c4.label', lc.c4],
+      ['C3', ann ? 'eclipse.contact.solar_c3_annular.label' : 'eclipse.contact.solar_c3.label', lc.c3],
+      ['C4', 'eclipse.contact.solar_c4.label', lc.c4],
     ];
     if (lc.sunrise) defs.push(['', 'eclipse.contact.sunrise', lc.sunrise, true]);
     if (lc.sunset) defs.push(['', 'eclipse.contact.sunset', lc.sunset, true]);
@@ -511,7 +533,7 @@ window.ObservePanel = (function () {
 
     // Sky-path eclipse phase diagram (shixiangtu) replaces the small local glyph. A
     // below-horizon exterior contact is swapped for its horizon marker so the arc keeps
-    // a visible endpoint; the true P1/P4 stay in the contact table.
+    // a visible endpoint; the true C1/C4 stay in the contact table.
     const diagContacts = {
       maxPhase: lc.maxPhase,
       maxTime: lc.maxTime,
@@ -521,14 +543,14 @@ window.ObservePanel = (function () {
       c4AtHorizon: !!lc.sunset,
     };
     const sgloss = {
-      P1: G(lc.sunrise ? 'ecl_c_sunrise' : 'ecl_c_p1_solar'),
+      C1: G(lc.sunrise ? 'ecl_c_sunrise' : 'ecl_c_p1_solar'),
       G: G('ecl_c_greatest'),
-      P4: G(lc.sunset ? 'ecl_c_sunset' : 'ecl_c_p4_solar'),
+      C4: G(lc.sunset ? 'ecl_c_sunset' : 'ecl_c_p4_solar'),
       sunpath: G('ecl_sunpath'),
     };
     const slabels = {
-      P1: lc.sunrise ? T('eclipse.contact.sunrise') : undefined,
-      P4: lc.sunset ? T('eclipse.contact.sunset') : undefined,
+      C1: lc.sunrise ? T('eclipse.contact.sunrise') : undefined,
+      C4: lc.sunset ? T('eclipse.contact.sunset') : undefined,
     };
 
     // colPx/textPx MUST match .op-fig's width in css/app.css and --fs-note.
@@ -632,37 +654,23 @@ window.ObservePanel = (function () {
         ? EclipseGlyph.renderSchematic(event, { gloss: lgloss, colPx: FIG_PX, textPx: FIG_TEXT_PX })
         : '';
 
-    const umag =
-      event.umbralMag != null
-        ? (+event.umbralMag).toFixed(3)
-        : event.magnitude != null
-          ? (+event.magnitude).toFixed(3)
-          : null;
-
-    const magLabel =
-      umag != null
-        ? '<div class="op-fig-mag"' +
-          gAttr('ecl_umag') +
-          '>' +
-          esc(T('eclipse.magnitude.umbral')) +
-          ' ' +
-          esc(umag) +
-          '</div>'
-        : '';
+    const penumbral = event.kind === 'Penumbral';
+    const magText = T(penumbral ? 'eclipse.card.penmag' : 'eclipse.magnitude.umbral');
+    const umag = event.magnitude != null ? (+event.magnitude).toFixed(3) : null;
 
     let fig;
     if (diagram) {
-      fig = magLabel + '<div class="ecl-diagram">' + diagram + '</div>';
+      fig = lunarParams(event) + '<div class="ecl-diagram">' + diagram + '</div>';
     } else {
       const glyph = window.EclipseGlyph && EclipseGlyph.render ? EclipseGlyph.render(event, { size: 76 }) : '';
-      let note = T('eclipse.magnitude.umbral') + ' ' + (umag != null ? umag : '—');
+      let note = magText + ' ' + (umag != null ? umag : '—');
       if (event.obscuration != null) note += ' · ' + T('eclipse.obscuration') + ' ' + (+event.obscuration).toFixed(2);
       fig = '<div class="op-diagram">' + glyph + '</div><div class="op-fig-note">' + esc(note) + '</div>';
     }
 
     return (
       browHtml(lat, lng, phaseName, false, year) +
-      '<div class="op-body"><div class="op-fig">' +
+      '<div class="op-body"><div class="op-fig op-fig--lunar">' +
       fig +
       '</div><div class="op-say">' +
       contactTable(defs, Moon, lat, lng, iso(t.peak)) +

@@ -4,8 +4,8 @@
 
 | File | Content | Format | Read by |
 |---|---|---|---|
-| [`solar.json`](solar.json) | Every solar eclipse, −3000 to 1999 | JSON array, one object per eclipse, ordered by `date` | [`js/eclipse-loader.js`](../../js/eclipse-loader.js) |
-| [`lunar.json`](lunar.json) | Every lunar eclipse, −3000 to 1999 | JSON array, one object per line, ordered by `date` | [`js/eclipse-loader.js`](../../js/eclipse-loader.js) |
+| [`solar.json`](solar.json) | Solar eclipses, −3000 to 1999 | JSON array, one object per eclipse, ordered by `date` | [`js/eclipse-loader.js`](../../js/eclipse-loader.js), as cut into [`web/`](../web/) |
+| [`lunar.json`](lunar.json) | Lunar eclipses, −3000 to 1999 | JSON array, one object per line, ordered by `date` | [`js/eclipse-loader.js`](../../js/eclipse-loader.js), as cut into [`web/`](../web/) |
 | `events/<date>.json` | Contact curves and Besselian elements of one solar eclipse | JSON object; `<date>` is the `date` of the `solar.json` entry | [`js/eclipse.js`](../../js/eclipse.js), through `_curves_url` in `solar.json` |
 | [`bessel-5mcse.json`](bessel-5mcse.json) | Besselian elements from NASA 5MCSE, −1999 to 1999 | JSON object: header keys, then `eclipses` | Build input for `events/`; not read by the page |
 | [`bessel-ancient.json`](bessel-ancient.json) | Besselian elements computed from JPL DE441, −3000 to −2000 | Same as `bessel-5mcse.json` | Build input for `events/`; not read by the page |
@@ -51,11 +51,14 @@ Entries from DE441 elements also carry:
 | `times` | Contacts `p1`, `u1`, `u2`, `peak`, `u3`, `u4`, `p4` (penumbral and umbral) |
 | `contactPoints` | Sub-lunar point at each contact in `times`: `lat`, `lng` |
 | `subLunar` | Sub-lunar point at greatest eclipse |
-| `magnitude`, `umbralMag`, `penumbralMag`, `obscuration`, `gamma`, `saros` | At greatest eclipse |
+| `umbralMag`, `penumbralMag` | Umbral and penumbral magnitude at greatest eclipse; `umbralMag` is negative when the Moon misses the umbra |
+| `magnitude` | `umbralMag`, or `penumbralMag` for a penumbral eclipse |
+| `obscuration` | Fraction of the lunar disc's area inside the umbra at greatest eclipse |
+| `gamma`, `saros` | At greatest eclipse |
 | `totalDurSec`, `partialDurSec`, `penumbralDurSec` | Durations of the total, umbral and penumbral phases |
 | `glyph` | Eclipse diagram geometry in radians: `sd_primary` (lunar semi-diameter), `rho_umbra`, `rho_penum` (shadow radii), `sep` (Moon–shadow separation), `pa` (position angle) |
 
-Entries from DE441 elements also carry `source`, `sigma_deltat_sec`, `_sigma_lon_deg` and `aeCorr`, as in `solar.json`.
+Every entry is computed from DE441 and carries `aeCorr`, as in `solar.json`. Entries before −1999 also carry `source`, `sigma_deltat_sec` and `_sigma_lon_deg`.
 
 ## events/
 

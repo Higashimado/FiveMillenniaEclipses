@@ -1,4 +1,5 @@
 /** i18n.js — Centralized UI string translation system */
+
 const I18n = (() => {
   const SUPPORTED = ['zh-Hans', 'zh-Hant', 'en', 'fr', 'es', 'it', 'ja'];
 
@@ -147,7 +148,8 @@ const I18n = (() => {
     document.title = title;
     const og = title === latin ? title : title + ' · ' + latin;
     const meta = (sel, v) => {
-      const el = document.head && document.head.querySelector(sel);
+      // Search the whole document: the /<lang>/ shells' document.write puts these tags in <body>.
+      const el = document.querySelector(sel);
       if (el && v) el.setAttribute('content', v);
     };
     meta('meta[property="og:title"]', og);
@@ -258,11 +260,8 @@ const I18n = (() => {
 
   function detectLocale() {
     // Language-in-path (highest priority): a per-language shell under /en/ …/ja/ serves
-    // this app at /<lang>/, and the permalink writer stamps that segment. Longest
-    // match first (zh-Hans before bare zh).
-    const seg = location.pathname
-      .replace(/\/index\.html$/, '')
-      .match(/\/(zh-Hans|zh-Hant|zh-CN|zh|en|fr|es|it|ja)\/?$/);
+    // this app at /<lang>/, and the permalink writer stamps that segment.
+    const seg = location.pathname.replace(/\/index\.html$/, '').match(/\/(zh-Hans|zh-Hant|en|fr|es|it|ja)\/?$/);
     if (seg) {
       const pathLang = _resolveTag(seg[1]);
       if (pathLang) return pathLang;

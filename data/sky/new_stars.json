@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "title": "Positions of novae and supernovae",
+    "scope": "Novae and supernovae identified in the records (object.designation).",
+    "fields": {
+      "<key>": "Designation.",
+      "ra": "Right ascension (degrees, J2000).",
+      "dec": "Declination (degrees, J2000)."
+    },
+    "provenance": "Wikidata, properties P6257 and P6258.",
+    "license": "CC0-1.0",
+    "count": {
+      "new_stars": 19
+    },
+    "updated": "2026-12-28"
+  },
+  "new_stars": {
+    "B Cas": {"ra": 6.3397, "dec": 64.1408},
+    "CK Vul": {"ra": 296.9082, "dec": 27.3116},
+    "DI Lac": {"ra": 338.9521, "dec": 52.7166},
+    "DN Gem": {"ra": 103.7265, "dec": 32.1411},
+    "GK Per": {"ra": 52.8, "dec": 43.9043},
+    "Q Cyg": {"ra": 325.433, "dec": 42.8414},
+    "RR Pic": {"ra": 98.9003, "dec": -62.6401},
+    "RS Oph": {"ra": 267.5548, "dec": -6.7079},
+    "S And": {"ra": 10.6797, "dec": 41.2676},
+    "SN 1006": {"ra": 225.5921, "dec": -42.0969},
+    "SN 1054": {"ra": 83.7, "dec": 22.0156},
+    "SN 1181": {"ra": 22.8083, "dec": 70.2638},
+    "SN 1572": {"ra": 6.3397, "dec": 64.1408},
+    "SN 1604": {"ra": 262.6499, "dec": -21.4823},
+    "T Aur": {"ra": 82.9963, "dec": 30.4458},
+    "V1059 Sgr": {"ra": 285.4607, "dec": -13.1616},
+    "V476 Cyg": {"ra": 299.6021, "dec": 53.6186},
+    "V603 Aql": {"ra": 282.2277, "dec": 0.5841},
+    "V843 Oph": {"ra": 262.6499, "dec": -21.4823}
+  }
+}

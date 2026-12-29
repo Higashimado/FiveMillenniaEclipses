@@ -9,6 +9,7 @@
  *
  * Exposes a global `EclipseGlyph` (no module system in this project).
  */
+
 window.EclipseGlyph = (function () {
   'use strict';
 
@@ -83,8 +84,7 @@ window.EclipseGlyph = (function () {
   }
 
   // Lunar bite depth is geocentric (the same shadowed Moon is seen identically across
-  // the whole night hemisphere), so `sep` comes from the real Moon-antisolar separation,
-  // never the catalog magnitude: penumbralMag is unreliably 0, which blanks the glyph.
+  // the whole night hemisphere), so `sep` comes from the real Moon-antisolar separation.
   function runtimeLunar(peakIso, _event) {
     const sun = eqAtPeak(Astronomy.Body.Sun, peakIso),
       moon = eqAtPeak(Astronomy.Body.Moon, peakIso);
@@ -778,11 +778,9 @@ window.EclipseGlyph = (function () {
       }
     }
 
-    // Only a POSITIVE stored value may override geometry: umbralMag/penumbralMag are
-    // baked as 0 for penumbral events, and a 0 taken as authoritative clobbers the
-    // value derived here.
-    if (isNum(event.umbralMag) && event.umbralMag > 0) out.umbralMag = event.umbralMag;
-    if (isNum(event.penumbralMag) && event.penumbralMag > 0) out.penumbralMag = event.penumbralMag;
+    // The stored magnitudes win, so every read-out of one event states the same number.
+    if (isNum(event.umbralMag)) out.umbralMag = event.umbralMag;
+    if (isNum(event.penumbralMag)) out.penumbralMag = event.penumbralMag;
     const durSec = (a, b) => (a && b ? (Date.parse(b) - Date.parse(a)) / 1000 : null);
     const par = isNum(event.partialDurSec) ? event.partialDurSec : durSec(t.u1, t.u4);
     const tot = isNum(event.totalDurSec) ? event.totalDurSec : durSec(t.u2, t.u3);
@@ -867,7 +865,7 @@ window.EclipseGlyph = (function () {
 
     // Pixel mapping — gather bounds over every element drawn.
     const S = 20,
-      pad = 16;
+      pad = 4;
     const xs = [-rPen, rPen, path0.x, path1.x],
       ys = [-rPen, rPen, path0.y, path1.y];
     if (ecl0) {
@@ -932,9 +930,13 @@ window.EclipseGlyph = (function () {
     s += `<line x1="${X(path0.x)}" y1="${Y(path0.y)}" x2="${X(path1.x)}" y2="${Y(path1.y)}" stroke="var(--ecl-schem-path, #8a93a3)" stroke-width="1" stroke-dasharray="3 3" opacity="0.85" marker-end="url(#arr-${uid})" pointer-events="none"/>`;
     s += hitCasing(X(path0.x), Y(path0.y), X(path1.x), Y(path1.y), W, gloss.moonpath, colPx);
 
-    // Contact labels first so the Moon disks (drawn next) occlude them on overlap.
+    // In a short totality U2 and U3 fall on top of G, which then stands alone.
+    const gPt = pts.find((p) => p.key === 'G');
+    const inner = pts.filter((p) => p.key === 'U2' || p.key === 'U3');
+    const crowded = gPt && inner.some((p) => Math.abs(p.x - gPt.x) * S < labelFS * 1.4);
     const labelY = f((maxY - minY) * S + pad + labelDrop);
     for (const p of pts) {
+      if (crowded && inner.includes(p)) continue;
       s += `<text x="${X(p.x)}" y="${labelY}" text-anchor="middle" font-size="${f(labelFS)}" fill="var(--ecl-schem-label, #9aa4b2)"${glossAttr(cg[p.key])}>${esc(p.key)}</text>`;
     }
 
@@ -961,7 +963,7 @@ window.EclipseGlyph = (function () {
 
   // Solar: altitude-azimuth "sky-position" diagram — the Sun's diurnal arc as seen from
   // the observer, with Sun+Moon coverage glyphs at each contact's real sky position.
-  // x = windowed azimuth (P1→P4 left→right in time); y = altitude 0°(horizon) to 90°(zenith).
+  // x = windowed azimuth (C1→C4 left→right in time); y = altitude 0°(horizon) to 90°(zenith).
   function solarSkyPath(event, opts) {
     if (typeof Astronomy === 'undefined' || !Astronomy.Horizon) return '';
     const base = opts.assetBase || '';
@@ -976,13 +978,13 @@ window.EclipseGlyph = (function () {
       Moon = Astronomy.Body.Moon;
     const aeObs = new Astronomy.Observer(lat, lng, 0);
 
-    // Contacts shown: P1 · G · P4 only (five glyphs over a narrow azimuth window
-    // is too crowded). P1/P4 may carry a horizon-crossing marker (sunrise/sunset)
+    // Contacts shown: C1 · G · C4 only (five glyphs over a narrow azimuth window
+    // is too crowded). C1/C4 may carry a horizon-crossing marker (sunrise/sunset)
     // instead of the true exterior contact — c1AtHorizon/c4AtHorizon flag those.
     const order = [
-      ['P1', c.c1, !!c.c1AtHorizon],
+      ['C1', c.c1, !!c.c1AtHorizon],
       ['G', c.maxTime, false],
-      ['P4', c.c4, !!c.c4AtHorizon],
+      ['C4', c.c4, !!c.c4AtHorizon],
     ].filter((o) => o[1] instanceof Date && !isNaN(o[1]));
     if (!order.length) return '';
 

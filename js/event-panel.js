@@ -7,6 +7,7 @@
  * HTML for the science block + linked records. Defines `window.Sidebar`; must load
  * BEFORE map-boot.js (index.html) so it's the sole definition.
  */
+
 (function () {
   'use strict';
 
@@ -239,25 +240,25 @@
   // selected event. Atlas.init calls Sidebar.refreshRecords() once records land, since
   // they may not have finished loading on the very first selectEvent.
   function recordsHtml(e, domain) {
-    if (!window.Atlas || !Atlas.recordsForEvent) return '';
-    const lang =
-      typeof I18n !== 'undefined' && I18n.getLocale ? I18n.getLocale() : Atlas.state ? Atlas.state.lang : 'en';
-    const recs = Atlas.recordsForEvent(e.date, domain);
-    if (!recs.length) return '';
+    if (!window.Atlas || !Atlas.eventPlaces) return '';
+    const places = Atlas.eventPlaces(e.date, domain);
+    if (!places.length) return '';
     let html =
       '<div class="ec-recs2"><div class="ec-recs-div">' +
-      T('eclipse.card.records_title', { n: recs.length }) +
+      T('eclipse.card.records_title', { n: places.reduce((n, p) => n + p.recs.length, 0) }) +
       '</div><div class="ec-recs-icons">';
-    for (const r of recs) {
+    for (const p of places) {
       // .ep-rec MUST stay on this span: atlas.js's click/keyboard binding selects on it.
       html +=
-        '<span class="ep-rec-icon ep-rec" data-id="' +
-        esc(r.id) +
+        '<span class="ep-rec-icon ep-rec" data-ids="' +
+        esc(p.recs.map((r) => r.id).join(' ')) +
         '" role="button" tabindex="0">' +
-        (window.Seal ? Seal.svg(r.civ, 14) : '') +
+        (window.Seal ? Seal.svg(p.civ, 14) : '') +
         '<span class="ep-rec-place">' +
-        Atlas.placeLabel(r, lang) +
-        '</span></span>';
+        p.label +
+        '</span>' +
+        (p.recs.length > 1 ? '<span class="ep-rec-n num">' + p.recs.length + '</span>' : '') +
+        '</span>';
     }
     return html + '</div></div>';
   }

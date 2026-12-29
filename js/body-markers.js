@@ -1,15 +1,16 @@
 /**
  * body-markers.js — Sun & Moon disk textures at their sub-points.
  *
- * This renderer has no luminosity model: no glow, glare, or distance z-sort. The
- * disk is pinned to a real ground FOOTPRINT rather than a fixed pixel size, so it
- * doubles every zoom level and divides by cos(lat) for the Mercator stretch — that
- * is what reads as an object lying ON the Earth rather than a floating marker. The
- * moon carries its phase and a live Earth-shadow "bite" during eclipses.
+ * No luminosity model: no glow, glare, or distance z-sort. The disk is pinned to a real
+ * ground FOOTPRINT, never a fixed pixel size: it doubles every zoom level and divides by
+ * cos(lat) for the Mercator stretch, so it reads as an object lying ON the Earth. The moon
+ * carries its phase and a live Earth-shadow "bite" during eclipses.
  *
  * Pure renderer: BodyMarkers.render(map, group, date) draws two markers into
- * `group`; the caller (js/eclipse.js) owns the layer lifecycle and redraw timing.
+ * `group`; the caller (js/eclipse.js) owns the layer lifecycle and redraw timing. Flat map
+ * only: on the globe the sky behind it shows the Sun and the Moon.
  */
+
 const BodyMarkers = (() => {
   'use strict';
 
@@ -89,6 +90,42 @@ const BodyMarkers = (() => {
 
   const diskRenderSize = (fpPx) => Math.min(fpPx, DISK_RASTER_CAP_PX);
   const moonSvgSrc = (fpPx) => (smoothstep(80, 160, fpPx) > 0.5 ? 'img/moon-xlarge.svg' : 'img/moon-large.svg');
+
+  // Each texture is some hundreds of translucent shapes, which the graphics driver compiles two
+  // dozen programs for. Paint it once on a canvas in main memory and show the bitmap after that.
+  const _bitmaps = new Map(); // texture → blob URL, or null while it is being painted
+  function texture(src) {
+    if (!_bitmaps.has(src)) paintBitmap(src);
+    return _bitmaps.get(src) || src;
+  }
+
+  async function paintBitmap(src) {
+    _bitmaps.set(src, null);
+    const px = Math.ceil((/xlarge/.test(src) ? DISK_RASTER_CAP_PX : 160) * (window.devicePixelRatio || 1));
+    try {
+      // A canvas needs the size in px: some browsers draw nothing for one in percent.
+      const markup = (await (await fetch(src)).text()).replace(
+        'width="100%" height="100%"',
+        `width="${px}" height="${px}"`
+      );
+      const img = new Image();
+      img.src = 'data:image/svg+xml,' + encodeURIComponent(markup);
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = px;
+      canvas.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, px, px);
+      const blob = await new Promise((done) => canvas.toBlob(done));
+      if (blob) _bitmaps.set(src, URL.createObjectURL(blob));
+    } catch (_) {
+      // the vector texture goes on serving
+    }
+  }
+
+  // Have the textures of the usual zooms ready before the first eclipse is chosen.
+  function warm() {
+    texture('img/sun-large.svg');
+    texture('img/moon-large.svg');
+  }
 
   // Wrap disk content (built at renderW×renderH) so it visually fills visualW×visualH
   // while its backing raster stays the render size. transform-origin 0 0 keeps the
@@ -297,7 +334,7 @@ const BodyMarkers = (() => {
     const renderSz = Math.max(4, Math.round(diskRenderSize(fpPx)));
     const R = renderSz / 2;
     const svg = buildPhasedDiskSVG(R, rad(illum.phase_angle), rad(paDeg), {
-      baseImageHref: moonSvgSrc(fpPx),
+      baseImageHref: texture(moonSvgSrc(fpPx)),
       darkColor: '#0e1014',
       darkOverlayAlpha: 0.75,
       texRotDeg: northPADeg || 0,
@@ -331,7 +368,7 @@ const BodyMarkers = (() => {
     const lodMix = smoothstep(80, 160, fpPx); // 0 = large, 1 = xlarge
     const img = (src, op) =>
       '<img src="' +
-      src +
+      texture(src) +
       '" width="' +
       renderSz +
       '" height="' +
@@ -461,5 +498,5 @@ const BodyMarkers = (() => {
     drawBody(map, group, date, zoom, 'moon');
   }
 
-  return { render };
+  return { render, warm };
 })();

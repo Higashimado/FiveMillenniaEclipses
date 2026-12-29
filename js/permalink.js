@@ -5,10 +5,11 @@
  * restores them once at boot. The URL shape is <base>/<lang>/?<params> — the
  * language lives in the PATH segment, so it is NOT a query param here.
  *
- * Params (all omitted at their default): v=lat,lng,zoom · t=UTC ISO astronomical
+ * Params (all omitted at their default): v=lat,lng,zoom · view=flat · t=UTC ISO astronomical
  * year · r=record_id · date+k=event · o=lat,lng of the open observation card ·
  * type · civ · mode · base · q · yr=lo,hi · f=focus-year.
  */
+
 const Permalink = (() => {
   'use strict';
 
@@ -22,9 +23,8 @@ const Permalink = (() => {
   const DEFAULT_RANGE = _AD.range || [-762, 1931];
   const DEFAULT_FOCUS_YEAR = _AD.focusYear != null ? _AD.focusYear : 1919;
 
-  // Trailing language segment(s), longest-first; (?:…)+ self-heals nested paths
-  // like /it/it/ → /. Legacy zh / zh-CN are stripped too (they map to zh-Hans).
-  const LANG_RE = /(?:\/(?:zh-Hans|zh-Hant|zh-CN|zh|en|fr|es|it|ja))+\/?$/;
+  // Trailing language segment(s); (?:…)+ self-heals nested paths like /it/it/ → /.
+  const LANG_RE = /(?:\/(?:zh-Hans|zh-Hant|en|fr|es|it|ja))+\/?$/;
 
   let _restoring = false; // suppress writes while applyFromURL mutates state
   let _timer = null; // leading-throttle handle
@@ -92,22 +92,25 @@ const Permalink = (() => {
     const A = window.Atlas && Atlas.state ? Atlas.state : null;
     const TS = _TS();
 
-    // v = lat,lng,zoom (world-copy lng preserved so the same copy re-frames)
-    if (map && map.getCenter) {
+    // v = lat,lng,zoom (world-copy lng preserved so the same copy re-frames); under the
+    // globe, which is the default, the flat view of the same place and scale.
+    const globe = window.Globe && Globe.isOn() ? Globe.flatView() : null;
+    if (globe) {
+      p.set('v', globe.lat.toFixed(4) + ',' + globe.lng.toFixed(4) + ',' + globe.zoom);
+    } else if (map && map.getCenter) {
       const c = map.getCenter();
       p.set('v', c.lat.toFixed(4) + ',' + c.lng.toFixed(4) + ',' + Math.round(map.getZoom()));
+      p.set('view', 'flat');
     }
 
-    // t = UTC instant. Omit while playing; when no event is selected and the time
-    // is still the untouched live clock (meaningless for a −3000…1999 atlas); and
-    // when it sits on the selected event's peak (the event already implies it).
+    // t = UTC instant. Omit while playing; while nothing has set the clock, which then
+    // holds only the time of page load; and when it sits on the selected event's peak
+    // (the event already implies it).
     if (TS && !(TS.isPlaying && TS.isPlaying())) {
       const now = TS.current;
       const sel = window.EclipseLoader && EclipseLoader.selected && EclipseLoader.selected();
-      let emit = !!now;
-      if (!sel) {
-        if (now && Math.abs(now.getTime() - Date.now()) < 5000) emit = false;
-      } else if (EclipseLoader.peakMs) {
+      let emit = !!now && TS.touched;
+      if (sel && EclipseLoader.peakMs) {
         const peak = EclipseLoader.peakMs(sel);
         if (peak != null && now && Math.abs(peak - now.getTime()) < 1000) emit = false;
       }
@@ -174,28 +177,49 @@ const Permalink = (() => {
     });
   }
 
+  const attempt = (fn) => {
+    try {
+      fn();
+    } catch (e) {
+      console.warn('[permalink] restore step failed', e);
+    }
+  };
+
+  // Base, framing and globe need no records, so they are set before the records are fetched:
+  // the first map drawn is then the one the link asks for.
+  function applyView(ctx) {
+    _restoring = true;
+    const params = new URLSearchParams(location.search);
+    attempt(() => {
+      if (params.has('base') && window.BasemapsCtl && BasemapsCtl.chooseBase) {
+        BasemapsCtl.chooseBase(params.get('base'));
+      }
+    });
+    attempt(() => frameView(params, ctx.map));
+    attempt(() => {
+      if (params.get('view') !== 'flat' && window.Globe) Globe.show();
+    });
+  }
+
+  function frameView(params, map) {
+    if (!params.has('v') || !map) return;
+    const parts = params.get('v').split(',').map(Number);
+
+    // animate:false — an animated setView on restore can be interrupted by the
+    // selection's redraws / curve loads and snap back to the origin.
+    if (parts.length === 3 && parts.every((n) => !isNaN(n))) {
+      map.setView([parts[0], parts[1]], parts[2], { animate: false });
+      if (window.Globe && Globe.isOn()) Globe.frameFlat();
+    }
+  }
+
+  // The rest of the link, once the records are in. After applyView.
   function applyFromURL(ctx) {
     _restoring = true;
     const params = new URLSearchParams(location.search);
     const map = (ctx && ctx.map) || window.appMap;
     const A = window.Atlas;
     const TS = _TS();
-    const attempt = (fn) => {
-      try {
-        fn();
-      } catch (e) {
-        console.warn('[permalink] restore step failed', e);
-      }
-    };
-
-    // Basemap first, and outside the Atlas block below: the base layer is a
-    // property of the map, not of Atlas state, so a link must restore it even on a
-    // boot where Atlas never came up.
-    attempt(() => {
-      if (params.has('base') && window.BasemapsCtl && BasemapsCtl.chooseBase) {
-        BasemapsCtl.chooseBase(params.get('base'));
-      }
-    });
 
     // 1. filters BEFORE selection (so the list/markers are in the right mode).
     if (A && A.state) {
@@ -248,8 +272,11 @@ const Permalink = (() => {
       attempt(() => {
         _syncSeg('#modeseg', 'data-m', S.mode);
       });
+
+      // Atlas has just drawn itself, so a link without filters has nothing to redraw.
       attempt(() => {
-        if (A.refresh) A.refresh();
+        const filtered = ['type', 'civ', 'mode', 'q', 'yr', 'f'].some((key) => params.has(key));
+        if (filtered && A.refresh) A.refresh();
       });
     }
 
@@ -260,7 +287,7 @@ const Permalink = (() => {
       attempt(() => {
         if (params.has('t') && TS) {
           const d = parseTimeUTC(params.get('t'));
-          if (d) TS.setTime(d);
+          if (d && TS.inRange(d)) TS.setTime(d);
         }
       });
 
@@ -280,46 +307,39 @@ const Permalink = (() => {
       });
 
       // 5. view LAST (the shared framing wins over any selection recenter).
-      attempt(() => {
-        if (params.has('v') && map) {
-          const parts = params.get('v').split(',').map(Number);
-
-          // animate:false — an animated setView on restore can be interrupted by the
-          // selection's redraws / curve loads and snap back to the origin.
-          if (parts.length === 3 && parts.every((n) => !isNaN(n)))
-            map.setView([parts[0], parts[1]], parts[2], { animate: false });
-        }
-      });
+      attempt(() => frameView(params, map));
 
       _restoring = false;
       _writeURL(); // stamp the canonical /<lang>/?… form (adds the language path)
     };
 
-    // 2. selection: record r (cascades to event+time) > bare event date+k. Only the
-    // register on screen is fetched before first paint, so a permalink into one still
-    // in flight has to wait: Atlas.select is a silent no-op on a record not held yet.
+    // 2. selection: record r (cascades to event+time) > bare event date+k. Boot waits for
+    // neither every register nor the eclipse tables, and selecting something not held yet
+    // is a silent no-op, so a link into either waits for what it names.
     const wanted = params.get('r');
-    if (wanted && A && A.select && A.ensureRecord) {
-      // Both arms run the SAME continuation: finish() clears _restoring, and a restore
-      // that never clears it silently kills URL writing for the rest of the session.
-      // A register that failed to arrive costs the reader its selection, never the framing.
-      const done = () => {
-        attempt(() => A.select(wanted));
-        finish();
-      };
-      A.ensureRecord(wanted).then(done, done);
+    let arrival = null;
+    let choose = null;
+    if (A && wanted) {
+      arrival = A.ensureRecord(wanted);
+      choose = () => A.select(wanted, { now: true });
+    } else if (A && params.has('date') && window.EclipseLoader) {
+      const kind = params.get('k') === 'l' ? 'lunar' : 'solar';
+      arrival = EclipseLoader.find(params.get('date'), kind);
+      choose = () => A.selectEvent(params.get('date'), kind, { now: true });
+    }
+    if (!arrival) {
+      finish();
       return;
     }
 
-    attempt(() => {
-      if (wanted && A && A.select) {
-        A.select(wanted);
-      } else if (params.has('date') && A && A.selectEvent) {
-        A.selectEvent(params.get('date'), params.get('k') === 'l' ? 'lunar' : 'solar');
-      }
-    });
-
-    finish();
+    // Both arms run the SAME continuation: finish() clears _restoring, and a restore
+    // that never clears it silently kills URL writing for the rest of the session.
+    // Data that failed to arrive costs the reader the selection, never the framing.
+    const done = () => {
+      attempt(choose);
+      finish();
+    };
+    arrival.then(done, done);
   }
 
   // ---- Watch: State To URL ----
@@ -333,6 +353,6 @@ const Permalink = (() => {
     if (i18n && i18n.subscribe) i18n.subscribe(_scheduleWrite); // locale → path segment
   }
 
-  return { applyFromURL, startWatching, touch: _scheduleWrite, serialize };
+  return { applyView, applyFromURL, startWatching, touch: _scheduleWrite, serialize };
 })();
 window.Permalink = Permalink;

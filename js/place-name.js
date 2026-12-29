@@ -6,10 +6,10 @@
  * (region) is otherwise the nearest broad geographic-region anchor. Sites come from
  * data/concordance/gazetteer.json, regions from data/concordance/regions.json,
  * both injected via PlaceName.load; before that, lookup falls back to coordinates.
- *
- * Co-located sites (e.g. 大都↔京师 = Dadu/Beijing) and renamed regions carry
- * since/until so a lookup resolves the era-correct name by the event's year.
+ * Co-located sites (e.g. 大都↔京师 = Dadu/Beijing) and renamed regions carry since/until;
+ * a site outside its own period goes by its modern name.
  */
+
 window.PlaceName = (function () {
   'use strict';
 
@@ -65,16 +65,23 @@ window.PlaceName = (function () {
   }
 
   // Nearest site, then disambiguate co-located era-variants by `year`: among sites
-  // within CO_KM of the nearest, prefer the one whose [since, until) contains year.
+  // within CO_KM of the nearest whose [since, until) contains year, the latest `since`
+  // wins (临安 = Lin'an inside the longer span of 杭州 = Hangzhou), then the nearest.
   function nearestSite(lat, lng, year) {
     const near = nearest(_sites, lat, lng);
     if (!near.e) return near;
-    const co = _sites.filter((s) => gcKm(near.e.lat, near.e.lon, s.lat, s.lon) <= CO_KM);
-    if (co.length > 1) {
-      const hit = co.find((s) => inRange(year, s.since, s.until));
-      if (hit) return { e: hit, km: near.km };
-    }
-    return near;
+    const from = (s) => (s.since == null ? -Infinity : s.since);
+    const co = _sites.filter(
+      (s) => gcKm(near.e.lat, near.e.lon, s.lat, s.lon) <= CO_KM && inRange(year, s.since, s.until)
+    );
+    if (!co.length) return { e: near.e, km: near.km, past: true };
+    const last = Math.max(...co.map(from));
+    const hit = nearest(
+      co.filter((s) => from(s) === last),
+      lat,
+      lng
+    );
+    return { e: hit.e, km: near.km };
   }
 
   // A region anchor renamed at `since` carries the earlier geographic name under
@@ -98,6 +105,7 @@ window.PlaceName = (function () {
     const loc = locale || (typeof I18n !== 'undefined' ? I18n.getLocale() : 'en');
     const site = nearestSite(lat, lng, year);
     if (site.e && site.km <= SITE_KM) {
+      if (site.past && site.e.modern) return { tier: 'site', name: I18n.pick(site.e.modern, loc), modern: '' };
       return {
         tier: 'site',
         name: I18n.pick(site.e.name, loc),

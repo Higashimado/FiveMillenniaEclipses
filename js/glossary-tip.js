@@ -7,6 +7,7 @@
  * it survives popup DOM being re-inserted without re-binding per element. This is
  * the site's only tooltip mechanism: nothing else may emit a native `title=`.
  */
+
 (function () {
   'use strict';
 
@@ -74,20 +75,18 @@
 
   // Assembled from nodes, never from a markup string: only the double quote was escaped
   // on the value's way into the attribute, so assigning it as HTML is an injection site.
-  // The term is set in vermilion at its first occurrence, wherever the sentence puts it.
-  function fill(el, text, term) {
+  // The head and each line of the text are blocks of their own.
+  function fill(el, text, head) {
     el.textContent = '';
-    const at = term ? text.indexOf(term) : -1;
-    if (at < 0) {
-      el.textContent = text;
-      return;
-    }
-    const mark = document.createElement('b');
-    mark.className = 'gt-term';
-    mark.textContent = term;
-    el.appendChild(document.createTextNode(text.slice(0, at)));
-    el.appendChild(mark);
-    el.appendChild(document.createTextNode(text.slice(at + term.length)));
+    if (head) el.appendChild(block('gt-head', head));
+    text.split('\n').forEach((line) => el.appendChild(block('gt-line', line)));
+  }
+
+  function block(cls, text) {
+    const div = document.createElement('div');
+    div.className = cls;
+    div.textContent = text;
+    return div;
   }
 
   // A card ends without a full stop. A Latin period stays where the last word is an
@@ -108,7 +107,7 @@
     activeEl = target;
     const el = ensureTip();
     el.classList.toggle('is-label', !target.hasAttribute('data-gloss'));
-    fill(el, text, target.getAttribute('data-gloss-term'));
+    fill(el, text, target.getAttribute('data-gloss-head'));
     el.style.left = '-9999px'; // render off-screen to measure before placing
     el.classList.add('is-visible');
     position(target);

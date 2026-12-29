@@ -17,7 +17,8 @@ const Notes = (() => {
       // names the month before explaining it.
       month: ['calendar', 'month', 'span?', 'refer?'],
       used: ['calendar', 'region?', 'until?'],
-      dual: ['author', 'calendar'],
+      // The source gives one day in both calendars (6/16 Dec., 4 (17) April), the Julian first.
+      dual: [],
       // year is the historical BCE year that an astronomical one (counting a year 0) stands for.
       astronomical_year: ['year'],
     },

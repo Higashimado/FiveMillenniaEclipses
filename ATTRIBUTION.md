@@ -1,14 +1,8 @@
 # 署名 · Attribution
 
-本项目自有代码以 [GPL-3.0](LICENSE) 发布。[`data/records/`](data/records/)、[`data/eclipses/`](data/eclipses/) 与 [`data/concordance/`](data/concordance/) 以 [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt) 发布。第三方组件遵循各自的许可，相关全文存于 [`licenses/`](licenses/)．本文档列出在转载项目代码、数据库时与署名相关的注意事项。
+本项目自有代码以 [GPL-3.0](LICENSE) 发布。[`data/records/`](data/records/)、[`data/eclipses/`](data/eclipses/) 与 [`data/concordance/`](data/concordance/) 以 [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt) 发布，史料原文除外。第三方组件遵循各自的许可，相关全文存于 [`licenses/`](licenses/)．本文档列出在转载项目代码、数据库时与署名相关的注意事项。
 
-The project's own code is released under [GPL-3.0](LICENSE). [`data/records/`](data/records/), [`data/eclipses/`](data/eclipses/) and [`data/concordance/`](data/concordance/) are released under [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt). Third-party components keep their own licenses; full texts are in [`licenses/`](licenses/). This document lists what must be credited when the project's code or databases are reused.
-
-## 姊妹项目
-
-| 项目 | 用途 | 所涉文件 | 版权人 | 许可 |
-|---|---|---|---|---|
-| [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) | 日月食渲染器与贝塞尔几何 | [`js/eclipse.js`](js/eclipse.js)、[`js/bessel-runtime.js`](js/bessel-runtime.js)、[`js/eclipse-glyph.js`](js/eclipse-glyph.js)、[`js/body-markers.js`](js/body-markers.js)、[`js/time.js`](js/time.js)、[`js/i18n.js`](js/i18n.js)、[`css/tokens.css`](css/tokens.css) | Higashimado | [GPL-3.0](LICENSE) |
+The project's own code is released under [GPL-3.0](LICENSE). [`data/records/`](data/records/), [`data/eclipses/`](data/eclipses/) and [`data/concordance/`](data/concordance/) are released under [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt), except the original texts. Third-party components keep their own licenses; full texts are in [`licenses/`](licenses/). This document lists what must be credited when the project's code or databases are reused.
 
 ## 外部库
 
@@ -22,9 +16,9 @@ The project's own code is released under [GPL-3.0](LICENSE). [`data/records/`](d
 | [maplibre-gl-dates](https://github.com/OpenHistoricalMap/maplibre-gl-dates) | 1.3.0 | 日期过滤 | OpenHistoricalMap | [CC0-1.0](licenses/code/maplibre-gl-dates-1.3.0-CC0-1.0.txt) |
 | [Astronomy Engine](https://github.com/cosinekitty/astronomy) | 2.1.19 | 天文计算 | Don Cross | [MIT](licenses/code/astronomy-engine-2.1.19-MIT.txt) |
 
-## 底图
+## 地图数据
 
-底图在运行时从各提供方加载，本项目不分发任何瓦片。
+地图数据在运行时从各提供方加载，本项目不分发任何瓦片。
 
 | 名称 | 用途 | 版权人 | 许可 |
 |---|---|---|---|
@@ -37,58 +31,70 @@ The project's own code is released under [GPL-3.0](LICENSE). [`data/records/`](d
 
 许可全文见 [`licenses/fonts/`](licenses/fonts/)．
 
-| 名称 | 用途 | 版权人 | 许可 |
-|---|---|---|---|
-| [思源宋体 Source Han Serif](https://github.com/adobe-fonts/source-han-serif) | 经子集化后由 [`css/fonts/`](css/fonts/) 提供 | Adobe | [SIL OFL 1.1](licenses/fonts/SourceHanSerif-OFL-1.1.txt) |
-| [Spectral](https://github.com/productiontype/Spectral) | 经子集化后由 [`css/fonts/`](css/fonts/) 提供 | The Spectral Project Authors、Production Type | [SIL OFL 1.1](licenses/fonts/Spectral-OFL-1.1.txt) |
-| [Noto Serif、Noto Naskh Arabic、Noto Serif Armenian、Noto Serif Hebrew](https://fonts.google.com/noto) | 运行时从 Google Fonts 加载 | Google | [SIL OFL 1.1](https://openfontlicense.org/) |
-| 京華老宋体 KingHwaOldSong | 运行时从 ZeoSeven Fonts 加载 | 2022 TerryWang，保留所有权利 | [作者条款](licenses/fonts/KingHwaOldSong-LICENSE.md)：可免费商用，不得作为独立字体文件转售，不得再分发修改后的字形，须保留版权声明 |
+| 名称 | 版权人 | 许可 |
+|---|---|---|
+| [思源宋体 Source Han Serif](https://github.com/adobe-fonts/source-han-serif) | Adobe | [SIL OFL 1.1](licenses/fonts/SourceHanSerif-OFL-1.1.txt) |
+| [Spectral](https://github.com/productiontype/Spectral) | The Spectral Project Authors、Production Type | [SIL OFL 1.1](licenses/fonts/Spectral-OFL-1.1.txt) |
+| [Noto Serif、Noto Naskh Arabic、Noto Serif Armenian、Noto Serif Hebrew](https://fonts.google.com/noto) | Google | [SIL OFL 1.1](https://openfontlicense.org/) |
+| 京華老宋体 KingHwaOldSong | 2022 TerryWang | [作者条款](licenses/fonts/KingHwaOldSong-LICENSE.md)：可免费商用，不得作为独立字体文件转售，不得再分发修改后的字形，须保留版权声明 |
 
 ## 史料
 
-本库收集的历史记录存于 [`data/records/`](data/records/)，以 [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt) 发布。所有记录均转录自公有领域文本或版权过期的文本，来源及参考版本列于 [`data/records/sources.json`](data/records/sources.json)。日期、地点、可见性等字段，以及译文、注释和其多语言翻译，均为本库原创。
+记录存于 [`data/records/`](data/records/)，日期、地点、可见性等字段及译文、注释为本库原创。原文（`text_orig`）均转录自公有领域文本，主要来自如下 14 所数字图书馆，按记录条数排列：
 
-记录底本主要来自如下 8 所数字图书馆，在此按记录条数排列：
-
-| 图书馆 | 内容 | 所用文本的条款 |
+| 图书馆 | 内容 | 原文的条款 |
 |---|---|---|
-| [维基文库](https://wikisource.org/) | 中国典籍等史册 | [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt)，维基文库贡献者 |
-| [Delpher](https://www.delpher.nl/) | 荷兰报纸 | 公有领域 |
-| [Gallica](https://gallica.bnf.fr/) | 法国报纸与期刊 | 公有领域 |
-| [互联网档案馆](https://archive.org/) | 印本书籍与期刊 | 公有领域 |
+| [维基文库](https://wikisource.org/) | 各国典籍和史册 | [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt) |
+| [互联网档案馆](https://archive.org/) | 各国书籍、期刊与报纸 | 公有领域 |
 | [Chronicling America](https://chroniclingamerica.loc.gov/) | 美国报纸 | 公有领域 |
+| [Delpher](https://www.delpher.nl/) | 荷文报纸 | 公有领域 |
+| [Kramerius](https://kramerius5.nkp.cz/)（捷克国家图书馆） | 捷克报纸 | [个人、学习、科研、教学以外的用途须经许可](https://www.nkp.cz/sluzby/knihovni-rad) |
+| [Polona](https://polona.pl/)（波兰国家图书馆） | 波兰报纸 | 公有领域 |
+| [墨西哥国家数字报库 HNDM](https://hndm.iib.unam.mx/) | 墨西哥报纸 | [须署名，不得删改，商业使用须经许可](https://hndm.iib.unam.mx/) |
+| [Gallica](https://gallica.bnf.fr/)（法国国家图书馆） | 法国期刊与报纸 | [须署名，商业使用须经许可并付费](https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica) |
+| [日本天文学会](https://www.asj.or.jp/) | 《天文月报》 | 公有领域 |
+| [Periodika.lv](https://periodika.lv/)（拉脱维亚国家图书馆） | 拉脱维亚报纸 | [须署名，商业使用须先联系原件收藏机构](https://lnb.lv/lv/LNB-noteikumi/) |
+| [加勒比数字图书馆 dLOC](https://www.dloc.com/) | 加勒比地区报纸 | 公有领域 |
+| [摩拉维亚图书馆数字图书馆](https://www.digitalniknihovna.cz/mzk) | 捷克与德文报纸 | 公有领域 |
 | [台灣歷史數位圖書館](http://thdl.ntu.edu.tw/) | 《宋会要辑稿》 | 公有领域 |
-| [德意志历史文献集成 dMGH](https://www.dmgh.de/) | 中世纪拉丁文编年史的校勘本 | 公有领域 |
-| [NASA ADS](https://ui.adsabs.harvard.edu/) | 天文学期刊 | 公有领域 |
+| [匈牙利电子期刊档案 EPA](https://epa.oszk.hu/)（塞切尼国家图书馆） | 匈牙利报刊与编年史 | [个人使用以外的用途须经许可](https://epa.oszk.hu/static/copyright_eng.html) |
 
-另有少量底本出自 ORACC、CDLI、Perseus 数字图书馆、The Latin Library、Polona、Papers Past、FAMSI、古腾堡计划，详见 [`sources.json`](data/records/sources.json)．
+另有少量底本出自 Prozhito、塞尔维亚报刊检索库 pretraziva.rs、京都大学学术情报库、涅克拉索夫图书馆、ORACC、德意志历史文献集成 dMGH、NASA ADS、The Latin Library、Perseus 数字图书馆、日本国立国会图书馆、Papers Past、FAMSI、CDLI、古腾堡计划，详见 [`sources.json`](data/records/sources.json)．
 
 ## 全表
 
-本库计算的日月食全表存于 [`data/eclipses/`](data/eclipses/)，以 [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt) 发布。日食、月食索引及接触曲线为本库原创，计算所用的根数及相关引擎依各自的许可发布。
+本库计算的日月食全表存于 [`data/eclipses/`](data/eclipses/)。日食、月食索引及接触曲线为本库原创，月食已与 [五千年月食典 5MCLE](https://eclipse.gsfc.nasa.gov/) 逐条核对。计算所用的数据依各自的许可发布，年代为天文纪年。
 
-| 名称 | 用途 | 作者 | 许可 |
+| 数据 | 年代 | 来源 | 作者 | 许可 |
+|---|---|---|---|---|
+| 日食的贝塞尔根数、沙罗数与伽马数 | −1999 至 1999 | [五千年日食典 5MCSE](https://eclipse.gsfc.nasa.gov/) | Fred Espenak，NASA GSFC | 公有领域，须署名 |
+| 推算日食所用的日月位置 | −3000 至 −2000 | [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) | Park, Folkner, Williams & Boggs 2021 | 公有领域 |
+| 推算月食所用的日月位置 | −3000 至 1999 | [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) | Park, Folkner, Williams & Boggs 2021 | 公有领域 |
+| ΔT，即地球时与世界时之差 | −3000 至 1999 | [NASA ΔT 多项式](https://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html) | Espenak & Meeus 2006 | 公有领域 |
+| ΔT 的不确定度 | −3000 至 −2000 | [*Proceedings of the Royal Society A* 第 472 卷](https://doi.org/10.1098/rspa.2016.0404) | Stephenson, Morrison & Hohenkerk 2016 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+## 星空
+
+史料所载彗星与新星的位置存于 [`data/sky/`](data/sky/)．
+
+| 数据 | 来源 | 作者 | 许可 |
 |---|---|---|---|
-| [五千年日月食典 5MCSE / 5MCLE](https://eclipse.gsfc.nasa.gov/) | 天文纪年 −1999 至 1999 年的贝塞尔根数、沙罗数与伽马数 | Fred Espenak，NASA GSFC | 公有领域，须署名 |
-| [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) 行星与月球星历 | 天文纪年 −3000 至 −2000 年的日月位置 | Park, Folkner, Williams & Boggs 2021 | 公有领域 |
-| ΔT 模型 | Astronomy Engine 内置模型，衔接自算根数与 5MCSE 根数 | Espenak & Meeus 2006 | 公有领域 |
-| ΔT 不确定度 | 早期日月食接触曲线的不确定度 | [Stephenson, Morrison & Hohenkerk 2016](https://doi.org/10.1098/rspa.2016.0404)，*Proceedings of the Royal Society A* 第 472 卷 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 彗星的轨道根数 | [JPL 小天体数据库](https://ssd.jpl.nasa.gov/tools/sbdb_query.html)、[JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | NASA/JPL-Caltech | 公有领域 |
+| 彗星的绝对星等 | [NASA 行星数据系统《彗星物理特征》](https://pdssbn.astro.umd.edu/holdings/ear-c-5-ddr-pcc-v1.0/) | S. K. Vsekhsvyatskii | 公有领域 |
+| 新星与超新星的坐标 | [Wikidata](https://www.wikidata.org/) | Wikidata 贡献者 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## 对照
 
-本库所用对照表存于 [`data/concordance/`](data/concordance/)，以 [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt) 发布。摘录、翻译、格式和年代匹配等多为本库原创，详见 [`data/concordance/README.md`](data/concordance/README.md)．特别地，星官表 [`xingguan.json`](data/concordance/xingguan.json) 转自姊妹项目 [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas)．
+本库所用对照表存于 [`data/concordance/`](data/concordance/)。摘录、翻译、格式和年代匹配等多为本库原创，详见 [`data/concordance/README.md`](data/concordance/README.md)．
 
-| 文件 | 内容 | 来源 |
-|---|---|---|
-| [`xingguan.json`](data/concordance/xingguan.json) | 中国星官、二十八宿与恒星的名称、别名与现代星名 | 提取自 SubstellarAtlas 的 [`data/sky/`](https://github.com/Higashimado/SubstellarAtlas/tree/main/data/sky)，其上游来源为维基百科与 Wikidata、Stellarium 的 `constellations.cn`，以及 HYG 与 SIMBAD 恒星数据，均为 CC-BY-SA；`src: hand` 条目为本库原创 |
+## 姊妹项目
+
+| 项目 | 用途 | 所涉文件 | 版权人 | 许可 |
+|---|---|---|---|---|
+| [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) | 日月食渲染器与贝塞尔几何 | [`js/eclipse.js`](js/eclipse.js)、[`js/bessel-runtime.js`](js/bessel-runtime.js)、[`js/eclipse-glyph.js`](js/eclipse-glyph.js)、[`js/body-markers.js`](js/body-markers.js)、[`js/time.js`](js/time.js)、[`js/i18n.js`](js/i18n.js)、[`css/tokens.css`](css/tokens.css) | Higashimado | [GPL-3.0](LICENSE) |
+| [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) | 星官表 | [`xingguan.json`](data/concordance/xingguan.json) | Higashimado；维基百科、Wikidata、Stellarium（`constellations.cn`）、HYG、SIMBAD | [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt) |
 
 ---
-
-## Sibling project
-
-| Project | Purpose | Files | Copyright | License |
-|---|---|---|---|---|
-| [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) | Eclipse renderer and Besselian geometry | [`js/eclipse.js`](js/eclipse.js), [`js/bessel-runtime.js`](js/bessel-runtime.js), [`js/eclipse-glyph.js`](js/eclipse-glyph.js), [`js/body-markers.js`](js/body-markers.js), [`js/time.js`](js/time.js), [`js/i18n.js`](js/i18n.js), [`css/tokens.css`](css/tokens.css) | Higashimado | [GPL-3.0](LICENSE) |
 
 ## Vendor
 
@@ -102,9 +108,9 @@ Vendored under [`vendor/`](vendor/); full license texts are in [`licenses/code/`
 | [maplibre-gl-dates](https://github.com/OpenHistoricalMap/maplibre-gl-dates) | 1.3.0 | Date filtering | OpenHistoricalMap | [CC0-1.0](licenses/code/maplibre-gl-dates-1.3.0-CC0-1.0.txt) |
 | [Astronomy Engine](https://github.com/cosinekitty/astronomy) | 2.1.19 | Astronomical computation | Don Cross | [MIT](licenses/code/astronomy-engine-2.1.19-MIT.txt) |
 
-## Basemaps
+## Map data
 
-Basemaps are loaded at runtime from each provider; the project distributes no tiles.
+Map data is loaded at runtime from each provider; the project distributes no tiles.
 
 | Name | Purpose | Copyright | License |
 |---|---|---|---|
@@ -117,47 +123,65 @@ Basemaps are loaded at runtime from each provider; the project distributes no ti
 
 Full license texts are in [`licenses/fonts/`](licenses/fonts/).
 
-| Name | Purpose | Copyright | License |
-|---|---|---|---|
-| [Source Han Serif](https://github.com/adobe-fonts/source-han-serif) | Subset and served from [`css/fonts/`](css/fonts/) | Adobe | [SIL OFL 1.1](licenses/fonts/SourceHanSerif-OFL-1.1.txt) |
-| [Spectral](https://github.com/productiontype/Spectral) | Subset and served from [`css/fonts/`](css/fonts/) | The Spectral Project Authors, Production Type | [SIL OFL 1.1](licenses/fonts/Spectral-OFL-1.1.txt) |
-| [Noto Serif, Noto Naskh Arabic, Noto Serif Armenian, Noto Serif Hebrew](https://fonts.google.com/noto) | Loaded at runtime from Google Fonts | Google | [SIL OFL 1.1](https://openfontlicense.org/) |
-| KingHwaOldSong (Jinghua Laosong) | Loaded at runtime from ZeoSeven Fonts | 2022 TerryWang, all rights reserved | [Author's terms](licenses/fonts/KingHwaOldSong-LICENSE.md): free for commercial use; no resale as a standalone font file, no redistribution of modified glyphs, copyright notice retained |
+| Name | Copyright | License |
+|---|---|---|
+| [Source Han Serif](https://github.com/adobe-fonts/source-han-serif) | Adobe | [SIL OFL 1.1](licenses/fonts/SourceHanSerif-OFL-1.1.txt) |
+| [Spectral](https://github.com/productiontype/Spectral) | The Spectral Project Authors, Production Type | [SIL OFL 1.1](licenses/fonts/Spectral-OFL-1.1.txt) |
+| [Noto Serif, Noto Naskh Arabic, Noto Serif Armenian, Noto Serif Hebrew](https://fonts.google.com/noto) | Google | [SIL OFL 1.1](https://openfontlicense.org/) |
+| KingHwaOldSong (Jinghua Laosong) | 2022 TerryWang | [Author's terms](licenses/fonts/KingHwaOldSong-LICENSE.md): free for commercial use; no resale as a standalone font file, no redistribution of modified glyphs, copyright notice retained |
 
 ## Records
 
-The records collected by the project are stored in [`data/records/`](data/records/) and released under [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt). All are transcribed from public-domain texts or texts whose copyright has expired; sources and the editions consulted are listed in [`data/records/sources.json`](data/records/sources.json). Fields such as date, place and visibility, together with the translations, the notes and their versions in other languages, are the project's own.
+The records are stored in [`data/records/`](data/records/); the fields such as date, place and visibility, the translations and the notes are the project's own. The original texts (`text_orig`) are all transcribed from public-domain texts, mainly from the following 14 digital libraries, listed by number of records:
 
-The source texts come mainly from the following 8 digital libraries, listed by number of records:
-
-| Library | Content | Terms of the texts used |
+| Library | Content | Terms of the original texts |
 |---|---|---|
-| [Wikisource](https://wikisource.org/) | Chinese classics and other histories | [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt), Wikisource contributors |
-| [Delpher](https://www.delpher.nl/) | Dutch newspapers | Public domain |
-| [Gallica](https://gallica.bnf.fr/) | French newspapers and journals | Public domain |
-| [Internet Archive](https://archive.org/) | Printed books and journals | Public domain |
+| [Wikisource](https://wikisource.org/) | Classics and histories from many countries | [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt) |
+| [Internet Archive](https://archive.org/) | Books, journals and newspapers from many countries | Public domain |
 | [Chronicling America](https://chroniclingamerica.loc.gov/) | American newspapers | Public domain |
+| [Delpher](https://www.delpher.nl/) | Dutch-language newspapers | Public domain |
+| [Kramerius](https://kramerius5.nkp.cz/) (National Library of the Czech Republic) | Czech newspapers | [Uses other than personal, study, research and teaching require permission](https://www.nkp.cz/sluzby/knihovni-rad) |
+| [Polona](https://polona.pl/) (National Library of Poland) | Polish newspapers | Public domain |
+| [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/) | Mexican newspapers | [Attribution required, no alteration; commercial use requires permission](https://hndm.iib.unam.mx/) |
+| [Gallica](https://gallica.bnf.fr/) (Bibliothèque nationale de France) | French journals and newspapers | [Attribution required; commercial use requires a paid license](https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica) |
+| [Astronomical Society of Japan](https://www.asj.or.jp/) | *Tenmon Geppō* (The Astronomical Herald) | Public domain |
+| [Periodika.lv](https://periodika.lv/) (National Library of Latvia) | Latvian newspapers | [Attribution required; commercial use requires prior contact with the holding institution](https://lnb.lv/lv/LNB-noteikumi/) |
+| [Digital Library of the Caribbean (dLOC)](https://www.dloc.com/) | Newspapers of the Caribbean | Public domain |
+| [Digital Library of the Moravian Library](https://www.digitalniknihovna.cz/mzk) | Czech and German-language newspapers | Public domain |
 | [Taiwan History Digital Library](http://thdl.ntu.edu.tw/) | *Song huiyao jigao* | Public domain |
-| [Monumenta Germaniae Historica dMGH](https://www.dmgh.de/) | Critical editions of medieval Latin chronicles | Public domain |
-| [NASA ADS](https://ui.adsabs.harvard.edu/) | Astronomical journals | Public domain |
+| [Electronic Periodicals Archive (EPA)](https://epa.oszk.hu/) (National Széchényi Library, Hungary) | Hungarian periodicals and a chronicle | [Uses other than personal require permission](https://epa.oszk.hu/static/copyright_eng.html) |
 
-A few texts come from ORACC, CDLI, the Perseus Digital Library, The Latin Library, Polona, Papers Past, FAMSI and Project Gutenberg; see [`sources.json`](data/records/sources.json).
+A few texts come from Prozhito, the Serbian newspaper search pretraziva.rs, the Kyoto University Research Information Repository, the Nekrasov Library, ORACC, the Monumenta Germaniae Historica (dMGH), NASA ADS, The Latin Library, the Perseus Digital Library, the National Diet Library of Japan, Papers Past, FAMSI, CDLI and Project Gutenberg; see [`sources.json`](data/records/sources.json).
 
 ## Tables
 
-The eclipse tables computed by the project are stored in [`data/eclipses/`](data/eclipses/) and released under [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt). The solar and lunar eclipse indexes and the contact curves are the project's own; the elements and engines used in the computation keep their own licenses.
+The eclipse tables computed by the project are stored in [`data/eclipses/`](data/eclipses/). The solar and lunar eclipse indexes and the contact curves are the project's own; the lunar eclipses have been checked one by one against the [Five Millennium Canon of Lunar Eclipses 5MCLE](https://eclipse.gsfc.nasa.gov/). The data used in the computation keep their own licenses. Years are astronomical.
 
-| Name | Purpose | Author | License |
+| Data | Years | Source | Author | License |
+|---|---|---|---|---|
+| Besselian elements, saros numbers and gamma of the solar eclipses | −1999 to 1999 | [Five Millennium Canon of Solar Eclipses 5MCSE](https://eclipse.gsfc.nasa.gov/) | Fred Espenak, NASA GSFC | Public domain, attribution requested |
+| Positions of the Sun and Moon for the solar eclipses | −3000 to −2000 | [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) | Park, Folkner, Williams & Boggs 2021 | Public domain |
+| Positions of the Sun and Moon for the lunar eclipses | −3000 to 1999 | [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) | Park, Folkner, Williams & Boggs 2021 | Public domain |
+| ΔT, Terrestrial Time minus Universal Time | −3000 to 1999 | [NASA polynomial expressions for ΔT](https://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html) | Espenak & Meeus 2006 | Public domain |
+| Uncertainty of ΔT | −3000 to −2000 | [*Proceedings of the Royal Society A*, vol. 472](https://doi.org/10.1098/rspa.2016.0404) | Stephenson, Morrison & Hohenkerk 2016 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+## Sky
+
+The places of the comets and new stars named in the records are stored in [`data/sky/`](data/sky/).
+
+| Data | Source | Author | License |
 |---|---|---|---|
-| [Five Millennium Canons 5MCSE / 5MCLE](https://eclipse.gsfc.nasa.gov/) | Besselian elements, saros numbers and gamma from −1999 to 1999 | Fred Espenak, NASA GSFC | Public domain, attribution requested |
-| [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) planetary and lunar ephemeris | Positions of the Sun and Moon from −3000 to −2000 | Park, Folkner, Williams & Boggs 2021 | Public domain |
-| ΔT model | Astronomy Engine's built-in model, joining the project's own elements to the 5MCSE elements | Espenak & Meeus 2006 | Public domain |
-| ΔT uncertainty | Uncertainty of the contact curves of early eclipses | [Stephenson, Morrison & Hohenkerk 2016](https://doi.org/10.1098/rspa.2016.0404), *Proceedings of the Royal Society A*, vol. 472 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Orbital elements of the comets | [JPL Small-Body Database](https://ssd.jpl.nasa.gov/tools/sbdb_query.html), [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | NASA/JPL-Caltech | Public domain |
+| Absolute magnitudes of the comets | [*Physical Characteristics of Comets*, NASA Planetary Data System](https://pdssbn.astro.umd.edu/holdings/ear-c-5-ddr-pcc-v1.0/) | S. K. Vsekhsvyatskii | Public domain |
+| Coordinates of the novae and supernovae | [Wikidata](https://www.wikidata.org/) | Wikidata contributors | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## Concordance
 
-The concordance tables used by the project are stored in [`data/concordance/`](data/concordance/) and released under [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt). The excerpts, translations, formats and date matching are mostly the project's own; see [`data/concordance/README.md`](data/concordance/README.md). The asterism table [`xingguan.json`](data/concordance/xingguan.json), in particular, comes from the sibling project [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas).
+The concordance tables used by the project are stored in [`data/concordance/`](data/concordance/). The excerpts, translations, formats and date matching are mostly the project's own; see [`data/concordance/README.md`](data/concordance/README.md).
 
-| File | Content | Source |
-|---|---|---|
-| [`xingguan.json`](data/concordance/xingguan.json) | Names, alternative names and modern identifications of Chinese asterisms, lunar mansions and stars | Extracted from [`data/sky/`](https://github.com/Higashimado/SubstellarAtlas/tree/main/data/sky) of SubstellarAtlas, whose upstream sources are Wikipedia and Wikidata, the `constellations.cn` file of Stellarium, and the HYG and SIMBAD star data, all CC-BY-SA; the `src: hand` entries are the project's own |
+## Sibling project
+
+| Project | Purpose | Files | Copyright | License |
+|---|---|---|---|---|
+| [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) | Eclipse renderer and Besselian geometry | [`js/eclipse.js`](js/eclipse.js), [`js/bessel-runtime.js`](js/bessel-runtime.js), [`js/eclipse-glyph.js`](js/eclipse-glyph.js), [`js/body-markers.js`](js/body-markers.js), [`js/time.js`](js/time.js), [`js/i18n.js`](js/i18n.js), [`css/tokens.css`](css/tokens.css) | Higashimado | [GPL-3.0](LICENSE) |
+| [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) | Asterism table | [`xingguan.json`](data/concordance/xingguan.json) | Higashimado; Wikipedia, Wikidata, Stellarium (`constellations.cn`), HYG, SIMBAD | [CC-BY-SA 4.0](licenses/data/CC-BY-SA-4.0.txt) |

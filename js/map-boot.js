@@ -127,6 +127,7 @@
   }
 
   async function boot() {
+    if (window.Sheet) Sheet.init();
     if (typeof I18n !== 'undefined') {
       try {
         await I18n.init(I18n.detectLocale());
@@ -154,6 +155,10 @@
     if (window.EclipseLoader && EclipseLoader.init) {
       EclipseLoader.init(map, eclipseCtl);
     }
+
+    // Ahead of the records, which take seconds: the flat map must not show while they load.
+    if (window.Globe) Globe.init(map, eclipseCtl);
+    if (window.Permalink) Permalink.applyView({ map });
 
     // The Atlas front-end OWNS the record markers, the library and the fisheye
     // lizhou; nothing here may draw a record marker of its own.

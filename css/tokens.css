@@ -1,4 +1,4 @@
-/* tokens.css — the site's colour, type and skin tokens, plus the webfont faces.
+/* tokens.css — the site's colour and type tokens, plus the webfont faces.
    url() paths are relative to THIS file. Source Han Serif CN owns the CJK blocks
    by unicode-range and never renders Latin/digits; Spectral owns Latin (see
    --font-text below). Every codepoint claimed here must also exist in the
@@ -15,7 +15,7 @@
   src: url('fonts/SourceHanSerifCN-400.woff2') format('woff2');
   unicode-range:
     U+25A1, U+25CB,
-    U+2E80-2EFF, U+2F00-2FDF, U+3000-303F, U+3100-312F, U+31A0-31BF,
+    U+2E80-2EFF, U+2F00-2FDF, U+3000-303F, U+3041-30FF, U+3100-312F, U+31A0-31BF,
     U+3190-319F, U+3220-324F, U+3400-4DBF, U+4E00-9FFF,
     U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
 }
@@ -27,7 +27,7 @@
   src: url('fonts/SourceHanSerifCN-700.woff2') format('woff2');
   unicode-range:
     U+25A1, U+25CB,
-    U+2E80-2EFF, U+2F00-2FDF, U+3000-303F, U+3100-312F, U+31A0-31BF,
+    U+2E80-2EFF, U+2F00-2FDF, U+3000-303F, U+3041-30FF, U+3100-312F, U+31A0-31BF,
     U+3190-319F, U+3220-324F, U+3400-4DBF, U+4E00-9FFF,
     U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
 }
@@ -287,7 +287,7 @@
 
 /* Design tokens — house style "Song-painting light-wash" (dan-shese). The whole
    stylesheet reads only var(--role, fallback), never raw colour, so the palette
-   can be re-grounded by editing values here alone. body[data-skin] is the only axis. */
+   can be re-grounded by editing values here alone. */
 :root {
   /* ---- Backgrounds (Song-painting paper) ---- */
   --bg-deep:      #F7F3EA;   /* rail / deep panels (shengjuan card, warmed) */
@@ -344,9 +344,7 @@
   --lunar: #5FA79A;   /* piaobe (celadon) — lunar */
 
   /* ---- Atlas Shell Aliases ---- */
-  /* The shell CSS and js/atlas.js consume THESE names, not the raw palette above.
-     Song is the :root default; azurite/sutra override them in their data-skin
-     blocks. */
+  /* The shell CSS and js/atlas.js consume THESE names, not the raw palette above. */
   --ground: #F3EFE6;          /* zhibai paper ground (warmed, Song-edition) */
   --paper-deep: #EDE7D9;      /* banxin / multi-select active wash */
   --panel: 243, 239, 230;     /* RGB triplet for rgba(var(--panel), α) floating panels */
@@ -361,6 +359,7 @@
   --accent-deep: #3C6E5A;     /* == --accent-gold-d (zhilü-deep) */
   --accent-ink: #3C6E5A;      /* accent for <18px text (5.31:1 on --card) */
   --spark: #B23A2E;           /* == --gilt-bright (zhupi now/selected) */
+  --forecast: #4E6E86;        /* huaqing, forecast frame */
 
   /* ---- Text three-tier (warm ink) ---- */
   --text-high: #2B2A26;
@@ -495,108 +494,24 @@
 }
 
 /* KingHwaOldSong detaches the voicing mark of four katakana (ダ = da), so Japanese headings set
-   Han in Source Han Serif and kana in the system serif, whose demibold ceiling a 0.03em stroke
-   lifts to KingHwaOldSong's weight. */
+   Han and kana alike in Source Han Serif, which a 0.03em stroke lifts to KingHwaOldSong's
+   weight. */
 body[data-lang="ja"] {
   --font-brow: 'Spectral', 'Source Han Serif CN', serif;
   --brow-stroke: 0.03em;
 }
 
-/* ---- Chrome-Skin Axis (body[data-skin]) ---- */
-/* song is the canonical default, set in :root above. azurite and sutra below
-   override only the skin-varying tokens (ground / accent / spark / data hues /
-   grain); everything else inherits from :root. Set by Basemaps.setSkin(). */
-
 /* ---- Card State Ladder ---- */
 /* Four states, no fifth: red = selected, deep green = subject (hovered card), pale
-   green = linkage (other records of that eclipse), bare = unrelated. MUST stay
-   declared on body, not :root — data-skin lives on body, so :root bakes in one skin. */
+   green = linkage (other records of that eclipse), bare = unrelated. */
+/* All are mixed with transparent, never with --card: an opaque wash hides the paper's
+   texture under it. */
 body {
-  --wash-sel:       color-mix(in srgb, var(--spark) 6%, var(--card));
+  --wash-sel:       color-mix(in srgb, var(--spark) 6%, transparent);
+  --wash-on:        color-mix(in srgb, var(--hair) 28%, transparent);   /* the chosen one of a set of switches */
   --wash-subject:   color-mix(in srgb, var(--accent) 8%, transparent);
   --wash-link:      color-mix(in srgb, var(--accent) 4%, transparent);
   --thread-sel:     var(--spark);
   --thread-subject: var(--accent);
   --thread-link:    color-mix(in srgb, var(--accent) 45%, transparent);
 }
-
-/* yi — azurite/malachite map skin (qinglü; opaque mineral pigments belong HERE,
-   never in the song-painting skin). */
-body[data-skin="azurite"] {
-  --bg-deep:     #EDEAE0;
-  --bg-mid:      #EDEAE0;
-  --bg-panel:    rgba(237, 234, 224, 0.90);
-  --bg-overlay:  rgba(237, 234, 224, 0.92);
-  --bg-shell:    rgba(237, 234, 224, 0.90);
-  --bg-rail:     #EDEAE0;
-  --accent:        #1F5A78;  /* shiqing (azurite) */
-  --accent-gold:   #1F5A78;
-  --brass:         #1F5A78;
-  --accent-gold-d: #17475E;
-  --gilt-bright:   #C6402E;  /* zhusha (cinnabar) spark */
-  --gilt-edge:     #1F5A78;
-  --gilt-calm:     #9A6A5E;
-  --border-gold:   rgba(31, 90, 120, 0.42);
-  --glow-night:    0 0 12px rgba(31, 90, 120, 0.22);
-  --glow-gold:     0 0 8px rgba(198, 64, 46, 0.32);
-  --solar:  #B0703C;
-  --lunar:  #4E8C6A;  /* shilü (malachite) */
-  --grain-opacity: 0.10;
-  --map-sat: 0.74;
-  --map-sepia: 0.06;
-
-  /* Shell aliases (azurite) */
-  --ground: #EDE7D8; --panel: 246, 240, 225; --card: #F4EFE2;
-  --ink: #20242A; --ink-2: #55595E; --ink-3: #8A8E84;
-  --hair: #CFC9B8; --hair-2: #DED9C8;
-  --accent-deep: #12455E; --spark: #C6402E;
-
-  /* --accent-ink MUST be re-skinned here: left inherited, it puts song's sap-green
-     accent over an azurite wash. Percentages are smaller than song's because
-     shiqing sits darker against the paper than sap green does. */
-  --wash-subject: color-mix(in srgb, var(--accent) 5.5%, transparent);
-  --wash-link:    color-mix(in srgb, var(--accent) 2.75%, transparent);
-  --accent-ink:   #12455E;
-}
-
-/* bing — sutra-paper buff + seal-red (zhumo). */
-body[data-skin="sutra"] {
-  --ground-note: "藏经纸";
-  --bg-deep:     #ECE0C8;
-  --bg-mid:      #ECE0C8;
-  --bg-panel:    rgba(236, 224, 200, 0.92);
-  --bg-overlay:  rgba(236, 224, 200, 0.94);
-  --bg-shell:    rgba(236, 224, 200, 0.92);
-  --bg-rail:     #ECE0C8;
-  --fg-primary:  #1C1A17;
-  --text-primary: #1C1A17;
-  --text-high:   #1C1A17;
-  --accent:        #3A5169;  /* huaqing */
-  --accent-gold:   #3A5169;
-  --brass:         #3A5169;
-  --accent-gold-d: #2A3E52;
-  --gilt-bright:   #B23A2E;  /* yinnizhu (seal-red) spark */
-  --gilt-edge:     #3A5169;
-  --gilt-calm:     #9A6A5A;
-  --border-gold:   rgba(58, 81, 105, 0.42);
-  --glow-night:    0 0 12px rgba(58, 81, 105, 0.22);
-  --glow-gold:     0 0 8px rgba(178, 58, 46, 0.32);
-  --solar:  #A9662F;
-  --lunar:  #5E7E74;
-  --grain-opacity: 0.13;
-  --map-sat: 0.66;
-  --map-sepia: 0.16;
-
-  /* Shell aliases (sutra) */
-  --ground: #E7D8B8; --panel: 238, 227, 200; --card: #EFE3C8;
-  --ink: #1C1A17; --ink-2: #4A463E; --ink-3: #847B67;
-  --hair: #CDBB95; --hair-2: #DAC9A4;
-  --accent-deep: #283A4E; --spark: #B23A2E;
-
-  /* Huaqing runs as dark as azurite's shiqing, so it takes the same percentages.
-     --accent-ink follows this skin's --accent-deep rather than inheriting song's green. */
-  --wash-subject: color-mix(in srgb, var(--accent) 5.5%, transparent);
-  --wash-link:    color-mix(in srgb, var(--accent) 2.75%, transparent);
-  --accent-ink:   #283A4E;
-}
-

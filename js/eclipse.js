@@ -1,14 +1,14 @@
 /**
  * Eclipse runtime — real-time shadow computation via Astronomy Engine.
  *
- * Solar shadow geometry: Moon-Sun line is intersected with Earth (sphere).
- * If no intersection, the umbra has left Earth's surface — we render nothing.
- * If intersection exists, render umbra & penumbra circles in real time.
+ * Lunar visibility is the hemisphere centered on the sub-lunar point during a lunar eclipse:
+ * where the Moon is above the horizon, NOT the night side.
  *
- * Lunar visibility: render the hemisphere centered on the sub-lunar point
- * during a lunar eclipse — this is "where the Moon is above the horizon",
- * NOT the night side (Sun-set criterion is unrelated).
+ * Every figure goes through a few drawing primitives that take plain [lat, lng] geometry.
+ * A layer that carries an `ink` (js/globe-ink.js) receives that geometry as it stands;
+ * a Leaflet layer gets it split at the antimeridian and tiled over the world copies.
  */
+
 const Eclipse = (() => {
   const R_EARTH = 6371; // km, mean radius
   const R_MOON = 1737.4;
@@ -454,7 +454,7 @@ const Eclipse = (() => {
       } else {
         if (slots.lunarPartial && slots.lunarTotal) continue;
         const c = classifyLunar(e, lat, lng);
-        if (!c.visible) continue;
+        if (!c.visible || c.maxPhase === 'penumbral') continue;
         const slot = c.maxPhase === 'total' ? 'lunarTotal' : 'lunarPartial';
         if (!slots[slot]) {
           slots[slot] = { event: e, time: new Date(c.peakMs), phase: c.maxPhase };
@@ -620,6 +620,11 @@ const Eclipse = (() => {
       const i = anchorIndex(seg, refLng);
       const mid = seg[i];
       if (!mid) continue;
+      if (layer.ink) {
+        const near = (k) => seg[Math.max(0, Math.min(seg.length - 1, i + k))];
+        layer.ink.text(mid[0], mid[1], text, { pane, className, color, a: near(-3), b: near(3) });
+        continue;
+      }
       const deg = contourTangentDeg(seg, i);
 
       // Rotate the inner span: Leaflet owns the marker div's transform.
@@ -646,6 +651,11 @@ const Eclipse = (() => {
   // antimeridian wrap) as an L.polygon in each world copy; otherwise fall back to
   // a stroke-only polyline (addPolyline handles wrap/split/limb-clip robustly).
   function drawFilledRing(pts, opts, layer) {
+    if (layer.ink) {
+      layer.ink.region(pts, opts);
+      layer.ink.line(pts.concat([pts[0]]), opts);
+      return;
+    }
     let simple = pts.every((p) => p != null);
     if (simple) {
       for (let i = 1; i < pts.length; i++) {
@@ -729,6 +739,10 @@ const Eclipse = (() => {
   // merely crosses the antimeridian.
   function _drawShadowBand(ring, color, opacity, layer, poleLat, pane, className) {
     if (!ring || ring.length < 3) return;
+    if (layer.ink) {
+      layer.ink.region(ring, { pane: pane || 'eclipse-shadow', fillColor: color, fillOpacity: opacity });
+      return;
+    }
     const uw = [[ring[0][0], ring[0][1]]];
     let wind = 0;
     for (let i = 1; i < ring.length; i++) {
@@ -1056,6 +1070,56 @@ const Eclipse = (() => {
     }
   }
 
+  // Lunar: the moon-up hemisphere as a veil that reddens with umbral depth, under a
+  // dashed edge.
+  function renderLunarVeil(date, layer) {
+    if (typeof Astronomy === 'undefined' || typeof _computeAltitudeContourArcs !== 'function') return;
+
+    // Geocentric sub-lunar point; MUST use the same EQJ→EQD transform as bodySubPoint in
+    // js/body-markers.js. Never Equator(…, ofdate=false): it adds topocentric parallax.
+    const _t = Astronomy.MakeTime(date);
+    const _v = Astronomy.RotateVector(
+      Astronomy.Rotation_EQJ_EQD(_t),
+      EphemCorrect.correct(Astronomy.GeoVector(Astronomy.Body.Moon, _t, true), Astronomy.Body.Moon, date)
+    );
+    const _d = Math.hypot(_v.x, _v.y, _v.z);
+    const gast = Astronomy.SiderealTime(_t) * 15;
+    const subLat = (Math.asin(_v.z / _d) * 180) / Math.PI;
+    const subLng = (((Math.atan2(_v.y, _v.x) * 180) / Math.PI - gast + 540) % 360) - 180;
+
+    // Moon altitude ≥ 1.78° around the sub-lunar point, never its antipode. Fill before
+    // the dashed edge so the edge stays on top.
+    const f = lunarRedness(date);
+    const tint =
+      f > 0 && typeof GeoUtils !== 'undefined'
+        ? GeoUtils.lerpHex(COLOR.lunarVeilBase, COLOR.lunarVeilRed, f)
+        : COLOR.lunarVeilBase;
+    const alpha = 0.18 + 0.2 * f; // dianqing ~0.18 (penumbral) → zhusha ~0.38 (total)
+    if (typeof _computeAltitudeContourRing === 'function') {
+      const ring = _computeAltitudeContourRing(subLat, subLng, 1.78);
+
+      // poleLat = cap-centre latitude so _drawShadowBand closes over the
+      // correct Mercator pole edge when the near-hemisphere cap winds a pole.
+      _drawShadowBand(ring, tint, alpha, layer, subLat, 'eclipse-shadow', 'lunar-visibility-band');
+    }
+    const arcs = _computeAltitudeContourArcs(subLat, subLng, 1.78);
+    for (const arc of arcs) {
+      if (arc.length >= 2)
+        addPolyline(
+          arc,
+          {
+            color: COLOR.shadowPenumbra,
+            weight: 1,
+            opacity: 0.55,
+            dashArray: '4 4',
+            interactive: false,
+            pane: 'eclipse-shadow',
+          },
+          layer
+        );
+    }
+  }
+
   // ---- Contact Curves ----
 
   // The offline curve builder bakes each event's curves; this lays them down on selection
@@ -1134,10 +1198,28 @@ const Eclipse = (() => {
     return out;
   }
 
+  // The paper casing under a curve stroke, in its own pane under every stroke, so no halo
+  // covers another curve.
+  function haloOpts(opts) {
+    return {
+      pane: opts.haloPane || 'eclipse-curves-halo',
+      smoothFactor: 0,
+      interactive: false,
+      color: COLOR.halo,
+      weight: (opts.weight || 1) + 2.4,
+      opacity: opts.haloOpacity != null ? opts.haloOpacity : opts.dashArray ? 0.5 : 0.75,
+    };
+  }
+
   // Draws the curve once per world copy inside the map's −200…+520 longitude range.
   function addPolyline(pts, opts, layer, tooltip) {
     // smoothFactor 0: Leaflet's default of 1 drops ring vertices.
     const polyOpts = Object.assign({ pane: 'eclipse-curves', smoothFactor: 0 }, opts);
+    if (layer.ink) {
+      if (opts.halo) layer.ink.line(pts, haloOpts(opts));
+      layer.ink.line(pts, polyOpts);
+      return;
+    }
 
     // Unwrap each longitude to the ±360 copy nearest its predecessor, never per point on its
     // own: a per-point wrap leaves a 360° jump that splitAtAntimeridian cuts into a gap.
@@ -1181,17 +1263,7 @@ const Eclipse = (() => {
       const shifted = w === 0 ? norm : norm.map((p) => (p == null || p[1] == null ? p : [p[0], p[1] + w * 360]));
       const segments = splitAtAntimeridian(shifted);
       for (const seg of segments) {
-        // Halos go in their own pane under every stroke, so no halo covers another curve.
-        if (opts.halo) {
-          L.polyline(seg, {
-            pane: 'eclipse-curves-halo',
-            smoothFactor: 0,
-            interactive: false,
-            color: COLOR.halo,
-            weight: (opts.weight || 1) + 2.4,
-            opacity: opts.haloOpacity != null ? opts.haloOpacity : opts.dashArray ? 0.5 : 0.75,
-          }).addTo(layer);
-        }
+        if (opts.halo) L.polyline(seg, haloOpts(opts)).addTo(layer);
         const line = L.polyline(seg, polyOpts).addTo(layer);
         if (tooltip) line.bindTooltip(tooltip, { sticky: true, className: 'eclipse-curve-tooltip' });
       }
@@ -1201,6 +1273,37 @@ const Eclipse = (() => {
   // Delegate to js/envelope-ring.js, which index.html must load before this file.
   const splitOnNull = EnvelopeRing.splitOnNull;
   const asCompact = EnvelopeRing.asCompact;
+  const bandRings = (cc) =>
+    EnvelopeRing.buildEnvelopeRings(asCompact(cc.umbralNLimit), [cc.riseMaxEclipse, cc.setMaxEclipse]);
+
+  // The central line in runs of one color, [{pts, color, key}]: a hybrid's changes with its phase.
+  function centralLine(event, cc) {
+    const cp = asCompact(cc.centralPath);
+    if (cp.length < 2) return [];
+    const runs =
+      event.kind === 'Hybrid' && cc.hybridBreaks
+        ? splitByHybridBreaks(cp, cc.hybridBreaks, cc.hybridFirstPhase || 'annular')
+        : [{ phase: event.kind === 'Annular' ? 'annular' : 'total', pts: cp }];
+    return runs.flatMap(({ phase, pts }) => {
+      const total = phase === 'total';
+      const look = { color: total ? COLOR.central : COLOR.centralAnn, key: total ? 'centralTotal' : 'centralAnnular' };
+      return splitOnNull(pts).map((seg) => ({ pts: seg, ...look }));
+    });
+  }
+
+  // The same line of an eclipse not chosen, thinner. It leaves the pointer to the band below, and
+  // is drawn whole: _curveViewport is that of the last eclipse chosen.
+  function drawBandLine(line, layer) {
+    const pane = 'atlas-bands';
+    _curveViewport = null;
+    for (const { pts, color } of line) {
+      addPolyline(
+        pts,
+        { pane, haloPane: pane, color, weight: 1.8, opacity: 0.9, interactive: false, halo: true, haloOpacity: 0.4 },
+        layer
+      );
+    }
+  }
 
   // Never drawFilledRing here: it falls back to unfilled lines on any >180° longitude jump,
   // which an unwrapped ring contains.
@@ -1214,6 +1317,10 @@ const Eclipse = (() => {
       },
       opts
     );
+    if (layer.ink) {
+      layer.ink.region(ring, polyOpts);
+      return;
+    }
     if (tooltip) polyOpts.interactive = true;
     const LNG_WEST = -200,
       LNG_EAST = 520;
@@ -1240,6 +1347,10 @@ const Eclipse = (() => {
 
   // One marker in every world copy of the point that falls within the map's range.
   function addWrappedMarker(lat, lng, iconHtmlClass, layer, label) {
+    if (layer.ink) {
+      layer.ink.text(lat, lng, label || '✶', { pane: 'eclipse-markers', className: iconHtmlClass });
+      return;
+    }
     for (const off of GeoUtils.wrapOffsets(lng, lng)) {
       L.marker([lat, lng + off], {
         icon: L.divIcon({
@@ -1491,7 +1602,7 @@ const Eclipse = (() => {
       filled: false,
     };
     if (unl.length > 1) {
-      const r = EnvelopeRing.buildEnvelopeRings(unl);
+      const r = bandRings(cc);
       bandQC.raw = r.raw;
       bandQC.dropped = r.dropped;
       bandQC.loops = r.loops;
@@ -1579,22 +1690,8 @@ const Eclipse = (() => {
     }
 
     // Bare curve names: the panel already shows the selected event's date and type.
-    const cp = asCompact(cc.centralPath);
-    if (cp.length > 1) {
-      if (isHybrid && cc.hybridBreaks) {
-        const fp = cc.hybridFirstPhase || 'annular';
-        for (const { phase, pts: seg } of splitByHybridBreaks(cp, cc.hybridBreaks, fp)) {
-          const c = phase === 'total' ? COLOR.central : COLOR.centralAnn;
-          const k = phase === 'total' ? 'centralTotal' : 'centralAnnular';
-          const o = { color: c, weight: 2.6, opacity: 0.95, interactive: true, halo: true };
-          for (const s of splitOnNull(seg)) addPolyline(s, o, layer, curveName(k));
-        }
-      } else {
-        const cColor = isAnnular ? COLOR.centralAnn : COLOR.central;
-        const cKey = isAnnular ? 'centralAnnular' : 'centralTotal';
-        const optsC = { color: cColor, weight: 2.6, opacity: 0.95, interactive: true, halo: true };
-        for (const seg of splitOnNull(cp)) addPolyline(seg, optsC, layer, curveName(cKey));
-      }
+    for (const { pts, color, key } of centralLine(event, cc)) {
+      addPolyline(pts, { color, weight: 2.6, opacity: 0.95, interactive: true, halo: true }, layer, curveName(key));
     }
     if (event.peak && typeof event.peak.lat === 'number') {
       addWrappedMarker(event.peak.lat, event.peak.lng, 'eclipse-greatest-marker', layer, '✶');
@@ -1631,14 +1728,18 @@ const Eclipse = (() => {
     }
   }
 
+  function drawEventCurves(event, layer) {
+    if (event._kind === 'solar') drawSolarContactCurves(event, layer);
+    else drawLunarContactCurves(event, layer);
+  }
+
   function drawContactCurves(event, layer) {
     layer.clearLayers();
 
     // Snapshot the viewport once for this whole draw pass; every addPolyline
     // call below reads it to cull off-screen world-copies.
     _curveViewport = _map ? viewportLngSpan(_map, curveMargin(_map)) : null;
-    if (event._kind === 'solar') drawSolarContactCurves(event, layer);
-    else drawLunarContactCurves(event, layer);
+    drawEventCurves(event, layer);
   }
 
   // ---- Public Init ----
@@ -1684,8 +1785,41 @@ const Eclipse = (() => {
     let _selectedEvent = null;
     let _lastCurveWrapsKey = '';
 
+    // The globe covers the flat map: its figures are left stale until the globe closes, and
+    // the globe hears of every change that would have redrawn them.
+    let _idle = false;
+    let _onChange = null;
+    function handOver() {
+      if (_idle && _onChange) _onChange();
+      return _idle;
+    }
+
+    function setIdle(idle) {
+      _idle = idle;
+      if (idle) return;
+      _lastShadowKey = null;
+      if (_loaded && map.hasLayer(soloLayer)) {
+        redrawShadow(soloLayer);
+        redrawBodies();
+      }
+      redrawSelectedCurves(true);
+    }
+
+    // The selected event's curves and its live figure, onto a globe layer. No Sun and Moon disks:
+    // the sky behind the globe has its own Sun and Moon.
+    // zoom is the flat zoom of the same scale; it sets how finely outlines are faceted.
+    function paintOn(layer, zoom) {
+      if (!_loaded) return;
+      if (_selectedEvent) drawEventCurves(_selectedEvent, layer);
+      if (!map.hasLayer(soloLayer)) return;
+      const date = TimeState.current;
+      const solar = findActiveSolar(date);
+      if (solar) renderSolarShadow(computeSolarShadow(date, solar), layer, zoom, date.getTime());
+      else if (findActiveLunar(date)) renderLunarVeil(date, layer);
+    }
+
     function redrawSelectedCurves(force) {
-      if (!_selectedEvent) return;
+      if (handOver() || !_selectedEvent) return;
       const key = curveWrapsKey(map);
       if (!force && key === _lastCurveWrapsKey) return;
       _lastCurveWrapsKey = key;
@@ -1701,7 +1835,7 @@ const Eclipse = (() => {
     let _bodyGroup = null;
 
     function redrawBodies() {
-      if (!map.hasLayer(soloLayer)) return;
+      if (_idle || !map.hasLayer(soloLayer)) return;
       if (!_bodyGroup) _bodyGroup = L.layerGroup().addTo(soloLayer);
       _bodyGroup.clearLayers();
       if (typeof BodyMarkers !== 'undefined') BodyMarkers.render(map, _bodyGroup, TimeState.current);
@@ -1722,6 +1856,7 @@ const Eclipse = (() => {
     });
 
     function redrawShadow(layer) {
+      if (handOver()) return;
       if (!_shadowGroup) _shadowGroup = L.layerGroup().addTo(layer);
 
       const date = TimeState.current;
@@ -1732,7 +1867,7 @@ const Eclipse = (() => {
       const _zEff = Math.min(map.getZoom(), Z_CAP);
       const _bessel = solar && typeof BesselRT !== 'undefined' && typeof Astronomy !== 'undefined';
 
-      // Keep _ephemGen in the key: the noFly path has no flyTo or zoom to invalidate it.
+      // Keep _ephemGen in the key: new elements arrive with no zoom or pan to invalidate it.
       const _gateKey = _bessel ? date.getTime() + '|' + _zEff + '|' + curveWrapsKey(map) + '|' + _ephemGen : null;
       if (_gateKey && _gateKey === _lastShadowKey && _shadowGroup.getLayers().length) return;
 
@@ -1758,59 +1893,14 @@ const Eclipse = (() => {
       }
       _lastShadowKey = null;
 
-      // Lunar: the moon-up hemisphere as a veil that reddens with umbral depth, under a
-      // dashed edge.
       const lunar = findActiveLunar(date);
-      if (lunar && typeof Astronomy !== 'undefined' && typeof _computeAltitudeContourArcs === 'function') {
-        // Geocentric sub-lunar point; MUST use the same EQJ→EQD transform as bodySubPoint in
-        // js/body-markers.js. Never Equator(…, ofdate=false): it adds topocentric parallax.
-        const _t = Astronomy.MakeTime(date);
-        const _v = Astronomy.RotateVector(
-          Astronomy.Rotation_EQJ_EQD(_t),
-          EphemCorrect.correct(Astronomy.GeoVector(Astronomy.Body.Moon, _t, true), Astronomy.Body.Moon, date)
-        );
-        const _d = Math.hypot(_v.x, _v.y, _v.z);
-        const gast = Astronomy.SiderealTime(_t) * 15;
-        const subLat = (Math.asin(_v.z / _d) * 180) / Math.PI;
-        const subLng = (((Math.atan2(_v.y, _v.x) * 180) / Math.PI - gast + 540) % 360) - 180;
-
-        // Moon altitude ≥ 1.78° around the sub-lunar point, never its antipode. Fill before
-        // the dashed edge so the edge stays on top.
-        const f = lunarRedness(date);
-        const tint =
-          f > 0 && typeof GeoUtils !== 'undefined'
-            ? GeoUtils.lerpHex(COLOR.lunarVeilBase, COLOR.lunarVeilRed, f)
-            : COLOR.lunarVeilBase;
-        const alpha = 0.18 + 0.2 * f; // dianqing ~0.18 (penumbral) → zhusha ~0.38 (total)
-        if (typeof _computeAltitudeContourRing === 'function') {
-          const ring = _computeAltitudeContourRing(subLat, subLng, 1.78);
-
-          // poleLat = cap-centre latitude so _drawShadowBand closes over the
-          // correct Mercator pole edge when the near-hemisphere cap winds a pole.
-          _drawShadowBand(ring, tint, alpha, _shadowGroup, subLat, 'eclipse-shadow', 'lunar-visibility-band');
-        }
-        const arcs = _computeAltitudeContourArcs(subLat, subLng, 1.78);
-        for (const arc of arcs) {
-          if (arc.length >= 2)
-            addPolyline(
-              arc,
-              {
-                color: COLOR.shadowPenumbra,
-                weight: 1,
-                opacity: 0.55,
-                dashArray: '4 4',
-                interactive: false,
-                pane: 'eclipse-shadow',
-              },
-              _shadowGroup
-            );
-        }
-      }
+      if (lunar) renderLunarVeil(date, _shadowGroup);
     }
 
     function clearSelection() {
       curvesLayer.clearLayers();
       _selectedEvent = null;
+      handOver();
       if (TimeState.unlockRange) TimeState.unlockRange();
     }
 
@@ -1849,8 +1939,7 @@ const Eclipse = (() => {
       return event._curvesPromise;
     }
 
-    function selectEvent(e, opts) {
-      const noFly = !!(opts && opts.noFly);
+    function selectEvent(e) {
       const isSolar = e._kind === 'solar';
 
       // Set or clear this event's ephemeris correction before anything reads a position.
@@ -1875,25 +1964,15 @@ const Eclipse = (() => {
         loadCurvesFor(e).then((cc) => {
           if (cc) e.contactCurves = cc;
           _selectedEvent = e;
-          _lastCurveWrapsKey = curveWrapsKey(map);
-          drawContactCurves(e, curvesLayer);
+          redrawSelectedCurves(true);
         });
       } else {
         _selectedEvent = e;
-        _lastCurveWrapsKey = curveWrapsKey(map);
-        drawContactCurves(e, curvesLayer);
+        redrawSelectedCurves(true);
       }
 
-      if (isSolar) {
-        // noFly: a record-driven selection keeps the view.
-        if (!noFly) {
-          // Fly even when the peak is off screen, or the selection looks like a dead click.
-          map.flyTo([e.peak.lat, e.peak.lng], Math.max(map.getZoom(), 4));
-        }
-        Sidebar.showEclipse(e, deselect);
-      } else {
-        Sidebar.showLunarEclipse(e, deselect);
-      }
+      if (isSolar) Sidebar.showEclipse(e, deselect);
+      else Sidebar.showLunarEclipse(e, deselect);
     }
 
     TimeState.subscribe((date) => {
@@ -1930,14 +2009,14 @@ const Eclipse = (() => {
       redrawSelectedCurves(true);
     }
 
-    // Band rings of any event for the atlas overview, through the selected fill's QC gate.
+    // Band rings of any event for the atlas overview, through the selected fill's QC gate, and
+    // its central line.
     function bandRingsFor(event) {
       return loadCurvesFor(event)
         .then((cc) => {
           if (!cc) return null;
-          const unl = asCompact(cc.umbralNLimit || []);
-          if (unl.length < 2) return null; // grazing / no umbra → no band
-          return EnvelopeRing.buildEnvelopeRings(unl);
+          if ((cc.umbralNLimit || []).length < 2) return null; // grazing / no umbra → no band
+          return { ...bandRings(cc), line: centralLine(event, cc) };
         })
         .catch(() => null);
     }
@@ -1950,6 +2029,13 @@ const Eclipse = (() => {
       setCurveDetail,
       getCurveDetail: () => _curveDetail,
       bandRingsFor,
+      drawBandLine,
+      prepare: loadCurvesFor, // ahead of selectEvent: the first figure is then final
+
+      // The globe's side: js/globe.js.
+      setIdle,
+      paintOn,
+      onChange: (fn) => (_onChange = fn),
       // Per-observer local circumstances for the click-a-point observation popup.
       classifySolar,
       solarLocalContacts: solarLocalContactsCached,

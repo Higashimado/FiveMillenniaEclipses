@@ -7,7 +7,8 @@
  * Default is OpenHistoricalMap, a TIME-AWARE VECTOR basemap (MapLibre GL) sliced to the
  * timeline's year; falls back to Carto Positron until the MapLibre stack arrives.
  *
- * Public API: Basemaps.init(map) -> { selectBase, chooseBase, getBase, getPick }
+ * Public API: Basemaps.init(map) -> { selectBase, chooseBase, getBase, getPick, glBase,
+ * onSwitch }; Basemaps.sliceToDate(gl); Basemaps.webgl().
  */
 
 const Basemaps = (() => {
@@ -35,7 +36,9 @@ const Basemaps = (() => {
   // filterByDate(date) hides features whose start/end decdate don't bracket the date.
   // Authoritative clock: TimeState.current with an event selected, else the needle's year.
   let _dateDebounce = null;
-  let _lastOhmDate = null;
+  const _ohmDates = new WeakMap(); // GL map → the instant it is sliced to
+
+  let _sliceFlat = null;
 
   function _currentDate() {
     const sel = window.EclipseLoader && EclipseLoader.selected && EclipseLoader.selected();
@@ -50,6 +53,19 @@ const Basemaps = (() => {
     return typeof TimeState !== 'undefined' && TimeState ? TimeState.current : null;
   }
 
+  // The plugin sets a filter on every layer, and to validate each one MapLibre writes out the
+  // whole style again: near a second for this style. The plugin only puts a date into filters
+  // that came valid with the style, so they are set unvalidated.
+  function _filterByDate(gl, date) {
+    const set = gl.setFilter;
+    gl.setFilter = (id, filter) => set.call(gl, id, filter, { validate: false });
+    try {
+      gl.filterByDate(date);
+    } finally {
+      delete gl.setFilter; // back to the prototype's
+    }
+  }
+
   // Apply the current timeline date to one GL map; no-op if the plugin didn't load
   // or the date is unavailable. Idempotence is load-bearing: filterByDate walks
   // every style layer, while this fires on every marker redraw and needle drag.
@@ -58,15 +74,15 @@ const Basemaps = (() => {
     const d = _currentDate();
     if (!d) return;
     const stamp = d.getTime();
-    if (stamp === _lastOhmDate) return;
+    if (stamp === _ohmDates.get(gl)) return;
     try {
-      gl.filterByDate(d);
+      _filterByDate(gl, d);
     } catch (e) {
       // Stamp ONLY on success — a throw (style layers not queryable yet) must stay
       // retryable, or the failure latches for the session, drawing every OHM period at once.
       return;
     }
-    _lastOhmDate = stamp;
+    _ohmDates.set(gl, stamp);
   }
 
   // Grab OHM's inner GL map and apply the current date once its style is loaded.
@@ -76,10 +92,13 @@ const Basemaps = (() => {
     const gl = ohm && ohm.getMaplibreMap && ohm.getMaplibreMap();
     if (!gl) return;
 
-    // This is the fresh-GL-map entry point, and a fresh map carries no filters —
-    // so the idempotence stamp has to be dropped here or the re-added layer would
-    // be skipped as "already at that date" and render unsliced.
-    _lastOhmDate = null;
+    _sliceFresh(gl);
+  }
+
+  // Slice a GL map whose style is new. It carries no filters yet, so the idempotence stamp
+  // has to be dropped, or it would be skipped as "already at that date" and render unsliced.
+  function _sliceFresh(gl) {
+    _ohmDates.delete(gl);
     if (gl.isStyleLoaded && gl.isStyleLoaded()) {
       _applyOhmDate(gl);
     } else {
@@ -108,41 +127,31 @@ const Basemaps = (() => {
     });
   }
 
-  // ---- Chrome-skin axis ----
-  // The three LIGHT skins (song / azurite / sutra) are selected via body[data-skin],
-  // persisted to localStorage. No page control calls this; switch via Basemaps.setSkin().
-  const SKINS = ['song', 'azurite', 'sutra'];
-  const SKIN_KEY = 'fme.skin';
-
-  function setSkin(name) {
-    const skin = SKINS.indexOf(name) >= 0 ? name : 'song';
-    document.body.dataset.skin = skin;
-    try {
-      localStorage.setItem(SKIN_KEY, skin);
-    } catch (e) {
-      /* private mode */
-    }
-    return skin;
-  }
-
-  function initSkin() {
-    let saved = 'song';
-    try {
-      saved = localStorage.getItem(SKIN_KEY) || 'song';
-    } catch (e) {
-      /* ignore */
-    }
-    return setSkin(saved);
-  }
-
   function _raster(url, opts) {
     return L.tileLayer(url, opts);
   }
 
-  // OHM vector basemap via MapLibre GL. Returns null if the MapLibre stack
-  // didn't load (CDN blocked / unsupported) — caller drops it and defaults to
-  // Carto Positron.
+  // Whether this browser can open a WebGL context at all. The probe context is released
+  // at once, since browsers cap how many a page may hold.
+  let _gl = null;
+  function _webgl() {
+    if (_gl != null) return _gl;
+    try {
+      const c = document.createElement('canvas');
+      const ctx = c.getContext('webgl2') || c.getContext('webgl');
+      _gl = !!ctx;
+      const lose = ctx && ctx.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+    } catch (e) {
+      _gl = false;
+    }
+    return _gl;
+  }
+
+  // OHM vector basemap via MapLibre GL. Returns null without WebGL or before the
+  // MapLibre stack has loaded; the caller then defaults to Carto Positron.
   function _ohm() {
+    if (!_webgl()) return null;
     if (typeof L.maplibreGL !== 'function' || typeof window.maplibregl === 'undefined') return null;
     let layer;
     try {
@@ -175,8 +184,6 @@ const Basemaps = (() => {
   }
 
   function init(map) {
-    initSkin(); // restore/default skin before any skin-coloured draw
-
     const positron = _raster(_carto('light_all'), {
       maxZoom: 20,
       attribution: ATTR_CARTO,
@@ -220,6 +227,7 @@ const Basemaps = (() => {
     const _byId = (id) => bases.find((b) => b.id === id);
 
     let currentBase = null;
+    const _switchSubs = [];
 
     // Switch base layer programmatically. Leaflet fires `baselayerchange` only
     // from a layers-control input; we have no such control, so this owns the
@@ -230,9 +238,31 @@ const Basemaps = (() => {
       if (currentBase && currentBase.layer !== b.layer && map.hasLayer(currentBase.layer))
         map.removeLayer(currentBase.layer);
       currentBase = b;
-      if (!map.hasLayer(b.layer)) b.layer.addTo(map);
+      try {
+        if (!map.hasLayer(b.layer)) b.layer.addTo(map);
+      } catch (e) {
+        console.warn('[Basemaps] base layer failed, falling back to Positron:', id, e);
+        if (id === 'positron') return;
+        _dropBase(b);
+        selectBase('positron');
+        return;
+      }
       if (ohm && b.layer === ohm) _bindOhmDate(ohm); // OHM GL map is rebuilt on re-add
       _syncSelect();
+      _switchSubs.forEach((fn) => fn());
+    }
+
+    // Take a base that cannot draw out of the list and off the map. Its own teardown may
+    // throw as well, having never finished setting up.
+    function _dropBase(b) {
+      bases.splice(bases.indexOf(b), 1);
+      if (b.layer === ohm) ohm = null;
+      try {
+        map.removeLayer(b.layer);
+      } catch (e) {
+        delete map._layers[L.stamp(b.layer)];
+      }
+      populateLayerSelect();
     }
 
     // Explicit base pick (topbar switcher OR a restored permalink). Resolve the id
@@ -297,12 +327,14 @@ const Basemaps = (() => {
       // both fire fast, and filterByDate walks every style layer. One shared debounce:
       // _currentDate re-reads the authoritative clock at fire time.
       const scheduleDate = () => {
-        if (!map.hasLayer(layer)) return;
+        // Under the globe the flat map is out of sight; sliceFlat dates it on the way back.
+        if (!map.hasLayer(layer) || (window.Globe && Globe.isOn())) return;
         if (_dateDebounce) clearTimeout(_dateDebounce);
         _dateDebounce = setTimeout(() => {
           _applyOhmDate(layer.getMaplibreMap && layer.getMaplibreMap());
         }, 180);
       };
+      _sliceFlat = scheduleDate;
       if (typeof TimeState !== 'undefined' && TimeState.subscribe) TimeState.subscribe(scheduleDate);
       if (window.Atlas && Atlas.subscribeFocus) Atlas.subscribeFocus(scheduleDate);
     }
@@ -316,7 +348,7 @@ const Basemaps = (() => {
     // Late registration: the async MapLibre stack wasn't ready at init. Poll for it
     // (bounded), then add OHM to the switcher and, unless the reader already chose
     // a base, promote it to the default.
-    if (!ohm) {
+    if (!ohm && _webgl()) {
       let tries = 0;
       const timer = setInterval(() => {
         const late = _ohm();
@@ -334,6 +366,22 @@ const Basemaps = (() => {
       }, 150);
     }
 
+    // The base on screen as a MapLibre style, for the globe: OHM's own style, or the raster
+    // tiles under a one-layer style.
+    function glBase() {
+      const { id, layer } = currentBase;
+      const attribution = layer.options.attribution || '';
+      if (layer.__ohm) return { id, style: OHM_STYLE, dated: true, attribution };
+      const url = layer._url.replace('{r}', L.Browser.retina ? '@2x' : '');
+      const maxzoom = layer.options.maxNativeZoom || layer.options.maxZoom;
+      const style = {
+        version: 8,
+        sources: { base: { type: 'raster', tiles: [url], tileSize: 256, maxzoom } },
+        layers: [{ id: 'base', type: 'raster', source: 'base' }],
+      };
+      return { id, style, dated: false, attribution };
+    }
+
     // getBase() → the base id on screen ('ohm'|'positron'|'voyager'|'osm'|'esri-relief');
     // getPick() → the id someone explicitly asked for, else null. chooseBase() for
     // permalink restore (see above). Exposed to window.BasemapsCtl in map-boot.
@@ -342,9 +390,17 @@ const Basemaps = (() => {
       chooseBase,
       getBase: () => currentBase && currentBase.id,
       getPick: () => pickedBase,
+      glBase,
+      onSwitch: (fn) => _switchSubs.push(fn),
     };
   }
 
-  return { init, setSkin, getSkin: () => document.body.dataset.skin || 'song', SKINS };
+  return {
+    init,
+    webgl: _webgl,
+    sliceFresh: _sliceFresh,
+    sliceToDate: _applyOhmDate,
+    sliceFlat: () => _sliceFlat && _sliceFlat(),
+  };
 })();
 window.Basemaps = Basemaps;

@@ -102,6 +102,80 @@ body:has(#library.hidden) #frame {
 .leaflet-tile-pane { filter: saturate(var(--map-sat, .80)) brightness(1.015) sepia(var(--map-sepia, .04)); }
 .leaflet-container { background: var(--ground, #E9E6DE); font-family: inherit; }
 
+/* ---- The Globe (js/globe.js) ---- */
+/* Inside #map, over every Leaflet pane and control (up to 1000) and under the shu'er (1150).
+   The panes it covers are hidden so their SVG is not painted for nothing. */
+#globe { position: absolute; inset: 0; z-index: 1100; cursor: default; }
+#globe[hidden] { display: none; }
+#map.globe-on > .leaflet-pane, #map.globe-on > .leaflet-control-container { visibility: hidden; }
+/* The sky behind the globe (js/globe-sky.js): threads in two of the site's pigments, the
+   ecliptic in its vermilion, leaf in gold. */
+.globe-back { position: absolute; inset: 0; isolation: isolate; pointer-events: none;
+  --sky-warp: var(--accent-blue, #4E6E86); --sky-weft: var(--accent, #4F8D74); --sky-sun: var(--spark, #B23A2E); --sky-gold: #C99A3C; --sky-ring: #1FA3A0;
+  background: radial-gradient(circle farthest-corner at center, var(--ground, #F3EFE6) 38%, color-mix(in srgb, var(--sky-warp) 13%, var(--ground, #F3EFE6))); }
+.globe-back canvas { display: block; width: 100%; height: 100%; }
+
+/* The circle round the selected event, with waves that leave it, and a new star's flash
+   (js/sky-figures.js). Each hangs from a zero-size origin that js/globe-sky.js moves. */
+.sky-mark { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.sky-mark > svg { position: absolute; overflow: visible; } /* centred by a margin of its own */
+.sky-over { position: absolute; inset: 0; z-index: 1; }
+.sky-ring { fill: none; stroke: var(--sky-ring); stroke-width: 2.2; }
+.sky-ring .wave { opacity: 0; }
+.sky-nova path { fill: var(--sky-gold); }
+.sky-nova .core { fill: #FFFDF4; }
+.sky-nova .wave { fill: none; stroke: var(--sky-gold); stroke-width: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .sky-ring > svg { animation: sky-close .7s cubic-bezier(.2, .7, .3, 1) both; }
+  .sky-ring .wave { animation: sky-spread 3.2s ease-out infinite; }
+  .sky-ring .wave + .wave { animation-delay: 1.6s; }
+  .sky-nova .rays { animation: sky-flash 2.6s ease-in-out infinite; }
+  .sky-nova .wave { animation: sky-wave 2.6s ease-out infinite; }
+}
+@keyframes sky-close { from { scale: 2.6; opacity: 0; } }
+@keyframes sky-spread { from { transform: scale(1); opacity: .75; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes sky-flash { 0%, 100% { transform: scale(.62) rotate(0deg); opacity: .7; } 18% { transform: scale(1.12) rotate(0deg); opacity: 1; } }
+@keyframes sky-wave { 0%, 12% { transform: scale(.12); opacity: .8; } 80%, 100% { transform: scale(1.25); opacity: 0; } }
+#globe.is-turning > * { pointer-events: none; }
+.globe-gl { position: absolute; inset: 0; }
+.globe-gl .maplibregl-canvas { filter: saturate(var(--map-sat, .80)) brightness(1.015) sepia(var(--map-sepia, .04)); }
+
+/* The globe's edge while the ground bends: drawEdges() in js/globe.js shapes and colours it. */
+.globe-rim { position: absolute; pointer-events: none; border: 1px solid; }
+.globe-ink { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* A zero-size origin: seals are placed from it by transform. Isolated, so their
+   stacking numbers stay among themselves. */
+.globe-seals { position: absolute; left: 0; top: 0; width: 0; height: 0; isolation: isolate; }
+.globe-seals > .rec-mk { cursor: pointer; }
+
+/* Over the bodies of the sky, which are painted, for the pointer to find. */
+.globe-tips { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.globe-tips > div { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: auto; }
+
+/* The card holds Leaflet's own popup element, whose inline offsets are for the flat map. */
+.globe-card { position: absolute; left: 0; top: 0; z-index: 2; }
+.globe-card > .leaflet-popup { position: relative; inset: auto !important; margin: 0 !important; transform: none !important; }
+.globe-card .leaflet-popup-tip-container { display: none; }
+#globe > .leaflet-control-attribution { position: absolute; right: 0; bottom: 0; z-index: 1; }
+
+/* ---- Globe Toggle ---- */
+/* Holds the map's bottom-left corner: the ear reaches the top-right one in a narrow frame,
+   the attribution fills the bottom-right. The lizhou's chip and × share this corner and
+   stand --view-w to its right. */
+.viewbtn {
+  position: absolute; left: 8px; bottom: 8px; z-index: 1; width: 36px; height: 36px; padding: 0;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  background: var(--card, #F1EFE8); color: var(--ink, #2A2E33);
+  border: 0.5px solid var(--ink-3, #8B8F8C); box-shadow: 0 2px 14px rgba(30,30,30,.18);
+}
+.viewbtn[hidden] { display: none; }
+.viewbtn:hover { border-color: var(--accent, #4F8D74); color: var(--accent-ink, #3C6E5A); }
+.viewbtn[data-to="flat"] .to-globe, .viewbtn[data-to="globe"] .to-flat { display: none; }
+.viewbtn:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: 2px; }
+#frame { --view-w: 44px; }
+#frame:has(.viewbtn[hidden]) { --view-w: 0px; }
+
 /* ---- Bottom-left map controls (zoom + attribution) ---- */
 /* The map is now inset inside the bankuang (right rail + bottom lizhou), so its own
    bottom-left controls already ride clear of both panels — no manual offset. */
@@ -142,7 +216,7 @@ body:has(#library.hidden) #frame {
   text-align: center; transition: background .16s, color .16s;
 }
 #modeseg .opt + .opt { border-left: 0.7px solid var(--hair, #D3CFC5); }   /* wusi vertical jiehang separator */
-#modeseg .opt.on { background: var(--paper-deep, #EDE7D9); color: var(--ink, #2B2A26); font-weight: 600; box-shadow: inset 0 -2px 0 var(--spark, #B23A2E); }
+#modeseg .opt.on { background: var(--wash-on); color: var(--ink, #2B2A26); font-weight: 600; box-shadow: inset 0 -2px 0 var(--spark, #B23A2E); }
 #modeseg .opt:not(.on):hover { color: var(--accent-ink, #3C6E5A); }
 #modeseg .opt:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: -1px; }
 /* Vertical-text slips (fuqian) run ≈150px; six 25px-wide ones fit the rail with no
@@ -173,7 +247,7 @@ body:has(#library.hidden) #frame {
   transition: height .16s, color .16s, background .16s;
 }
 .slip.on {
-  background: var(--paper-deep, #EDE7D9); color: var(--ink, #2B2A26); font-weight: 600;
+  background: var(--wash-on); color: var(--ink, #2B2A26); font-weight: 600;
   height: 58px; border-bottom: 2px solid var(--spark, #B23A2E);
 }
 .slip:not(.on):hover { color: var(--accent-ink, #3C6E5A); border-color: var(--accent, #4F8D74); }
@@ -187,20 +261,31 @@ body[data-lang="es"] .slip, body[data-lang="it"] .slip {
   padding: 8px 5px;
 }
 
-/* subtle paper grain shared by floating panels (feTurbulence, restrained opacity) */
-.grain { position: relative; }
+/* ---- Paper ---- */
+/* One sheet: raw outside the frame, with laid and chain lines on all four margins; sized for
+   print inside, with finer laid lines and no chain lines to compete with a table's rules.
+   Every slip over the map (ear, popup, observation card) is cut from the inside paper. */
+.grain, .leaflet-popup-content-wrapper { position: relative; }
+.leaflet-popup-content-wrapper { isolation: isolate; }   /* or its text would cover the × beside it */
+#app::before,
+#ev-strip::before,
+.leaflet-popup-content-wrapper::before,
 .grain::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px; opacity: var(--grain-opacity, .07); mix-blend-mode: multiply;
 }
-.grain > * { position: relative; z-index: 1; }
+.grain > *, .leaflet-popup-content-wrapper > *, #ev-strip > * { position: relative; z-index: 1; }
 
-/* lianheng (laid-lines): faint horizontal paper texture on the shuming-ye + banye rail only
-   (per-panel, never over the map). ≤3% ink keeps text contrast intact. */
-#topbar::after, #library::after {
+/* lianheng (laid lines), under 4% ink so text keeps its contrast. */
+#app {
+  background:
+    repeating-linear-gradient(90deg, rgba(43,42,38,.034) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(0deg, rgba(43,42,38,.036) 0 0.7px, transparent 0.7px 7px);
+}
+#library::after, #timeline::after, #ev-strip::after, #rec-dock::after, .leaflet-popup-content-wrapper::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background: repeating-linear-gradient(0deg, rgba(43,42,38,.026) 0 0.7px, transparent 0.7px 7px);
+  background: repeating-linear-gradient(0deg, rgba(43,42,38,.026) 0 0.7px, transparent 0.7px 5px);
 }
 
 /* ---- Shuming-Ye (Title Band) ---- */
@@ -218,6 +303,8 @@ body[data-lang="es"] .slip, body[data-lang="it"] .slip {
    (running head) breaks into two lines, which reads as a layout fault, unlike a
    narrower search field. */
 .wordmark { font-family: var(--font-display, serif); font-size: var(--fs-mark); font-weight: 400; letter-spacing: 4px; line-height: 1; padding-right: 4px; flex: none; white-space: nowrap; }
+a.wordmark { color: inherit; text-decoration: none; }
+a.wordmark:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: 3px; }
 .wordmark small { display: block; font-family: var(--font-text); font-size: var(--fs-micro); letter-spacing: 3px; color: var(--accent, #4F8D74); font-weight: 400; margin-top: 6px; }
 .vr { width: 0.5px; height: 28px; background: var(--hair, #D3CFC5); }
 
@@ -263,6 +350,7 @@ body[data-lang="es"] .lnk-rule a, body[data-lang="it"] .lnk-rule a {
 .iconselect > select option { font-size: var(--fs-lead); line-height: 1.4; padding: 8px 18px; }
 .iconselect .caret { color: var(--ink-3, #8B8F8C); flex: none; transition: transform .15s; }
 .iconselect.isel-open .caret { transform: rotate(180deg); }
+.iconselect.isel-open { z-index: 2; }   /* its panel covers the neighbours, which .grain sets at 1 */
 
 /* Custom dropdown panel — square corners, body font, opaque card bg */
 .isel-panel {
@@ -301,7 +389,7 @@ body[data-lang="es"] .lnk-rule a, body[data-lang="it"] .lnk-rule a {
   color: var(--ink, #2A2E33); font-size: var(--fs-body); padding: 7px 11px;
   box-shadow: 0 2px 14px rgba(30,30,30,.10); display: flex; align-items: center; gap: 7px;
 }
-.tltab { bottom: calc(var(--frame-pad) + 8px); left: calc(var(--frame-pad) + 8px); }   /* padding box: clear the inner rule by 8px */
+.tltab { bottom: calc(var(--frame-pad) + 8px); left: calc(var(--frame-pad) + 8px + var(--view-w)); }   /* padding box: clear the inner rule by 8px */
 
 /* Rail reopen chip: the lizhou chip's twin, set vertically in the top-right corner clear of
    both rules. Han stands upright, Latin turns with the column; the arrow is drawn here, not in
@@ -395,21 +483,26 @@ body:has(#library.hidden) .lib-close { display: none; }
 .rc-place[data-gloss]:focus-visible,
 .rp-place[data-gloss]:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: 1px; }
 .rc-year { flex: 0 0 auto; margin-left: auto; font-family: var(--font-text); font-size: var(--fs-body); color: var(--ink-2, #5A564C); white-space: nowrap; }  /* era tag never wraps */
-/* Predicted-but-unobserved flag: a vermilion quewei (frame) drawn as a box-shadow, its
-   padding cancelled by an equal negative margin so the tag's own text width is unchanged.
-   .rc-year and .rp-year MUST share this selector, or the later .rp-year rule wins the cascade. */
-.rc-year.era-quewei,
-.rp-year.era-quewei {
+/* Era-tag flags: solid vermilion quewei (frame) for a failed sighting, dashed huaqing for a
+   forecast. The negative margin cancels the padding, so the tag keeps its text width. .rc-year
+   and .rp-year MUST share these selectors, or the later .rp-year rule wins the cascade. */
+:is(.rc-year, .rp-year):is(.era-quewei, .era-forecast) {
   padding: 1.5px 4.5px; margin: -1.5px -4.5px;
-  box-shadow: 0 0 0 0.8px var(--spark, #B23A2E);
   color: var(--ink, #2B2A26);
-  cursor: help;
+}
+:is(.rc-year, .rp-year).era-quewei { box-shadow: 0 0 0 0.8px var(--spark, #B23A2E); }
+:is(.rc-year, .rp-year).era-forecast { outline: 1px dashed var(--forecast, #4E6E86); }
+
+/* The reckoned sky hid the event from this place: this site's own finding, so no frame. */
+:is(.rc-year, .rp-year).era-hidden {
+  text-decoration: underline dotted 1.5px var(--ink-note, #696353);
+  text-underline-offset: 2.5px;
 }
 
 /* Optical centring for Han and kana: the frame centres on the symmetric line box, but Han
    glyphs carry no descender and sit above its centre. Move the negative margins with the
    padding shift, or the cancellation this family depends on breaks. Latin needs no correction. */
-html:is([lang^="zh"], [lang^="ja"]) :is(.rc-year, .rp-year).era-quewei {
+html:is([lang^="zh"], [lang^="ja"]) :is(.rc-year, .rp-year):is(.era-quewei, .era-forecast) {
   padding-top: 2px; padding-bottom: 1px;
   margin-top: -2px; margin-bottom: -1px;
 }
@@ -454,6 +547,11 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-year, .rp-year).era-quewei {
 .rc-trans p.rec-mid:first-child, .rc-orig p.rec-mid:first-child,
 .rp-trans p.rec-mid:first-child, .rp-orig p.rec-mid:first-child { margin-top: 0; }
 
+/* The upper of two heads stands centred over the sections it holds. */
+.reccard.sel p.rec-over, .rp-trans p.rec-over, .rp-orig p.rec-over { text-align: center; }
+.rc-trans p.rec-over + p.rec-mid, .rc-orig p.rec-over + p.rec-mid,
+.rp-trans p.rec-over + p.rec-mid, .rp-orig p.rec-over + p.rec-mid { margin-top: .5em; }
+
 
 /* ---- Tables the source itself set ---- */
 /* A meteorological register keeps its columns. The wrapper scrolls on its own so a
@@ -464,13 +562,75 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-year, .rp-year).era-quewei {
 .rec-tab th, .rec-tab td { padding: 2px 10px 2px 0; text-align: left; white-space: nowrap; vertical-align: baseline; }
 
 /* A long head wraps, since a nowrap head as long as Kepler's sets the whole table's width;
-   a short one (marked in js/atlas.js) keeps to one line. */
-.rec-tab th { white-space: normal; min-width: 3em; font-weight: 700; border-bottom: 0.5px solid var(--hair, #D3CFC5); padding-bottom: 3px; }
+   a short one (marked in js/atlas.js) keeps to one line. The weight stays regular, as the
+   sources print their heads (h, ′); the rules set the head apart. */
+.rec-tab th { white-space: normal; min-width: 3em; font-weight: 400; }
 .rec-tab th.rec-tab-short { white-space: nowrap; }
-.rec-tab tbody tr:first-child td { padding-top: 4px; }
+
+/* Ruled as in print: above, below, under each title line (the date, the magnitude) and under
+   the last row of heads. */
+.rec-tab { border-block: 1px solid var(--ink-note, #6F6A5C); }
+.rec-tab thead { border-bottom: 0.7px solid var(--ink-note, #6F6A5C); }
+.rec-tab .rec-tab-title th { white-space: nowrap; border-bottom: 0.7px solid var(--ink-note, #6F6A5C); padding-bottom: 3px; }
+.rec-tab thead th { vertical-align: middle; }
+.rec-tab thead tr:last-child th { padding-bottom: 3px; }
+.rec-tabwrap + .rec-tabwrap { margin-top: 1.2em; }
+
+/* The key to a table's marks, close under its bottom rule. */
+.rec-tabwrap + p.rec-key {
+  margin: -.2em 0 .8em; font-size: var(--fs-note); line-height: 1.5; color: var(--ink-note, #6F6A5C);
+}
+.rec-tab .rec-tab-title + tr th, .rec-tab tbody tr:first-child td { padding-top: 4px; }
 
 /* Readings line up on their last digit only when they share a tabular figure width. */
-.rec-tab td { font-variant-numeric: tabular-nums; }                       /* original = de-emphasised */
+.rec-tab td { font-variant-numeric: tabular-nums; }
+.rec-tab td.rec-tab-num { word-spacing: .1em; }
+.rec-tab .rec-tab-num { text-align: right; }
+.rec-tab .rec-tab-num + :not(.rec-tab-num) { padding-left: 6px; }
+
+/* A line heading a group of rows within the table; a mean stands midway down its group, behind
+   a rule in place of the printed brace. */
+.rec-tab .rec-tab-sec td { white-space: normal; border-top: 0.7px solid var(--hair, #D3CFC5); padding-top: 5px; }
+.rec-tab .rec-tab-span { text-align: center; }
+.rec-tab .rec-tab-lead { padding-left: 10px; }
+
+/* A head over heads of its own carries a short rule beneath, clear of its neighbours'. */
+.rec-tab .rec-tab-over {
+  padding: 2px 10px 3px;
+  background: linear-gradient(var(--ink-note, #6F6A5C), var(--ink-note, #6F6A5C)) 50% 100% / calc(100% - 16px) 0.7px no-repeat;
+}
+.rec-tab .rec-tab-mean { vertical-align: middle; }
+.rec-tab .rec-tab-brace { border-left: 0.7px solid var(--ink-note, #6F6A5C); padding-left: 8px; }
+.rec-tab-hang { display: inline-block; width: 0; }
+
+/* Dittos and dashes stand under the middle of the readings, as they are set in print. */
+.rec-tab .rec-tab-mute { text-align: center; }
+
+/* The digits, point or unit a figure lacks beside the fullest in its column: they hold their
+   width and are neither seen nor copied. */
+.rec-tab-pad::after { content: attr(data-pad); visibility: hidden; }
+
+/* Row names parted into the name (a contact) and what is read at it (time, direction),
+   ruled off lightly name by name; a magnitude lettered once against every row. */
+.rec-tab .rec-tab-part > td { border-top: 0.7px solid var(--hair, #D3CFC5); }
+.rec-tab .rec-tab-margin { vertical-align: middle; }
+
+/* Scrolled sideways, the row names stay in view on the card's own ground. */
+.rec-tabwrap.is-scrolled :is(.rec-tab-stub, .rec-tab-stub2) {
+  position: sticky; left: 0; z-index: 1;
+  background: linear-gradient(var(--wash-sel), var(--wash-sel)) var(--card, #F7F3EA);
+}
+.rec-tabwrap.is-scrolled .rec-tab-stub2 { left: var(--stub-w, 0); }
+.rec-tab-keep { position: sticky; left: 0; }
+.rec-tab-title .rec-tab-keep { left: var(--stub-w, 3em); }
+
+/* A note number takes no width, so the reading it follows keeps its place in the column. */
+.rec-tab-num sup.nref { display: inline-block; width: 0; white-space: nowrap; }
+
+/* Unit marks sharing a cell; the raised letters ship too small to read on a line of their own. */
+.rec-tab-unit { display: inline-block; text-align: right; }
+.rec-tab-mark { font-size: 1.35em; line-height: 1; }
+
 /* A clause column alone wraps, else it widens the table past the card; readings keep nowrap,
    their columns being the point of a table. The ten-em floor stops the nowrap columns from
    squeezing the clause to one character a line. */
@@ -485,6 +645,8 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-year, .rp-year).era-quewei {
    alone tells the two voices apart there. */
 .rc-note, .rp-note { font-size: var(--fs-note); color: var(--ink-note, #6F6A5C); font-style: italic; margin: 7px 0 0; padding: 7px 0 0 1.7em; border-top: 0.7px solid var(--hair, #D3CFC5); line-height: 1.5; list-style: none; }
 .rc-note li + li, .rp-note li + li { margin-top: 2px; }
+.no-event { font-size: var(--fs-note); color: var(--ink-note, #6F6A5C); margin-top: 7px; }
+.reccard:not(.sel) .no-event { display: none; }
 .rc-note li, .rp-note li { position: relative; }
 
 /* A title inside an italic note turns roman, the usual reversal of emphasis. */
@@ -523,6 +685,13 @@ a.wlink:hover { text-decoration-color: currentColor; }
 .n-flash { animation: n-flash 1.6s ease-out; }
 @keyframes n-flash { from { background: var(--hair-2, #E0DCD2); } to { background: transparent; } }
 
+/* A text still on its way keeps its line, and says so only after a while. */
+.txt-wait { visibility: hidden; color: var(--ink-note, #6F6A5C); animation: txt-wait 0s .8s forwards; }
+@keyframes txt-wait { to { visibility: visible; } }
+
+/* The card on the map waits for its text, so that it comes up at its full height. */
+#rec-dock:has(.txt-wait), #mapwrap:has(.txt-wait) #rec-tie { visibility: hidden; animation: txt-wait 0s .4s forwards; }
+
 /* ---- Collapsed summary vs expanded detail (bound to .sel) ---- */
 /* Unselected cards are compact: seal + place + year plus a one-line translation preview.
    select() toggles .sel in place (no DOM rebuild), so expand/collapse and
@@ -534,20 +703,19 @@ a.wlink:hover { text-decoration-color: currentColor; }
 .reccard:not(.sel) .rc-trans { overflow: hidden; margin-bottom: 0; }
 .reccard.sel .rc-trans { overflow: visible; }
 
-/* Collapsed, the preview is the report's FIRST paragraph clamped to one line — the clamp
-   sits on the paragraph, not on its container: a -webkit-box whose children are blocks
-   counts them, not their lines, and lets the whole first paragraph through. */
-.reccard:not(.sel) .rc-trans p ~ p,
-.reccard:not(.sel) .rc-orig.solo p ~ p { display: none; }
+/* Collapsed, the paragraphs run on as one line, since the first is often only a lead-in
+   ("The Nacional says:"). A space stands for the paragraph break, except after a
+   full-width mark (.full-end, set in js/atlas.js). */
+.reccard:not(.sel) .rc-trans,
+.reccard:not(.sel) .rc-orig.solo { white-space: nowrap; text-overflow: ellipsis; }
+.reccard:not(.sel) .rc-trans p,
+.reccard:not(.sel) .rc-orig.solo p { display: inline; }
+.reccard:not(.sel) .rc-trans p:not(.full-end)::after,
+.reccard:not(.sel) .rc-orig.solo p:not(.full-end)::after { content: " "; }
 
-/* A table the source set is no preview line: it waits for the card to expand. The clamp
-   counts first-of-type, so it still lands on the first paragraph when a table stands ahead. */
-.reccard:not(.sel) .rc-trans .rec-tabwrap,
-.reccard:not(.sel) .rc-orig.solo .rec-tabwrap { display: none; }
-.reccard:not(.sel) .rc-trans p:first-of-type,
-.reccard:not(.sel) .rc-orig.solo p:first-of-type {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden;
-}
+/* A table, the key under it or a row of asterisks is no preview text: it waits for the card
+   to expand. */
+.reccard:not(.sel) :is(.rc-trans, .rc-orig.solo) :is(.rec-tabwrap, p.rec-key, p.rec-break) { display: none; }
 
 /* The note list is folded with the rest of the detail, so a superscript on the collapsed
    card (year, place, a preview line) would point at a number nobody can read. */
@@ -569,6 +737,15 @@ a.wlink:hover { text-decoration-color: currentColor; }
   color: inherit; border-bottom: 0;
 }
 
+/* ---- One Place In The Rail ---- */
+#sitebar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-bottom: 0.7px solid var(--hair, #D3CFC5);
+  font-size: var(--fs-lead); font-weight: 700; color: var(--ink, #2B2A26); }
+#sitebar[hidden] { display: none; }
+#sitebar .site-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sitebar button { flex: none; width: 28px; height: 28px; padding: 0; background: none; border: 0; font: 18px/28px var(--font-text); color: var(--ink-note, #6F6A5C); cursor: pointer; }
+#sitebar button:hover { color: var(--ink, #2B2A26); }
+@media (pointer: coarse) { #sitebar button { width: 40px; height: 40px; line-height: 40px; } }
+
 /* ---- All-Events Log: Chevrons And Cards ---- */
 /* Load-earlier / load-later are quiet full-width jiehang drawers, not boxed buttons,
    receding to ink-3 until hovered. The hairline sits on the LIST side of each — earlier
@@ -585,8 +762,8 @@ a.wlink:hover { text-decoration-color: currentColor; }
 .ec-load.ec-load-flash { background: var(--wash-subject); color: var(--accent, #4F8D74); }  /* wheel-autoload pulse: shares the hover subject tier */
 .ev-loading { padding: 18px 11px; font-size: var(--fs-body); color: var(--ink-note, #6F6A5C); text-align: center; }
 
-/* Empty shelf: the quiet note shown when the current type/filters match nothing —
-   the clickable occultation/guest-star/comet slips land here until such records are collected. */
+/* Empty shelf: the quiet note shown when the current type and filters match nothing. */
+.list-goto { display: block; margin: 12px auto 0; padding: 3px 12px; font: inherit; color: var(--accent, #4F8D74); background: none; border: 0.7px solid currentColor; cursor: pointer; }
 .list-empty { padding: 24px 14px; font-size: var(--fs-body); color: var(--ink-note, #6F6A5C); text-align: center; letter-spacing: .04em; }
 
 /* All-events rows use the same right-edge zhusilan the record rail flies, so the two
@@ -618,12 +795,12 @@ a.wlink:hover { text-decoration-color: currentColor; }
 .evcard:hover:not(.sel)::after { background: var(--thread-subject); }   /* MUST NOT also key off .hl */
 .reccard:hover:not(.sel) .rc-place { color: var(--accent-ink, #3C6E5A); }
 .evcard .ec-glyph { flex: 0 0 auto; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; line-height: 0; }
-.evcard .ec-body { flex: 1 1 auto; min-width: 0; }
+.evcard .ec-body { flex: 1 1 0; min-width: 0; }
 .ec-row1 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 
-/* Corner seal (ya-jiao yin): pushed to the right edge of the date row, wrapping to its
-   own line when the localized date text is long (e.g. a full CJK era date). */
-.ec-seals { margin-left: auto; display: inline-flex; align-items: center; gap: 3px; flex-wrap: nowrap; align-self: center; line-height: 0; }
+/* Corner seal (ya-jiao yin): pushed to the right edge of the date row, on lines of their
+   own when they are many or the localized date is long (e.g. a full CJK era date). */
+.ec-seals { margin-left: auto; display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; flex-wrap: wrap; align-self: center; line-height: 0; }
 .ec-seals svg { display: block; width: 15px; height: 15px; flex-shrink: 0; }
 .ec-date { font-size: var(--fs-lead); font-weight: 700; color: var(--ink, #2B2A26); font-variant-numeric: tabular-nums; }
 
@@ -649,6 +826,7 @@ a.wlink:hover { text-decoration-color: currentColor; }
    strip, stopping at the rail's left edge so the rail runs the full right side. */
 #timeline {
   grid-column: 1; grid-row: 2; position: relative; min-width: 0;
+  background: var(--ground, #F3EFE6);   /* the leaf's coarser paper stops at the frame */
   border-top: 0.7px solid var(--frame, #443F33);   /* jiehang boundary between huamian and dijiao */
   transition: transform .28s cubic-bezier(.4,0,.2,1), opacity .2s;
 }
@@ -658,7 +836,7 @@ a.wlink:hover { text-decoration-color: currentColor; }
 /* Close button lives outside the axis, above its top-left corner. It's a
    hover-only overlay: :hover on #timeline also matches while the pointer is
    over this descendant, so once faded in it stays clickable. */
-.tl-close { position: absolute; top: -30px; left: 10px;   /* same inset .lib-close uses from the top rule */
+.tl-close { position: absolute; top: -30px; left: calc(10px + var(--view-w));   /* same inset .lib-close uses from the top rule */
   z-index: 2; width: 22px; height: 22px; font-size: var(--fs-body); opacity: 0; pointer-events: none; transition: opacity .15s; }
 
 /* Invisible hit-bridge spanning the gap to the axis's top edge: without it, the pointer
@@ -668,6 +846,10 @@ a.wlink:hover { text-decoration-color: currentColor; }
 /* No SVG-wide background — the color lives only on the narrow interactive
    band inside drawTimeline (js/atlas.js), not the whole label zone too. */
 #tlsvg { width: 100%; height: 117px; display: block; cursor: ew-resize; touch-action: none; }
+.tl-dot { stroke: var(--card); stroke-width: 1; cursor: pointer; }
+.tl-stem { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 1.5 2.5; stroke-opacity: .7; pointer-events: none; }
+.tl-year.out .tl-dot { opacity: .28; pointer-events: none; }   /* outside the range handles */
+.tl-year.out .tl-stem { stroke-opacity: .22; }
 .tl-era { font-family: var(--font-text); font-size: var(--fs-note); }
 .tl-axis { font-family: var(--font-text); font-size: var(--fs-body); }
 .tl-rangeyr { font-weight: 600; letter-spacing: .3px; }
@@ -704,32 +886,54 @@ a.wlink:hover { text-decoration-color: currentColor; }
 }
 .civdot { display: inline-block; border-radius: 50%; flex: none; }
 
-/* site-stack count badge (top-right corner of the seal) */
+/* Site-stack count, at the lower right corner of the seal. SEAL_W and SEAL_H in js/atlas.js
+   MUST cover the two together. */
 .mk-count {
-  position: absolute; top: -7px; right: -8px; min-width: 15px; height: 15px; padding: 0 3px;
+  position: absolute; bottom: -6px; right: -9px; min-width: 15px; height: 15px; padding: 0 3px;
   background: var(--card, #F1EFE8); border: 0.5px solid var(--hair, #D3CFC5);
   color: var(--ink-2, #565A5E); font-size: var(--fs-micro); line-height: 14px; text-align: center; pointer-events: none;
 }
 
 /* spiderfied member: year label beside the seal (era readable at a glance) */
 .mk-yr {
-  position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%);
+  position: absolute;
   font-size: var(--fs-micro); color: var(--ink, #2A2E33); white-space: nowrap; pointer-events: none;
-  text-shadow: 0 0 3px var(--card, #F1EFE8), 0 0 3px var(--card, #F1EFE8);
+  padding: 0 3px; background: color-mix(in srgb, var(--card, #F1EFE8) 82%, transparent);
 }
 
-/* ---- Record Popup Card (Song Palette) ---- */
-.records-popup .leaflet-popup-content-wrapper { background: var(--card, #F1EFE8); color: var(--ink, #2A2E33); border: 0.5px solid var(--hair, #D3CFC5); border-radius: 0; box-shadow: 0 5px 22px rgba(30,30,30,.18); }
+.mk-yr.at-e { left: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
+.mk-yr.at-w { right: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
+.mk-yr.at-n { bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
+.mk-yr.at-s { top: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
 
-/* The inset splits between margin and padding: this box CLIPS on all sides, and the era
-   tag's vermilion frame overhangs 5.3px past the card edge, so it MUST land on padding
-   (inside the clip), never on margin. Keep at least 6px of padding on every side. */
-.records-popup .leaflet-popup-content { margin: 7px 5px; padding: 7px; font-family: inherit; line-height: 1.5; max-height: clamp(200px, 60vh, 420px); overflow-y: auto; overscroll-behavior: contain; }
-.records-popup .leaflet-popup-tip { background: var(--card, #F1EFE8); border: 0.5px solid var(--hair, #D3CFC5); }
-.records-popup a.leaflet-popup-close-button { color: var(--ink-3, #8B8F8C); }
-.rp { min-width: 210px; max-width: 280px; }
+/* The rest recede while a site is fanned out. */
+.fan-open > .rec-mk:not(.in-fan) { opacity: .28 !important; }
 
-/* Only the popup's own frame is set here. Its four text parts take the shared rules in
+/* the chosen seal's place and year */
+.mk-name {
+  position: absolute; left: calc(100% + 13px); top: 50%; transform: translateY(-50%); padding: 1px 6px;
+  background: var(--card, #F1EFE8); border: 0.5px solid var(--hair, #D3CFC5);
+  font: var(--fs-note)/1.5 var(--font-text); color: var(--ink, #2A2E33); white-space: nowrap; pointer-events: none;
+}
+.mk-name.at-w { left: auto; right: calc(100% + 13px); }   /* toggled by js/globe.js at the frame's right edge */
+#mapwrap:has(#rec-dock:not([hidden])) .mk-name { display: none; }   /* the card carries both */
+
+/* ---- The Record's Card On The Map (js/atlas.js) ---- */
+/* Over the globe (1100) and under the shu'er (1150), above the attribution's line. */
+#rec-dock { position: absolute; right: 12px; bottom: 28px; z-index: 1140; width: 310px; max-width: calc(100% - 24px); box-sizing: border-box;
+  background: var(--card, #F1EFE8); color: var(--ink, #2A2E33); border: 0.5px solid var(--hair, #D3CFC5); box-shadow: 0 5px 22px rgba(30,30,30,.18); }
+#rec-dock[hidden], #rec-tie[hidden] { display: none; }
+
+/* This box clips, and the era tag's frame overhangs 5.3px past the card edge, so keep at
+   least 6px of the inset as padding, not margin. --map-h is the map's height (js/atlas.js);
+   185px covers the ear and the scrubber. */
+#rec-dock > .rp { margin: 7px 5px; padding: 7px; line-height: 1.5; max-height: min(clamp(200px, 60vh, 420px), max(120px, var(--map-h, 100vh) - 185px)); overflow-y: auto; overscroll-behavior: contain; }
+#rec-dock .rp-head { padding-right: 16px; }
+#rec-dock > .dock-close { position: absolute; top: 0; right: 0; width: 24px; height: 24px; padding: 0; background: none; border: 0; font: 16px/24px var(--font-text); color: var(--ink-note, #6F6A5C); cursor: pointer; }
+#rec-dock > .dock-close:hover { color: var(--ink, #2A2E33); }
+#rec-tie { position: absolute; left: 0; top: 0; z-index: 1120; height: 1px; background: var(--ink-3, #8B8F8C); transform-origin: 0 50%; pointer-events: none; }
+
+/* Only the card's own frame is set here. Its four text parts take the shared rules in
    the records-card section above; a .rp-trans/.rp-orig/.rp-src/.rp-note rule here would
    silently outrank them (same specificity, later in the file) and let the two drift apart. */
 .rp-head { display: flex; align-items: center; gap: 7px; min-width: 0; }
@@ -750,6 +954,7 @@ mark.hl { background: transparent; color: var(--spark, #B23A2E); font-weight: in
 #ev-strip { position: absolute; top: 0; left: 18px;
   z-index: 1150; pointer-events: auto; width: min(var(--ear-w), calc(100% - var(--ear-inset)));
   display: flex; align-items: stretch;
+  font-size: var(--fs-note); line-height: 1.5;
   background: var(--card, #F7F3EA); border: 1px solid var(--frame, #443F33); border-top: none;
   box-shadow: 0 1px 6px rgba(30,30,30,.08); white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
@@ -890,10 +1095,11 @@ body[data-lang="ja"] .ec-ct .k { width: 4.5em; }
 .ec-recs2 { margin-top: 9px; }
 .ec-recs-div { display: flex; align-items: baseline; gap: 9px; font-size: var(--fs-note); color: var(--ink-note, #696353); letter-spacing: .05em; margin-bottom: 3px; font-family: var(--font-text); }
 .ec-recs-div::after { content: ""; flex: 1 1 auto; align-self: center; border-top: 0.7px solid var(--hair, #D3CFC5); }
-.ec-recs-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+.ec-recs-icons { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 .ec-recs-icons .ep-rec-icon { display: inline-flex; align-items: center; gap: 5px; padding: 2px 6px 2px 2px; cursor: pointer; }
 .ec-recs-icons .ep-rec-icon:hover { box-shadow: 0 0 0 1px var(--accent, #4F8D74) inset; }
 .ec-recs-icons .ep-rec-place { flex: none; font-size: var(--fs-note); color: var(--ink, #2B2A26); white-space: nowrap; }
+.ec-recs-icons .ep-rec-n { font-size: var(--fs-micro); color: var(--ink-note, #696353); }
 .seal { display: block; flex: none; }
 
 /* Optical centring, not layout: the seal's SVG box is already centred (js/seal.js), but
@@ -908,7 +1114,7 @@ body[data-lang="ja"] .ec-ct .k { width: 4.5em; }
    figure/text pair, divided by a rule. --fs-note is this card's FLOOR: any smaller and
    the schematic's own 12px axis ticks would outrank the contact times. */
 .observe-popup .leaflet-popup-content-wrapper { background: var(--card, #F1EFE8); color: var(--ink, #2A2E33); border: 0.5px solid var(--hair, #D3CFC5); border-radius: 0; box-shadow: 0 5px 22px rgba(30,30,30,.18); }
-.observe-popup .leaflet-popup-content { margin: 0; font-family: inherit; font-size: var(--fs-body); line-height: 1.5; max-height: clamp(200px, 62vh, 440px); overflow-y: auto; overscroll-behavior: contain; }
+.observe-popup .leaflet-popup-content { margin: 0; font-family: inherit; font-size: var(--fs-body); line-height: 1.5; max-height: min(clamp(200px, 62vh, 440px), max(140px, var(--map-h, 100vh) - 60px)); overflow-y: auto; overscroll-behavior: contain; }
 .observe-popup .leaflet-popup-tip { background: var(--card, #F1EFE8); border: 0.5px solid var(--hair, #D3CFC5); }
 
 /* The close button is absolutely positioned against the popup wrapper, so it must be told
@@ -1000,12 +1206,21 @@ body[data-lang="ja"] .ec-ct .k { width: 4.5em; }
 .op-fig { position: relative; align-self: start; min-width: 0; padding-right: 14px; }
 .op-fig .ecl-diagram, .op-fig .op-diagram { margin: 0; padding: 0; border: none; display: block; }
 .op-fig .ecl-schematic, .op-fig svg { max-width: 100%; height: auto; display: block; }
+
+/* Lunar: the figure is centred in the height beside the table. The space above it never falls
+   below two lines, so the corner numbers stay clear of a Moon passing north. */
+.op-fig--lunar { align-self: stretch; display: flex; flex-direction: column; }
+.op-fig--lunar::before, .op-fig--lunar::after { content: ""; flex: 1 1 0; }
+.op-fig--lunar::before { min-height: calc(var(--fs-note) * 2.7); }
 .op-fig-note { font-size: var(--fs-note); color: var(--ink-3, #8B8F8C); text-align: center; margin-top: 4px; letter-spacing: .04em; }
 
 /* Magnitude corner tag, diagram branch only (op-fig-note is op-diagram's own fallback
    note; the two never coexist). align-self:start on op-fig aligns its top edge with
    op-say, so top:0 here lands level with the header row. */
 .op-fig-mag { position: absolute; top: 0; right: 14px; font-size: var(--fs-note); color: var(--ink-note, #696353); font-variant-numeric: tabular-nums; line-height: 1.2; z-index: 1; text-align: right; }
+.op-fig-gamma { position: absolute; top: 0; left: 0; font-size: var(--fs-note); color: var(--ink-note, #696353); font-variant-numeric: tabular-nums; line-height: 1.35; z-index: 1; }
+.op-fig-mag--lunar { display: grid; grid-template-columns: auto auto; column-gap: 0.4em; line-height: 1.35; }
+.op-fig-mag--lunar > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; text-align: left; }
 
 /* stretch (not align-self:center) so the jiehang rule runs the full leaf height; the content
    centres itself inside instead. Centring the item would shorten its border-left and
@@ -1118,9 +1333,9 @@ body[data-lang="ja"] .ec-ct .k { width: 4.5em; }
 .glossary-tip.is-visible { opacity: 1; }
 
 /* Head word, in the same vermilion as the record's own phenomenon phrase, so one colour
-   means "this is the named thing" everywhere. Plain var(--spark), not a derived colour —
-   data-skin sits on body, and a :root-level colour-mix would bake in one skin's value. */
-.glossary-tip .gt-term { color: var(--spark, #B23A2E); font-weight: 600; }
+   means "this is the named thing" everywhere. Plain var(--spark), not a derived colour. */
+.glossary-tip .gt-head { color: var(--spark, #B23A2E); font-weight: 600; margin-bottom: 2px; }
+.glossary-tip .gt-line + .gt-line { margin-top: 6px; }
 
 /* Only a real mouse lands on the card, to drag-select its text; touch keeps pointer-events:none. */
 @media (hover: hover) and (pointer: fine) {
@@ -1143,6 +1358,7 @@ body[data-lang="ja"] .ec-ct .k { width: 4.5em; }
 #list.event-focus .evcard.dimmed:not(:hover) * { color: var(--ink-note, #696353); }
 #list.event-focus .reccard.dimmed:not(:hover) mark.hl { border-bottom-color: transparent; }
 #list.event-focus .reccard.dimmed:not(:hover) .rc-year.era-quewei { box-shadow: 0 0 0 0.8px var(--ink-note, #696353); }
+#list.event-focus .reccard.dimmed:not(:hover) .rc-year.era-forecast { outline-color: var(--ink-note, #696353); }
 #list.event-focus .reccard.dimmed:not(:hover) .seal,
 #list.event-focus .evcard.dimmed:not(:hover) .ec-glyph,
 #list.event-focus .evcard.dimmed:not(:hover) .ec-seals { opacity: .35; filter: grayscale(1); }
@@ -1183,4 +1399,189 @@ body[data-lang="ja"] .ec-ct .k { width: 4.5em; }
    i18n.js); the four Latin-script languages keep their italics. */
 html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-edge-label) {
   font-style: normal;
+}
+
+/* What a hovering pointer brings up, a finger must find standing. */
+@media (hover: none) {
+  .tl-close, .iconbtn.lib-close { opacity: 1; pointer-events: auto; width: 32px; height: 32px; }
+  .tl-close { top: -40px; }
+}
+
+/* The map is hardly wider than the ear here, whose own × takes this corner. 132px covers the ear
+   and the scrubber. */
+@media (max-width: 999.98px) {
+  #frame:has(#ev-strip:not([style*="none"])) > .lib-close { top: 132px; }
+}
+
+/* ---- Narrow Window ---- */
+/* Below 956px, the leaf's minimum width: the same leaf, with smaller margins and a slimmer
+   rail, and the links gone from its head. js/atlas.js reads the same breakpoint (NARROW). */
+@media (max-width: 955.98px) {
+  :root { --huamian-min: 0px; --rail-w: clamp(248px, 38vw, 320px); }
+  #app { grid-template-rows: 56px 1fr; }
+  #frame { margin: 0 8px 8px; }
+  #topbar { height: 56px; padding: 0 12px; gap: 8px; }
+  #topbar .vr, #topbar .lnk-rule, .wordmark + div { display: none; }   /* the div is the wide band's spacer */
+  .searchbox { flex: 1 1 0; min-width: 0; }
+
+  /* Two counts beside the slips leave neither room: the tally goes under, on one line. */
+  .rail-head { flex-direction: column; }
+  .rh-opts { flex: none; }
+  #reccount { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 6px 12px;
+    border-left: 0; border-top: 0.7px solid var(--hair, #D3CFC5); }
+  #typeseg { gap: 0; padding: 0; overflow: visible; }
+  #typeseg .slip { flex: 1 1 0; min-width: 0; writing-mode: horizontal-tb; height: 34px; padding: 0;
+    border-width: 0; box-shadow: none; background: none; text-align: center; }
+  #typeseg .slip + .slip { border-left: 0.7px solid var(--hair, #D3CFC5); }
+  #typeseg .slip.on { background: var(--wash-on); box-shadow: inset 0 -2px 0 var(--spark, #B23A2E); }
+
+  /* The ear keeps its text and its buttons. */
+  #ev-strip, #ev-scrub { left: 8px; width: min(var(--ear-w), 100% - 16px); }
+  .ev-strip-glyph, .ev-strip-row > .ev-strip-saros { display: none; }
+  .ev-strip-l1, .ev-strip-l2 { white-space: normal; }
+  .observe-popup .leaflet-popup-content { max-height: min(440px, max(140px, var(--map-h, 100vh) - 175px)); }
+  .op-body { grid-template-columns: minmax(254px, max-content); }
+  .op-body .op-fig { width: 254px; box-sizing: border-box; }
+  .op-body .op-say { padding: 8px 0 0; border-left: 0; }
+  .isel-panel { left: auto; right: 0; }
+}
+
+/* A phone on its side: every row gives height to the map. */
+@media (max-width: 955.98px) and (max-height: 480px) {
+  #app { grid-template-rows: 44px 1fr; }
+  #topbar { height: 44px; }
+  .wordmark small { display: none; }
+  .searchbox, .iconselect { height: 32px; }
+}
+
+/* ---- Phone ---- */
+/* No leaf and no margins here: the map is the screen, under a bar at the top and a sheet at
+   the bottom (js/sheet.js, which reads the same condition as PHONE). Whatever is pressed is
+   40px or more high. */
+@media (max-width: 559.98px), (max-width: 699.98px) and (orientation: portrait) {
+  :root { --peek: 140px; --low: 58px; }
+  html, body { overscroll-behavior: none; }
+  #app { display: block; height: 100vh; height: 100dvh; overflow: hidden; }
+
+  #frame, body:has(#timeline.hidden) #frame, body:has(#library.hidden) #frame {
+    position: absolute; inset: 0; display: block; margin: 0; padding: 0; border: 0; min-width: 0;
+  }
+  #frame::before, .tab, .iconbtn.lib-close, .tl-close, #tl-tip { display: none !important; }
+  /* The map runs down to the lowest sheet; the higher one, with nothing selected, lies over it. */
+  #app { --over: calc(var(--peek) - var(--low)); }
+  #app:has(#ev-strip:not([style*="none"])) { --over: 0px; }
+  #mapwrap { position: absolute; inset: 0 0 var(--low); overflow: visible; }
+
+  /* Three things in a row: the mark, which opens the guide; the search field; the two menus. */
+  #topbar { position: absolute; left: 8px; right: 8px; top: 8px; height: 44px; padding: 0; gap: 0; }
+  #topbar > :is(.wordmark, .searchbox, .iconselect) { box-sizing: border-box; height: 44px; background-color: var(--card, #F1EFE8);
+    border: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 2px 8px rgba(30,30,30,.12); }
+  #topbar > .wordmark { width: 44px; padding: 0; overflow: hidden; text-indent: 100px; border-radius: 50%;
+    background: var(--card, #F1EFE8) url("../img/mark.svg") center / 38px no-repeat; }
+  #topbar > .searchbox { margin: 0 8px; padding: 0 12px; }
+  #q { font-size: 16px; }   /* iOS zooms the page into any field set smaller than this */
+  #topbar > .iconselect { width: 44px; padding: 0; justify-content: center; }
+  #topbar > .iconselect + .iconselect { border-left: 0; }
+  .iconselect .caret { display: none; }
+  .isel-item { padding: 9px 16px; }
+
+  /* A selected eclipse takes the bar's place, and its × gives the bar back. */
+  #app:has(#ev-strip:not([style*="none"])) #topbar { visibility: hidden; }
+  #ev-strip { top: 8px; left: 8px; right: 8px; width: auto; min-height: 44px;
+    border: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 2px 10px rgba(30,30,30,.16); }
+  .ev-strip-tab { display: none; }
+  #ev-scrub { width: calc(100% - 22px); }   /* its last label ends under the ear's edge */
+  .ev-strip-body { padding: 10px 6px 10px 12px; }
+  .ev-strip-l1, .ev-strip-l2 { letter-spacing: 0; }
+  .ev-strip-nav button { width: 38px; }
+  .ev-strip-nav button::before, .ev-strip-nav button::after { display: none; }
+
+  /* The globe's button stands over the sheet's right end, the credits over its left. */
+  .viewbtn { left: auto; right: 8px; bottom: calc(10px + var(--over)); width: 44px; height: 44px; }
+  #map .leaflet-bottom.leaflet-right, #globe > .leaflet-control-attribution {
+    left: 0; right: auto; bottom: var(--over); max-width: calc(100% - 66px); box-sizing: border-box; }
+
+  /* The sheet. Its parts keep one 16px margin. */
+  #library, body.motion #library, body.motion #library.hidden {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1210; visibility: visible;
+    width: auto; height: var(--peek); padding: 0; border: 0;
+    border-top: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 -3px 14px rgba(30,30,30,.16); overflow: visible;
+    transition: height .26s cubic-bezier(.3,.7,.3,1);
+  }
+  #map { transition: transform .26s cubic-bezier(.3,.7,.3,1); }
+  body.sheet-drag #library, body.sheet-drag #map { transition: none; }
+  .sheet-grip { flex: none; position: relative; height: 13px; width: 100%; padding: 0; background: none; border: 0;
+    cursor: grab; touch-action: none; }
+  .sheet-grip::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 3px; margin-left: -18px;
+    background: var(--ink-3, #8B8F8C); opacity: .6; }
+  .sheet-grip::after { content: ""; position: absolute; inset: -16px 0 -8px; }   /* the reach of a finger */
+  .sheet-grip:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: -2px; }
+
+  /* The five millennia, while no one eclipse is selected. */
+  #frame > #timeline { display: none; }
+  #timeline, #timeline.hidden { flex: none; height: 107px; margin-bottom: 20px; overflow: hidden; border: 0; background: none;
+    transform: none; opacity: 1; pointer-events: auto; }
+  #timeline::before, #timeline::after { display: none; }
+
+  /* Six kinds as a row of words, then the two shelves as one small switch beside the tally. */
+  .rail-head { display: flex; flex-flow: row wrap; align-items: center; padding: 0 16px; border: 0; border-top: 0.7px solid var(--hair, #D3CFC5); }
+  .rh-opts { display: contents; }
+  #typeseg { order: -1; flex: 1 0 100%; justify-content: space-between; margin: 0 -8px; }
+  #typeseg .slip, #typeseg .slip.on, #typeseg .slip + .slip { flex: none; height: 42px; padding: 0 8px; border: 0; background: none; box-shadow: none;
+    font-size: var(--fs-lead); color: var(--ink-note, #6F6A5C); }
+  #typeseg .slip.on { color: var(--ink, #2B2A26);
+    background: linear-gradient(var(--spark, #B23A2E) 0 0) center bottom 7px / calc(100% - 16px) 2px no-repeat; }
+  #modeseg { flex: none; margin: 2px 0 10px; border: 0.7px solid var(--hair, #D3CFC5); }
+  #modeseg .opt { flex: none; min-width: 64px; height: 32px; padding: 2px 12px 0; }
+  #modeseg .opt.on { box-shadow: none; }
+
+  /* The count within the era gives way where both do not fit on the line. */
+  #reccount { flex: 1 1 0; flex-flow: row wrap; align-items: baseline; justify-content: flex-end; gap: 0 10px;
+    height: 20px; margin-bottom: 8px; padding: 0; line-height: 20px; border: 0; overflow: hidden; }
+
+  /* The list keeps some height behind the lowest sheet, since the map's bands are those of the
+     cards in view, and room at its end for its last card to stand at the top. */
+  .list { flex: 1 0 200px; padding-bottom: 40vh; overscroll-behavior: contain; border-top: 0.7px solid var(--hair, #D3CFC5); }
+  .reccard, .evcard { padding-left: 16px; }
+
+  /* A finger moves the text itself: a scrollbar only crowds the selection's thread. */
+  .list, .sheet-card { scrollbar-width: none; }
+  .list::-webkit-scrollbar, .sheet-card::-webkit-scrollbar { display: none; }
+  #library:not([data-snap="full"]) :is(.ec-load, .lnk-rule) { display: none; }
+  .ec-load { min-height: 40px; }
+  #topbar .lnk-rule, #library .lnk-rule { display: flex; justify-content: space-around; margin: 0; gap: 0;
+    border-top: 0.7px solid var(--hair, #D3CFC5); }
+  .lnk-rule a { padding: 10px 6px; }
+
+  /* With something selected the sheet is for reading it. */
+  #app:has(#ev-strip:not([style*="none"])) :is(#timeline, .rail-head, .ec-load, .lnk-rule) { display: none; }
+
+  /* The observation card, in the list's place while it is open. */
+  .sheet-card { display: none; }
+  .sheet-card:has(> *) { display: block; flex: 1 1 0; min-height: 0; overflow-y: auto; background: none;
+    border-top: 0.7px solid var(--hair, #D3CFC5); }
+  .sheet-card:has(> *) ~ * { display: none !important; }
+  .sheet-card > .leaflet-popup { position: relative; inset: auto !important; margin: 0 !important; transform: none !important; }
+  .sheet-card .leaflet-popup-content-wrapper { background: none; border: 0; box-shadow: none; padding: 0; }
+  .sheet-card .leaflet-popup-content-wrapper::before, .sheet-card .leaflet-popup-content-wrapper::after,
+  .sheet-card .leaflet-popup-tip-container { display: none; }
+  .sheet-card .leaflet-popup-content { width: auto !important; max-height: none; }
+  .sheet-card .op-body { margin: 0 auto; }
+  .sheet-card .op-brow { padding-right: 44px; }
+  .sheet-card a.leaflet-popup-close-button { top: 0; right: 0; width: 40px; height: 36px; line-height: 36px; font-size: 22px; }
+
+  #range-clamp-hint { top: 66px; bottom: auto; }
+}
+
+/* Below this width a CJK science row, which opens with the date, has no room left for the
+   magnitude; the event's card in the tables still states it. */
+@media (max-width: 459.98px) {
+  .ev-strip-l1.is-dated .ev-strip-tail { display: none; }
+}
+@media (max-width: 374.98px) {
+  .ev-strip-nav button { width: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #library, #map { transition: none !important; }
 }
