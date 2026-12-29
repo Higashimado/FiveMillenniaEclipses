@@ -343,6 +343,13 @@
   --solar: #C28C52;   /* zheshi (ochre) — solar */
   --lunar: #5FA79A;   /* piaobe (celadon) — lunar */
 
+  /* ---- Screen Cutouts ---- */
+  /* Room to keep clear of a camera cutout or a home indicator. */
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-right:  env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left:   env(safe-area-inset-left, 0px);
+
   /* ---- Atlas Shell Aliases ---- */
   /* The shell CSS and js/atlas.js consume THESE names, not the raw palette above. */
   --ground: #F3EFE6;          /* zhibai paper ground (warmed, Song-edition) */

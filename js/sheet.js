@@ -35,9 +35,14 @@ const Sheet = (() => {
 
   // ---- Heights ----
 
+  // Height of a home indicator under the sheet, already part of --peek and --low.
+  function safeBottom() {
+    return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-bottom')) || 0;
+  }
+
   function heightOf(snap) {
     const screen = $('app').clientHeight;
-    if (snap === 'peek') return _picked ? LOW : PEEK;
+    if (snap === 'peek') return (_picked ? LOW : PEEK) + safeBottom();
     if (snap === 'half') return Math.round(screen * (_picked ? HALF_PICKED : HALF));
     return Math.round(screen - bottomOf('ev-strip', 'topbar') - 8);
   }

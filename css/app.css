@@ -39,6 +39,7 @@ body { height: 100vh; overflow: hidden; font-feature-settings: 'tnum' 1, 'lnum' 
 #app {
   position: relative; z-index: 1; height: 100%;
   display: grid; grid-template-rows: 68px 1fr;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
 }
 #frame {
   position: relative; margin: 0 14px 14px; border: var(--frame-rule) solid var(--frame, #443F33);
@@ -1459,9 +1460,9 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
    the bottom (js/sheet.js, which reads the same condition as PHONE). Whatever is pressed is
    40px or more high. */
 @media (max-width: 559.98px), (max-width: 699.98px) and (orientation: portrait) {
-  :root { --peek: 140px; --low: 58px; }
+  :root { --peek: calc(140px + var(--safe-bottom)); --low: calc(58px + var(--safe-bottom)); }
   html, body { overscroll-behavior: none; }
-  #app { display: block; height: 100vh; height: 100dvh; overflow: hidden; }
+  #app { display: block; height: 100vh; height: 100dvh; padding: 0; overflow: hidden; }
 
   #frame, body:has(#timeline.hidden) #frame, body:has(#library.hidden) #frame {
     position: absolute; inset: 0; display: block; margin: 0; padding: 0; border: 0; min-width: 0;
@@ -1473,7 +1474,7 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   #mapwrap { position: absolute; inset: 0 0 var(--low); overflow: visible; }
 
   /* Three things in a row: the mark, which opens the guide; the search field; the two menus. */
-  #topbar { position: absolute; left: 8px; right: 8px; top: 8px; height: 44px; padding: 0; gap: 0; }
+  #topbar { position: absolute; left: 8px; right: 8px; top: calc(8px + var(--safe-top)); height: 44px; padding: 0; gap: 0; }
   #topbar > :is(.wordmark, .searchbox, .iconselect) { box-sizing: border-box; height: 44px; background-color: var(--card, #F1EFE8);
     border: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 2px 8px rgba(30,30,30,.12); }
   #topbar > .wordmark { width: 44px; padding: 0; overflow: hidden; text-indent: 100px; border-radius: 50%;
@@ -1487,7 +1488,7 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
 
   /* A selected eclipse takes the bar's place, and its × gives the bar back. */
   #app:has(#ev-strip:not([style*="none"])) #topbar { visibility: hidden; }
-  #ev-strip { top: 8px; left: 8px; right: 8px; width: auto; min-height: 44px;
+  #ev-strip { top: calc(8px + var(--safe-top)); left: 8px; right: 8px; width: auto; min-height: 44px;
     border: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 2px 10px rgba(30,30,30,.16); }
   .ev-strip-tab { display: none; }
   #ev-scrub { width: calc(100% - 22px); }   /* its last label ends under the ear's edge */
@@ -1504,7 +1505,7 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   /* The sheet. Its parts keep one 16px margin. */
   #library, body.motion #library, body.motion #library.hidden {
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 1210; visibility: visible;
-    width: auto; height: var(--peek); padding: 0; border: 0;
+    width: auto; height: var(--peek); padding: 0 0 var(--safe-bottom); border: 0;
     border-top: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 -3px 14px rgba(30,30,30,.16); overflow: visible;
     transition: height .26s cubic-bezier(.3,.7,.3,1);
   }
@@ -1520,7 +1521,10 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   /* The five millennia, while no one eclipse is selected. */
   #frame > #timeline { display: none; }
   #timeline, #timeline.hidden { flex: none; height: 107px; margin-bottom: 20px; overflow: hidden; border: 0; background: none;
-    transform: none; opacity: 1; pointer-events: auto; }
+    transform: none; opacity: 1; pointer-events: auto; transition: margin-bottom .26s cubic-bezier(.3,.7,.3,1); }
+
+  /* At its lowest the sheet shows none of the row below, not even under a home indicator. */
+  #library[data-snap="peek"] > #timeline { margin-bottom: calc(20px + var(--safe-bottom)); }
   #timeline::before, #timeline::after { display: none; }
 
   /* Six kinds as a row of words, then the two shelves as one small switch beside the tally. */
@@ -1541,7 +1545,7 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
 
   /* The list keeps some height behind the lowest sheet, since the map's bands are those of the
      cards in view, and room at its end for its last card to stand at the top. */
-  .list { flex: 1 0 200px; padding-bottom: 40vh; overscroll-behavior: contain; border-top: 0.7px solid var(--hair, #D3CFC5); }
+  .list { flex: 1 0 200px; padding-bottom: calc(40vh - var(--safe-top) - var(--safe-bottom)); overscroll-behavior: contain; border-top: 0.7px solid var(--hair, #D3CFC5); }
   .reccard, .evcard { padding-left: 16px; }
 
   /* A finger moves the text itself: a scrollbar only crowds the selection's thread. */
@@ -1570,7 +1574,7 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   .sheet-card .op-brow { padding-right: 44px; }
   .sheet-card a.leaflet-popup-close-button { top: 0; right: 0; width: 40px; height: 36px; line-height: 36px; font-size: 22px; }
 
-  #range-clamp-hint { top: 66px; bottom: auto; }
+  #range-clamp-hint { top: calc(66px + var(--safe-top)); bottom: auto; }
 }
 
 /* Below this width a CJK science row, which opens with the date, has no room left for the
@@ -1583,5 +1587,5 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #library, #map { transition: none !important; }
+  #library, #map, #timeline { transition: none !important; }
 }
