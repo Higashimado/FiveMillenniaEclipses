@@ -50,7 +50,7 @@
 
 ## 史料
 
-本庫目前存有天象記錄共 21 127 條，漢譯文本約 207 萬字。記錄引自 1 610 種來源，涉漢文、英語、法語、拉丁語、荷蘭語、德語、捷克語、西班牙語、波蘭語、日文等 51 種語言，取自 [維基文庫](https://wikisource.org/)、[網際網路檔案館](https://archive.org/)、[Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[捷克國家圖書館 Kramerius](https://kramerius5.nkp.cz/)、[波蘭國家圖書館 Polona](https://polona.pl/)、[墨西哥國家數位報庫 HNDM](https://hndm.iib.unam.mx/)、[Gallica](https://gallica.bnf.fr/) 與 [日本天文學會](https://www.asj.or.jp/) 等近 30 個數位圖書館，所引文本版權均為公有。
+本庫目前存有天象記錄共 24 549 條，漢譯文本約 214 萬字。記錄引自 1 610 種來源，涉漢文、英語、法語、拉丁語、荷蘭語、德語、捷克語、西班牙語、波蘭語、日文等 51 種語言，取自 [維基文庫](https://wikisource.org/)、[網際網路檔案館](https://archive.org/)、[Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[捷克國家圖書館 Kramerius](https://kramerius5.nkp.cz/)、[波蘭國家圖書館 Polona](https://polona.pl/)、[墨西哥國家數位報庫 HNDM](https://hndm.iib.unam.mx/)、[Gallica](https://gallica.bnf.fr/) 與 [日本天文學會](https://www.asj.or.jp/) 等近 30 個數位圖書館，所引文本版權均為公有。
 
 ### 體裁
 
@@ -58,11 +58,11 @@
 
 | 類別 | 小類 | 來源 | 條數 | 條數佔比 | 漢譯字數 | 字數佔比 | 年代 |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 史冊 | 6 | 274 | 13 212 | 62.5% | 324 283 | 15.7% | 前 720 – 1911 |
-| 報刊 | 6 | 930 | 3 689 | 17.5% | 913 623 | 44.1% | 1803 – 1945 |
-| 學志 | 3 | 144 | 2 857 | 13.5% | 652 999 | 31.5% | 前 1218 – 1943 |
-| 雜錄 | 7 | 277 | 1 369 | 6.5% | 179 666 | 8.7% | 前 2137 – 1950 |
-| **合計** | **22** | **1 610** | **21 127** |  | **2 070 571** |  | **前 2137 – 1950** |
+| 史冊 | 6 | 274 | 16 635 | 67.8% | 390 166 | 18.3% | 前 720 – 1911 |
+| 報刊 | 6 | 930 | 3 689 | 15.0% | 913 623 | 42.8% | 1803 – 1945 |
+| 學志 | 3 | 144 | 2 856 | 11.6% | 652 879 | 30.6% | 前 1218 – 1943 |
+| 雜錄 | 7 | 277 | 1 369 | 5.6% | 179 666 | 8.4% | 前 2137 – 1950 |
+| **合計** | **22** | **1 610** | **24 549** |  | **2 136 334** |  | **前 2137 – 1950** |
 
 **史冊**以中、日、朝、越官修史書為主體，兼收亞、歐、非、美各地編年史，載錄連續、分類齊全、格式規整，典例有如[《宋史·天文志》](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053)。**報刊**是近代產物，來源豐富、視角多樣，既有富生活氣息的市民群像，又有以天象喻事之社論雜文。**學志**為專業人士撰寫，多刊於各國科學院與學會的會刊，記錄翔實、影響深遠，最重要的莫如 1919 年驗證廣義相對論之日食觀測 [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895)．**雜錄**則含經書、史著、天文著作、詩歌、日記、書信、抄本、刻辭與泥板等，如《詩經》之「日有食之，亦孔之醜」，上古記錄幾乎盡出於此，然其所繫年月、地點多有爭議。
 
@@ -117,15 +117,15 @@
 | 檔案 | 內容 | 呼叫 | 條目 |
 |---|---|---|---:|
 | [`data/concordance/README.md`](../data/concordance/README.md) | 格式說明 | — | |
-| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | 地點 | [`js/atlas.js`](../js/atlas.js)、[`js/place-name.js`](../js/place-name.js) | 2 244 |
+| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | 地點 | [`js/atlas.js`](../js/atlas.js)、[`js/place-name.js`](../js/place-name.js) | 2 246 |
 | [`data/concordance/regions.json`](../data/concordance/regions.json) | 區域 | [`js/atlas.js`](../js/atlas.js)、[`js/place-name.js`](../js/place-name.js) | 144 |
 | [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | 文明 | [`js/atlas.js`](../js/atlas.js)、[`js/seal.js`](../js/seal.js) | 84 |
 | [`data/concordance/persons.json`](../data/concordance/persons.json) | 人物名稱 | [`js/atlas.js`](../js/atlas.js) | 113 |
 | [`data/concordance/organizations.json`](../data/concordance/organizations.json) | 機構名稱 | — | 60 |
 | [`data/concordance/terms.json`](../data/concordance/terms.json) | 術語 | [`js/atlas.js`](../js/atlas.js) | 168 |
 | [`data/concordance/calendars.json`](../data/concordance/calendars.json) | 曆法 | [`js/atlas.js`](../js/atlas.js) | 21 |
-| [`data/concordance/eras.json`](../data/concordance/eras.json) | 年號 | [`js/atlas.js`](../js/atlas.js)、[`js/supplied.js`](../js/supplied.js) | 844 |
-| [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | 中國星名 | [`js/atlas.js`](../js/atlas.js) | 412 |
+| [`data/concordance/eras.json`](../data/concordance/eras.json) | 年號 | [`js/atlas.js`](../js/atlas.js)、[`js/supplied.js`](../js/supplied.js) | 862 |
+| [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | 中國星名 | [`js/atlas.js`](../js/atlas.js) | 413 |
 | [`data/concordance/bodies.json`](../data/concordance/bodies.json) | 天體名稱 | [`js/atlas.js`](../js/atlas.js)、[`js/supplied.js`](../js/supplied.js) | 8 |
 
 在 [`js/atlas.js`](../js/atlas.js) 調用的對照表會用於頁面渲染，即印章、地名、懸浮窗及腳註等。

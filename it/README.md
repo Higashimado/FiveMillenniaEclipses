@@ -50,7 +50,7 @@ Sul telefono il sito riunisce la linea del tempo e il pannello laterale in un ca
 
 ## Documenti
 
-Il corpus conta oggi 21.127 documenti su fenomeni celesti, e la loro traduzione italiana raggiunge circa 1.760.000 parole. Provengono da 1610 fonti in 51 lingue, tra cui il cinese classico, l'inglese, il francese, il latino, il neerlandese, il tedesco, il ceco, lo spagnolo, il polacco e il giapponese. I testi sono stati tratti da quasi 30 biblioteche digitali, tra cui [Wikisource](https://wikisource.org/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) della Biblioteca nazionale ceca, [Polona](https://polona.pl/) della Biblioteca nazionale di Polonia, la [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) e la [Società Astronomica del Giappone](https://www.asj.or.jp/). Tutti i testi citati sono di pubblico dominio.
+Il corpus conta oggi 24.549 documenti su fenomeni celesti, e la loro traduzione italiana raggiunge circa 1.840.000 parole. Provengono da 1610 fonti in 51 lingue, tra cui il cinese classico, l'inglese, il francese, il latino, il neerlandese, il tedesco, il ceco, lo spagnolo, il polacco e il giapponese. I testi sono stati tratti da quasi 30 biblioteche digitali, tra cui [Wikisource](https://wikisource.org/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) della Biblioteca nazionale ceca, [Polona](https://polona.pl/) della Biblioteca nazionale di Polonia, la [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) e la [Società Astronomica del Giappone](https://www.asj.or.jp/). Tutti i testi citati sono di pubblico dominio.
 
 ### Generi
 
@@ -58,11 +58,11 @@ Per scopo e forma, i documenti si dividono in quattro grandi classi, «Annali»,
 
 | Classe | Sottogeneri | Fonti | Documenti | Quota di documenti | Parole in italiano | Quota di parole | Periodo |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Annali | 6 | 274 | 13.212 | 62,5% | 375.993 | 21,4% | 720 a.C. – 1911 |
-| Stampa | 6 | 930 | 3689 | 17,5% | 738.595 | 42,1% | 1803 – 1945 |
-| Scritti scientifici | 3 | 144 | 2857 | 13,5% | 504.675 | 28,8% | 1218 a.C. – 1943 |
-| Miscellanea | 7 | 277 | 1369 | 6,5% | 136.070 | 7,8% | 2137 a.C. – 1950 |
-| **Totale** | **22** | **1610** | **21.127** |  | **1.755.333** |  | **2137 a.C. – 1950** |
+| Annali | 6 | 274 | 16.635 | 67,8% | 456.312 | 24,9% | 720 a.C. – 1911 |
+| Stampa | 6 | 930 | 3689 | 15,0% | 738.595 | 40,2% | 1803 – 1945 |
+| Scritti scientifici | 3 | 144 | 2856 | 11,6% | 504.570 | 27,5% | 1218 a.C. – 1943 |
+| Miscellanea | 7 | 277 | 1369 | 5,6% | 136.070 | 7,4% | 2137 a.C. – 1950 |
+| **Totale** | **22** | **1610** | **24.549** |  | **1.835.547** |  | **2137 a.C. – 1950** |
 
 Gli **Annali** sono soprattutto le storie ufficiali di Cina, Giappone, Corea e Vietnam, affiancate da cronache del resto dell'Asia, d'Europa, d'Africa e delle Americhe. Le loro registrazioni formano serie ininterrotte, sono classificate in modo sistematico e seguono una forma costante; ne è un esempio tipico il [Trattato di astronomia della *Storia dei Song*](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053). La **Stampa** appartiene all'età moderna e nasce da molte mani e da punti di vista assai diversi, da vivaci scene di vita cittadina a editoriali e articoli di commento che leggono il cielo come allegoria dell'attualità. Gli **Scritti scientifici** sono opera di astronomi e altri studiosi, pubblicati per lo più nelle riviste di accademie e società scientifiche, e scendono in grande dettaglio; il più importante è quello delle osservazioni dell'eclissi del 1919 che confermarono la relatività generale, [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895). La **Miscellanea** comprende classici, opere storiche e astronomiche, poesie, diari, lettere, codici, iscrizioni e tavolette d'argilla, come il verso del *Classico delle poesie* «Il sole si è oscurato, presagio di grande sventura». Quasi tutte le testimonianze più antiche appartengono a questa classe, benché le date e i luoghi loro attribuiti siano spesso controversi.
 
@@ -117,15 +117,15 @@ Le tavole di concordanza unificano i metadati degli oggetti che le fonti chiaman
 | File | Contenuto | Usato da | Voci |
 |---|---|---|---:|
 | [`data/concordance/README.md`](../data/concordance/README.md) | Descrizione del formato | — | |
-| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Luoghi | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 2244 |
+| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Luoghi | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 2246 |
 | [`data/concordance/regions.json`](../data/concordance/regions.json) | Regioni | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 144 |
 | [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | Civiltà | [`js/atlas.js`](../js/atlas.js), [`js/seal.js`](../js/seal.js) | 84 |
 | [`data/concordance/persons.json`](../data/concordance/persons.json) | Nomi di persone | [`js/atlas.js`](../js/atlas.js) | 113 |
 | [`data/concordance/organizations.json`](../data/concordance/organizations.json) | Nomi di istituzioni | — | 60 |
 | [`data/concordance/terms.json`](../data/concordance/terms.json) | Termini | [`js/atlas.js`](../js/atlas.js) | 168 |
 | [`data/concordance/calendars.json`](../data/concordance/calendars.json) | Calendari | [`js/atlas.js`](../js/atlas.js) | 21 |
-| [`data/concordance/eras.json`](../data/concordance/eras.json) | Ere | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 844 |
-| [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | Nomi cinesi delle stelle | [`js/atlas.js`](../js/atlas.js) | 412 |
+| [`data/concordance/eras.json`](../data/concordance/eras.json) | Ere | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 862 |
+| [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | Nomi cinesi delle stelle | [`js/atlas.js`](../js/atlas.js) | 413 |
 | [`data/concordance/bodies.json`](../data/concordance/bodies.json) | Nomi degli astri | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 8 |
 
 Le tavole lette da [`js/atlas.js`](../js/atlas.js) servono a disegnare la pagina: sigilli, toponimi, finestre a comparsa, note e così via.

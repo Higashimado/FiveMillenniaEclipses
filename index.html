@@ -131,13 +131,6 @@
           <svg class="to-flat" width="22" height="22" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 14.7 6l10.6 4.5L36 6v23.5L25.3 34l-10.6-4.5L4 34zM14.7 6v23.5M25.3 10.5V34"/></svg>
           <svg class="to-globe" width="22" height="22" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="20" cy="20" r="15"/><ellipse cx="20" cy="20" rx="6.4" ry="15"/><path d="M5 20h30M8 11.5h24M8 28.5h24"/></svg>
         </button>
-
-        <!-- A first visit's one sentence, and the way to the frontispiece (js/front.js). -->
-        <div id="first-hint" hidden>
-          <span data-i18n="front.how"></span>
-          <button type="button" class="fh-go" data-i18n="front.start"></button>
-          <button type="button" class="fh-x" data-i18n-aria="ear.close" aria-label="Close">×</button>
-        </div>
       </main>
 
       <!-- No banxin (spine seam) sits between huamian and banye: this leaf carries no
@@ -188,14 +181,13 @@
 
     </div>
 
-    <!-- The frontispiece, opened by the wordmark: the title, how to read the map, where to
-         begin, and the links off the site. js/front.js fills the list. -->
+    <!-- The frontispiece, opened by the wordmark: the title, where to begin, and the
+         links off the site. js/front.js fills the list. -->
     <dialog id="front" aria-labelledby="front-title">
       <div class="fr-leaf">
         <div class="fr-title" lang="zh-Hans"><h2 id="front-title">五千年日月食</h2><img src="img/mark.svg" width="34" height="34" alt=""></div>
         <div class="fr-body">
-          <p class="fr-tag" data-i18n="site.tagline"></p>
-          <p class="fr-how" data-i18n="front.how"></p>
+          <p class="fr-tag" data-i18n="front.tag"></p>
           <h3 data-i18n="front.start"></h3>
           <ul id="front-entries"></ul>
           <nav class="fr-links">

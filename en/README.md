@@ -50,7 +50,7 @@ On a phone the site merges the timeline and the side panel into a drawer at the 
 
 ## Records
 
-The corpus currently holds 21,127 records of celestial phenomena, and their English translations total about 1,820,000 words. The records come from 1,610 sources in 51 languages, among them Classical Chinese, English, French, Latin, Dutch, German, Czech, Spanish, Polish and Japanese. They were taken from nearly 30 digital libraries, including [Wikisource](https://wikisource.org/), the [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) of the National Library of the Czech Republic, [Polona](https://polona.pl/) of the National Library of Poland, the [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) and the [Astronomical Society of Japan](https://www.asj.or.jp/). Every text quoted is in the public domain.
+The corpus currently holds 24,549 records of celestial phenomena, and their English translations total about 1,900,000 words. The records come from 1,610 sources in 51 languages, among them Classical Chinese, English, French, Latin, Dutch, German, Czech, Spanish, Polish and Japanese. They were taken from nearly 30 digital libraries, including [Wikisource](https://wikisource.org/), the [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) of the National Library of the Czech Republic, [Polona](https://polona.pl/) of the National Library of Poland, the [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) and the [Astronomical Society of Japan](https://www.asj.or.jp/). Every text quoted is in the public domain.
 
 ### Genres
 
@@ -58,11 +58,11 @@ By purpose and form, the records fall into four broad classes, Histories, Newspa
 
 | Class | Subgenres | Sources | Records | Share of records | English words | Share of words | Period |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Histories | 6 | 274 | 13,212 | 62.5% | 390,687 | 21.5% | 720 BCE – 1911 |
-| Newspapers | 6 | 930 | 3,689 | 17.5% | 761,979 | 41.9% | 1803 – 1945 |
-| Learned writings | 3 | 144 | 2,857 | 13.5% | 516,877 | 28.4% | 1218 BCE – 1943 |
-| Miscellanea | 7 | 277 | 1,369 | 6.5% | 148,779 | 8.2% | 2137 BCE – 1950 |
-| **Total** | **22** | **1,610** | **21,127** |  | **1,818,322** |  | **2137 BCE – 1950** |
+| Histories | 6 | 274 | 16,635 | 67.8% | 475,345 | 25.0% | 720 BCE – 1911 |
+| Newspapers | 6 | 930 | 3,689 | 15.0% | 761,979 | 40.0% | 1803 – 1945 |
+| Learned writings | 3 | 144 | 2,856 | 11.6% | 516,767 | 27.2% | 1218 BCE – 1943 |
+| Miscellanea | 7 | 277 | 1,369 | 5.6% | 148,779 | 7.8% | 2137 BCE – 1950 |
+| **Total** | **22** | **1,610** | **24,549** |  | **1,902,870** |  | **2137 BCE – 1950** |
 
 **Histories** are chiefly the official histories of China, Japan, Korea and Vietnam, joined by chronicles from elsewhere in Asia, Europe, Africa and the Americas. Their entries run in unbroken series, are systematically classified and follow a set format; the [Treatise on Astronomy in the *History of Song*](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053) is a typical example. **Newspapers** belong to the modern era and come from many hands and points of view, ranging from lively scenes of townspeople in the street to editorials and essays that read the sky as a comment on public affairs. **Learned writings** are the work of astronomers and other scholars, mostly printed in the journals of academies and learned societies, and go into great detail; the most consequential of them are the 1919 eclipse observations that confirmed general relativity, [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895). **Miscellanea** take in classics, historical and astronomical works, poems, diaries, letters, codices, inscriptions and clay tablets, such as the line of the *Classic of Poetry* rendered by Legge as "The sun was eclipsed; a thing of very evil omen." Nearly all of the earliest records belong to this class, though the dates and places assigned to many of them are disputed.
 
@@ -117,15 +117,15 @@ The concordance tables unify the metadata of objects that different sources know
 | File | Contents | Used by | Entries |
 |---|---|---|---:|
 | [`data/concordance/README.md`](../data/concordance/README.md) | Format notes | — | |
-| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Places | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 2,244 |
+| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Places | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 2,246 |
 | [`data/concordance/regions.json`](../data/concordance/regions.json) | Regions | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 144 |
 | [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | Civilizations | [`js/atlas.js`](../js/atlas.js), [`js/seal.js`](../js/seal.js) | 84 |
 | [`data/concordance/persons.json`](../data/concordance/persons.json) | Person names | [`js/atlas.js`](../js/atlas.js) | 113 |
 | [`data/concordance/organizations.json`](../data/concordance/organizations.json) | Institution names | — | 60 |
 | [`data/concordance/terms.json`](../data/concordance/terms.json) | Terms | [`js/atlas.js`](../js/atlas.js) | 168 |
 | [`data/concordance/calendars.json`](../data/concordance/calendars.json) | Calendars | [`js/atlas.js`](../js/atlas.js) | 21 |
-| [`data/concordance/eras.json`](../data/concordance/eras.json) | Era names | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 844 |
-| [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | Chinese star names | [`js/atlas.js`](../js/atlas.js) | 412 |
+| [`data/concordance/eras.json`](../data/concordance/eras.json) | Era names | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 862 |
+| [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | Chinese star names | [`js/atlas.js`](../js/atlas.js) | 413 |
 | [`data/concordance/bodies.json`](../data/concordance/bodies.json) | Celestial body names | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 8 |
 
 The tables read by [`js/atlas.js`](../js/atlas.js) feed the rendering of the page: seals, place names, tooltips, footnotes and so on.

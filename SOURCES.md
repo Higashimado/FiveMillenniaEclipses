@@ -6,7 +6,7 @@ The corpus draws on 1610 sources, which fall broadly into four classes by genre:
 
 ## 史册
 
-史册含本纪、天文志、五行志、实录、会要、编年，共六种类型，按书目整体判定。本节逐一列出各史册，并标明其所属小类；东亚以外只有一个条目的来源，并入各表之后的“单一条目来源”。**本纪**以帝王为主线，通常仅记日食及其日期。**天文志**由史官根据钦天监等朝廷天文机构的观测档案汇编，天象类型丰富，且有时刻、食分、宿度等详细信息。**五行志**由史官根据灾异学说汇编，天象之后多附人事应验。**实录**为藏于宫内的朝政记录，多有对天象的事前预报和应对措施。**会要**记录朝代典章制度。**编年**则是以时间为线索的史书总称。史册来源现以中国为主，朝鲜、越南、日本为辅，亚、欧、非、美其余文明各有零散记录；年代自《春秋》前 720 年起，至《清史稿·本纪》1911 年止，条目总计 13 212 条，占全库的 62.5%．
+史册含本纪、天文志、五行志、实录、会要、编年，共六种类型，按书目整体判定。本节逐一列出各史册，并标明其所属小类；东亚以外只有一个条目的来源，并入各表之后的“单一条目来源”。**本纪**以帝王为主线，通常仅记日食及其日期。**天文志**由史官根据钦天监等朝廷天文机构的观测档案汇编，天象类型丰富，且有时刻、食分、宿度等详细信息。**五行志**由史官根据灾异学说汇编，天象之后多附人事应验。**实录**为藏于宫内的朝政记录，多有对天象的事前预报和应对措施。**会要**记录朝代典章制度。**编年**则是以时间为线索的史书总称。史册来源现以中国为主，朝鲜、越南、日本为辅，亚、欧、非、美其余文明各有零散记录；年代自《春秋》前 720 年起，至《清史稿·本纪》1911 年止，条目总计 16 635 条，占全库的 67.8%．
 
 ### 中华
 
@@ -15,22 +15,22 @@ The corpus draws on 1610 sources, which fall broadly into four classes by genre:
 [《春秋》](https://zh.wikisource.org/wiki/春秋經) | 编年 | 前 720 – 前 481 | 34 |  |  |  |  |  | 34
 [《汉书·五行志》](https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7027) | 五行志 | 前 205 – 2 | 45 |  |  |  |  |  | 45
 [《汉书·天文志》](https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7026) | 天文志 | 前 147 – 前 5 |  |  |  |  | 6 | 11 | 17
+[《后汉书·天文志》](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7102) | 天文志 | 25 – 213 | 1 |  | 90 |  | 9 | 15 | 115
 [《后汉书·五行六》](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7108) | 五行志 | 26 – 219 | 64 |  |  |  |  |  | 64
-[《后汉书·天文志》](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7102) | 天文志 | 55 – 213 | 1 |  |  |  | 9 | 15 | 25
 [《文献通考》](https://zh.wikisource.org/wiki/%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | 会要 | 61 | 1 |  |  |  |  |  | 1
 [《后汉书》](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B72) | 编年 | 65 | 1 |  |  |  |  |  | 1
 [《宋书·五行志》](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B734) | 五行志 | 221 – 479 | 73 |  |  |  |  |  | 73
-[《晋书·天文志》](https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7013) | 天文志 | 222 – 419 |  | 1 |  |  | 6 | 47 | 54
-[《宋书·天文志》](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B726) | 天文志 | 369 – 451 |  |  |  |  |  | 14 | 14
-[《魏书·天象志》](https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8/%E5%8D%B7105%E4%B9%8B%E4%B8%80) | 天文志 | 400 – 549 | 32 | 36 |  |  | 3 | 22 | 93
+[《晋书·天文志》](https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7013) | 天文志 | 222 – 420 |  | 1 | 70 | 4 | 6 | 47 | 128
+[《宋书·天文志》](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B726) | 天文志 | 223 – 478 |  |  | 622 | 9 |  | 14 | 645
+[《魏书·天象志》](https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8/%E5%8D%B7105%E4%B9%8B%E4%B8%80) | 天文志 | 397 – 549 | 32 | 36 | 451 | 24 | 3 | 22 | 568
 [《宋书·历下》](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B713) | 天文志 | 437 – 459 |  | 4 |  |  |  |  | 4
-[《南齐书·天文志》](https://zh.wikisource.org/wiki/%E5%8D%97%E9%BD%8A%E6%9B%B8/%E5%8D%B712) | 天文志 | 480 – 499 | 5 | 8 |  |  |  |  | 13
+[《南齐书·天文志》](https://zh.wikisource.org/wiki/%E5%8D%97%E9%BD%8A%E6%9B%B8/%E5%8D%B712) | 天文志 | 479 – 499 | 5 | 8 | 361 | 10 |  |  | 384
 [《隋书·天文志》](https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B721) | 天文志 | 502 – 617 | 11 | 2 | 150 | 12 | 1 | 20 | 196
 [《北齐书》](https://zh.wikisource.org/wiki/北齊書) | 编年 | 565 |  |  |  |  |  | 2 | 2
 [《唐会要》](https://zh.wikisource.org/wiki/%E5%94%90%E6%9C%83%E8%A6%81_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | 会要 | 618 – 763 |  | 57 |  |  |  |  | 57
 [《新唐书·天文志》](https://zh.wikisource.org/wiki/%E6%96%B0%E5%94%90%E6%9B%B8/%E5%8D%B7033) | 天文志 | 618 – 906 | 89 |  | 368 | 1 | 4 | 50 | 512
-[《旧唐书·天文志》](https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B736) | 天文志 | 626 – 839 | 1 | 1 |  |  |  | 18 | 20
-[《旧五代史·天文志》](https://zh.wikisource.org/wiki/%E8%88%8A%E4%BA%94%E4%BB%A3%E5%8F%B2/%E5%8D%B7139) | 天文志 | 911 – 959 | 9 | 11 |  |  |  | 6 | 26
+[《旧唐书·天文志》](https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B736) | 天文志 | 626 – 842 | 1 | 1 | 99 | 8 |  | 18 | 127
+[《旧五代史·天文志》](https://zh.wikisource.org/wiki/%E8%88%8A%E4%BA%94%E4%BB%A3%E5%8F%B2/%E5%8D%B7139) | 天文志 | 908 – 959 | 9 | 11 | 76 | 3 |  | 6 | 105
 [《辽史·本纪》](https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B722) | 本纪 | 921 – 1075 | 9 |  |  |  |  |  | 9
 [《五代会要》](https://zh.wikisource.org/wiki/%E4%BA%94%E4%BB%A3%E6%9C%83%E8%A6%81_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | 会要 | 938 – 956 | 1 | 1 |  |  |  |  | 2
 [《辽史》](https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B722) | 编年 | 941 – 1097 |  |  |  |  | 1 | 5 | 6
@@ -39,7 +39,7 @@ The corpus draws on 1610 sources, which fall broadly into four classes by genre:
 [《宋会要辑稿》运历](http://thdl.ntu.edu.tw/L303_SongHuiYao/RetrieveDocs.php) | 会要 | 1052 – 1186 |  | 3 |  |  |  |  | 3
 [《金史·天文志》](https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B720) | 天文志 | 1120 – 1233 | 8 | 26 | 193 | 4 | 2 | 6 | 239
 [《钦定续文献通考》](https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E7%BA%8C%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | 会要 | 1154 – 1641 | 22 | 151 |  |  | 2 | 6 | 181
-[《元史·天文志》](https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7049) | 天文志 | 1264 – 1367 | 35 |  | 520 | 8 | 1 | 19 | 583
+[《元史·天文志》](https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7049) | 天文志 | 1260 – 1367 | 35 |  | 1 418 | 21 | 1 | 19 | 1 494
 [《续资治通鉴》](https://zh.wikisource.org/wiki/續資治通鑑) | 编年 | 1275 | 1 |  |  |  |  |  | 1
 [《明史·天文志》](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B726) | 天文志 | 1368 – 1642 |  |  | 1 006 | 46 | 23 | 55 | 1 130
 [《明史·本纪》](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B72) | 本纪 | 1371 – 1643 | 76 |  |  |  |  |  | 76
@@ -54,7 +54,7 @@ The corpus draws on 1610 sources, which fall broadly into four classes by genre:
 来源 | 小类 | 年代 | 日 | 月 | 掩 | 合 | 客 | 彗 | 合计
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [《三国史记》](https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B701) | 编年 | 前 54 – 911 | 42 |  |  |  | 3 | 9 | 54
-[《高丽史·天文志》](https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AB) | 天文志 | 989 – 1392 | 119 | 197 | 1 922 | 4 | 3 | 53 | 2 298
+[《高丽史·天文志》](https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AB) | 天文志 | 989 – 1392 | 119 | 197 | 2 463 | 10 | 3 | 53 | 2 845
 [《朝鲜王朝实录》](https://zh.wikisource.org/wiki/%E6%9C%9D%E9%AE%AE%E7%8E%8B%E6%9C%9D%E5%AF%A6%E9%8C%84) | 实录 | 1400 – 1863 | 84 | 31 |  |  | 65 | 316 | 496
 [《乱中杂录》](https://dl.ndl.go.jp/pid/987718) | 编年 | 1596 – 1638 | 3 | 2 | 1 |  | 1 | 4 | 11
 [《梅泉野录》](https://zh.wikisource.org/wiki/%E6%A2%85%E6%B3%89%E9%87%8E%E9%8C%84) | 编年 | 1894 | 1 |  |  |  |  |  | 1
@@ -64,26 +64,26 @@ The corpus draws on 1610 sources, which fall broadly into four classes by genre:
 来源 | 小类 | 年代 | 日 | 月 | 掩 | 合 | 客 | 彗 | 合计
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [《日本书纪》](https://zh.wikisource.org/wiki/日本書紀) | 编年 | 628 – 682 | 2 |  |  |  |  |  | 2
+[《日本纪略》](https://dl.ndl.go.jp/pid/991095) | 编年 | 634 – 1034 | 23 | 8 |  |  | 1 | 16 | 48
 [《六国史》](https://zh.wikisource.org/wiki/%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80/%E5%8D%B7%E7%AC%AC%E4%B8%89%E5%8D%81) | 编年 | 680 – 887 | 97 | 4 |  |  |  |  | 101
-[《日本纪略》](https://dl.ndl.go.jp/pid/991095) | 编年 | 715 – 1029 | 23 | 8 |  |  |  |  | 31
 [《续日本纪》](https://zh.wikisource.org/wiki/續日本紀) | 编年 | 718 – 773 |  |  |  |  | 1 | 3 | 4
-[《扶桑略记》](https://dl.ndl.go.jp/pid/991096) | 编年 | 794 – 1085 | 8 | 7 |  |  |  |  | 15
+[《扶桑略记》](https://dl.ndl.go.jp/pid/991096) | 编年 | 794 – 1085 | 8 | 7 |  |  |  | 7 | 22
 [《续日本后纪》](https://zh.wikisource.org/wiki/續日本後紀) | 编年 | 837 – 842 |  |  |  |  |  | 4 | 4
 [《日本文德天皇实录》](https://zh.wikisource.org/wiki/日本文德天皇實錄) | 实录 | 852 |  |  |  |  |  | 1 | 1
 [《日本三代实录》](https://zh.wikisource.org/wiki/日本三代實錄) | 实录 | 864 – 877 |  |  |  |  | 1 | 3 | 4
 [《扶桑略记》《百炼抄》《吾妻镜》](https://zh.wikisource.org/wiki/%E6%89%B6%E6%A1%91%E7%95%A5%E8%A8%98/%E7%AC%AC023) | 编年 | 898 – 1265 | 20 |  |  |  |  |  | 20
-[《本朝世纪》](https://dl.ndl.go.jp/pid/991098) | 编年 | 945 – 1154 | 4 | 10 |  |  |  |  | 14
-[《百炼抄》](https://dl.ndl.go.jp/pid/991104) | 编年 | 1162 – 1258 | 9 | 16 |  |  |  |  | 25
-[《吾妻镜》](https://dl.ndl.go.jp/pid/991111) | 编年 | 1190 – 1263 | 3 | 10 |  |  |  |  | 13
-[《续史愚抄》](https://dl.ndl.go.jp/pid/991108) | 编年 | 1260 – 1777 | 91 | 127 |  |  |  |  | 218
-[《德川实纪》](https://dl.ndl.go.jp/pid/772965) | 编年 | 1603 – 1731 | 8 |  |  |  |  |  | 8
+[《本朝世纪》](https://dl.ndl.go.jp/pid/991098) | 编年 | 945 – 1154 | 4 | 10 |  |  |  | 5 | 19
+[《百炼抄》](https://dl.ndl.go.jp/pid/991104) | 编年 | 1110 – 1258 | 9 | 16 |  |  | 2 | 13 | 40
+[《吾妻镜》](https://dl.ndl.go.jp/pid/991111) | 编年 | 1189 – 1266 | 3 | 10 |  |  | 3 | 11 | 27
+[《续史愚抄》](https://dl.ndl.go.jp/pid/991108) | 编年 | 1260 – 1777 | 91 | 127 |  |  | 8 | 54 | 280
+[《德川实纪》](https://dl.ndl.go.jp/pid/772965) | 编年 | 1603 – 1731 | 8 |  |  |  |  | 7 | 15
+[《武江年表》](https://dl.ndl.go.jp/pid/949631) | 编年 | 1607 – 1863 | 2 | 3 |  |  | 1 | 10 | 16
 [《岩邑年代记》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1680 – 1737 |  |  |  |  |  | 2 | 2
 [《日野氏录志》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1696 – 1744 |  |  |  |  |  | 3 | 3
 [《毛利家年表》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1737 – 1811 |  |  |  |  |  | 6 | 6
 [《草舍年表》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1742 – 1835 |  |  |  |  |  | 5 | 5
 [《年表》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1743 – 1858 |  |  |  |  |  | 3 | 3
 [《元文后记》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1744 – 1763 | 1 |  |  |  |  | 1 | 2
-[《武江年表》](https://dl.ndl.go.jp/pid/949631) | 编年 | 1754 – 1859 | 2 | 3 |  |  |  |  | 5
 [《宝历后记》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1769 – 1773 |  |  |  |  | 1 | 3 | 4
 [《续德川实纪》](https://dl.ndl.go.jp/pid/1917812) | 编年 | 1795 – 1808 | 1 | 1 |  |  |  |  | 2
 [《御家年表》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1825 – 1835 |  |  |  |  |  | 2 | 2
@@ -300,7 +300,7 @@ The corpus draws on 1610 sources, which fall broadly into four classes by genre:
 
 ## 报刊
 
-报刊的小类按条目逐一判定，同一场天象常有不同体裁的报道。**电讯**以电头起首，常带通讯社名，篇幅较短，不用第一人称单数。**杂闻**数量最多，平铺直叙，兼有天象过程中的奇闻趣事。**亲历**为第一人称的目击报告，多带观测者的亲身感受。**特写**的篇幅最长，多为群像。**社论**是以报社名义发表的议论，不时借天象针砭时弊。**通告**刊于天象发生之前，多有时刻与地点的预测。报刊记录多取自 [Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[Kramerius](https://kramerius5.nkp.cz/)、[互联网档案馆](https://archive.org/)、[Polona](https://polona.pl/)、[墨西哥国家数字报库](https://hndm.iib.unam.mx/) 及 [Gallica](https://gallica.bnf.fr/) 的公有领域材料，因此以英语最多，荷兰语、捷克语、波兰语、西班牙语、法语、德语次之，另有《申报》等中国近代报刊；年代自 1803 年始，至 1945 年止，条目总计 3 689 条，但汉译字数占全库的 44.1%．
+报刊的小类按条目逐一判定，同一场天象常有不同体裁的报道。**电讯**以电头起首，常带通讯社名，篇幅较短，不用第一人称单数。**杂闻**数量最多，平铺直叙，兼有天象过程中的奇闻趣事。**亲历**为第一人称的目击报告，多带观测者的亲身感受。**特写**的篇幅最长，多为群像。**社论**是以报社名义发表的议论，不时借天象针砭时弊。**通告**刊于天象发生之前，多有时刻与地点的预测。报刊记录多取自 [Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[Kramerius](https://kramerius5.nkp.cz/)、[互联网档案馆](https://archive.org/)、[Polona](https://polona.pl/)、[墨西哥国家数字报库](https://hndm.iib.unam.mx/) 及 [Gallica](https://gallica.bnf.fr/) 的公有领域材料，因此以英语最多，荷兰语、捷克语、波兰语、西班牙语、法语、德语次之，另有《申报》等中国近代报刊；年代自 1803 年始，至 1945 年止，条目总计 3 689 条，但汉译字数占全库的 42.8%．
 
 来源 | 年代 | 电讯 | 杂闻 | 亲历 | 特写 | 社论 | 通告 | 合计
 ---|---|--:|--:|--:|--:|--:|--:|--:
@@ -807,11 +807,11 @@ The corpus draws on 1610 sources, which fall broadly into four classes by genre:
 
 ## 学志
 
-学志下分三小类。**报告**详述仪器、天气、时刻，常附相应表格，文末署有地点、日期与姓名，多为一手记录。**通讯**数量最多，刊于学会会刊、科学院年刊或天文期刊，多由报告整理而得，更注重与科学理论的联系。**学报**是学者对报社的投稿，题头有报社的引言，行文更加平实。学志年代自前 1218 年始，至 1943 年止，条目总计 2 857 条，汉译字数占全库的 31.5%．
+学志下分三小类。**报告**详述仪器、天气、时刻，常附相应表格，文末署有地点、日期与姓名，多为一手记录。**通讯**数量最多，刊于学会会刊、科学院年刊或天文期刊，多由报告整理而得，更注重与科学理论的联系。**学报**是学者对报社的投稿，题头有报社的引言，行文更加平实。学志年代自前 1218 年始，至 1943 年止，条目总计 2 856 条，汉译字数占全库的 30.6%．
 
 署名或来源 | 年代 | 报告 | 通讯 | 学报 | 合计
 ---|---|--:|--:|--:|--:
-[《天文月报》](https://www.asj.or.jp/geppou/archive_open/) | 前 1218 – 1943 |  | 265 |  | 265
+[《天文月报》](https://www.asj.or.jp/geppou/archive_open/) | 前 1218 – 1943 |  | 264 |  | 264
 [《新法算书》](https://zh.wikisource.org/wiki/%E6%96%B0%E6%B3%95%E7%AE%97%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)) | 1628 – 1643 | 31 |  |  | 31
 [*Philosophical Transactions of the Royal Society of London*](https://archive.org/details/philtrans01196096) | 1664 – 1893 |  | 221 |  | 221
 [Gilles-François de Gottignies SJ, *Estratto delle osservazioni fatte sulla Cometa del 1668 da alcuni Padri della Compagnia di Gesù*](https://archive.org/details/bub_gb_ThB9ilUtyikC) | 1668 | 5 |  |  | 5
@@ -958,7 +958,7 @@ Joaquín Gallo | 1923 |  | 1 |  | 1
 
 ## 杂录
 
-杂录含典籍、日记、书信、泥板、抄本、诗歌、刻辞七小类，以典籍与日记居多，所收多为零散记载。本节按文明聚类，来源按时间先后排列。杂录年代自前 2137 年始，为全库最早，至 1950 年止，条目总计 1 369 条，汉译字数占全库的 8.7%．
+杂录含典籍、日记、书信、泥板、抄本、诗歌、刻辞七小类，以典籍与日记居多，所收多为零散记载。本节按文明聚类，来源按时间先后排列。杂录年代自前 2137 年始，为全库最早，至 1950 年止，条目总计 1 369 条，汉译字数占全库的 8.4%．
 
 文明 | 年代 | 来源 | 数量
 ---|---|---|--:
@@ -1012,19 +1012,19 @@ Joaquín Gallo | 1923 |  | 1 |  | 1
 
 文明 | 年代 | 日 | 月 | 掩 | 合 | 客 | 彗 | 合计
 ---|---|--:|--:|--:|--:|--:|--:|--:
-中华 | 前 2137 – 1941 | 889 | 620 | 6 989 | 77 | 70 | 416 | 9 061
+中华 | 前 2137 – 1941 | 889 | 620 | 9 656 | 148 | 70 | 416 | 11 799
 赫梯 | 前 1312 | 1 |  |  |  |  |  | 1
 巴比伦 | 前 1223 – 前 183 | 2 | 16 | 3 |  |  |  | 21
 亚述 | 前 763 – 前 651 | 5 | 6 |  |  |  |  | 11
 希腊 | 前 648 – 1914 | 19 | 20 | 22 |  |  | 8 | 69
 罗马 | 前 480 – 464 | 23 | 14 |  |  |  | 36 | 73
-朝鲜 | 前 54 – 1894 | 252 | 234 | 1 924 | 4 | 73 | 389 | 2 876
+朝鲜 | 前 54 – 1894 | 252 | 234 | 2 464 | 10 | 73 | 389 | 3 422
 犹太 | 前 4 – 1577 | 1 | 6 |  |  | 1 | 2 | 10
 拜占庭 | 346 – 1453 | 21 | 9 | 5 | 2 | 1 | 17 | 55
 阿拉伯 | 418 – 1910 | 26 | 44 | 3 | 8 | 2 | 9 | 92
 叙利亚 | 484 – 1191 | 14 | 27 |  |  | 1 | 3 | 45
 凯尔特 | 497 – 1288 | 20 | 15 |  |  |  | 9 | 44
-日本 | 628 – 1950 | 460 | 383 | 51 | 6 | 14 | 102 | 1 016
+日本 | 628 – 1950 | 460 | 383 | 51 | 6 | 29 | 225 | 1 154
 不列颠 | 664 – 1941 | 475 | 110 | 189 | 4 | 53 | 324 | 1 155
 埃及 | 671 – 1919 | 24 | 31 | 16 | 25 | 4 | 24 | 124
 玛雅 | 755 – 859 | 2 |  |  |  |  |  | 2
@@ -1096,13 +1096,13 @@ Joaquín Gallo | 1923 |  | 1 |  | 1
 夏威夷 | 1895 – 1896 |  | 3 |  |  |  |  | 3
 阿塞拜疆 | 1910 |  |  |  |  |  | 3 | 3
 苏维埃 | 1921 – 1945 | 52 |  |  |  |  | 2 | 54
-**合计** | | **6 134** | **2 324** | **9 709** | **177** | **341** | **2 442** | **21 127**
+**合计** | | **6 134** | **2 324** | **12 916** | **254** | **356** | **2 565** | **24 549**
 
 ---
 
 ## Histories
 
-The Histories comprise six types, each assigned to a work as a whole: basic annals, astronomical treatises, Five Phases treatises, veritable records, huiyao and chronicles. Each history is listed on its own row with its subgenre; outside East Asia, a source with a single record is moved to the Single-record sources block below its table. **Basic annals** follow the reigns of the emperors and usually record only a solar eclipse and its date. **Astronomical treatises** were compiled by court historians from the observation archives of the Astronomical Bureau and similar offices; they cover many kinds of phenomena and give details such as the time, the magnitude and the lunar mansion. **Five Phases treatises** were compiled from the doctrine of portents, and a phenomenon is often followed by the human affair it was taken to foretell. **Veritable records** are court records kept within the palace, and often note the advance prediction of a phenomenon and the measures taken against it. **Huiyao** record the institutions of a dynasty. **Chronicles** are, broadly, any histories arranged by year. The Histories come mainly from China, with Korea, Vietnam and Japan next and scattered records from other civilizations of Asia, Europe, Africa and the Americas. They run from *Spring and Autumn Annals* in 720 BCE to *Draft History of Qing*, Basic Annals in 1911, with 13,212 records in all, 62.5% of the corpus.
+The Histories comprise six types, each assigned to a work as a whole: basic annals, astronomical treatises, Five Phases treatises, veritable records, huiyao and chronicles. Each history is listed on its own row with its subgenre; outside East Asia, a source with a single record is moved to the Single-record sources block below its table. **Basic annals** follow the reigns of the emperors and usually record only a solar eclipse and its date. **Astronomical treatises** were compiled by court historians from the observation archives of the Astronomical Bureau and similar offices; they cover many kinds of phenomena and give details such as the time, the magnitude and the lunar mansion. **Five Phases treatises** were compiled from the doctrine of portents, and a phenomenon is often followed by the human affair it was taken to foretell. **Veritable records** are court records kept within the palace, and often note the advance prediction of a phenomenon and the measures taken against it. **Huiyao** record the institutions of a dynasty. **Chronicles** are, broadly, any histories arranged by year. The Histories come mainly from China, with Korea, Vietnam and Japan next and scattered records from other civilizations of Asia, Europe, Africa and the Americas. They run from *Spring and Autumn Annals* in 720 BCE to *Draft History of Qing*, Basic Annals in 1911, with 16,635 records in all, 67.8% of the corpus.
 
 ### China
 
@@ -1111,22 +1111,22 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 [*Spring and Autumn Annals*](https://zh.wikisource.org/wiki/春秋經) | Chronicle | 720 BCE – 481 BCE | 34 |  |  |  |  |  | 34
 [*Book of Han*, Treatise on the Five Phases](https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7027) | Five Phases treatise | 205 BCE – 2 | 45 |  |  |  |  |  | 45
 [*Book of Han*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7026) | Astronomical treatise | 147 BCE – 5 BCE |  |  |  |  | 6 | 11 | 17
+[*Book of Later Han*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7102) | Astronomical treatise | 25 – 213 | 1 |  | 90 |  | 9 | 15 | 115
 [*Book of Later Han*, Treatise on the Five Phases VI](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7108) | Five Phases treatise | 26 – 219 | 64 |  |  |  |  |  | 64
-[*Book of Later Han*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7102) | Astronomical treatise | 55 – 213 | 1 |  |  |  | 9 | 15 | 25
 [*Wenxian tongkao*](https://zh.wikisource.org/wiki/%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | Huiyao | 61 | 1 |  |  |  |  |  | 1
 [*Book of Later Han*](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B72) | Chronicle | 65 | 1 |  |  |  |  |  | 1
 [*Book of Song*, Treatise on the Five Phases](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B734) | Five Phases treatise | 221 – 479 | 73 |  |  |  |  |  | 73
-[*Book of Jin*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7013) | Astronomical treatise | 222 – 419 |  | 1 |  |  | 6 | 47 | 54
-[*Book of Song*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B726) | Astronomical treatise | 369 – 451 |  |  |  |  |  | 14 | 14
-[*Book of Wei*, Treatise on Celestial Phenomena](https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8/%E5%8D%B7105%E4%B9%8B%E4%B8%80) | Astronomical treatise | 400 – 549 | 32 | 36 |  |  | 3 | 22 | 93
+[*Book of Jin*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7013) | Astronomical treatise | 222 – 420 |  | 1 | 70 | 4 | 6 | 47 | 128
+[*Book of Song*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B726) | Astronomical treatise | 223 – 478 |  |  | 622 | 9 |  | 14 | 645
+[*Book of Wei*, Treatise on Celestial Phenomena](https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8/%E5%8D%B7105%E4%B9%8B%E4%B8%80) | Astronomical treatise | 397 – 549 | 32 | 36 | 451 | 24 | 3 | 22 | 568
 [*Songshu*, "Lüli zhi"](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B713) | Astronomical treatise | 437 – 459 |  | 4 |  |  |  |  | 4
-[*Book of Southern Qi*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%8D%97%E9%BD%8A%E6%9B%B8/%E5%8D%B712) | Astronomical treatise | 480 – 499 | 5 | 8 |  |  |  |  | 13
+[*Book of Southern Qi*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%8D%97%E9%BD%8A%E6%9B%B8/%E5%8D%B712) | Astronomical treatise | 479 – 499 | 5 | 8 | 361 | 10 |  |  | 384
 [*Book of Sui*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B721) | Astronomical treatise | 502 – 617 | 11 | 2 | 150 | 12 | 1 | 20 | 196
 [*Bei Qi Shu*](https://zh.wikisource.org/wiki/北齊書) | Chronicle | 565 |  |  |  |  |  | 2 | 2
 [*Tang huiyao*](https://zh.wikisource.org/wiki/%E5%94%90%E6%9C%83%E8%A6%81_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | Huiyao | 618 – 763 |  | 57 |  |  |  |  | 57
 [*New Book of Tang*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%96%B0%E5%94%90%E6%9B%B8/%E5%8D%B7033) | Astronomical treatise | 618 – 906 | 89 |  | 368 | 1 | 4 | 50 | 512
-[*Old Book of Tang*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B736) | Astronomical treatise | 626 – 839 | 1 | 1 |  |  |  | 18 | 20
-[*Old History of the Five Dynasties*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E8%88%8A%E4%BA%94%E4%BB%A3%E5%8F%B2/%E5%8D%B7139) | Astronomical treatise | 911 – 959 | 9 | 11 |  |  |  | 6 | 26
+[*Old Book of Tang*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B736) | Astronomical treatise | 626 – 842 | 1 | 1 | 99 | 8 |  | 18 | 127
+[*Old History of the Five Dynasties*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E8%88%8A%E4%BA%94%E4%BB%A3%E5%8F%B2/%E5%8D%B7139) | Astronomical treatise | 908 – 959 | 9 | 11 | 76 | 3 |  | 6 | 105
 [*History of Liao*, Basic Annals](https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B722) | Basic annals | 921 – 1075 | 9 |  |  |  |  |  | 9
 [*Wudai huiyao*](https://zh.wikisource.org/wiki/%E4%BA%94%E4%BB%A3%E6%9C%83%E8%A6%81_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | Huiyao | 938 – 956 | 1 | 1 |  |  |  |  | 2
 [*Liaoshi*](https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B722) | Chronicle | 941 – 1097 |  |  |  |  | 1 | 5 | 6
@@ -1135,7 +1135,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 [*Draft of the Collected Statutes of Song*, "Calendrical Reckoning"](http://thdl.ntu.edu.tw/L303_SongHuiYao/RetrieveDocs.php) | Huiyao | 1052 – 1186 |  | 3 |  |  |  |  | 3
 [*History of Jin*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B720) | Astronomical treatise | 1120 – 1233 | 8 | 26 | 193 | 4 | 2 | 6 | 239
 [*Qinding xu wenxian tongkao*](https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E7%BA%8C%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | Huiyao | 1154 – 1641 | 22 | 151 |  |  | 2 | 6 | 181
-[*History of Yuan*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7049) | Astronomical treatise | 1264 – 1367 | 35 |  | 520 | 8 | 1 | 19 | 583
+[*History of Yuan*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7049) | Astronomical treatise | 1260 – 1367 | 35 |  | 1,418 | 21 | 1 | 19 | 1,494
 [*Continuation of the Comprehensive Mirror to Aid in Government*](https://zh.wikisource.org/wiki/續資治通鑑) | Chronicle | 1275 | 1 |  |  |  |  |  | 1
 [*History of Ming*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B726) | Astronomical treatise | 1368 – 1642 |  |  | 1,006 | 46 | 23 | 55 | 1,130
 [*History of Ming*, Basic Annals](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B72) | Basic annals | 1371 – 1643 | 76 |  |  |  |  |  | 76
@@ -1150,7 +1150,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | Total
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [*Samguk sagi*](https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B701) | Chronicle | 54 BCE – 911 | 42 |  |  |  | 3 | 9 | 54
-[*Goryeosa*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AB) | Astronomical treatise | 989 – 1392 | 119 | 197 | 1,922 | 4 | 3 | 53 | 2,298
+[*Goryeosa*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AB) | Astronomical treatise | 989 – 1392 | 119 | 197 | 2,463 | 10 | 3 | 53 | 2,845
 [*Veritable Records of the Joseon Dynasty*](https://zh.wikisource.org/wiki/%E6%9C%9D%E9%AE%AE%E7%8E%8B%E6%9C%9D%E5%AF%A6%E9%8C%84) | Veritable records | 1400 – 1863 | 84 | 31 |  |  | 65 | 316 | 496
 [*Nanjung jamnok*](https://dl.ndl.go.jp/pid/987718) | Chronicle | 1596 – 1638 | 3 | 2 | 1 |  | 1 | 4 | 11
 [*Maecheon yarok*](https://zh.wikisource.org/wiki/%E6%A2%85%E6%B3%89%E9%87%8E%E9%8C%84) | Chronicle | 1894 | 1 |  |  |  |  |  | 1
@@ -1160,26 +1160,26 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | Total
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [*Nihon shoki*](https://zh.wikisource.org/wiki/日本書紀) | Chronicle | 628 – 682 | 2 |  |  |  |  |  | 2
+[*Nihon kiryaku*](https://dl.ndl.go.jp/pid/991095) | Chronicle | 634 – 1034 | 23 | 8 |  |  | 1 | 16 | 48
 [*Rikkokushi*](https://zh.wikisource.org/wiki/%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80/%E5%8D%B7%E7%AC%AC%E4%B8%89%E5%8D%81) | Chronicle | 680 – 887 | 97 | 4 |  |  |  |  | 101
-[*Nihon kiryaku*](https://dl.ndl.go.jp/pid/991095) | Chronicle | 715 – 1029 | 23 | 8 |  |  |  |  | 31
 [*Shoku Nihongi*](https://zh.wikisource.org/wiki/續日本紀) | Chronicle | 718 – 773 |  |  |  |  | 1 | 3 | 4
-[*Fusō ryakki*](https://dl.ndl.go.jp/pid/991096) | Chronicle | 794 – 1085 | 8 | 7 |  |  |  |  | 15
+[*Fusō ryakki*](https://dl.ndl.go.jp/pid/991096) | Chronicle | 794 – 1085 | 8 | 7 |  |  |  | 7 | 22
 [*Shoku Nihon Koki*](https://zh.wikisource.org/wiki/續日本後紀) | Chronicle | 837 – 842 |  |  |  |  |  | 4 | 4
 [*Montoku Tenno Jitsuroku*](https://zh.wikisource.org/wiki/日本文德天皇實錄) | Veritable records | 852 |  |  |  |  |  | 1 | 1
 [*Nihon Sandai Jitsuroku*](https://zh.wikisource.org/wiki/日本三代實錄) | Veritable records | 864 – 877 |  |  |  |  | 1 | 3 | 4
 [*Fusō ryakki*; *Hyakurenshō*; *Azuma kagami*](https://zh.wikisource.org/wiki/%E6%89%B6%E6%A1%91%E7%95%A5%E8%A8%98/%E7%AC%AC023) | Chronicle | 898 – 1265 | 20 |  |  |  |  |  | 20
-[*Honchō seiki*](https://dl.ndl.go.jp/pid/991098) | Chronicle | 945 – 1154 | 4 | 10 |  |  |  |  | 14
-[*Hyakurenshō*](https://dl.ndl.go.jp/pid/991104) | Chronicle | 1162 – 1258 | 9 | 16 |  |  |  |  | 25
-[*Azuma kagami*](https://dl.ndl.go.jp/pid/991111) | Chronicle | 1190 – 1263 | 3 | 10 |  |  |  |  | 13
-[*Zoku shigushō*](https://dl.ndl.go.jp/pid/991108) | Chronicle | 1260 – 1777 | 91 | 127 |  |  |  |  | 218
-[*Tokugawa jikki*](https://dl.ndl.go.jp/pid/772965) | Chronicle | 1603 – 1731 | 8 |  |  |  |  |  | 8
+[*Honchō seiki*](https://dl.ndl.go.jp/pid/991098) | Chronicle | 945 – 1154 | 4 | 10 |  |  |  | 5 | 19
+[*Hyakurenshō*](https://dl.ndl.go.jp/pid/991104) | Chronicle | 1110 – 1258 | 9 | 16 |  |  | 2 | 13 | 40
+[*Azuma kagami*](https://dl.ndl.go.jp/pid/991111) | Chronicle | 1189 – 1266 | 3 | 10 |  |  | 3 | 11 | 27
+[*Zoku shigushō*](https://dl.ndl.go.jp/pid/991108) | Chronicle | 1260 – 1777 | 91 | 127 |  |  | 8 | 54 | 280
+[*Tokugawa jikki*](https://dl.ndl.go.jp/pid/772965) | Chronicle | 1603 – 1731 | 8 |  |  |  |  | 7 | 15
+[*Bukō nenpyō*](https://dl.ndl.go.jp/pid/949631) | Chronicle | 1607 – 1863 | 2 | 3 |  |  | 1 | 10 | 16
 [*Iwamura nendaiki*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1680 – 1737 |  |  |  |  |  | 2 | 2
 [*Hino-shi rokushi*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1696 – 1744 |  |  |  |  |  | 3 | 3
 [*Mōri-ke nenpyō*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1737 – 1811 |  |  |  |  |  | 6 | 6
 [*Sōsha nenpyō*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1742 – 1835 |  |  |  |  |  | 5 | 5
 [*Nenpyō*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1743 – 1858 |  |  |  |  |  | 3 | 3
 [*Genbun kōki*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1744 – 1763 | 1 |  |  |  |  | 1 | 2
-[*Bukō nenpyō*](https://dl.ndl.go.jp/pid/949631) | Chronicle | 1754 – 1859 | 2 | 3 |  |  |  |  | 5
 [*Hōreki kōki*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1769 – 1773 |  |  |  |  | 1 | 3 | 4
 [*Zoku Tokugawa jikki*](https://dl.ndl.go.jp/pid/1917812) | Chronicle | 1795 – 1808 | 1 | 1 |  |  |  |  | 2
 [*Goke nenpyō*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1825 – 1835 |  |  |  |  |  | 2 | 2
@@ -1396,7 +1396,7 @@ Māori: [John Alexander Wilson, *The Story of Te Waharoa*](https://archive.org/d
 
 ## Newspapers
 
-Newspaper subgenres are assigned record by record, and one eclipse was often reported in several genres. **Dispatches** open with a dateline, often name a news agency, are short and never use the first person singular. **Reports** are the most numerous; they tell the news plainly and include curious incidents during the eclipse. **Eyewitness** accounts are first-person reports, often with the observer's own impressions. **Features** are the longest and mostly portray the crowds. **Editorials** argue in the paper's own name and at times use the eclipse to criticise the state of affairs. **Notices** appear before the event and usually predict its times and places. Newspaper records come mostly from public-domain material in [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/), the [Internet Archive](https://archive.org/), [Polona](https://polona.pl/), the [Hemeroteca Nacional Digital de México](https://hndm.iib.unam.mx/) and [Gallica](https://gallica.bnf.fr/). English is therefore the most common language, followed by Dutch, Czech, Polish, Spanish, French and German, alongside modern Chinese papers such as *Shun Pao*. They run from 1803 to 1945, with 3,689 records in all, yet 44.1% of the Chinese translation by character count.
+Newspaper subgenres are assigned record by record, and one eclipse was often reported in several genres. **Dispatches** open with a dateline, often name a news agency, are short and never use the first person singular. **Reports** are the most numerous; they tell the news plainly and include curious incidents during the eclipse. **Eyewitness** accounts are first-person reports, often with the observer's own impressions. **Features** are the longest and mostly portray the crowds. **Editorials** argue in the paper's own name and at times use the eclipse to criticise the state of affairs. **Notices** appear before the event and usually predict its times and places. Newspaper records come mostly from public-domain material in [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/), the [Internet Archive](https://archive.org/), [Polona](https://polona.pl/), the [Hemeroteca Nacional Digital de México](https://hndm.iib.unam.mx/) and [Gallica](https://gallica.bnf.fr/). English is therefore the most common language, followed by Dutch, Czech, Polish, Spanish, French and German, alongside modern Chinese papers such as *Shun Pao*. They run from 1803 to 1945, with 3,689 records in all, yet 42.8% of the Chinese translation by character count.
 
 Source | Period | Dispatch | Report | Eyewitness | Feature | Editorial | Notice | Total
 ---|---|--:|--:|--:|--:|--:|--:|--:
@@ -1903,11 +1903,11 @@ Mexico: [*Gazeta de México*](https://hndm.iib.unam.mx/); [*Águila Mexicana*](h
 
 ## Learned writings
 
-Learned writings fall into three subgenres. **Reports** detail instruments, weather and times, often with tables, end with place, date and name, and are mostly first-hand records. **Communications**, the most numerous, appeared in the proceedings of a learned society, the memoirs of an academy or an astronomical journal; they are often worked up from a report and pay more attention to scientific theory. **Letters** are scholars' contributions to newspapers, headed by the paper's own introduction and written more plainly. They run from 1218 BCE to 1943, with 2,857 records in all, 31.5% of the Chinese translation by character count.
+Learned writings fall into three subgenres. **Reports** detail instruments, weather and times, often with tables, end with place, date and name, and are mostly first-hand records. **Communications**, the most numerous, appeared in the proceedings of a learned society, the memoirs of an academy or an astronomical journal; they are often worked up from a report and pay more attention to scientific theory. **Letters** are scholars' contributions to newspapers, headed by the paper's own introduction and written more plainly. They run from 1218 BCE to 1943, with 2,856 records in all, 30.6% of the Chinese translation by character count.
 
 Author or source | Period | Report | Communication | Letter | Total
 ---|---|--:|--:|--:|--:
-[*The Astronomical Herald*](https://www.asj.or.jp/geppou/archive_open/) | 1218 BCE – 1943 |  | 265 |  | 265
+[*The Astronomical Herald*](https://www.asj.or.jp/geppou/archive_open/) | 1218 BCE – 1943 |  | 264 |  | 264
 [*Xinfa suanshu*](https://zh.wikisource.org/wiki/%E6%96%B0%E6%B3%95%E7%AE%97%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)) | 1628 – 1643 | 31 |  |  | 31
 [*Philosophical Transactions of the Royal Society of London*](https://archive.org/details/philtrans01196096) | 1664 – 1893 |  | 221 |  | 221
 [Gilles-François de Gottignies SJ, *Estratto delle osservazioni fatte sulla Cometa del 1668 da alcuni Padri della Compagnia di Gesù*](https://archive.org/details/bub_gb_ThB9ilUtyikC) | 1668 | 5 |  |  | 5
@@ -2054,7 +2054,7 @@ Joaquín Gallo | 1923 |  | 1 |  | 1
 
 ## Miscellanea
 
-The Miscellanea comprise seven subgenres: classics, diaries, letters, tablets, codices, poetry and inscriptions. Classics and diaries make up most of the records, which are largely scattered. This section groups them by civilization, with the sources in date order. They run from 2137 BCE, the earliest in the corpus, to 1950, with 1,369 records in all, 8.7% of the Chinese translation by character count.
+The Miscellanea comprise seven subgenres: classics, diaries, letters, tablets, codices, poetry and inscriptions. Classics and diaries make up most of the records, which are largely scattered. This section groups them by civilization, with the sources in date order. They run from 2137 BCE, the earliest in the corpus, to 1950, with 1,369 records in all, 8.4% of the Chinese translation by character count.
 
 Civilization | Period | Sources | Records
 ---|---|---|--:
@@ -2108,19 +2108,19 @@ Soviet | 1921 – 1945 | [Дмитрий Иванович Лукичев](https:
 
 Civilization | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | Total
 ---|---|--:|--:|--:|--:|--:|--:|--:
-China | 2137 BCE – 1941 | 889 | 620 | 6,989 | 77 | 70 | 416 | 9,061
+China | 2137 BCE – 1941 | 889 | 620 | 9,656 | 148 | 70 | 416 | 11,799
 Hittite | 1312 BCE | 1 |  |  |  |  |  | 1
 Babylon | 1223 BCE – 183 BCE | 2 | 16 | 3 |  |  |  | 21
 Assyria | 763 BCE – 651 BCE | 5 | 6 |  |  |  |  | 11
 Greek | 648 BCE – 1914 | 19 | 20 | 22 |  |  | 8 | 69
 Rome | 480 BCE – 464 | 23 | 14 |  |  |  | 36 | 73
-Korea | 54 BCE – 1894 | 252 | 234 | 1,924 | 4 | 73 | 389 | 2,876
+Korea | 54 BCE – 1894 | 252 | 234 | 2,464 | 10 | 73 | 389 | 3,422
 Jewish | 4 BCE – 1577 | 1 | 6 |  |  | 1 | 2 | 10
 Byzantium | 346 – 1453 | 21 | 9 | 5 | 2 | 1 | 17 | 55
 Arabic | 418 – 1910 | 26 | 44 | 3 | 8 | 2 | 9 | 92
 Syriac | 484 – 1191 | 14 | 27 |  |  | 1 | 3 | 45
 Celtic | 497 – 1288 | 20 | 15 |  |  |  | 9 | 44
-Japan | 628 – 1950 | 460 | 383 | 51 | 6 | 14 | 102 | 1,016
+Japan | 628 – 1950 | 460 | 383 | 51 | 6 | 29 | 225 | 1,154
 Britain | 664 – 1941 | 475 | 110 | 189 | 4 | 53 | 324 | 1,155
 Egypt | 671 – 1919 | 24 | 31 | 16 | 25 | 4 | 24 | 124
 Maya | 755 – 859 | 2 |  |  |  |  |  | 2
@@ -2192,4 +2192,4 @@ Kiowa | 1891 |  | 1 |  |  |  |  | 1
 Hawaii | 1895 – 1896 |  | 3 |  |  |  |  | 3
 Azerbaijan | 1910 |  |  |  |  |  | 3 | 3
 Soviet | 1921 – 1945 | 52 |  |  |  |  | 2 | 54
-**Total** | | **6,134** | **2,324** | **9,709** | **177** | **341** | **2,442** | **21,127**
+**Total** | | **6,134** | **2,324** | **12,916** | **254** | **356** | **2,565** | **24,549**

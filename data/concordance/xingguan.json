@@ -33,7 +33,7 @@
    },
    "provenance": "Asterism names, translated names and star identifications: SubstellarAtlas, based on Wikipedia, the HYG database and SIMBAD. Station boundaries: astronomical treatise of the Book of Jin. Japanese names are converted from the Traditional Chinese forms. The Huihui star table edited by Yabuuchi Kiyoshi (1964) was used for verification only. Coordinates do not include proper motion.",
    "count": {
-     "xingguan": 412
+     "xingguan": 413
    },
    "license": "CC-BY-SA-4.0",
    "updated": "2026-12-28"
@@ -397,6 +397,7 @@
   "次相(房宿)": {"hant": "次相", "kind": "officer", "rom": "Fangcixiang", "en": "Second Minister in Fang", "fr": "Ministre adjoint de Fang", "es": "Ministro segundo de Fang", "it": "Ministro secondo di Fang", "ja": "次相", "src": "hand", "in": "房宿"},
   "上相(房宿)": {"hant": "上相", "kind": "officer", "rom": "Fangshangxiang", "en": "Upper Minister in Fang", "fr": "Ministre supérieur de Fang", "es": "Ministro superior de Fang", "it": "Ministro superiore di Fang", "ja": "上相", "src": "hand", "in": "房宿"},
   "房宿一": {"hant": "房宿一", "kind": "star", "in": "房宿", "rom": null, "en": null, "ja": "房宿一", "modern": {"hip": 78265, "bf": "6Pi Sco", "bayer": "π Sco", "proper": {"en": "Fang"}, "mag": 2.89, "con": "Sco", "ra": 239.71298, "dec": -26.1141}, "src": "amm"},
+  "庶子(心宿)": {"hant": "庶子", "kind": "star", "in": "心宿", "rom": "Shuzi", "en": "Son of a Concubine", "ja": "庶子", "fr": "Fils de concubine", "es": "Hijo de concubina", "it": "Figlio di concubina", "modern": {"hip": 81266, "bf": "23Tau Sco", "bayer": "τ Sco", "proper": {"en": "Paikauhale"}, "mag": 2.82, "con": "Sco", "ra": 248.97065, "dec": -28.21602}, "src": "hand"},
   "心宿一": {"hant": "心宿一", "kind": "star", "in": "心宿", "rom": null, "en": null, "ja": "心宿一", "modern": {"hip": 80112, "bf": "20Sig Sco", "bayer": "σ Sco", "proper": {"en": "Alniyat"}, "mag": 2.9, "con": "Sco", "ra": 245.29715, "dec": -25.5928}, "src": "amm", "alias": ["心前星"]},
   "心宿二": {"hant": "心宿二", "kind": "star", "in": "心宿", "rom": null, "en": null, "ja": "心宿二", "modern": {"hip": 80763, "bf": "21Alp Sco", "bayer": "α Sco", "proper": {"en": "Antares", "fr": "Antarès", "ja": "アンタレス"}, "mag": 1.06, "con": "Sco", "ra": 247.35192, "dec": -26.432}, "src": "amm", "alias": ["心大星"], "alias_west": ["Cor Scorpii", "Antarès", "Cœur du Scorpion", "Cor Scorpionis", "Antaris"]},
   "心宿三": {"hant": "心宿三", "kind": "star", "in": "心宿", "rom": null, "en": null, "ja": "心宿三", "modern": {"hip": 81266, "bf": "23Tau Sco", "bayer": "τ Sco", "proper": {"en": "Paikauhale"}, "mag": 2.82, "con": "Sco", "ra": 248.97065, "dec": -28.21602}, "src": "amm", "alias": ["心后星", "心後星"]},

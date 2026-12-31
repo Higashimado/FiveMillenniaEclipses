@@ -401,8 +401,9 @@ body[data-lang="es"] .lnk-rule a, body[data-lang="it"] .lnk-rule a {
 .fr-title h2 { margin: 0; writing-mode: vertical-rl; font: inherit; font-size: var(--fs-front); line-height: 1.1; letter-spacing: .16em; }
 .fr-body { flex: 1; min-width: 0; font-size: var(--fs-lead); line-height: 1.7; }
 .fr-body p { margin: 0 0 10px; }
+.fr-body p, #front-entries button { text-wrap: balance; }   /* no line of a single character */
 .fr-body > p:first-child { padding-right: 16px; }   /* clear of the cross */
-.fr-how { color: var(--ink-note, #696353); font-size: var(--fs-body); }
+.fr-body:lang(ja) { word-break: auto-phrase; }
 .fr-body h3 { margin: 18px 0 4px; font-size: var(--fs-body); font-weight: 700; }
 #front-entries { margin: 0; padding: 0; list-style: none; }
 #front-entries button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 4px; border: 0;
@@ -419,16 +420,6 @@ body[data-lang="es"] .lnk-rule a, body[data-lang="it"] .lnk-rule a {
   .fr-title { padding-right: 14px; }
   .fr-title h2 { --fs-front: 32px; }
 }
-
-/* A first visit's one sentence, at the foot of the map. */
-#first-hint { position: absolute; left: 50%; bottom: 34px; z-index: 2; transform: translateX(-50%); box-sizing: border-box;
-  display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(560px, calc(100% - 116px)); padding: 8px 6px 8px 14px;
-  background: var(--card, #F7F3EA); border: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 2px 10px rgba(30,30,30,.14);
-  font-size: var(--fs-body); line-height: 1.5; }
-#first-hint[hidden] { display: none; }
-#first-hint button { flex: none; border: 0; background: none; font: inherit; cursor: pointer; }
-.fh-go { padding: 4px 0; color: var(--accent-ink, #3C6E5A); border-bottom: 1px solid currentColor !important; }
-.fh-x { width: 32px; height: 32px; padding: 0; color: var(--ink-note, #696353); font-size: 18px !important; }
 
 /* ---- Panel Toggle Tabs ---- */
 .tab {
@@ -1525,7 +1516,7 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   body[data-lang="ja"] { --font-ui: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', system-ui, sans-serif; }
   #typeseg .slip, #modeseg .opt, #reccount, .tl-span, #ev-strip, .ev-strip-l1, .ev-strip-l2, .isel-item, .rc-year, .rc-src, .no-event,
   .ec-date, .ec-peak, .ec-row2, .ec-row2 .num, .ec-sci2, .ec-ct :is(.pk, .k, .v), .ec-recs2, .ec-recs-div, .ec-recs-icons .ep-rec-n,
-  .mk-count, .mk-yr, .mk-name, .op-body, .fr-how, .fr-links, #first-hint, .leaflet-container .leaflet-control-attribution, .list-empty, #q {
+  .mk-count, .mk-yr, .mk-name, .op-body, .fr-links, .leaflet-container .leaflet-control-attribution, .list-empty, #q {
     font-family: var(--font-ui); }
   .rc-place { font-size: var(--fs-place); }
   .reccard.sel .rc-trans { font-size: var(--fs-read); line-height: 1.75; }
@@ -1580,8 +1571,6 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   /* The globe's button stands over the sheet's right end, the credits over its left. */
   .viewbtn { left: auto; right: 8px; bottom: calc(10px + var(--over)); width: 44px; height: 44px; }
   #map-home { bottom: calc(62px + var(--over)); }
-  #first-hint { left: 8px; right: 8px; bottom: calc(66px + var(--over)); width: auto; max-width: none; transform: none; }
-  #app:has(#ev-strip:not([style*="none"])) #first-hint { display: none; }
   #map .leaflet-bottom.leaflet-right, #globe > .leaflet-control-attribution {
     left: 0; right: auto; bottom: var(--hidden, 0); max-width: calc(100% - 66px); box-sizing: border-box; }
 

@@ -4,9 +4,9 @@
 
 | File | Content | Payload | Entries | Read by |
 |---|---|---|---:|---|
-| [`xingguan.json`](xingguan.json) | Chinese asterisms and star names, lunar lodges and the twelve stations, with modern identifications | `xingguan`: object keyed by name | 412 | [`js/atlas.js`](../../js/atlas.js), [`js/notes.js`](../../js/notes.js) |
-| [`eras.json`](eras.json) | Era names and regnal names, grouped into lines: Chinese (−139 to 1911), Japanese (645 to present), Vietnamese (989 to 1886), Western Xia (1038 to 1224), and undated lists of other Chinese, Korean and Japanese names cited in the records | `lines`: object keyed by line, each with `eras`: array | 844 | [`js/atlas.js`](../../js/atlas.js), [`js/supplied.js`](../../js/supplied.js) |
-| [`gazetteer.json`](gazetteer.json) | Places of the records: historical and modern names, period of validity, coordinates | `places`: object keyed by `place.key` | 2,244 | [`js/atlas.js`](../../js/atlas.js), [`js/place-name.js`](../../js/place-name.js) |
+| [`xingguan.json`](xingguan.json) | Chinese asterisms and star names, lunar lodges and the twelve stations, with modern identifications | `xingguan`: object keyed by name | 413 | [`js/atlas.js`](../../js/atlas.js), [`js/notes.js`](../../js/notes.js) |
+| [`eras.json`](eras.json) | Era names and regnal names, grouped into lines: Chinese (−139 to 1911), Japanese (645 to present), Vietnamese (989 to 1886), Western Xia (1038 to 1224), and undated lists of other Chinese, Korean and Japanese names cited in the records | `lines`: object keyed by line, each with `eras`: array | 862 | [`js/atlas.js`](../../js/atlas.js), [`js/supplied.js`](../../js/supplied.js) |
+| [`gazetteer.json`](gazetteer.json) | Places of the records: historical and modern names, period of validity, coordinates | `places`: object keyed by `place.key` | 2,246 | [`js/atlas.js`](../../js/atlas.js), [`js/place-name.js`](../../js/place-name.js) |
 | [`civilizations.json`](civilizations.json) | Display names for the values of `civilization` | `civs`: object keyed by `civilization` | 84 | [`js/atlas.js`](../../js/atlas.js), [`js/seal.js`](../../js/seal.js) |
 | [`regions.json`](regions.json) | Reference points for naming locations without a nearby gazetteer entry | `anchors`: array | 144 | [`js/atlas.js`](../../js/atlas.js), [`js/place-name.js`](../../js/place-name.js) |
 | [`organizations.json`](organizations.json) | News agencies, observatories, academies, colleges and learned societies | `organizations`: object keyed by identifier | 60 | Not read by the page |

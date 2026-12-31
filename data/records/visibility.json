@@ -17,7 +17,7 @@
     "provenance": "Computed from the Besselian elements in data/eclipses/ and the coordinates in data/concordance/gazetteer.json, independently of the record field source_claim.",
     "count": 748,
     "license": "CC-BY-SA-4.0",
-    "corpus_digest": "sha256:af042e8a62dc5aca83023039624152ada812892e39677999f36a8a183ba464ac"
+    "corpus_digest": "sha256:dceff4d66282f4181e2706df13b9401ab7201136845c5e79079905f1ca556023"
   },
   "records": {
     "alexandria-gazette-18750929-10": {"phenomenon":"solar","bucket":"low-sun","local_mag":0.84271,"geom_mag":0.84271,"alt_at_peak":-0.1,"sun_alt":-0.1},

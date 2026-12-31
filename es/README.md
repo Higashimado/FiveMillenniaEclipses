@@ -50,7 +50,7 @@ En el teléfono, el sitio reúne la línea de tiempo y el panel lateral en un ca
 
 ## Registros
 
-El corpus reúne hoy 21 127 registros de fenómenos celestes, y su traducción al español suma unas 1 840 000 palabras. Proceden de 1610 fuentes en 51 lenguas, entre ellas el chino clásico, el inglés, el francés, el latín, el neerlandés, el alemán, el checo, el español, el polaco y el japonés. Los textos se han tomado de cerca de 30 bibliotecas digitales, como [Wikisource](https://wikisource.org/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) de la Biblioteca Nacional de la República Checa, [Polona](https://polona.pl/) de la Biblioteca Nacional de Polonia, la [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) y la [Sociedad Astronómica de Japón](https://www.asj.or.jp/). Todos los textos citados son de dominio público.
+El corpus reúne hoy 24 549 registros de fenómenos celestes, y su traducción al español suma unas 1 930 000 palabras. Proceden de 1610 fuentes en 51 lenguas, entre ellas el chino clásico, el inglés, el francés, el latín, el neerlandés, el alemán, el checo, el español, el polaco y el japonés. Los textos se han tomado de cerca de 30 bibliotecas digitales, como [Wikisource](https://wikisource.org/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) de la Biblioteca Nacional de la República Checa, [Polona](https://polona.pl/) de la Biblioteca Nacional de Polonia, la [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) y la [Sociedad Astronómica de Japón](https://www.asj.or.jp/). Todos los textos citados son de dominio público.
 
 ### Géneros
 
@@ -58,11 +58,11 @@ Según su propósito y su forma, los registros se agrupan en cuatro grandes clas
 
 | Clase | Subgéneros | Fuentes | Registros | % de registros | Palabras en español | % de palabras | Periodo |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Anales | 6 | 274 | 13 212 | 62,5 % | 402 394 | 21,9 % | 720 a. C. – 1911 |
-| Prensa | 6 | 930 | 3689 | 17,5 % | 767 294 | 41,7 % | 1803 – 1945 |
-| Escritos científicos | 3 | 144 | 2857 | 13,5 % | 527 710 | 28,7 % | 1218 a. C. – 1943 |
-| Misceláneas | 7 | 277 | 1369 | 6,5 % | 144 140 | 7,8 % | 2137 a. C. – 1950 |
-| **Total** | **22** | **1610** | **21 127** |  | **1 841 538** |  | **2137 a. C. – 1950** |
+| Anales | 6 | 274 | 16 635 | 67,8 % | 489 332 | 25,4 % | 720 a. C. – 1911 |
+| Prensa | 6 | 930 | 3689 | 15,0 % | 767 294 | 39,8 % | 1803 – 1945 |
+| Escritos científicos | 3 | 144 | 2856 | 11,6 % | 527 598 | 27,4 % | 1218 a. C. – 1943 |
+| Misceláneas | 7 | 277 | 1369 | 5,6 % | 144 140 | 7,5 % | 2137 a. C. – 1950 |
+| **Total** | **22** | **1610** | **24 549** |  | **1 928 364** |  | **2137 a. C. – 1950** |
 
 Los **Anales** son sobre todo las historias oficiales de China, Japón, Corea y Vietnam, a las que se suman crónicas del resto de Asia, de Europa, de África y de América. Sus asientos forman series ininterrumpidas, están clasificados de manera sistemática y siguen un formato fijo; un ejemplo típico es el [Tratado de Astronomía de la *Historia de Song*](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053). La **Prensa** pertenece a la época moderna y procede de muchas manos y de puntos de vista muy diversos, desde escenas callejeras llenas de vida hasta editoriales y artículos de opinión que leen el cielo como comentario de la actualidad. Los **Escritos científicos** son obra de astrónomos y otros eruditos, publicados en su mayoría en las revistas de academias y sociedades científicas, y entran en gran detalle; el más trascendental es el de las observaciones del eclipse de 1919 que confirmaron la relatividad general, [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895). Las **Misceláneas** abarcan clásicos, obras históricas y astronómicas, poemas, diarios, cartas, códices, inscripciones y tablillas de arcilla, como el verso del *Clásico de la poesía* «El sol fue eclipsado, presagio de gran desdicha». Casi todos los testimonios más antiguos pertenecen a esta clase, aunque las fechas y los lugares que se les asignan son a menudo discutidos.
 
@@ -117,15 +117,15 @@ Las tablas de concordancia unifican los metadatos de los objetos que las fuentes
 | Archivo | Contenido | Usado por | Entradas |
 |---|---|---|---:|
 | [`data/concordance/README.md`](../data/concordance/README.md) | Descripción del formato | — | |
-| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Lugares | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 2244 |
+| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Lugares | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 2246 |
 | [`data/concordance/regions.json`](../data/concordance/regions.json) | Regiones | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 144 |
 | [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | Civilizaciones | [`js/atlas.js`](../js/atlas.js), [`js/seal.js`](../js/seal.js) | 84 |
 | [`data/concordance/persons.json`](../data/concordance/persons.json) | Nombres de personas | [`js/atlas.js`](../js/atlas.js) | 113 |
 | [`data/concordance/organizations.json`](../data/concordance/organizations.json) | Nombres de instituciones | — | 60 |
 | [`data/concordance/terms.json`](../data/concordance/terms.json) | Términos | [`js/atlas.js`](../js/atlas.js) | 168 |
 | [`data/concordance/calendars.json`](../data/concordance/calendars.json) | Calendarios | [`js/atlas.js`](../js/atlas.js) | 21 |
-| [`data/concordance/eras.json`](../data/concordance/eras.json) | Eras | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 844 |
-| [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | Nombres chinos de estrellas | [`js/atlas.js`](../js/atlas.js) | 412 |
+| [`data/concordance/eras.json`](../data/concordance/eras.json) | Eras | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 862 |
+| [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | Nombres chinos de estrellas | [`js/atlas.js`](../js/atlas.js) | 413 |
 | [`data/concordance/bodies.json`](../data/concordance/bodies.json) | Nombres de astros | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 8 |
 
 Las tablas que lee [`js/atlas.js`](../js/atlas.js) sirven para dibujar la página: sellos, topónimos, ventanas emergentes, notas, etc.

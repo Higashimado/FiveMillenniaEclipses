@@ -18,7 +18,7 @@
     },
     "provenance": "Compiled manually from historical atlases, gazetteers and the source texts of the records.",
     "count": {
-      "places": 2244
+      "places": 2246
     },
     "license": "CC-BY-SA-4.0",
     "updated": "2026-12-31"
@@ -541,6 +541,7 @@
     "dignaja": {"name": {"zh-Hans": "迪格纳亚", "zh-Hant": "迪格納亞", "en": "Dignāja", "fr": "Dignāja", "es": "Dignāja", "it": "Dignāja", "ja": "ディグナーヤ"}, "lat": 56.3411, "lon": 26.1119},
     "digne": {"name": {"zh-Hans": "迪涅", "zh-Hant": "迪涅", "en": "Digne", "fr": "Digne", "es": "Digne", "it": "Digne", "ja": "ディーニュ"}, "lat": 44.092, "lon": 6.236},
     "dijon": {"name": {"zh-Hans": "第戎", "zh-Hant": "第戎", "en": "Dijon", "fr": "Dijon", "es": "Dijon", "it": "Digione", "ja": "ディジョン"}, "lat": 47.322, "lon": 5.041},
+    "dingzhou": {"name": {"zh-Hans": "定州", "zh-Hant": "定州", "en": "Dingzhou", "fr": "Dingzhou", "es": "Dingzhou", "it": "Dingzhou", "ja": "定州"}, "lat": 38.52, "lon": 114.99},
     "dinxperlo": {"name": {"zh-Hans": "丁克斯佩洛", "zh-Hant": "丁克斯佩洛", "en": "Dinxperlo", "fr": "Dinxperlo", "es": "Dinxperlo", "it": "Dinxperlo", "ja": "ディンクスペルロ"}, "lat": 51.8672, "lon": 6.4906},
     "dirschau": {"name": {"zh-Hans": "迪尔绍", "zh-Hant": "迪爾紹", "en": "Dirschau", "fr": "Dirschau", "es": "Dirschau", "it": "Dirschau", "ja": "ディルシャウ"}, "modern": {"zh-Hans": "特切夫", "zh-Hant": "特切夫", "en": "Tczew", "ja": "トチェフ"}, "since": 1772, "until": 1920, "lat": 54.0925, "lon": 18.7789},
     "dobromyl": {"name": {"zh-Hans": "多布罗米尔", "zh-Hant": "多布羅米爾", "en": "Dobromyl", "fr": "Dobromyl", "es": "Dobrómil", "it": "Dobromyl'", "ja": "ドブロミリ"}, "lat": 49.569, "lon": 22.785},
@@ -942,6 +943,7 @@
     "jinshangjing": {"name": {"zh-Hans": "上京", "zh-Hant": "上京", "en": "Shangjing", "fr": "Shangjing", "es": "Shangjing", "it": "Shangjing", "ja": "上京"}, "modern": {"zh-Hans": "阿城", "zh-Hant": "阿城", "en": "Acheng", "ja": "阿城"}, "aliases": {"zh-Hans": ["会宁府"], "zh-Hant": ["會寧府"], "ja": ["會寧府"]}, "until": 1153, "rank": 1, "lat": 45.48, "lon": 126.97},
     "jitra": {"name": {"zh-Hans": "日得拉", "zh-Hant": "日得拉", "en": "Jitra", "fr": "Jitra", "es": "Jitra", "it": "Jitra", "ja": "ジトラ"}, "aliases": {"en": ["Jitora"]}, "lat": 6.2683, "lon": 100.4214},
     "jiujiang": {"name": {"zh-Hans": "九江", "zh-Hant": "九江", "en": "Jiujiang", "fr": "Jiujiang", "es": "Jiujiang", "it": "Jiujiang", "ja": "九江"}, "lat": 29.72, "lon": 115.99},
+    "jizhou-shandong": {"name": {"zh-Hans": "济州", "zh-Hant": "濟州", "en": "Jizhou", "fr": "Jizhou", "es": "Jizhou", "it": "Jizhou", "ja": "済州"}, "modern": {"zh-Hans": "茌平", "zh-Hant": "茌平", "en": "Chiping", "ja": "茌平"}, "lat": 36.45, "lon": 116.15},
     "jizzakh": {"name": {"zh-Hans": "吉扎克", "zh-Hant": "吉扎克", "en": "Jizzakh", "fr": "Djizak", "es": "Jizzakh", "it": "Jizzakh", "ja": "ジザフ"}, "lat": 40.116, "lon": 67.842},
     "joal": {"name": {"zh-Hans": "若阿勒", "zh-Hant": "若阿勒", "en": "Joal", "fr": "Joal", "es": "Joal", "it": "Joal", "ja": "ジョアル"}, "lat": 14.17, "lon": -16.85},
     "johannesburg": {"name": {"zh-Hans": "约翰内斯堡", "zh-Hant": "約翰內斯堡", "en": "Johannesburg", "fr": "Johannesburg", "es": "Johannesburgo", "it": "Johannesburg", "ja": "ヨハネスブルグ"}, "rank": 2, "lat": -26.1828, "lon": 28.0753},

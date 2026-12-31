@@ -6500,7 +6500,6 @@ const Atlas = (() => {
   function select(id, opts) {
     const rec = recById(id);
     if (!rec) return false;
-    if (window.Front) Front.dismissHint();
 
     // The rail lists one phenomenon at a time; a selected record has to be in that list.
     if (rec.type !== state.type) setType(rec.type);

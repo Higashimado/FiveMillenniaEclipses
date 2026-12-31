@@ -1,14 +1,11 @@
 /**
- * front.js — the frontispiece: the leaf the wordmark opens, with five records to begin from, and
- * the one sentence a first visit gets on the map.
+ * front.js — the frontispiece: the leaf the wordmark opens, with five records to begin from.
  *
  * Public API: Front.init(), .open(), .close().
  */
 
 const Front = (() => {
   'use strict';
-
-  const SEEN = 'fme.seen';
 
   // [record, civilization of its seal, key of its line]
   const ENTRIES = [
@@ -43,24 +40,12 @@ const Front = (() => {
   }
 
   function open() {
-    dismissHint();
     fill();
     $('front').showModal();
   }
 
   function close() {
     if ($('front').open) $('front').close();
-  }
-
-  function remember() {
-    try {
-      localStorage.setItem(SEEN, '1');
-    } catch (_) {}
-  }
-
-  function dismissHint() {
-    $('first-hint').hidden = true;
-    remember();
   }
 
   function init() {
@@ -74,18 +59,8 @@ const Front = (() => {
     // Escape closes the leaf alone, not the selection under it.
     box.addEventListener('keydown', (ev) => ev.stopPropagation());
     I18n.subscribe(() => box.open && fill());
-
-    const hint = $('first-hint');
-    hint.querySelector('.fh-go').onclick = open;
-    hint.querySelector('.fh-x').onclick = dismissHint;
-    let seen = false;
-    try {
-      seen = localStorage.getItem(SEEN) === '1';
-    } catch (_) {}
-    const asked = /[?&](r|date)=/.test(location.search);
-    hint.hidden = seen || asked;
   }
 
-  return { init, open, close, dismissHint };
+  return { init, open, close };
 })();
 window.Front = Front;
