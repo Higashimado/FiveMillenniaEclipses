@@ -10,9 +10,9 @@
 @font-face {
   font-family: 'Source Han Serif CN';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   font-display: swap;
-  src: url('fonts/SourceHanSerifCN-400.woff2') format('woff2');
+  src: url('fonts/SourceHanSerifCN-500.woff2') format('woff2');
   unicode-range:
     U+25A1, U+25CB,
     U+2E80-2EFF, U+2F00-2FDF, U+3000-303F, U+3041-30FF, U+3100-312F, U+31A0-31BF,
@@ -418,6 +418,11 @@
   /* Body/data/UI face — Latin (Spectral) + CJK (Source Han Serif CN by range). */
   --font-text: 'Spectral', 'Source Han Serif CN', serif;
 
+  /* What is glanced at or pressed: labels, counts, years, times. The leaf sets it in the text
+     face; a phone, whose small sizes cost a serif its thin strokes, in the system's sans
+     (the phone block of css/app.css). */
+  --font-ui: var(--font-text);
+
   /* Use wherever a heading may receive a place name, title, or other translated
      string; --font-display stays correct only for CJK-only marks like .wordmark.
      KingHwaOldSong carries no unicode-range (it loads from a CDN, not from the
@@ -432,9 +437,10 @@
     'Noto Serif Hebrew', 'Spectral', 'Source Han Serif CN', serif;
 
   /* ---- Type Scale ---- */
-  /* Subscribe to these five steps, never hardcode a size. Each is a size the shell
-     already rendered elsewhere, not a step of an ideal ladder. Glyph metrics, the
-     shixiangtu SVG's own type, and css/style.css's inert root font-size sit outside. */
+  /* Never hardcode a size: take a step. Glyph metrics, the shixiangtu SVG's own type and
+     css/style.css's inert root font-size sit outside. The phone block of css/app.css raises
+     the steps and adds four for a record's text. */
+  --fs-front: 38px;  /* the frontispiece's title — .fr-title h2 */
   --fs-mark:  25px;  /* shuming (site title) — .wordmark */
   --fs-lead:  14px;  /* body text/heading — .rc-trans/.rc-place/.ec-date/#q */
   --fs-body:  13px;  /* data rows/controls/axis labels — .opt/.slip/.tl-axis */

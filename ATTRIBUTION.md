@@ -76,13 +76,16 @@ The project's own code is released under [GPL-3.0](LICENSE). [`data/records/`](d
 
 ## 星空
 
-史料所载彗星与新星的位置存于 [`data/sky/`](data/sky/)．
+彗星与新星的全表存于 [`data/sky/`](data/sky/)．
 
 | 数据 | 来源 | 作者 | 许可 |
 |---|---|---|---|
 | 彗星的轨道根数 | [JPL 小天体数据库](https://ssd.jpl.nasa.gov/tools/sbdb_query.html)、[JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | NASA/JPL-Caltech | 公有领域 |
 | 彗星的绝对星等 | [NASA 行星数据系统《彗星物理特征》](https://pdssbn.astro.umd.edu/holdings/ear-c-5-ddr-pcc-v1.0/) | S. K. Vsekhsvyatskii | 公有领域 |
-| 新星与超新星的坐标 | [Wikidata](https://www.wikidata.org/) | Wikidata 贡献者 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 1926 年以来亮彗星的星等 | [《国际彗星季刊》亮彗星表](http://www.icq.eps.harvard.edu/brightest.html) | *International Comet Quarterly* | 事实数据 |
+| 银河系新星的日期、坐标与星等 | [银河系新星表](http://www.cbat.eps.harvard.edu/nova_list.html) | 国际天文学联合会天文电报中心 | 事实数据 |
+| 再发新星历次爆发的日期 | [*Astrophysical Journal Supplement* 第 187 卷](https://arxiv.org/abs/0912.4426) | B. E. Schaefer 2010 | 事实数据 |
+| 史料所载新星与超新星的坐标 | [Wikidata](https://www.wikidata.org/) | Wikidata 贡献者 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## 对照
 
@@ -169,13 +172,16 @@ The eclipse tables computed by the project are stored in [`data/eclipses/`](data
 
 ## Sky
 
-The places of the comets and new stars named in the records are stored in [`data/sky/`](data/sky/).
+The tables of comets and new stars are stored in [`data/sky/`](data/sky/).
 
 | Data | Source | Author | License |
 |---|---|---|---|
 | Orbital elements of the comets | [JPL Small-Body Database](https://ssd.jpl.nasa.gov/tools/sbdb_query.html), [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | NASA/JPL-Caltech | Public domain |
 | Absolute magnitudes of the comets | [*Physical Characteristics of Comets*, NASA Planetary Data System](https://pdssbn.astro.umd.edu/holdings/ear-c-5-ddr-pcc-v1.0/) | S. K. Vsekhsvyatskii | Public domain |
-| Coordinates of the novae and supernovae | [Wikidata](https://www.wikidata.org/) | Wikidata contributors | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Magnitudes of the bright comets since 1926 | [Brightest comets seen since 1926](http://www.icq.eps.harvard.edu/brightest.html) | *International Comet Quarterly* | Factual data |
+| Dates, coordinates and magnitudes of the novae of the Milky Way | [List of Novae in the Milky Way](http://www.cbat.eps.harvard.edu/nova_list.html) | Central Bureau for Astronomical Telegrams | Factual data |
+| Dates of the eruptions of the recurrent novae | [*Astrophysical Journal Supplement*, vol. 187](https://arxiv.org/abs/0912.4426) | B. E. Schaefer 2010 | Factual data |
+| Coordinates of the recorded novae and supernovae | [Wikidata](https://www.wikidata.org/) | Wikidata contributors | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## Concordance
 

@@ -8,7 +8,7 @@
  * timeline's year; falls back to Carto Positron until the MapLibre stack arrives.
  *
  * Public API: Basemaps.init(map) -> { selectBase, chooseBase, getBase, getPick, glBase,
- * onSwitch }; Basemaps.sliceToDate(gl); Basemaps.webgl().
+ * onSwitch }; Basemaps.sliceToDate(gl); Basemaps.webgl(); Basemaps.thin(on).
  */
 
 const Basemaps = (() => {
@@ -17,8 +17,9 @@ const Basemaps = (() => {
   // OpenHistoricalMap "main" MapLibre style (site-hosted; tiles CC0).
   const OHM_STYLE = 'https://www.openhistoricalmap.org/map-styles/main/main.json';
 
-  const ATTR_OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-  const ATTR_CARTO = ATTR_OSM + ' © <a href="https://carto.com/">CARTO</a>';
+  const _link = (href, name) => '<a href="' + href + '" target="_blank" rel="noopener">' + name + '</a>';
+  const ATTR_OSM = '© ' + _link('https://www.openstreetmap.org/copyright', 'OpenStreetMap') + ' contributors';
+  const ATTR_CARTO = ATTR_OSM + ' © ' + _link('https://carto.com/', 'CARTO');
 
   // Carto's raster basemaps are keyed and served from ONE host, so `{s}` must not
   // appear in these URLs — there are no sharded subdomains to fill it. This is a
@@ -26,11 +27,17 @@ const Basemaps = (() => {
   const CARTO_KEY = 'cb1_29kp_1_aeab4d954a96fb23556da6bb';
   const _carto = (style) => 'https://basemaps.cartocdn.com/' + style + '/{z}/{x}/{y}{r}.png?key=' + CARTO_KEY;
 
-  // OHM's dataset is its own CC0-licensed fork, independently edited since the
-  // split — it doesn't track upstream OSM copyright, so crediting OSM alongside
-  // it would be misleading; OHM's own contributors are the correct credit.
-  const ATTR_OHM = '<a href="https://www.openhistoricalmap.org/">OpenHistoricalMap</a> contributors (CC0)';
-  const ATTR_ESRI_RELIEF = 'Tiles © <a href="https://www.esri.com/">Esri</a> | Source: Esri, USGS';
+  // OHM's data are its own, not a copy of OSM's, which is not credited beside it.
+  const ATTR_OHM =
+    _link(
+      'https://www.openhistoricalmap.org/',
+      '<span class="ohm-name">OpenHistoricalMap</span><span class="ohm-short">OHM</span>'
+    ) + ' contributors';
+  const ATTR_ESRI_RELIEF = 'Tiles © ' + _link('https://www.esri.com/', 'Esri') + ' | Source: Esri, USGS';
+
+  // Shown on a phone alone, where the page's head has no link to the companion site.
+  const SISTER =
+    '<span class="sister"> | ' + _link('https://higashimado.github.io/SubstellarAtlas/', 'SubstellarAtlas') + '</span>';
 
   // Without this plugin MapLibre sets Arabic names unjoined and from left to right. Lazy: it is
   // fetched once a tile holds such a name.
@@ -93,6 +100,42 @@ const Basemaps = (() => {
     _ohmDates.set(gl, stamp);
   }
 
+  // ---- OHM's Names ----
+
+  // Countries are set in the plain face, a little faded. While the names are thinned, seas, islands
+  // and states go without theirs and the rest keep apart. All else is as OHM has it.
+  const LESSER = /ocean_sea|^islands|^state_points/;
+  let _thin = false;
+  const _dressed = new Map(); // GL map → whether its names were last thinned
+
+  function _dress(gl) {
+    if (_dressed.get(gl) === _thin) return;
+    let layers = null;
+    try {
+      layers = gl.getStyle().layers;
+    } catch (_) {
+      return; // not up yet, or already gone
+    }
+    if (!layers || layers.length < 2) return;
+    const asIs = { validate: false };
+    for (const { id, type, layout } of layers) {
+      if (type !== 'symbol' || !layout) continue;
+      if (String((layout['text-font'] || [])[0]).endsWith(' Bold')) {
+        gl.setLayoutProperty(id, 'text-font', ['OpenHistorical'], asIs);
+        gl.setPaintProperty(id, 'text-opacity', 0.82, asIs);
+      }
+      if (LESSER.test(id)) gl.setLayoutProperty(id, 'visibility', _thin ? 'none' : 'visible', asIs);
+      if (/^country/.test(id)) gl.setLayoutProperty(id, 'text-padding', _thin ? 14 : 2, asIs); // px, 2 by default
+    }
+    _dressed.set(gl, _thin);
+  }
+
+  function thin(on) {
+    if (_thin === on) return;
+    _thin = on;
+    [..._dressed.keys()].forEach(_dress);
+  }
+
   // Grab OHM's inner GL map and apply the current date once its style is loaded.
   // Never re-apply on `styledata`: filterByDate's own setFilter() calls re-fire it
   // on every layer, so a styledata listener would loop.
@@ -107,16 +150,19 @@ const Basemaps = (() => {
   // has to be dropped, or it would be skipped as "already at that date" and render unsliced.
   function _sliceFresh(gl) {
     _ohmDates.delete(gl);
-    if (gl.isStyleLoaded && gl.isStyleLoaded()) {
+    _dressed.delete(gl);
+    const fresh = () => {
+      _dress(gl);
       _applyOhmDate(gl);
-    } else {
-      gl.once('style.load', () => _applyOhmDate(gl));
-    }
+    };
+    gl.once('remove', () => _dressed.delete(gl));
+    if (gl.isStyleLoaded && gl.isStyleLoaded()) fresh();
+    else gl.once('style.load', fresh);
 
     // Second, later shot at the same slice: `idle` follows the first complete
     // render, when the layer list is certainly queryable. The stamp makes this
     // free once style.load already succeeded.
-    if (gl.once) gl.once('idle', () => _applyOhmDate(gl));
+    if (gl.once) gl.once('idle', fresh);
   }
 
   // Report GL trouble; never act on it. MapLibre funnels every severity down one
@@ -163,7 +209,7 @@ const Basemaps = (() => {
     if (typeof L.maplibreGL !== 'function' || typeof window.maplibregl === 'undefined') return null;
     let layer;
     try {
-      layer = L.maplibreGL({ style: OHM_STYLE, attribution: ATTR_OHM });
+      layer = L.maplibreGL({ style: OHM_STYLE, attribution: ATTR_OHM + SISTER });
     } catch (e) {
       console.warn('[Basemaps] OHM layer construct failed:', e);
       return null;
@@ -194,15 +240,15 @@ const Basemaps = (() => {
   function init(map) {
     const positron = _raster(_carto('light_all'), {
       maxZoom: 20,
-      attribution: ATTR_CARTO,
+      attribution: ATTR_CARTO + SISTER,
     });
     const voyager = _raster(_carto('rastertiles/voyager'), {
       maxZoom: 20,
-      attribution: ATTR_CARTO,
+      attribution: ATTR_CARTO + SISTER,
     });
     const osm = _raster('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: ATTR_OSM,
+      attribution: ATTR_OSM + SISTER,
     });
 
     // Esri's tile URL is {z}/{y}/{x} (ArcGIS row/col order), the reverse of OSM's
@@ -210,7 +256,7 @@ const Basemaps = (() => {
     // lets Leaflet upsample past native resolution instead of requesting nonexistent zooms.
     const esriRelief = _raster(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
-      { maxNativeZoom: 13, maxZoom: 19, attribution: ATTR_ESRI_RELIEF }
+      { maxNativeZoom: 13, maxZoom: 19, attribution: ATTR_ESRI_RELIEF + SISTER }
     );
 
     // App boot must never depend on the MapLibre stack having landed. OHM is probed
@@ -223,15 +269,15 @@ const Basemaps = (() => {
     // to whatever is on screen — only an explicit pick belongs in a shareable URL.
     let pickedBase = null;
 
-    // Ordered base list [{id,label,layer}]. OHM first (preferred default) when already
+    // Ordered base list [{id,layer}], named by ui.layer.<id>. OHM first (the default) when already
     // available. The switcher is #layer-select in the topbar (index.html), not an
     // on-map Leaflet control, so nothing here depends on baselayerchange.
     const bases = [];
-    if (ohm) bases.push({ id: 'ohm', label: 'OpenHistoricalMap', layer: ohm });
-    bases.push({ id: 'positron', label: 'Carto Positron', layer: positron });
-    bases.push({ id: 'voyager', label: 'Carto Voyager', layer: voyager });
-    bases.push({ id: 'osm', label: 'OpenStreetMap', layer: osm });
-    bases.push({ id: 'esri-relief', label: 'Esri Shaded Relief', layer: esriRelief });
+    if (ohm) bases.push({ id: 'ohm', layer: ohm });
+    bases.push({ id: 'positron', layer: positron });
+    bases.push({ id: 'voyager', layer: voyager });
+    bases.push({ id: 'osm', layer: osm });
+    bases.push({ id: 'esri-relief', layer: esriRelief });
     const _byId = (id) => bases.find((b) => b.id === id);
 
     let currentBase = null;
@@ -298,7 +344,7 @@ const Basemaps = (() => {
       bases.forEach((b) => {
         const o = document.createElement('option');
         o.value = b.id;
-        o.textContent = b.label;
+        o.textContent = I18n.t('ui.layer.' + b.id);
         if (currentBase && b.id === currentBase.id) o.selected = true;
         sel.appendChild(o);
       });
@@ -352,6 +398,7 @@ const Basemaps = (() => {
     // Default: OHM if it loaded synchronously, else Positron. Always a working base.
     selectBase(ohm ? 'ohm' : 'positron');
     populateLayerSelect();
+    I18n.subscribe(populateLayerSelect);
 
     // Late registration: the async MapLibre stack wasn't ready at init. Poll for it
     // (bounded), then add OHM to the switcher and, unless the reader already chose
@@ -363,7 +410,7 @@ const Basemaps = (() => {
         if (late) {
           clearInterval(timer);
           ohm = late; // close over for selectBase
-          bases.unshift({ id: 'ohm', label: 'OpenHistoricalMap', layer: ohm });
+          bases.unshift({ id: 'ohm', layer: ohm });
           _wireOhmRuntime(ohm);
           if (!userChoseBase) selectBase('ohm');
           populateLayerSelect();
@@ -408,6 +455,7 @@ const Basemaps = (() => {
     webgl: _webgl,
     sliceFresh: _sliceFresh,
     sliceToDate: _applyOhmDate,
+    thin,
     sliceFlat: () => _sliceFlat && _sliceFlat(),
   };
 })();

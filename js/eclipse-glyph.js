@@ -586,11 +586,32 @@ window.EclipseGlyph = (function () {
     );
   }
 
-  // Third parameter `rec` is the _map()-projected card; fourth `base` is the asset
-  // path prefix for img/ (defaults to '' so img/moon-large.svg resolves from page root).
-  function transientGlyph(kind, size, rec, base) {
+  // A transit: the planet as a dark spot on the Sun, where it stood at mid-transit. The spot is
+  // larger than to scale, at which it would be less than a pixel.
+  const SPOT = { mercury: 1.9, venus: 2.8 };
+
+  function _transitGlyph(key, size, dateStr) {
+    const body = key === 'venus' ? 'Venus' : 'Mercury';
+    const noon = new Date(dateStr + 'T12:00:00Z');
+    const mid = SkyMarks.transitOn(noon, body) || noon;
+    const sun = eqAtPeak('Sun', mid),
+      planet = eqAtPeak(body, mid);
+    const pa = posAngle(sun, planet);
+    const dRA = wrapPi(planet.ra - sun.ra) * Math.cos(sun.dec);
+    const amp = (R * Math.hypot(dRA, planet.dec - sun.dec)) / Math.asin(R_SUN_KM / sun.dist_km);
+    const { dx, dy } = skyOffset(Math.min(amp, R - SPOT[key]), pa);
+    return (
+      svgOpen(size) +
+      sunDisk('') +
+      `<circle cx="${f(CX + dx)}" cy="${f(CY + dy)}" r="${SPOT[key]}" fill="#1C1A15"/>` +
+      `</svg>`
+    );
+  }
+
+  // `rec` is the _map()-projected card. `bright` picks the figure of a great comet or a supernova
+  // over that of a lesser comet or a nova.
+  function transientGlyph(kind, size, rec, bright) {
     const s = size || 30;
-    const b = base || '';
     if (kind === 'comet') {
       // Crop: nucleus at (120,235), dust/ion tail toward (215,150). viewBox frames
       // x=[88,230], y=[130,255] so the comet spans the full diagonal of the square.
@@ -601,15 +622,16 @@ window.EclipseGlyph = (function () {
         s +
         '" ' +
         'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<image href="' +
-        b +
-        'img/comet_icon.svg" x="0" y="0" width="420" height="320"/>' +
+        '<image href="img/' +
+        (bright ? 'comet_icon' : 'minor_comet_icon') +
+        '.svg" x="0" y="0" width="420" height="320"/>' +
         '</svg>'
       );
     }
     if (kind === 'conjunction') return _conjunctionGlyph(s, rec);
+    if (rec && rec.sep && rec.sep.event === 'transit') return _transitGlyph(rec.sep.bodies[0], s, rec.date);
     if (kind !== 'appulse') {
-      // guest star — supernova emblem, crop to central 130×130 burst region.
+      // A guest star, cropped to the central 130×130 burst.
       return (
         '<svg viewBox="75 75 130 130" width="' +
         s +
@@ -617,9 +639,9 @@ window.EclipseGlyph = (function () {
         s +
         '" ' +
         'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<image href="' +
-        b +
-        'img/supernova_icon.svg" x="0" y="0" width="280" height="280"/>' +
+        '<image href="img/' +
+        (bright ? 'supernova_icon' : 'nova_icon') +
+        '.svg" x="0" y="0" width="280" height="280"/>' +
         '</svg>'
       );
     }
@@ -632,10 +654,11 @@ window.EclipseGlyph = (function () {
       const dateStr = rec.date || '';
       const cid = 'occ-' + (dateStr || 'x').replace(/[^a-z0-9]/gi, '-');
       if (objKey === 'the_moon') {
-        const targetPlanet = _planetFromSkyPos(skyPos);
+        const met = (rec.sep && rec.sep.bodies) || [];
+        const targetPlanet = met.find((b) => _PLANET_INK[b]) || _planetFromSkyPos(skyPos);
         return targetPlanet
-          ? _moonWithPlanetOnDisk(dateStr, targetPlanet, s, b, cid)
-          : _moonPhaseOnDisk(dateStr, s, b, cid);
+          ? _moonWithPlanetOnDisk(dateStr, targetPlanet, s, '', cid)
+          : _moonPhaseOnDisk(dateStr, s, '', cid);
       }
       if (_PLANET_INK[objKey]) return _planetDotSvg(objKey, s);
     }

@@ -98,12 +98,28 @@
     return m && !m[1].includes('.') && m[1].replace(/\P{L}/gu, '').length > 2 ? text.slice(0, -1) : text;
   }
 
+  // An open menu speaks for its own button.
+  const silent = (target) => target.classList.contains('isel-open');
+
+  // A button may change its name, or open its menu, under the pointer.
+  const watcher = new MutationObserver(() => {
+    if (!activeEl) return;
+    if (silent(activeEl)) hide();
+    else show(activeEl);
+  });
+
   function show(target) {
+    if (silent(target)) return;
+
     // Data-gloss → encyclopedic definition card; data-tip → compact name-label
     // chip (control/layer names). The card style differs via .is-label.
     const text = bare(target.getAttribute('data-gloss') || target.getAttribute('data-tip'));
     if (!text) return;
     cancelHide();
+    if (activeEl !== target) {
+      watcher.disconnect();
+      watcher.observe(target, { attributes: true, attributeFilter: ['data-gloss', 'data-tip', 'class'] });
+    }
     activeEl = target;
     const el = ensureTip();
     el.classList.toggle('is-label', !target.hasAttribute('data-gloss'));
@@ -115,6 +131,7 @@
 
   function hide() {
     cancelHide();
+    watcher.disconnect();
     activeEl = null;
     if (tip) tip.classList.remove('is-visible');
   }

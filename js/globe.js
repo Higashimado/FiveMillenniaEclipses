@@ -7,7 +7,7 @@
  * own render event, so every layer moves in the same frame.
  *
  * Public API: Globe.init(map, eclipseCtl), .show(animate), .hide(), .isOn(), .flatView(),
- * .frameFlat(), .reveal(lat, lng), .redraw().
+ * .frameFlat(), .reveal(lat, lng), .home(lat, lng), .recheck(), .redraw().
  */
 
 const Globe = (() => {
@@ -68,8 +68,10 @@ const Globe = (() => {
   const fitLimb = () => FIT * Math.min(_box.clientWidth, _box.clientHeight);
   const fitRadius = () => radiusFor(fitLimb());
 
-  // The globe may be drawn back until it spans half the frame's width, or fits a low frame.
-  const leastRadius = () => radiusFor(Math.min(_box.clientWidth / 4, fitLimb()));
+  // The globe may be drawn back until it spans half the frame's width, or two thirds of a low one's
+  // height.
+  const DRAWN_BACK = 0.33;
+  const leastRadius = () => radiusFor(Math.min(_box.clientWidth / 4, _box.clientHeight * DRAWN_BACK));
 
   // Not while it turns into the flat map, which can be smaller. MapLibre takes the limit as of
   // the equator and allows for the latitude itself.
@@ -524,7 +526,8 @@ const Globe = (() => {
     });
   }
 
-  function nameOf({ kind, body, name, ref }) {
+  function nameOf({ kind, body, name, ref, instrument }) {
+    if (instrument) return I18n.t('sky.instrument.' + instrument);
     if (ref) return Atlas.starName(ref, I18n.getLocale());
     if (!name) return I18n.t('sky.body.' + (body || kind).toLowerCase());
     const word = I18n.t('transient.kind.' + SkyMarks.kindOf(name));
@@ -574,6 +577,13 @@ const Globe = (() => {
   // it shows. What stands near the pole may show at no hour: for that the sky draws in.
   const SWING_STEP = 3; // degrees
   const SHRINKS = [1, 0.8, 0.66, 0.55];
+  const SHRINKS_NARROW = [...SHRINKS, 0.45, 0.37, 0.3]; // on a phone
+  const SHORT = 420; // px, height of the frame on a phone held sideways, at most
+
+  // Degrees of latitude a phone's globe tilts by to show what no turn of the sky brings round.
+  const TILTS = [-18, 18, -36, 36];
+  const tight = () => docked() || _box.clientHeight < SHORT;
+  const shrinks = () => (tight() ? SHRINKS_NARROW : SHRINKS);
   const RIM = 16; // px, the band of a ring outside its radius
   let _pose = { turn: 0, shrink: 1 }; // see js/globe-sky.js
   let _shown = null; // the time the sky was last painted for
@@ -610,10 +620,14 @@ const Globe = (() => {
   const aimed = () => (_turn && _on ? _turn.to : _move && _move.ground) || view();
   const aimedCam = () => camAt(aimed());
 
+  // The stretch of the frame that no bar and no sheet covers on a phone: {top, bottom}.
+  const openFrame = () => (docked() ? Sheet.open() : { top: 0, bottom: _box.clientHeight });
+
   // whole: clear of what lies on the map too, not only of the globe and the frame.
   function inClear(cam, { x, y, r }, whole, out = r + RIM) {
     if (Math.hypot(x - cam.cx, y - cam.cy) < cam.limb + out) return false;
-    if (x < out || y < out || x > _box.clientWidth - out || y > _box.clientHeight - out) return false;
+    const { top, bottom } = openFrame();
+    if (x < out || y < top + out || x > _box.clientWidth - out || y > bottom - out) return false;
     const uncovered = (dx, dy) => {
       const spot = { x: x + dx * r * 0.6, y: y + dy * r * 0.6 };
       return Atlas.clearSpot(spot) === spot;
@@ -625,7 +639,7 @@ const Globe = (() => {
   function longestTail(cam, date, marks) {
     let best = null,
       most = -Infinity;
-    for (const shrink of SHRINKS) {
+    for (const shrink of shrinks()) {
       for (let away = -180; away < 180; away += SWING_STEP) {
         const pose = { turn: _pose.turn + away, shrink };
         const spots = GlobeSky.places(_back, cam, date, marks, pose);
@@ -649,42 +663,47 @@ const Globe = (() => {
 
     if (marks.comet) {
       const best = longestTail(cam, date, marks);
-      if (best) return best;
+      if (best) return { ...best, seen: true };
     }
 
-    // Clear of all that lies on the map; then in the frame at least; then, in a narrow frame, all
-    // but the edge of it.
-    const tests = [
-      (s) => clear(s, true),
-      (s) => clear(s, false),
-      (s) => clear(s, false, s.r * 0.9),
-      (s) => clear(s, false, s.r * 0.7),
-    ];
     const from = _pose.turn;
-    for (const test of tests) {
-      for (const shrink of SHRINKS) {
+    const nearest = (test, seen) => {
+      for (const shrink of shrinks()) {
         for (let away = 0; away <= 180; away += SWING_STEP) {
           for (const turn of away ? [from + away, from - away] : [from]) {
             const spots = GlobeSky.places(_back, cam, date, marks, { turn, shrink });
-            if (spots && spots.length && spots.every(test)) return { turn, shrink };
+            if (spots && spots.length && spots.every(test)) return { turn, shrink, seen };
           }
         }
       }
-    }
-    return leastHidden(cam, date, marks) || _pose;
+      return null;
+    };
+
+    // Clear of all that lies on the map; then with its middle clear of the slips, where there are
+    // any; then in the frame; then, in a narrow frame, all but the edge of it.
+    const slips = Atlas.slips(0);
+    return (
+      nearest((s) => clear(s, true), true) ||
+      (slips.length && leastHidden(cam, date, marks, slips)) ||
+      nearest((s) => clear(s, false), !slips.length) ||
+      nearest((s) => clear(s, false, s.r * 0.9), !slips.length) ||
+      nearest((s) => clear(s, false, s.r * 0.7), !slips.length) ||
+      (!slips.length && leastHidden(cam, date, marks, slips)) ||
+      _pose
+    );
   }
 
-  // In a frame hardly wider than the globe: where what is ringed stands as far as it can from the
-  // globe's edge, the frame's and the slips on the map; if a slip covers every such place, from
-  // the first two.
-  function leastHidden(cam, date, marks, slips = Atlas.slips(0)) {
+  // Where what is ringed stands as far as it can from the globe's edge, the frame's and the slips;
+  // null if one of them covers every such place. room: how far that is, in px.
+  function leastHidden(cam, date, marks, slips) {
     let best = null,
       most = 0;
+    const { top, bottom } = openFrame();
     const off =
       ({ x, y }) =>
       (r) =>
         Math.hypot(Math.max(r.x0 - x, x - r.x1, 0), Math.max(r.y0 - y, y - r.y1, 0));
-    for (const shrink of SHRINKS) {
+    for (const shrink of shrinks()) {
       for (let away = -180; away < 180; away += SWING_STEP) {
         const pose = { turn: _pose.turn + away, shrink };
         const spots = GlobeSky.places(_back, cam, date, marks, pose);
@@ -692,7 +711,7 @@ const Globe = (() => {
         const room = ({ x, y }) =>
           Math.min(
             Math.hypot(x - cam.cx, y - cam.cy) - cam.limb,
-            ...[x, y, _box.clientWidth - x, _box.clientHeight - y],
+            ...[x, y - top, _box.clientWidth - x, bottom - y],
             ...slips.map(off({ x, y }))
           );
         const least = Math.min(...spots.map(room));
@@ -701,7 +720,7 @@ const Globe = (() => {
         best = pose;
       }
     }
-    return best || (slips.length ? leastHidden(cam, date, marks, []) : null);
+    return best && { ...best, room: most };
   }
 
   // ---- Movement ----
@@ -713,30 +732,43 @@ const Globe = (() => {
 
   // Globe and sky go to their places in one movement, on one clock. ground: {lat, lng, radius}, or
   // null where the globe stays. The sky sets out from where it stands, though its time changes.
-  function move(ground) {
+  function move(asked) {
     const { date, marks } = skyNow();
+    const ground = withSky(asked, marks);
     const opening = !_shown || _round < 1;
     const ahead = _shown ? GlobeSky.spin(_shown) - GlobeSky.spin(date) : 0;
     const from = { turn: halfTurn(_pose.turn + ahead), shrink: _pose.shrink };
-    const start = view(),
-      end = ground || aimed();
+    const start = view();
+    let end = ground || aimed();
     _pose = from;
     _sought = skyKey();
     _seekDue = false;
     _shown = date;
-    const to = seekSky(camAt(end), date, marks);
+    let to = seekSky(camAt(end), date, marks);
+    if (tight() && marks && !marks.fixed && !to.seen) {
+      const level = end;
+      const { lat } = _before;
+      for (const tilt of TILTS) {
+        const tilted = { ...level, lat: Math.max(-80, Math.min(80, lat + tilt)) };
+        const pose = seekSky(camAt(tilted), date, marks);
+        if (!pose.seen && !(pose.room > (to.room || 0))) continue;
+        end = tilted;
+        to = pose;
+        if (pose.seen) break;
+      }
+    }
     cancelAnimationFrame(_swinging);
 
     if (opening || still()) {
       _move = null;
       _pose = to;
-      if (ground) look(end.lat, end.lng, end.radius, 0);
+      if (ground || end.lat !== start.lat) look(end.lat, end.lng, end.radius, 0);
       return touch('sky');
     }
     const angle = Math.hypot(end.lat - start.lat, halfTurn(end.lng - start.lng) * cosLat(end.lat));
     const swing = Math.max(Math.abs(to.turn - from.turn), 60 * Math.abs(to.shrink - from.shrink));
     const it = { ground: end, to, k: 0 };
-    const turned = angle > 0.01,
+    const turned = angle > 0.01 || Math.abs(end.radius / start.radius - 1) > 0.01,
       swung = swing > 0.01;
     it.skyOnly = !turned;
     _move = turned || swung ? it : null;
@@ -758,6 +790,40 @@ const Globe = (() => {
     }
     if (turned) Object.assign(_turn.to, end);
     swingSky(step, ms);
+  }
+
+  // On a phone the globe fills the strip the sheet leaves, or the low frame of one held sideways,
+  // and hides the sky. While a comet or a star is marked there it is drawn back to give the sky
+  // room, and after that let out again.
+
+  // {full, small, lat}: its radius until then and since, and the latitude it is to face.
+  let _before = null;
+  function withSky(ground, marks) {
+    const at = ground || aimed();
+    if (tight() && marks && !marks.fixed) {
+      const { top, bottom } = openFrame();
+      const small = Math.max(leastRadius(), radiusFor((bottom - top) * DRAWN_BACK));
+      if (!_before) _before = { full: at.radius, lat: at.lat };
+      if (ground) _before.lat = ground.lat;
+      if (at.radius <= small * 1.01) return ground;
+      _before.small = small;
+      return { ...at, radius: small };
+    }
+    if (!_before) return ground;
+    const { full, small } = _before;
+    _before = null;
+    return Math.abs(at.radius - small) < small * 0.02 ? { ...at, radius: full } : ground; // not zoomed by hand
+  }
+
+  // The bars or the sheet have moved, and may cover what is ringed.
+  function recheck() {
+    if (!_on || _turn || !_cam || skyKey() !== _sought) return;
+    const { marks } = skyNow();
+    if (!marks || marks.fixed) return;
+    const [spot] = GlobeSky.ringed();
+    if (spot && inClear(aimedCam(), spot, false)) return;
+    _seekDue = true;
+    touch('sky');
   }
 
   // The sky alone.
@@ -818,6 +884,11 @@ const Globe = (() => {
       to.lng += halfTurn(lng - under[1]);
     }
     move({ lat: to.lat, lng: to.lng, radius: to.radius });
+  }
+
+  // Turn a place to the middle, and what is marked in the sky into sight.
+  function home(lat, lng) {
+    move({ ...aimed(), lat, lng });
   }
 
   const halfTurn = (deg) => ((((deg + 180) % 360) + 360) % 360) - 180;
@@ -1030,6 +1101,18 @@ const Globe = (() => {
     _gl.on('moveend', onMoveEnd);
     _gl.on('click', onClick);
     _gl.on('mousemove', onHover);
+
+    // MapLibre passes over the first report of its box's size, by which time the panels may have
+    // folded and made it larger. A globe that fitted the frame is to fit the larger one.
+    const fitted = fitRadius();
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        _gl.resize();
+        const { lat, lng, radius } = aimed();
+        if (_turn || Math.abs(fitRadius() - fitted) < 1 || Math.abs(radius / fitted - 1) > 0.01) return;
+        look(lat, lng, fitRadius(), 0);
+      })
+    );
   }
 
   // Frame what the flat map frames: the whole globe, or the same scale once the flat view is
@@ -1154,7 +1237,7 @@ const Globe = (() => {
       'keydown',
       (ev) => {
         if (ev.key !== 'Escape' || !_on || !_fan) return;
-        if (ev.target.closest && ev.target.closest('input, select, textarea, .iconselect')) return;
+        if (ev.target.closest && ev.target.closest('input, select, textarea, .iconselect, dialog')) return;
         _fan = null;
         touch('seals');
         ev.preventDefault();
@@ -1165,6 +1248,7 @@ const Globe = (() => {
     syncSwitch();
   }
 
-  return { init, show, hide, isOn: () => _on, flatView, frameFlat, reveal, redraw: () => touch('seals') };
+  const redraw = () => touch('seals');
+  return { init, show, hide, isOn: () => _on, flatView, frameFlat, reveal, home, recheck, redraw };
 })();
 window.Globe = Globe;

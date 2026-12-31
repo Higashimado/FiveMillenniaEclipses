@@ -54,10 +54,33 @@
     return { date: dateOnly, html: esc(shown) + ' ' + m[4] + ':' + m[5] + ':' + m[6] + ' UTC' };
   }
 
-  // Folded greatest-eclipse timestamp + coordinates line, shared by the collapsed and
-  // expanded card head. Lunar peak times have no companion lat/lng in the schema, so
-  // lunar cards show time only.
+  const AU = () => T('sky.au');
+
+  // The line under the date in a card's head. Eclipse: time and place of the greatest. Comet: least
+  // distance from the Sun and from the Earth. New star: right ascension and declination.
   function peakLineHtml(e, domain) {
+    const dot = ' <i class="mid">·</i> ';
+    if (domain === 'comet') {
+      if (!e.orbit) return '';
+      return (
+        T('sky.from_sun') +
+        ' ' +
+        e.orbit.q.toFixed(3) +
+        dot +
+        T('sky.from_earth') +
+        ' ' +
+        e.near[1].toFixed(3) +
+        ' ' +
+        AU()
+      );
+    }
+    if (domain === 'guest') {
+      const min = Math.round(e.ra * 4),
+        arc = Math.round(Math.abs(e.dec) * 60);
+      const ra = Math.floor(min / 60) + 'h ' + String(min % 60).padStart(2, '0') + 'm';
+      const dec = Math.floor(arc / 60) + '° ' + String(arc % 60).padStart(2, '0') + '′';
+      return ra + dot + (e.dec < 0 ? '−' : '+') + dec;
+    }
     const iso = domain === 'solar' ? e.peak && e.peak.time : e.times && e.times.peak;
     const m = /T(\d{2}:\d{2})/.exec(String(iso || ''));
     if (!m) return '';
@@ -176,6 +199,29 @@
     return '<div class="ec-contacts"><table class="ec-ct">' + rows + '</table></div>';
   }
 
+  // A comet's days: nearest to the Sun, nearest to the Earth, brightest.
+  function cometHtml(e) {
+    if (!e.orbit) return '';
+    const day = (d) => (window.Atlas && Atlas.sciDate ? Atlas.sciDate(d) : d);
+    const days = [
+      ['q', 'sky.perihelion', e.date, e.orbit.q.toFixed(3) + ' ' + AU()],
+      ['Δ', 'sky.nearest', e.near[0], e.near[1].toFixed(3) + ' ' + AU()],
+    ];
+    if (e.magnitude != null) days.push(['m', 'sky.brightest', e.bright, e.magnitude.toFixed(1).replace('-', '−')]);
+    const rows = days.map(
+      ([sign, key, date, much]) =>
+        `<tr><td class="pk">${sign}</td><td class="k">${esc(T(key))}</td>` +
+        `<td class="v num"${Atlas.calGloss(date)}>${esc(day(date))}</td><td class="v num much">${much}</td></tr>`
+    );
+    return (
+      `<div class="ec-contacts"><table class="ec-ct">${rows.join('')}</table></div>` +
+      sciStrip([
+        [T('sky.eccentricity'), e.orbit.e.toFixed(3)],
+        [T('sky.inclination'), e.orbit.i.toFixed(1) + '°'],
+      ])
+    );
+  }
+
   // A folded "·"-joined science strip: [label, value] pairs, nulls dropped.
   // Empty strip (all values missing) renders nothing rather than a bare wrap.
   function sciStrip(pairs) {
@@ -241,7 +287,7 @@
   // they may not have finished loading on the very first selectEvent.
   function recordsHtml(e, domain) {
     if (!window.Atlas || !Atlas.eventPlaces) return '';
-    const places = Atlas.eventPlaces(e.date, domain);
+    const places = Atlas.eventPlaces(e.key || e.date, domain);
     if (!places.length) return '';
     let html =
       '<div class="ec-recs2"><div class="ec-recs-div">' +
@@ -268,7 +314,8 @@
   // header (glyph · date · type · magnitude) lives on the evcard in atlas.js.
   function detailHtml(e, domain) {
     if (!e) return '';
-    return scienceHtml(e, domain) + recordsHtml(e, domain);
+    const science = domain === 'comet' ? cometHtml(e) : domain === 'guest' ? '' : scienceHtml(e, domain);
+    return science + recordsHtml(e, domain);
   }
 
   window.Sidebar = {

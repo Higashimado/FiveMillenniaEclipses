@@ -39,7 +39,7 @@ El sitio se abre en la vista de globo, y el botón de vista, abajo a la izquierd
 
 ### Diseño para teléfono
 
-En el teléfono, el sitio reúne la línea de tiempo y el panel lateral en un cajón en la parte inferior. Al arrastrar el cajón hacia arriba o hacia abajo, o al tocar el tirador de su borde superior, este cambia entre tres alturas. Al tocar un sello o una entrada, el cajón sube automáticamente y muestra el texto completo del registro. El icono, el cuadro de búsqueda y los menús de la parte superior dejan entonces su lugar a la cartela y el dial del evento.
+En el teléfono, el sitio reúne la línea de tiempo y el panel lateral en un cajón en la parte inferior. Al arrastrar el cajón hacia arriba o hacia abajo, o al tocar el tirador de su borde superior, este cambia entre tres alturas. Al tocar un sello o una entrada, el cajón sube automáticamente y muestra el texto completo del registro. El icono, el cuadro de búsqueda y los menús de la parte superior dejan entonces su lugar a la cartela del evento, y su dial pasa a la parte superior del cajón. Al deslizar el cajón hacia un lado se va al evento anterior o al siguiente.
 
 <p align="center">
   <img src="../docs/demo/phone_globe_es.png" width="36%">
@@ -50,7 +50,7 @@ En el teléfono, el sitio reúne la línea de tiempo y el panel lateral en un ca
 
 ## Registros
 
-El corpus reúne hoy 18 880 registros de fenómenos celestes, y su traducción al español suma unas 1 560 000 palabras. Proceden de 1420 fuentes en 51 lenguas, entre ellas el chino clásico, el inglés, el francés, el neerlandés, el alemán, el latín, el checo, el español, el polaco y el japonés. Los textos se han tomado de cerca de 30 bibliotecas digitales, como [Wikisource](https://wikisource.org/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) de la Biblioteca Nacional de la República Checa, [Polona](https://polona.pl/) de la Biblioteca Nacional de Polonia, la [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) y la [Sociedad Astronómica de Japón](https://www.asj.or.jp/). Todos los textos citados son de dominio público.
+El corpus reúne hoy 21 127 registros de fenómenos celestes, y su traducción al español suma unas 1 840 000 palabras. Proceden de 1610 fuentes en 51 lenguas, entre ellas el chino clásico, el inglés, el francés, el latín, el neerlandés, el alemán, el checo, el español, el polaco y el japonés. Los textos se han tomado de cerca de 30 bibliotecas digitales, como [Wikisource](https://wikisource.org/), [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) de la Biblioteca Nacional de la República Checa, [Polona](https://polona.pl/) de la Biblioteca Nacional de Polonia, la [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) y la [Sociedad Astronómica de Japón](https://www.asj.or.jp/). Todos los textos citados son de dominio público.
 
 ### Géneros
 
@@ -58,11 +58,11 @@ Según su propósito y su forma, los registros se agrupan en cuatro grandes clas
 
 | Clase | Subgéneros | Fuentes | Registros | % de registros | Palabras en español | % de palabras | Periodo |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Anales | 6 | 236 | 12 517 | 66,3 % | 373 523 | 23,9 % | 720 a. C. – 1911 |
-| Prensa | 6 | 930 | 3689 | 19,5 % | 767 224 | 49,1 % | 1803 – 1945 |
-| Escritos científicos | 3 | 123 | 1985 | 10,5 % | 346 686 | 22,2 % | 1218 a. C. – 1943 |
-| Misceláneas | 7 | 146 | 689 | 3,6 % | 74 728 | 4,8 % | 2137 a. C. – 1945 |
-| **Total** | **22** | **1420** | **18 880** |  | **1 562 161** |  | **2137 a. C. – 1945** |
+| Anales | 6 | 274 | 13 212 | 62,5 % | 402 394 | 21,9 % | 720 a. C. – 1911 |
+| Prensa | 6 | 930 | 3689 | 17,5 % | 767 294 | 41,7 % | 1803 – 1945 |
+| Escritos científicos | 3 | 144 | 2857 | 13,5 % | 527 710 | 28,7 % | 1218 a. C. – 1943 |
+| Misceláneas | 7 | 277 | 1369 | 6,5 % | 144 140 | 7,8 % | 2137 a. C. – 1950 |
+| **Total** | **22** | **1610** | **21 127** |  | **1 841 538** |  | **2137 a. C. – 1950** |
 
 Los **Anales** son sobre todo las historias oficiales de China, Japón, Corea y Vietnam, a las que se suman crónicas del resto de Asia, de Europa, de África y de América. Sus asientos forman series ininterrumpidas, están clasificados de manera sistemática y siguen un formato fijo; un ejemplo típico es el [Tratado de Astronomía de la *Historia de Song*](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053). La **Prensa** pertenece a la época moderna y procede de muchas manos y de puntos de vista muy diversos, desde escenas callejeras llenas de vida hasta editoriales y artículos de opinión que leen el cielo como comentario de la actualidad. Los **Escritos científicos** son obra de astrónomos y otros eruditos, publicados en su mayoría en las revistas de academias y sociedades científicas, y entran en gran detalle; el más trascendental es el de las observaciones del eclipse de 1919 que confirmaron la relatividad general, [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895). Las **Misceláneas** abarcan clásicos, obras históricas y astronómicas, poemas, diarios, cartas, códices, inscripciones y tablillas de arcilla, como el verso del *Clásico de la poesía* «El sol fue eclipsado, presagio de gran desdicha». Casi todos los testimonios más antiguos pertenecen a esta clase, aunque las fechas y los lugares que se les asignan son a menudo discutidos.
 
@@ -90,6 +90,8 @@ Los registros se guardan en formato JSONL en [`data/records/`](../data/records/)
 
 Las tablas de eventos astronómicos abarcan los años −3000 a 1999 según la [numeración astronómica de años](https://es.wikipedia.org/wiki/Numeración_de_años_astronómica) y comprenden 11 871 eclipses de Sol y 12 046 eclipses de Luna. Los elementos besselianos de los eclipses de Sol proceden del [*Five Millennium Canon of Solar Eclipses* (5MCSE)](https://eclipse.gsfc.nasa.gov/) de la NASA y F. Espenak. Las curvas de contacto se calculan con las herramientas geométricas de [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas). El canon empieza en el 2000 a. C.; para los años anteriores, el proyecto obtiene sus propios elementos a partir de las efemérides [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html), y la desviación típica de las longitudes resultantes oscila entre 4,48° y 7,30°. Los eclipses de Luna de todos los años se calculan con las mismas efemérides y se comprueban uno a uno con el catálogo lunar de la misma serie (5MCLE).
 
+La tabla de cometas reúne 549 apariciones hasta 1999 que alcanzaron la magnitud 6,5, y la de novas y supernovas 81 erupciones; las más débiles se incluyen cuando algún registro las nombra. Las fuentes se indican en [`data/sky/README.md`](../data/sky/README.md).
+
 | Archivo | Contenido | Usado por | Entradas | Tamaño |
 |---|---|---|---:|---:|
 | [`data/eclipses/README.md`](../data/eclipses/README.md) | Descripción del formato | — | | |
@@ -98,6 +100,8 @@ Las tablas de eventos astronómicos abarcan los años −3000 a 1999 según la [
 | [`data/eclipses/events/`](../data/eclipses/events/) `<fecha>.json` | Curvas de contacto y polinomios besselianos | [`js/eclipse.js`](../js/eclipse.js) | 11 871 | 376 MB |
 | [`data/eclipses/bessel-5mcse.json`](../data/eclipses/bessel-5mcse.json) | Elementos besselianos del 5MCSE | — | 9506 | 5,8 MB |
 | [`data/eclipses/bessel-ancient.json`](../data/eclipses/bessel-ancient.json) | Elementos besselianos calculados a partir de DE441 | — | 2365 | 2,1 MB |
+| [`data/sky/comets.json`](../data/sky/comets.json) | Órbitas y brillo de los cometas | [`js/sky-marks.js`](../js/sky-marks.js) | 549 | 104 KB |
+| [`data/sky/new_stars.json`](../data/sky/new_stars.json) | Novas y supernovas | [`js/sky-marks.js`](../js/sky-marks.js) | 81 | 6 KB |
 | [`data/web/eclipses/`](../data/web/eclipses/) | Copia de los índices, leída por la página | [`js/eclipse-loader.js`](../js/eclipse-loader.js) | 23 917 | 24,1 MB |
 
 `<fecha>` es una fecha astronómica tal como la define la norma [ISO 8601](https://web.archive.org/web/20171019211402/https://www.loc.gov/standards/datetime/ISO_DIS%208601-1.pdf), por ejemplo `-000762-06-07` o `1931-10-11`.
@@ -113,14 +117,14 @@ Las tablas de concordancia unifican los metadatos de los objetos que las fuentes
 | Archivo | Contenido | Usado por | Entradas |
 |---|---|---|---:|
 | [`data/concordance/README.md`](../data/concordance/README.md) | Descripción del formato | — | |
-| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Lugares | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 1998 |
+| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Lugares | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 2244 |
 | [`data/concordance/regions.json`](../data/concordance/regions.json) | Regiones | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 144 |
 | [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | Civilizaciones | [`js/atlas.js`](../js/atlas.js), [`js/seal.js`](../js/seal.js) | 84 |
 | [`data/concordance/persons.json`](../data/concordance/persons.json) | Nombres de personas | [`js/atlas.js`](../js/atlas.js) | 113 |
 | [`data/concordance/organizations.json`](../data/concordance/organizations.json) | Nombres de instituciones | — | 60 |
-| [`data/concordance/terms.json`](../data/concordance/terms.json) | Términos | [`js/atlas.js`](../js/atlas.js) | 165 |
-| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | Calendarios | [`js/atlas.js`](../js/atlas.js) | 20 |
-| [`data/concordance/eras.json`](../data/concordance/eras.json) | Eras | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 841 |
+| [`data/concordance/terms.json`](../data/concordance/terms.json) | Términos | [`js/atlas.js`](../js/atlas.js) | 168 |
+| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | Calendarios | [`js/atlas.js`](../js/atlas.js) | 21 |
+| [`data/concordance/eras.json`](../data/concordance/eras.json) | Eras | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 844 |
 | [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | Nombres chinos de estrellas | [`js/atlas.js`](../js/atlas.js) | 412 |
 | [`data/concordance/bodies.json`](../data/concordance/bodies.json) | Nombres de astros | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 8 |
 

@@ -4,7 +4,9 @@
  *
  * Public API, r the size, pose {x, y, k, turn} from js/globe-sky.js, c the site's colours:
  *   SkyFigures.planet(ctx, name, pose, r, c), SkyFigures.star(ctx, pose, r, c)
- *   SkyFigures.comet(ctx, spine, pose, c), spine [x, y] from the head on
+ *   SkyFigures.comet(ctx, spine, pose, r, c), spine [x, y] from the head on
+ *   SkyFigures.speck(ctx, pose, c), a comet only a telescope showed
+ *   SkyFigures.spot(ctx, [x, y], r, c), a planet before the Sun
  *   SkyFigures.ring(r), SkyFigures.nova() → SVG about the origin
  */
 
@@ -117,29 +119,43 @@ const SkyFigures = (() => {
 
   const star = (ctx, pose, r, c) => cut(ctx, pose, 5, 1.6 + r * 1.8, c.gold);
 
+  function spot(ctx, [x, y], r, c) {
+    ctx.fillStyle = c.ink;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, TURN);
+    ctx.fill();
+  }
+
   // ---- Comet ----
 
-  // A point a share f down the spine, w to its left.
+  // A point a share f down the spine, w to its left. The direction turns evenly from joint to
+  // joint: that of each chord would jump there.
   function beside(spine, f, w) {
     const last = spine.length - 1;
     const i = Math.min(last - 1, Math.floor(f * last)),
       t = f * last - i;
-    const [ax, ay] = spine[i],
-      [bx, by] = spine[i + 1];
-    const long = Math.hypot(bx - ax, by - ay) || 1;
-    return [ax + (bx - ax) * t - ((by - ay) / long) * w, ay + (by - ay) * t + ((bx - ax) / long) * w];
+    const way = (j) => {
+      const [ax, ay] = spine[Math.max(0, j - 1)],
+        [bx, by] = spine[Math.min(last, j + 1)];
+      const long = Math.hypot(bx - ax, by - ay) || 1;
+      return [(bx - ax) / long, (by - ay) / long];
+    };
+    const mix = (a, b) => a.map((v, k) => v + (b[k] - v) * t);
+    const [x, y] = mix(spine[i], spine[i + 1]);
+    const [dx, dy] = mix(way(i), way(i + 1));
+    return [x - dy * w, y + dx * w];
   }
 
   const along = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 
   // After the comet of 1066 on the Bayeux Tapestry: a star with a tail in bands that widen, deep
   // and pale by turns, each ending in a tongue of flame.
-  function comet(ctx, spine, pose, c) {
+  function comet(ctx, spine, pose, r, c) {
     const [x0, y0] = spine[0],
       [x1, y1] = spine[spine.length - 1];
     const spread = Math.min(46, Math.max(11, Math.hypot(x1 - x0, y1 - y0) * 0.17));
     const w = (side, f) => side * (5 * pose.k + spread * f);
-    const edge = (side, to) => along(12, (f) => beside(spine, f * to, w(side, f * to)));
+    const edge = (side, to) => along(40, (f) => beside(spine, f * to, w(side, f * to)));
     ctx.save();
     const clouds = smoke(ctx);
     for (let i = 0; i < 5; i++) {
@@ -160,7 +176,19 @@ const SkyFigures = (() => {
       ctx.fill();
     }
     ctx.restore();
-    cut(ctx, pose, 8, 12.5, c.gold);
+    cut(ctx, pose, 8, r, c.gold);
+  }
+
+  function speck(ctx, { x, y, k }, c) {
+    ctx.save();
+    ctx.fillStyle = c.gold;
+    ctx.strokeStyle = c.ink;
+    ctx.lineWidth = 0.6;
+    ctx.beginPath();
+    ctx.arc(x, y, 3 * k, 0, TURN);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
   }
 
   // ---- Ring And New Star ----
@@ -189,6 +217,6 @@ const SkyFigures = (() => {
     );
   }
 
-  return { planet, star, comet, ring, nova };
+  return { planet, spot, star, comet, speck, ring, nova };
 })();
 window.SkyFigures = SkyFigures;

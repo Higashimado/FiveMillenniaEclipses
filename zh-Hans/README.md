@@ -39,7 +39,7 @@
 
 ### 手机布局
 
-手机上的网站将历轴与事件栏合为底部的抽屉面板。上下拖动面板或点击其上沿的拉手，可使其在三种高度间切换。点击印章或条目后，面板会自动升起并显示记录全文。顶部的图标、搜索栏和选项则被切换为与事件对应的书耳和拨盘。
+手机上的网站将历轴与事件栏合为底部的抽屉面板。上下拖动面板或点击其上沿的拉手，可使其在三种高度间切换。点击印章或条目后，面板会自动升起并显示记录全文。顶部的图标、搜索栏和选项则被切换为与事件对应的书耳，拨盘移到面板上沿。左右滑动面板可切换到上一条或下一条。
 
 <p align="center">
   <img src="../docs/demo/phone_globe_zh-Hans.png" width="36%">
@@ -50,7 +50,7 @@
 
 ## 史料
 
-本库目前存有天象记录共 18 880 条，汉译文本约 174 万字。记录引自 1 420 种来源，涉汉文、英语、法语、荷兰语、德语、拉丁语、捷克语、西班牙语、波兰语、日文等 51 种语言，取自 [维基文库](https://wikisource.org/)、[互联网档案馆](https://archive.org/)、[Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[捷克国家图书馆 Kramerius](https://kramerius5.nkp.cz/)、[波兰国家图书馆 Polona](https://polona.pl/)、[墨西哥国家数字报库 HNDM](https://hndm.iib.unam.mx/)、[Gallica](https://gallica.bnf.fr/) 与 [日本天文学会](https://www.asj.or.jp/) 等近 30 个数字图书馆，所引文本版权均为公有。
+本库目前存有天象记录共 21 127 条，汉译文本约 207 万字。记录引自 1 610 种来源，涉汉文、英语、法语、拉丁语、荷兰语、德语、捷克语、西班牙语、波兰语、日文等 51 种语言，取自 [维基文库](https://wikisource.org/)、[互联网档案馆](https://archive.org/)、[Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[捷克国家图书馆 Kramerius](https://kramerius5.nkp.cz/)、[波兰国家图书馆 Polona](https://polona.pl/)、[墨西哥国家数字报库 HNDM](https://hndm.iib.unam.mx/)、[Gallica](https://gallica.bnf.fr/) 与 [日本天文学会](https://www.asj.or.jp/) 等近 30 个数字图书馆，所引文本版权均为公有。
 
 ### 体裁
 
@@ -58,11 +58,11 @@
 
 | 类别 | 小类 | 来源 | 条数 | 条数占比 | 汉译字数 | 字数占比 | 年代 |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 史册 | 6 | 236 | 12 517 | 66.3% | 303 698 | 17.4% | 前 720 – 1911 |
-| 报刊 | 6 | 930 | 3 689 | 19.5% | 913 585 | 52.4% | 1803 – 1945 |
-| 学志 | 3 | 123 | 1 985 | 10.5% | 426 037 | 24.5% | 前 1218 – 1943 |
-| 杂录 | 7 | 146 | 689 | 3.6% | 98 628 | 5.7% | 前 2137 – 1945 |
-| **合计** | **22** | **1 420** | **18 880** |  | **1 741 948** |  | **前 2137 – 1945** |
+| 史册 | 6 | 274 | 13 212 | 62.5% | 324 282 | 15.7% | 前 720 – 1911 |
+| 报刊 | 6 | 930 | 3 689 | 17.5% | 913 642 | 44.1% | 1803 – 1945 |
+| 学志 | 3 | 144 | 2 857 | 13.5% | 652 999 | 31.5% | 前 1218 – 1943 |
+| 杂录 | 7 | 277 | 1 369 | 6.5% | 179 666 | 8.7% | 前 2137 – 1950 |
+| **合计** | **22** | **1 610** | **21 127** |  | **2 070 589** |  | **前 2137 – 1950** |
 
 **史册**以中、日、朝、越官修史书为主体，兼收亚、欧、非、美各地编年史，载录连续、分类齐全、格式规整，典例有如[《宋史·天文志》](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053)。**报刊**是近代产物，来源丰富、视角多样，既有富生活气息的市民群像，又有以天象喻事之社论杂文。**学志**为专业人士撰写，多刊于各国科学院与学会的会刊，记录翔实、影响深远，最重要的莫如 1919 年验证广义相对论之日食观测 [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895)．**杂录**则含经书、史著、天文著作、诗歌、日记、书信、抄本、刻辞与泥板等，如《诗经》之“日有食之，亦孔之醜”，上古记录几乎尽出于此，然其所系年月、地点多有争议。
 
@@ -90,6 +90,8 @@
 
 本库的天文事件全表收录 [天文纪年](https://zh.wikipedia.org/zh-cn/天文计年) −3000 至 1999 年的日食 11 871 场、月食 12 046 场。日食的贝塞尔根数取自 NASA/Espenak [五千年日食典 5MCSE](https://eclipse.gsfc.nasa.gov/)，接触曲线由 [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) 的几何工具计算。由于食典年代起自公元前 2000 年，更早年代无典可依，本库即按 [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) 星历自行推算，结果的经度标准差在 4.48° 到 7.30° 之间。月食全部年代都按同一星历推算，并与五千年月食典 5MCLE 逐条核对。
 
+彗星收录截至 1999 年亮于 6.5 等的 549 次出现，新星与超新星收录 81 次爆发，史料所载而更暗者一并列入；数据来源见 [`data/sky/README.md`](../data/sky/README.md)．
+
 | 文件 | 内容 | 调用 | 条目 | 大小 |
 |---|---|---|---:|---:|
 | [`data/eclipses/README.md`](../data/eclipses/README.md) | 格式说明 | — | | |
@@ -98,6 +100,8 @@
 | [`data/eclipses/events/`](../data/eclipses/events/) `<日期>.json` | 接触曲线与贝塞尔多项式 | [`js/eclipse.js`](../js/eclipse.js) | 11 871 | 376 MB |
 | [`data/eclipses/bessel-5mcse.json`](../data/eclipses/bessel-5mcse.json) | 5MCSE 贝塞尔根数 | — | 9 506 | 5.8 MB |
 | [`data/eclipses/bessel-ancient.json`](../data/eclipses/bessel-ancient.json) | DE441 自算贝塞尔根数 | — | 2 365 | 2.1 MB |
+| [`data/sky/comets.json`](../data/sky/comets.json) | 彗星轨道与亮度 | [`js/sky-marks.js`](../js/sky-marks.js) | 549 | 104 KB |
+| [`data/sky/new_stars.json`](../data/sky/new_stars.json) | 新星与超新星 | [`js/sky-marks.js`](../js/sky-marks.js) | 81 | 6 KB |
 | [`data/web/eclipses/`](../data/web/eclipses/) | 供页面读取的索引副本 | [`js/eclipse-loader.js`](../js/eclipse-loader.js) | 23 917 | 24.1 MB |
 
 `<日期>` 为 [ISO 8601](https://web.archive.org/web/20171019211402/https://www.loc.gov/standards/datetime/ISO_DIS%208601-1.pdf) 定义的天文日期，如 `-000762-06-07`、`1931-10-11`．
@@ -113,14 +117,14 @@
 | 文件 | 内容 | 调用 | 条目 |
 |---|---|---|---:|
 | [`data/concordance/README.md`](../data/concordance/README.md) | 格式说明 | — | |
-| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | 地点 | [`js/atlas.js`](../js/atlas.js)、[`js/place-name.js`](../js/place-name.js) | 1 998 |
+| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | 地点 | [`js/atlas.js`](../js/atlas.js)、[`js/place-name.js`](../js/place-name.js) | 2 244 |
 | [`data/concordance/regions.json`](../data/concordance/regions.json) | 区域 | [`js/atlas.js`](../js/atlas.js)、[`js/place-name.js`](../js/place-name.js) | 144 |
 | [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | 文明 | [`js/atlas.js`](../js/atlas.js)、[`js/seal.js`](../js/seal.js) | 84 |
 | [`data/concordance/persons.json`](../data/concordance/persons.json) | 人物名称 | [`js/atlas.js`](../js/atlas.js) | 113 |
 | [`data/concordance/organizations.json`](../data/concordance/organizations.json) | 机构名称 | — | 60 |
-| [`data/concordance/terms.json`](../data/concordance/terms.json) | 术语 | [`js/atlas.js`](../js/atlas.js) | 165 |
-| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | 历法 | [`js/atlas.js`](../js/atlas.js) | 20 |
-| [`data/concordance/eras.json`](../data/concordance/eras.json) | 年号 | [`js/atlas.js`](../js/atlas.js)、[`js/supplied.js`](../js/supplied.js) | 841 |
+| [`data/concordance/terms.json`](../data/concordance/terms.json) | 术语 | [`js/atlas.js`](../js/atlas.js) | 168 |
+| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | 历法 | [`js/atlas.js`](../js/atlas.js) | 21 |
+| [`data/concordance/eras.json`](../data/concordance/eras.json) | 年号 | [`js/atlas.js`](../js/atlas.js)、[`js/supplied.js`](../js/supplied.js) | 844 |
 | [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | 中国星名 | [`js/atlas.js`](../js/atlas.js) | 412 |
 | [`data/concordance/bodies.json`](../data/concordance/bodies.json) | 天体名称 | [`js/atlas.js`](../js/atlas.js)、[`js/supplied.js`](../js/supplied.js) | 8 |
 

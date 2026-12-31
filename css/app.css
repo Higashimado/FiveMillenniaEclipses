@@ -174,26 +174,22 @@ body:has(#library.hidden) #frame {
 .viewbtn:hover { border-color: var(--accent, #4F8D74); color: var(--accent-ink, #3C6E5A); }
 .viewbtn[data-to="flat"] .to-globe, .viewbtn[data-to="globe"] .to-flat { display: none; }
 .viewbtn:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: 2px; }
-#frame { --view-w: 44px; }
-#frame:has(.viewbtn[hidden]) { --view-w: 0px; }
 
-/* ---- Bottom-left map controls (zoom + attribution) ---- */
-/* The map is now inset inside the bankuang (right rail + bottom lizhou), so its own
-   bottom-left controls already ride clear of both panels — no manual offset. */
-.leaflet-control-zoom.leaflet-bar { border: 0.5px solid var(--hair, #D3CFC5); border-radius: 0; overflow: hidden; box-shadow: 0 2px 14px rgba(30,30,30,.10); }
-.leaflet-control-zoom a { background: var(--card, #F1EFE8); color: var(--ink-2, #565A5E); border-bottom-color: var(--hair, #D3CFC5); }
-.leaflet-control-zoom a:hover { background: var(--card, #F1EFE8); color: var(--ink, #2A2E33); }
-.leaflet-control-zoom a.leaflet-disabled { background: var(--card, #F1EFE8); color: var(--ink-3, #8B8F8C); }
+/* Over it: back to the record. */
+#map-home { bottom: 52px; }
+#frame { --view-w: 44px; }
+#frame:has(#globe-toggle[hidden]) { --view-w: 0px; }
 
 /* Attribution: song-paper chip (visibility is a basemap license requirement).
    Compound selector matches leaflet.css's own `.leaflet-container .leaflet-
    control-attribution` background rule, which outranks a bare class. */
 .leaflet-container .leaflet-control-attribution {
-  background: rgba(var(--panel, 241,239,232), .85); color: var(--ink-3, #8B8F8C);
+  background: rgba(var(--panel, 241,239,232), .85); color: var(--ink-note, #696353);
   font-size: var(--fs-micro); line-height: 1.6; border: 0.5px solid var(--hair, #D3CFC5);
   border-radius: 0; padding: 1px 8px; font-family: inherit;
 }
-.leaflet-control-attribution a { color: var(--accent, #4F8D74); }
+.leaflet-control-attribution a { color: var(--accent-ink, #3C6E5A); }
+.leaflet-control-attribution :is(.sister, .ohm-short) { display: none; }
 
 /* ---- Catalog Heading Band (Rail Head) ---- */
 /* Two rows — the records/all-events switch, then the type filter (fuqian slips) — plus
@@ -213,7 +209,7 @@ body:has(#library.hidden) #frame {
    --font-text's leading family changes. */
 #modeseg .opt {
   flex: 1 1 0; font-family: var(--font-text); font-size: var(--fs-body); line-height: 1;
-  background: none; border: 0; padding: 8.5px 0 5.5px; margin: 0; cursor: pointer; color: var(--ink-3, #8E887A);
+  background: none; border: 0; padding: 8.5px 0 5.5px; margin: 0; cursor: pointer; color: var(--ink-note, #696353);
   text-align: center; transition: background .16s, color .16s;
 }
 #modeseg .opt + .opt { border-left: 0.7px solid var(--hair, #D3CFC5); }   /* wusi vertical jiehang separator */
@@ -304,9 +300,16 @@ body[data-lang="es"] .slip, body[data-lang="it"] .slip {
    (running head) breaks into two lines, which reads as a layout fault, unlike a
    narrower search field. */
 .wordmark { font-family: var(--font-display, serif); font-size: var(--fs-mark); font-weight: 400; letter-spacing: 4px; line-height: 1; padding-right: 4px; flex: none; white-space: nowrap; }
-a.wordmark { color: inherit; text-decoration: none; }
-a.wordmark:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: 3px; }
-.wordmark small { display: block; font-family: var(--font-text); font-size: var(--fs-micro); letter-spacing: 3px; color: var(--accent, #4F8D74); font-weight: 400; margin-top: 6px; }
+h1.wordmark { margin: 0; }
+.wordmark button { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  letter-spacing: inherit; text-indent: inherit; text-align: left; white-space: inherit; cursor: pointer; }
+.wordmark button:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: 3px; }
+
+/* Readers of a western script are spared the Chinese faces, five megabytes unpacked, for the
+   seven characters the head of the page shows them. */
+body:is([data-lang="en"], [data-lang="fr"], [data-lang="es"], [data-lang="it"]) :is(.wordmark, .fr-title) {
+  font-family: 'KingHwaOldSong', 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif; }
+.wordmark small { display: block; font-family: var(--font-text); font-size: var(--fs-micro); letter-spacing: 3px; color: var(--accent-ink, #3C6E5A); font-weight: 400; margin-top: 6px; }
 .vr { width: 0.5px; height: 28px; background: var(--hair, #D3CFC5); }
 
 /* Off-site links close the title band after the controls, in the note ink the leaf uses
@@ -333,7 +336,8 @@ body[data-lang="es"] .lnk-rule a, body[data-lang="it"] .lnk-rule a {
 
 /* Search: a square-cornered field (fang-jiao) with the magnifier tucked inside. */
 .searchbox { display: flex; align-items: center; gap: 8px; flex: 0 1 340px; height: 36px; padding: 0 14px; background: var(--card, #F1EFE8); border: 0.5px solid var(--hair, #D3CFC5); }
-.searchbox:focus-within { border-color: var(--accent, #4F8D74); }
+.searchbox:focus-within { border-color: var(--accent, #4F8D74); outline: 1.5px solid var(--accent, #4F8D74); outline-offset: 1px; }
+#q::placeholder { color: var(--ink-note, #696353); opacity: .8; }
 .searchbox .search-ico { color: var(--ink-3, #8B8F8C); flex: none; }
 #q { border: 0; background: transparent; color: var(--ink, #2A2E33); font-family: inherit; font-size: var(--fs-lead); width: 100%; min-width: 0; }
 #q:focus { outline: none; }
@@ -376,12 +380,55 @@ body[data-lang="es"] .lnk-rule a, body[data-lang="it"] .lnk-rule a {
 .isel-item.isel-cursor { background: var(--wash-subject); color: var(--accent-ink, #3C6E5A); }
 .glyph-lang { display: inline-flex; align-items: baseline; line-height: 1; color: var(--ink, #2A2E33); }
 
-/* The zh/A dual-glyph mark is one drawn mark in two halves, so both sizes are glyph
-   metrics, not type steps (css/tokens.css): the 15/14 pair balances a CJK ideograph
-   against an italic Latin cap. */
-.glyph-lang b { font-family: var(--font-text); font-size: 15px; font-weight: 700; }
+/* Both sizes are glyph metrics, not type steps (css/tokens.css). The ideograph is an outline with
+   its level stroke a pixel thick, as a system's own may be a bitmap at this size; its em box
+   reaches 12% under the baseline. */
+.glyph-lang svg { width: 15px; height: 15px; margin-bottom: -1.8px; fill: currentColor; }
 .glyph-lang i { font-family: var(--font-text); font-style: italic; font-size: 14px; font-weight: 600; margin-left: 1px; }
-.glyph-lang b::after { content: "/"; font-style: normal; font-weight: 400; color: var(--ink-3, #8B8F8C); margin: 0 1px; }
+.glyph-lang i::before { content: "/"; display: inline-block; font-style: normal; font-weight: 400; color: var(--ink-3, #8B8F8C); margin: 0 2px 0 1px; }
+
+/* ---- Frontispiece (js/front.js) ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#front { box-sizing: border-box; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; margin: auto;
+  border: var(--frame-rule) solid var(--frame, #443F33); background: var(--card, #F7F3EA); color: var(--ink, #2B2A26);
+  box-shadow: inset 0 0 0 3px var(--card, #F7F3EA), inset 0 0 0 3.7px var(--frame, #443F33), 0 12px 48px rgba(30,30,30,.32); }
+#front::backdrop { background: rgba(43,42,38,.34); }
+.fr-leaf { display: flex; gap: 26px; padding: 30px 30px 26px; }
+
+/* The one title on the site that runs down the page, over a small seal. */
+.fr-title { flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding-right: 24px; border-right: 0.7px solid var(--hair, #D3CFC5); font-family: var(--font-display, serif); }
+.fr-title h2 { margin: 0; writing-mode: vertical-rl; font: inherit; font-size: var(--fs-front); line-height: 1.1; letter-spacing: .16em; }
+.fr-body { flex: 1; min-width: 0; font-size: var(--fs-lead); line-height: 1.7; }
+.fr-body p { margin: 0 0 10px; }
+.fr-body > p:first-child { padding-right: 16px; }   /* clear of the cross */
+.fr-how { color: var(--ink-note, #696353); font-size: var(--fs-body); }
+.fr-body h3 { margin: 18px 0 4px; font-size: var(--fs-body); font-weight: 700; }
+#front-entries { margin: 0; padding: 0; list-style: none; }
+#front-entries button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 4px; border: 0;
+  border-bottom: 0.7px solid var(--hair, #D3CFC5); background: none; color: inherit; font: inherit; line-height: 1.4; text-align: left; cursor: pointer; }
+#front-entries button:hover { background: var(--wash-subject); color: var(--accent-ink, #3C6E5A); }
+#front-entries .seal { flex: none; }
+.fr-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 16px; font-size: var(--fs-body); }
+.fr-links a { padding: 4px 0; color: var(--ink-note, #696353); text-decoration: none; }
+.fr-links a:hover { color: var(--accent-ink, #3C6E5A); }
+.fr-x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: none; color: var(--ink-note, #696353); font-size: 22px; cursor: pointer; }
+#front :focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: 2px; }
+@media (max-width: 459.98px) {
+  .fr-leaf { gap: 16px; padding: 26px 16px 18px; }
+  .fr-title { padding-right: 14px; }
+  .fr-title h2 { --fs-front: 32px; }
+}
+
+/* A first visit's one sentence, at the foot of the map. */
+#first-hint { position: absolute; left: 50%; bottom: 34px; z-index: 2; transform: translateX(-50%); box-sizing: border-box;
+  display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(560px, calc(100% - 116px)); padding: 8px 6px 8px 14px;
+  background: var(--card, #F7F3EA); border: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 2px 10px rgba(30,30,30,.14);
+  font-size: var(--fs-body); line-height: 1.5; }
+#first-hint[hidden] { display: none; }
+#first-hint button { flex: none; border: 0; background: none; font: inherit; cursor: pointer; }
+.fh-go { padding: 4px 0; color: var(--accent-ink, #3C6E5A); border-bottom: 1px solid currentColor !important; }
+.fh-x { width: 32px; height: 32px; padding: 0; color: var(--ink-note, #696353); font-size: 18px !important; }
 
 /* ---- Panel Toggle Tabs ---- */
 .tab {
@@ -426,11 +473,11 @@ body:has(#library.hidden) .lib-close { display: none; }
   border-left: 0.7px solid var(--frame, #443F33);   /* jiehang rule: huamian ↔ banye */
   padding-right: 4px;   /* keeps the list thumb off the inner rule */
 }
-.lib-head { display: flex; align-items: center; gap: 8px; padding: 11px 13px; border-bottom: 0.5px solid var(--hair, #D3CFC5); }
-.lib-head .t { font-size: var(--fs-lead); font-weight: 700; letter-spacing: 1px; }
 
 /* 15px is a glyph metric (the × mark centred in a 26px box), not a type step. */
 .iconbtn { margin-left: auto; border: 0.5px solid var(--hair, #D3CFC5); background: var(--card, #F1EFE8); color: var(--ink-2, #565A5E); width: 26px; height: 26px; cursor: pointer; font-size: 15px; line-height: 1; display: flex; align-items: center; justify-content: center; font-family: inherit; }
+
+.rh-tally { display: contents; }   /* a box of its own on a phone alone */
 
 /* Tally heading: total count (.rc-total) over the current-era subset (.rc-era, dimmer
    and smaller). No rule between the two lines — they describe the whole list, not one
@@ -441,24 +488,11 @@ body:has(#library.hidden) .lib-close { display: none; }
   border-left: 0.7px solid var(--hair, #D3CFC5); padding: 0 12px;
 }
 #reccount .rc-total { font-size: var(--fs-body); color: var(--ink-note, #6F6A5C); }
-#reccount .rc-era { font-size: var(--fs-note); color: var(--ink-3, #8B8F8C); }
-
-.facets { padding: 11px 13px 7px; border-bottom: 0.5px solid var(--hair, #D3CFC5); }
-
-/* One-line filter: type toggle (fixed) + horizontally-scrollable civ chips. */
-.filterrow { display: flex; align-items: center; gap: 10px; }
-.civscroll { display: flex; gap: 6px; overflow-x: auto; flex: 1; min-width: 0; padding-bottom: 2px; scrollbar-width: thin; scrollbar-color: var(--hair, #D3CFC5) transparent; }
-.civscroll::-webkit-scrollbar { height: 5px; }
-.civscroll::-webkit-scrollbar-thumb { background: var(--hair, #D3CFC5); border-radius: 999px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; border: 0.5px solid var(--hair, #D3CFC5); padding: 3px 9px 3px 4px; font-size: var(--fs-body); color: var(--ink, #2A2E33); cursor: pointer; user-select: none; background: var(--card, #F1EFE8); }
-.chip.off { opacity: .42; }
-.chip.on { border-color: var(--accent, #4F8D74); box-shadow: 0 0 0 1px var(--accent, #4F8D74) inset; }
-.chip .seal { border-radius: 3px; }
-.reccount { font-size: var(--fs-body); color: var(--ink-note, #6F6A5C); margin-top: 9px; }
+#reccount .rc-era { font-size: var(--fs-note); color: var(--ink-note, #696353); }
 
 /* banye row grid: records are jiehang-separated rows (wusilan), not boxed cards. Selection
    marks a zhusilan (vermilion-thread column) down the right edge. Thin paper-toned
-   scrollbar (mirrors .civscroll) recedes into the banye instead of the system bar. */
+   scrollbar recedes into the banye instead of the system bar. */
 .list { overflow-y: auto; padding: 0; flex: 1; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--hair, #D3CFC5) transparent; }
 .list::-webkit-scrollbar { width: 6px; }
 .list::-webkit-scrollbar-track { background: transparent; }
@@ -472,6 +506,7 @@ body:has(#library.hidden) .lib-close { display: none; }
 .reccard.sel { background: var(--wash-sel); padding-top: 14px; padding-bottom: 14px; }
 .reccard.sel::after { content: ""; position: absolute; top: 8px; bottom: 8px; right: 5px; width: 2px; background: var(--thread-sel); }  /* zhusilan (vermilion-thread column) */
 .reccard.sel .rc-place { color: var(--spark, #B23A2E); }
+:is(.reccard, .evcard):focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: -2px; }
 .rc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; min-width: 0; }
 .rc-place { font-size: var(--fs-lead); font-weight: 700; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -516,6 +551,14 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-year, .rp-year):is(.era-quewei, .era
 
 /* 2px + 10px = the 14px part gap, so the quoted block is inset as far as it is spaced. */
 .rc-orig, .rp-orig { font-size: var(--fs-body); color: var(--ink-note, #6F6A5C); line-height: 1.7; border-left: 2px solid var(--hair, #D3CFC5); padding-left: 10px; }
+
+/* Two marks at the right end of the source line, to copy a citation or the link. */
+.rec-tools { float: right; display: flex; gap: 10px; margin: 2px 0 0 10px; }
+.rec-tools button { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; color: var(--accent, #4F8D74); }
+.rec-tools svg { display: block; }
+.rec-tools button::after { content: ""; position: absolute; inset: -8px -5px; }   /* the reach of a finger */
+.rec-tools button:hover { color: var(--accent-ink, #3C6E5A); }
+.rec-tools button:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: 2px; }
 
 /* Kinsoku: `strict` applies the full CJK prohibition set (closing brackets, small kana,
    sound marks), not the browser's loose default. A break offered by a space before a mark
@@ -639,7 +682,7 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-year, .rp-year):is(.era-quewei, .era
 
 /* Citation: small-type jiazhu, flush with the translation, and carrying no mark of its
    own — its label already names it, and a rule here would claim it as quoted matter. */
-.rc-src, .rp-src { font-size: var(--fs-note); color: var(--ink-note, #6F6A5C); margin-top: 14px; line-height: 1.5; }
+.rc-src, .rp-src { display: flow-root; font-size: var(--fs-note); color: var(--ink-note, #6F6A5C); margin-top: 14px; line-height: 1.5; }
 
 /* The note sits at the citation's size and ink. It cannot be set in italic for Han and
    kana (the shipped faces carry no italic cut; see the foot of this file), so the hairline
@@ -764,7 +807,6 @@ a.wlink:hover { text-decoration-color: currentColor; }
 .ev-loading { padding: 18px 11px; font-size: var(--fs-body); color: var(--ink-note, #6F6A5C); text-align: center; }
 
 /* Empty shelf: the quiet note shown when the current type and filters match nothing. */
-.list-goto { display: block; margin: 12px auto 0; padding: 3px 12px; font: inherit; color: var(--accent, #4F8D74); background: none; border: 0.7px solid currentColor; cursor: pointer; }
 .list-empty { padding: 24px 14px; font-size: var(--fs-body); color: var(--ink-note, #6F6A5C); text-align: center; letter-spacing: .04em; }
 
 /* All-events rows use the same right-edge zhusilan the record rail flies, so the two
@@ -796,13 +838,15 @@ a.wlink:hover { text-decoration-color: currentColor; }
 .evcard:hover:not(.sel)::after { background: var(--thread-subject); }   /* MUST NOT also key off .hl */
 .reccard:hover:not(.sel) .rc-place { color: var(--accent-ink, #3C6E5A); }
 .evcard .ec-glyph { flex: 0 0 auto; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; line-height: 0; }
-.evcard .ec-body { flex: 1 1 0; min-width: 0; }
-.ec-row1 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.evcard .ec-body { position: relative; flex: 1 1 0; min-width: 0; }
 
-/* Corner seal (ya-jiao yin): pushed to the right edge of the date row, on lines of their
-   own when they are many or the localized date is long (e.g. a full CJK era date). */
-.ec-seals { margin-left: auto; display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; flex-wrap: wrap; align-self: center; line-height: 0; }
-.ec-seals svg { display: block; width: 15px; height: 15px; flex-shrink: 0; }
+/* Corner seals (ya-jiao yin), in rows from the right edge. fitSeals() in js/atlas.js makes the
+   rows, or one row under the text. */
+.ec-seals { position: absolute; top: 3px; right: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; line-height: 0; }
+.ec-seals > span { display: flex; }
+.ec-seals.below { position: static; margin: 5px 0 0 -3px; align-items: flex-start; }
+.ec-seals.below > span { flex-wrap: wrap; row-gap: 3px; }
+.ec-seals svg { display: block; width: 15px; height: 15px; margin-left: 3px; flex-shrink: 0; }
 .ec-date { font-size: var(--fs-lead); font-weight: 700; color: var(--ink, #2B2A26); font-variant-numeric: tabular-nums; }
 
 /* Folded secondary row: greatest-eclipse timestamp + coordinates; solar shows
@@ -851,8 +895,8 @@ a.wlink:hover { text-decoration-color: currentColor; }
 .tl-stem { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 1.5 2.5; stroke-opacity: .7; pointer-events: none; }
 .tl-year.out .tl-dot { opacity: .28; pointer-events: none; }   /* outside the range handles */
 .tl-year.out .tl-stem { stroke-opacity: .22; }
-.tl-era { font-family: var(--font-text); font-size: var(--fs-note); }
-.tl-axis { font-family: var(--font-text); font-size: var(--fs-body); }
+.tl-era { font-family: var(--font-ui); font-size: var(--fs-note); }
+.tl-axis { font-family: var(--font-ui); font-size: var(--fs-body); }
 .tl-rangeyr { font-weight: 600; letter-spacing: .3px; }
 .tl-nowyr { font-weight: 600; letter-spacing: .3px; }   /* current-time readout, capping the yuwei */
 .tl-fine { font-size: var(--fs-note); }
@@ -885,7 +929,6 @@ a.wlink:hover { text-decoration-color: currentColor; }
   .mk-pulse { animation: pulse 1.9s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { opacity: .5; transform: scale(.5); } 50% { opacity: 0; transform: scale(1.05); } }
 }
-.civdot { display: inline-block; border-radius: 50%; flex: none; }
 
 /* Site-stack count, at the lower right corner of the seal. SEAL_W and SEAL_H in js/atlas.js
    MUST cover the two together. */
@@ -895,7 +938,7 @@ a.wlink:hover { text-decoration-color: currentColor; }
   color: var(--ink-2, #565A5E); font-size: var(--fs-micro); line-height: 14px; text-align: center; pointer-events: none;
 }
 
-/* spiderfied member: year label beside the seal (era readable at a glance) */
+/* a fanned seal's year, where the fan's years differ */
 .mk-yr {
   position: absolute;
   font-size: var(--fs-micro); color: var(--ink, #2A2E33); white-space: nowrap; pointer-events: none;
@@ -910,14 +953,15 @@ a.wlink:hover { text-decoration-color: currentColor; }
 /* The rest recede while a site is fanned out. */
 .fan-open > .rec-mk:not(.in-fan) { opacity: .28 !important; }
 
-/* the chosen seal's place and year */
+/* the chosen seal's place */
 .mk-name {
   position: absolute; left: calc(100% + 13px); top: 50%; transform: translateY(-50%); padding: 1px 6px;
   background: var(--card, #F1EFE8); border: 0.5px solid var(--hair, #D3CFC5);
   font: var(--fs-note)/1.5 var(--font-text); color: var(--ink, #2A2E33); white-space: nowrap; pointer-events: none;
 }
 .mk-name.at-w { left: auto; right: calc(100% + 13px); }   /* toggled by js/globe.js at the frame's right edge */
-#mapwrap:has(#rec-dock:not([hidden])) .mk-name { display: none; }   /* the card carries both */
+.fan-open .mk-name { display: none; }   /* the legs stand where it would */
+#mapwrap:has(#rec-dock:not([hidden])) .mk-name { display: none; }   /* the card carries it */
 
 /* ---- The Record's Card On The Map (js/atlas.js) ---- */
 /* Over the globe (1100) and under the shu'er (1150), above the attribution's line. */
@@ -1008,10 +1052,12 @@ mark.hl { background: transparent; color: var(--spark, #B23A2E); font-weight: in
 .ev-strip-row > :first-child { flex: 1 1 auto; }
 .ev-strip-row > .ev-strip-saros { flex: none; overflow: visible; font-weight: 400; }
 .ev-strip-row > .ev-strip-l1.ev-strip-saros { font-weight: 600; }
+.ev-strip-series { display: none; }   /* the first row's series again, for a narrow screen */
 
 /* The whole science row reads in ONE ink: a lighter --ink-2 on type/magnitude makes the
    line read part-black, part-grey. */
 .ev-strip-type, .ev-strip-mag { color: var(--ink, #2B2A26); }
+.ev-strip-mag { white-space: nowrap; }
 
 /* Chronicle row: same family and size as l1 — its contrast against the science row comes
    from the lighter --ink-2 alone, uniform across the whole line, never from type size. */
@@ -1043,7 +1089,7 @@ mark.hl { background: transparent; color: var(--spark, #B23A2E); font-weight: in
    across [first contact, last contact]; the live shadow/moon redraws via eclipse.js's
    TimeState subscriber. `top` is set in js/ev-scrub.js to the ear's bottom. */
 #ev-scrub { position: absolute; left: 18px; z-index: 1150; pointer-events: auto;
-  width: min(var(--ear-w), calc(100% - var(--ear-inset))); background: none; }
+  width: min(var(--ear-w), calc(100% - var(--ear-inset))); padding: 3px 0 2px; }
 
 /* 20px sizes the ⏵ glyph itself, not text — outside the type scale by design. */
 .scrub-play { position: absolute; left: 0; top: 0; bottom: 0; z-index: 1;
@@ -1052,9 +1098,7 @@ mark.hl { background: transparent; color: var(--spark, #B23A2E); font-weight: in
   display: flex; align-items: center; justify-content: center; }
 .scrub-play:hover { color: var(--spark, #B23A2E); }
 #ev-scrub svg { display: block; width: 100%; cursor: ew-resize; touch-action: none; }
-/* The slat stays transparent over the map; its ink carries a paper halo instead, the
-   same cartographic label treatment the isoline labels use, so labels and ticks read
-   over curves, place names and tiles. */
+/* The slat has no ground of its own: a paper halo holds its ink off the map. */
 #ev-scrub svg text {
   paint-order: stroke; stroke: var(--card, #F7F3EA); stroke-width: 3px; stroke-linejoin: round;
 }
@@ -1083,6 +1127,7 @@ mark.hl { background: transparent; color: var(--spark, #B23A2E); font-weight: in
 .ec-ct .pk { color: var(--ink-3, #8B8F8C); width: 22px; font-family: var(--font-text); font-variant-numeric: tabular-nums; }
 .ec-ct .k { color: var(--ink-2, #5A564C); width: 7.5em; letter-spacing: .05em; }
 .ec-ct .v { color: var(--ink, #2B2A26); font-variant-numeric: tabular-nums; font-family: var(--font-text); }
+.ec-ct .much { width: 6em; padding-right: 0; text-align: right; }
 .ec-ct .ct-peak .pk, .ec-ct .ct-peak .k, .ec-ct .ct-peak .v { color: var(--spark, #B23A2E); font-weight: 600; }
 
 /* The 7.5em label column fits the longest Western label. zh and ja CJK columns share
@@ -1422,8 +1467,9 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   #app { grid-template-rows: 56px 1fr; }
   #frame { margin: 0 8px 8px; }
   #topbar { height: 56px; padding: 0 12px; gap: 8px; }
-  #topbar .vr, #topbar .lnk-rule, .wordmark + div { display: none; }   /* the div is the wide band's spacer */
-  .searchbox { flex: 1 1 0; min-width: 0; }
+  #topbar .vr, #topbar .lnk-rule { display: none; }
+  .wordmark + div { min-width: 16px; }   /* the spacer before the search */
+  .searchbox { min-width: 0; }
 
   /* Two counts beside the slips leave neither room: the tally goes under, on one line. */
   .rail-head { flex-direction: column; }
@@ -1438,8 +1484,14 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
 
   /* The ear keeps its text and its buttons. */
   #ev-strip, #ev-scrub { left: 8px; width: min(var(--ear-w), 100% - 16px); }
-  .ev-strip-glyph, .ev-strip-row > .ev-strip-saros { display: none; }
+  .ev-strip-glyph, .ev-strip-row > .ev-strip-l1.ev-strip-saros { display: none; }
   .ev-strip-l1, .ev-strip-l2 { white-space: normal; }
+
+  /* Series and rank stand together on the second row. Where they do not fit they wrap to a
+     line of no height, which the row cuts off. */
+  .ev-strip-row { flex-wrap: wrap; gap: 0 12px; overflow: hidden; }
+  .ev-strip-row > .ev-strip-saros { margin-bottom: -1.55em; white-space: nowrap; }
+  .ev-strip-series { display: inline; }
   .observe-popup .leaflet-popup-content { max-height: min(440px, max(140px, var(--map-h, 100vh) - 175px)); }
   .op-body { grid-template-columns: minmax(254px, max-content); }
   .op-body .op-fig { width: 254px; box-sizing: border-box; }
@@ -1461,6 +1513,27 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
    40px or more high. */
 @media (max-width: 559.98px), (max-width: 699.98px) and (orientation: portrait) {
   :root { --peek: calc(140px + var(--safe-bottom)); --low: calc(58px + var(--safe-bottom)); }
+
+  /* One step up from the leaf's sizes. What is glanced at or pressed is set in the system's sans,
+     whose small strokes hold; what is read stays in the serif. */
+  body {
+    --fs-lead: 16px; --fs-body: 14px; --fs-note: 13px; --fs-micro: 12px;
+    --fs-place: 18px; --fs-read: 17px;
+    --font-ui: system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  }
+  body[data-lang="zh-Hant"] { --font-ui: system-ui, -apple-system, 'PingFang HK', 'PingFang TC', 'Noto Sans HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+  body[data-lang="ja"] { --font-ui: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', system-ui, sans-serif; }
+  #typeseg .slip, #modeseg .opt, #reccount, .tl-span, #ev-strip, .ev-strip-l1, .ev-strip-l2, .isel-item, .rc-year, .rc-src, .no-event,
+  .ec-date, .ec-peak, .ec-row2, .ec-row2 .num, .ec-sci2, .ec-ct :is(.pk, .k, .v), .ec-recs2, .ec-recs-div, .ec-recs-icons .ep-rec-n,
+  .mk-count, .mk-yr, .mk-name, .op-body, .fr-how, .fr-links, #first-hint, .leaflet-container .leaflet-control-attribution, .list-empty, #q {
+    font-family: var(--font-ui); }
+  .rc-place { font-size: var(--fs-place); }
+  .reccard.sel .rc-trans { font-size: var(--fs-read); line-height: 1.75; }
+  .reccard.sel .rc-orig { font-size: var(--fs-lead); line-height: 1.75; }
+
+  /* The thread tells a chosen card or a linked one; a wash would fill the screen, and part the
+     list from the paper of the slat above it. */
+  :is(.reccard, .evcard).sel, :is(.reccard, .evcard):is(.hl, .linked):not(:hover) { background: none; }
   html, body { overscroll-behavior: none; }
   #app { display: block; height: 100vh; height: 100dvh; padding: 0; overflow: hidden; }
 
@@ -1473,16 +1546,18 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   #app:has(#ev-strip:not([style*="none"])) { --over: 0px; }
   #mapwrap { position: absolute; inset: 0 0 var(--low); overflow: visible; }
 
-  /* Three things in a row: the mark, which opens the guide; the search field; the two menus. */
+  /* Three things in a row: the mark, which opens the frontispiece; the search; two menus. */
   #topbar { position: absolute; left: 8px; right: 8px; top: calc(8px + var(--safe-top)); height: 44px; padding: 0; gap: 0; }
   #topbar > :is(.wordmark, .searchbox, .iconselect) { box-sizing: border-box; height: 44px; background-color: var(--card, #F1EFE8);
     border: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 2px 8px rgba(30,30,30,.12); }
-  #topbar > .wordmark { width: 44px; padding: 0; overflow: hidden; text-indent: 100px; border-radius: 50%;
+  #topbar > .wordmark { width: 44px; padding: 0; overflow: hidden; text-indent: 100px; border-radius: 50%; flex: none;
     background: var(--card, #F1EFE8) url("../img/mark.svg") center / 38px no-repeat; }
-  #topbar > .searchbox { margin: 0 8px; padding: 0 12px; }
+  .wordmark + div { display: none; }
+  #topbar > .searchbox { flex: 1 1 0; margin: 0 8px; padding: 0 12px; }
   #q { font-size: 16px; }   /* iOS zooms the page into any field set smaller than this */
   #topbar > .iconselect { width: 44px; padding: 0; justify-content: center; }
   #topbar > .iconselect + .iconselect { border-left: 0; }
+  .wordmark button { width: 100%; height: 100%; overflow: hidden; border-radius: 50%; }
   .iconselect .caret { display: none; }
   .isel-item { padding: 9px 16px; }
 
@@ -1491,16 +1566,30 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   #ev-strip { top: calc(8px + var(--safe-top)); left: 8px; right: 8px; width: auto; min-height: 44px;
     border: 0.7px solid var(--ink-3, #8B8F8C); box-shadow: 0 2px 10px rgba(30,30,30,.16); }
   .ev-strip-tab { display: none; }
-  #ev-scrub { width: calc(100% - 22px); }   /* its last label ends under the ear's edge */
+
+  /* The time slat, at the head of the sheet. */
+  .sheet-slat { display: none; }
+  .sheet-slat:has(#ev-scrub:not([style*="none"])) { display: block; flex: none; padding: 4px 8px 4px 0; }
+  #library[data-snap="peek"] > .sheet-slat, .sheet-slat:has(~ .sheet-card > *) { display: none; }
+  #ev-scrub { position: relative; left: 0; width: 100%; padding: 0; }
   .ev-strip-body { padding: 10px 6px 10px 12px; }
   .ev-strip-l1, .ev-strip-l2 { letter-spacing: 0; }
-  .ev-strip-nav button { width: 38px; }
+  .ev-strip-nav button { width: 44px; }
   .ev-strip-nav button::before, .ev-strip-nav button::after { display: none; }
 
   /* The globe's button stands over the sheet's right end, the credits over its left. */
   .viewbtn { left: auto; right: 8px; bottom: calc(10px + var(--over)); width: 44px; height: 44px; }
+  #map-home { bottom: calc(62px + var(--over)); }
+  #first-hint { left: 8px; right: 8px; bottom: calc(66px + var(--over)); width: auto; max-width: none; transform: none; }
+  #app:has(#ev-strip:not([style*="none"])) #first-hint { display: none; }
   #map .leaflet-bottom.leaflet-right, #globe > .leaflet-control-attribution {
-    left: 0; right: auto; bottom: var(--over); max-width: calc(100% - 66px); box-sizing: border-box; }
+    left: 0; right: auto; bottom: var(--hidden, 0); max-width: calc(100% - 66px); box-sizing: border-box; }
+
+  /* Lettering on the map, like its place names. One line shows: beside a long credit the
+     companion site wraps out of sight. */
+  .leaflet-container .leaflet-control-attribution { background: none; border: 0; padding: 0 8px; height: 1.7em; overflow: hidden;
+    --halo: 0 0 2px var(--card, #F7F3EA); text-shadow: var(--halo), var(--halo), var(--halo), var(--halo); }
+  .leaflet-control-attribution .sister { display: inline-block; white-space: pre; }
 
   /* The sheet. Its parts keep one 16px margin. */
   #library, body.motion #library, body.motion #library.hidden {
@@ -1510,12 +1599,13 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
     transition: height .26s cubic-bezier(.3,.7,.3,1);
   }
   #map { transition: transform .26s cubic-bezier(.3,.7,.3,1); }
-  body.sheet-drag #library, body.sheet-drag #map { transition: none; }
+  #map .leaflet-bottom.leaflet-right, #globe > .leaflet-control-attribution { transition: bottom .26s cubic-bezier(.3,.7,.3,1); }
+  body.sheet-drag :is(#library, #map, #map .leaflet-bottom, #globe > .leaflet-control-attribution) { transition: none; }
   .sheet-grip { flex: none; position: relative; height: 13px; width: 100%; padding: 0; background: none; border: 0;
     cursor: grab; touch-action: none; }
   .sheet-grip::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 3px; margin-left: -18px;
     background: var(--ink-3, #8B8F8C); opacity: .6; }
-  .sheet-grip::after { content: ""; position: absolute; inset: -16px 0 -8px; }   /* the reach of a finger */
+  .sheet-grip::after { content: ""; position: absolute; inset: 0 0 -8px; }   /* the reach of a finger, short of the credits above */
   .sheet-grip:focus-visible { outline: 1.5px solid var(--accent, #4F8D74); outline-offset: -2px; }
 
   /* The five millennia, while no one eclipse is selected. */
@@ -1536,29 +1626,44 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
   #typeseg .slip.on { color: var(--ink, #2B2A26);
     background: linear-gradient(var(--spark, #B23A2E) 0 0) center bottom 7px / calc(100% - 16px) 2px no-repeat; }
   #modeseg { flex: none; margin: 2px 0 10px; border: 0.7px solid var(--hair, #D3CFC5); }
-  #modeseg .opt { flex: none; min-width: 64px; height: 32px; padding: 2px 12px 0; }
+  #modeseg .opt { position: relative; flex: none; min-width: 52px; height: 32px; padding: 0 10px; }
+  #modeseg .opt::after { content: ""; position: absolute; inset: -6px 0; }   /* the reach of a finger */
   #modeseg .opt.on { box-shadow: none; }
 
-  /* The count within the era gives way where both do not fit on the line. */
-  #reccount { flex: 1 1 0; flex-flow: row wrap; align-items: baseline; justify-content: flex-end; gap: 0 10px;
-    height: 20px; margin-bottom: 8px; padding: 0; line-height: 20px; border: 0; overflow: hidden; }
+  /* Full height is for the list: the timeline folds into the years it spans, which open it. */
+  .tl-span { display: none; flex: none; position: relative; box-sizing: border-box; height: 34px; margin: 2px 0 10px 8px; padding: 0 8px;
+    border: 0.7px solid var(--hair, #D3CFC5); background: none; font-size: var(--fs-body); color: var(--accent-ink, #3C6E5A); white-space: nowrap; }
+  .tl-open .tl-span { background: var(--wash-subject); }
+  .tl-span::after { content: ""; position: absolute; inset: -6px 0; }
+  #library[data-snap="full"] .tl-span { display: block; }
+  #library[data-snap="full"]:not(.tl-open) > #timeline { height: 0; margin-bottom: 0; }
+  #library[data-snap="full"]:not(.tl-open) > .rail-head { border-top: 0; }
+
+  /* One line shows: a count that does not fit wraps out of sight, the era's before the total.
+     The way to earlier entries takes what is left and stands in the middle of it. */
+  .rh-tally { flex: 1 1 0; min-width: 0; display: flex; flex-flow: row wrap; justify-content: flex-end;
+    height: 38px; margin-bottom: 8px; overflow: hidden; }
+  #reccount { display: contents; }
+  #reccount > span { flex: none; line-height: 38px; letter-spacing: .02em; white-space: nowrap; }
+  #reccount > .rc-era { margin-left: 12px; }
+  .rh-tally > .ec-load { flex: 1 0 24px; height: 38px; min-height: 0; padding: 0; border: 0; }
+  .rh-tally > .ec-load:is(:hover, .ec-load-flash) { background: none; }
 
   /* The list keeps some height behind the lowest sheet, since the map's bands are those of the
      cards in view, and room at its end for its last card to stand at the top. */
-  .list { flex: 1 0 200px; padding-bottom: calc(40vh - var(--safe-top) - var(--safe-bottom)); overscroll-behavior: contain; border-top: 0.7px solid var(--hair, #D3CFC5); }
+  .list { flex: 1 0 200px; padding-bottom: calc(40vh - var(--safe-top) - var(--safe-bottom)); overscroll-behavior: contain; border-top: 0.7px solid var(--hair, #D3CFC5);
+    mask-image: linear-gradient(#000 1px, transparent 1px, #000 12px); }   /* a line scrolled under the rule fades */
+  .list:has(> .list-empty) { padding-bottom: 0; }   /* else an old scroll hides the one line */
   .reccard, .evcard { padding-left: 16px; }
 
   /* A finger moves the text itself: a scrollbar only crowds the selection's thread. */
   .list, .sheet-card { scrollbar-width: none; }
   .list::-webkit-scrollbar, .sheet-card::-webkit-scrollbar { display: none; }
-  #library:not([data-snap="full"]) :is(.ec-load, .lnk-rule) { display: none; }
+  #library:not([data-snap="full"]) .ec-load { display: none; }
   .ec-load { min-height: 40px; }
-  #topbar .lnk-rule, #library .lnk-rule { display: flex; justify-content: space-around; margin: 0; gap: 0;
-    border-top: 0.7px solid var(--hair, #D3CFC5); }
-  .lnk-rule a { padding: 10px 6px; }
 
   /* With something selected the sheet is for reading it. */
-  #app:has(#ev-strip:not([style*="none"])) :is(#timeline, .rail-head, .ec-load, .lnk-rule) { display: none; }
+  #app:has(#ev-strip:not([style*="none"])) :is(#timeline, .rail-head, .ec-load) { display: none; }
 
   /* The observation card, in the list's place while it is open. */
   .sheet-card { display: none; }
@@ -1582,10 +1687,22 @@ html:is([lang^="zh"], [lang^="ja"]) :is(.rc-note, .rp-note, .op-note, .eclipse-e
 @media (max-width: 459.98px) {
   .ev-strip-l1.is-dated .ev-strip-tail { display: none; }
 }
+
+/* OpenHistoricalMap in full and the companion site need 346px beside the globe's button. */
+@media (max-width: 411.98px) {
+  .ohm-name { display: none; }
+  .leaflet-control-attribution .ohm-short { display: inline; }
+}
 @media (max-width: 374.98px) {
-  .ev-strip-nav button { width: 34px; }
+  .ev-strip-nav button { width: 40px; }
+}
+
+/* CARTO's credit alone takes two lines here, and its licence wants both. */
+@media (max-width: 359.98px) {
+  .leaflet-container .leaflet-control-attribution { height: auto; }
+  .leaflet-control-attribution .sister { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #library, #map, #timeline { transition: none !important; }
+  #library, #map, #timeline, #map .leaflet-bottom, #globe > .leaflet-control-attribution { transition: none !important; }
 }

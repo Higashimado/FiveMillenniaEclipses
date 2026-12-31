@@ -615,6 +615,9 @@ const Eclipse = (() => {
     let maxLen = 0;
     for (const seg of segs) if (seg && seg.length > maxLen) maxLen = seg.length;
     if (maxLen < 6) return;
+
+    // A phone has room for one label to a curve.
+    if (window.Sheet && Sheet.isOn()) segs = [segs.find((seg) => seg && seg.length === maxLen)];
     for (const seg of segs) {
       if (!seg || seg.length < 6 || seg.length < 0.5 * maxLen) continue;
       const i = anchorIndex(seg, refLng);
@@ -1483,9 +1486,16 @@ const Eclipse = (() => {
       for (const lvl of cc.magContours) {
         if (lvl.mag >= 1.0) continue;
         const tip = curveName('magContour', lvl.mag);
-        for (const side of [asCompact(lvl.sideA), asCompact(lvl.sideB)]) {
-          const segs = splitOnNull(side);
+        const sides = [asCompact(lvl.sideA), asCompact(lvl.sideB)].map(splitOnNull);
+
+        // Every other curve carries its figure, 0.20 and 0.60 going without; on a phone, on the
+        // one side where it is longer.
+        const long = (segs) => segs.reduce((n, seg) => n + seg.length, 0);
+        const lesser = window.Sheet && Sheet.isOn() ? sides[+(long(sides[0]) >= long(sides[1]))] : null;
+        const labelled = Math.round(lvl.mag * 10) % 4 === 0;
+        for (const segs of sides) {
           for (const seg of segs) addPolyline(seg, opts, layer, tip);
+          if (!labelled || segs === lesser) continue;
           placeContourLabel(
             segs,
             lvl.mag.toFixed(2),

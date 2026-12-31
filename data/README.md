@@ -17,7 +17,7 @@
 | [`records/`](records/) | Historical records, source catalogue, file index, local visibility | [`records/README.md`](records/README.md) | [`js/atlas.js`](../js/atlas.js) |
 | [`concordance/`](concordance/) | Lookup tables: star names, era names, places, civilizations, regions, organizations, calendars, persons, terms, celestial bodies | [`concordance/README.md`](concordance/README.md) | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js), [`js/seal.js`](../js/seal.js), [`js/notes.js`](../js/notes.js), [`js/supplied.js`](../js/supplied.js) |
 | [`eclipses/`](eclipses/) | Solar and lunar eclipse catalogue, per-event contact curves, Besselian elements | [`eclipses/README.md`](eclipses/README.md) | [`js/eclipse-loader.js`](../js/eclipse-loader.js), [`js/eclipse.js`](../js/eclipse.js) |
-| [`sky/`](sky/) | Orbits of the comets and places of the novae and supernovae the records name | [`sky/README.md`](sky/README.md) | [`js/sky-marks.js`](../js/sky-marks.js) |
+| [`sky/`](sky/) | Comets, novae and supernovae: orbits, places, dates and magnitudes | [`sky/README.md`](sky/README.md) | [`js/sky-marks.js`](../js/sky-marks.js) |
 | [`web/`](web/) | The records and the eclipse tables cut into small files, generated from the two directories above | [`web/README.md`](web/README.md) | [`js/atlas.js`](../js/atlas.js), [`js/eclipse-loader.js`](../js/eclipse-loader.js) |
 | [`i18n/`](i18n/) | Interface strings | Below | [`js/i18n.js`](../js/i18n.js) |
 

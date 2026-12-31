@@ -1,12 +1,12 @@
 # 来源 · Sources
 
-本库共有来源 1420 项，按体裁大致分为史册、报刊、学志、杂录四类。本文档先依四类逐条列出来源、年代与条目数。史册部分的条目数按日食、月食、掩犯、合聚、客星、彗孛六类给出；报刊、学志的条目数按其下小类给出；杂录的来源复杂，不单列条目数，按文明聚类给出。本文档的统计数据出自 [`data/records/sources.json`](data/records/sources.json)，有出入时以 JSON 文件为准。
+本库共有来源 1610 项，按体裁大致分为史册、报刊、学志、杂录四类。本文档先依四类逐条列出来源、年代与条目数。史册部分的条目数按日食、月食、掩犯、合聚、客星、彗孛六类给出；报刊、学志的条目数按其下小类给出；杂录的来源复杂，不单列条目数，按文明聚类给出。本文档的统计数据出自 [`data/records/sources.json`](data/records/sources.json)，有出入时以 JSON 文件为准。
 
-The corpus draws on 1420 sources, which fall broadly into four classes by genre: Histories, Newspapers, Learned writings and Miscellanea. This document first lists the sources class by class, with the period and record counts of each. For the Histories the records are counted under six phenomena: solar eclipses, lunar eclipses, appulses, conjunctions, guest stars and comets. For Newspapers and Learned writings they are counted by subgenre. The Miscellanea are too varied to count source by source and are grouped by civilization instead. The figures in this document are generated from [`data/records/sources.json`](data/records/sources.json), which is the authoritative version.
+The corpus draws on 1610 sources, which fall broadly into four classes by genre: Histories, Newspapers, Learned writings and Miscellanea. This document first lists the sources class by class, with the period and record counts of each. For the Histories the records are counted under six phenomena: solar eclipses, lunar eclipses, appulses, conjunctions, guest stars and comets. For Newspapers and Learned writings they are counted by subgenre. The Miscellanea are too varied to count source by source and are grouped by civilization instead. The figures in this document are generated from [`data/records/sources.json`](data/records/sources.json), which is the authoritative version.
 
 ## 史册
 
-史册含本纪、天文志、五行志、实录、会要、编年，共六种类型，按书目整体判定。本节逐一列出各史册，并标明其所属小类；东亚以外只有一个条目的来源，并入各表之后的“单一条目来源”。**本纪**以帝王为主线，通常仅记日食及其日期。**天文志**由史官根据钦天监等朝廷天文机构的观测档案汇编，天象类型丰富，且有时刻、食分、宿度等详细信息。**五行志**由史官根据灾异学说汇编，天象之后多附人事应验。**实录**为藏于宫内的朝政记录，多有对天象的事前预报和应对措施。**会要**记录朝代典章制度。**编年**则是以时间为线索的史书总称。史册来源现以中国为主，朝鲜、越南、日本为辅，亚、欧、非、美其余文明各有零散记录；年代自《春秋》前 720 年起，至《清史稿·本纪》1911 年止，条目总计 12 517 条，占全库的 66.3%．
+史册含本纪、天文志、五行志、实录、会要、编年，共六种类型，按书目整体判定。本节逐一列出各史册，并标明其所属小类；东亚以外只有一个条目的来源，并入各表之后的“单一条目来源”。**本纪**以帝王为主线，通常仅记日食及其日期。**天文志**由史官根据钦天监等朝廷天文机构的观测档案汇编，天象类型丰富，且有时刻、食分、宿度等详细信息。**五行志**由史官根据灾异学说汇编，天象之后多附人事应验。**实录**为藏于宫内的朝政记录，多有对天象的事前预报和应对措施。**会要**记录朝代典章制度。**编年**则是以时间为线索的史书总称。史册来源现以中国为主，朝鲜、越南、日本为辅，亚、欧、非、美其余文明各有零散记录；年代自《春秋》前 720 年起，至《清史稿·本纪》1911 年止，条目总计 13 212 条，占全库的 62.5%．
 
 ### 中华
 
@@ -17,6 +17,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 [《汉书·天文志》](https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7026) | 天文志 | 前 147 – 前 5 |  |  |  |  | 6 | 11 | 17
 [《后汉书·五行六》](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7108) | 五行志 | 26 – 219 | 64 |  |  |  |  |  | 64
 [《后汉书·天文志》](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7102) | 天文志 | 55 – 213 | 1 |  |  |  | 9 | 15 | 25
+[《文献通考》](https://zh.wikisource.org/wiki/%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | 会要 | 61 | 1 |  |  |  |  |  | 1
 [《后汉书》](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B72) | 编年 | 65 | 1 |  |  |  |  |  | 1
 [《宋书·五行志》](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B734) | 五行志 | 221 – 479 | 73 |  |  |  |  |  | 73
 [《晋书·天文志》](https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7013) | 天文志 | 222 – 419 |  | 1 |  |  | 6 | 47 | 54
@@ -26,32 +27,37 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 [《南齐书·天文志》](https://zh.wikisource.org/wiki/%E5%8D%97%E9%BD%8A%E6%9B%B8/%E5%8D%B712) | 天文志 | 480 – 499 | 5 | 8 |  |  |  |  | 13
 [《隋书·天文志》](https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B721) | 天文志 | 502 – 617 | 11 | 2 | 150 | 12 | 1 | 20 | 196
 [《北齐书》](https://zh.wikisource.org/wiki/北齊書) | 编年 | 565 |  |  |  |  |  | 2 | 2
+[《唐会要》](https://zh.wikisource.org/wiki/%E5%94%90%E6%9C%83%E8%A6%81_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | 会要 | 618 – 763 |  | 57 |  |  |  |  | 57
 [《新唐书·天文志》](https://zh.wikisource.org/wiki/%E6%96%B0%E5%94%90%E6%9B%B8/%E5%8D%B7033) | 天文志 | 618 – 906 | 89 |  | 368 | 1 | 4 | 50 | 512
 [《旧唐书·天文志》](https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B736) | 天文志 | 626 – 839 | 1 | 1 |  |  |  | 18 | 20
 [《旧五代史·天文志》](https://zh.wikisource.org/wiki/%E8%88%8A%E4%BA%94%E4%BB%A3%E5%8F%B2/%E5%8D%B7139) | 天文志 | 911 – 959 | 9 | 11 |  |  |  | 6 | 26
 [《辽史·本纪》](https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B722) | 本纪 | 921 – 1075 | 9 |  |  |  |  |  | 9
+[《五代会要》](https://zh.wikisource.org/wiki/%E4%BA%94%E4%BB%A3%E6%9C%83%E8%A6%81_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | 会要 | 938 – 956 | 1 | 1 |  |  |  |  | 2
 [《辽史》](https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B722) | 编年 | 941 – 1097 |  |  |  |  | 1 | 5 | 6
 [《宋会要辑稿》瑞异](http://thdl.ntu.edu.tw/L303_SongHuiYao/RetrieveDocs.php) | 会要 | 960 – 1230 | 43 | 1 |  |  | 2 | 23 | 69
 [《宋史·天文志》](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053) | 天文志 | 960 – 1275 | 121 | 149 | 4 388 |  | 9 | 29 | 4 696
 [《宋会要辑稿》运历](http://thdl.ntu.edu.tw/L303_SongHuiYao/RetrieveDocs.php) | 会要 | 1052 – 1186 |  | 3 |  |  |  |  | 3
-[《金史·天文志》](https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B720) | 天文志 | 1120 – 1233 | 8 | 25 | 193 | 4 | 2 | 6 | 238
+[《金史·天文志》](https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B720) | 天文志 | 1120 – 1233 | 8 | 26 | 193 | 4 | 2 | 6 | 239
 [《钦定续文献通考》](https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E7%BA%8C%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | 会要 | 1154 – 1641 | 22 | 151 |  |  | 2 | 6 | 181
 [《元史·天文志》](https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7049) | 天文志 | 1264 – 1367 | 35 |  | 520 | 8 | 1 | 19 | 583
 [《续资治通鉴》](https://zh.wikisource.org/wiki/續資治通鑑) | 编年 | 1275 | 1 |  |  |  |  |  | 1
 [《明史·天文志》](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B726) | 天文志 | 1368 – 1642 |  |  | 1 006 | 46 | 23 | 55 | 1 130
 [《明史·本纪》](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B72) | 本纪 | 1371 – 1643 | 76 |  |  |  |  |  | 76
-[《罪惟录》](https://zh.wikisource.org/wiki/%E7%BD%AA%E6%83%9F%E9%8C%84_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29) | 天文志 | 1382 – 1639 | 4 |  |  |  | 1 | 4 | 9
+[《罪惟录》](https://zh.wikisource.org/wiki/%E7%BD%AA%E6%83%9F%E9%8C%84_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29) | 天文志 | 1382 – 1639 | 6 |  |  |  | 1 | 4 | 11
 [《清实录》](https://zh.wikisource.org/wiki/%E6%B8%85%E5%AF%A6%E9%8C%84) | 实录 | 1607 – 1815 | 8 | 13 |  |  |  | 14 | 35
 [《清史稿·天文志》](https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B737) | 天文志 | 1618 – 1796 | 50 |  | 357 |  |  | 25 | 432
 [《清史稿·本纪》](https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B716) | 本纪 | 1646 – 1911 | 33 |  |  |  |  |  | 33
+[《皇朝文献通考》](https://zh.wikisource.org/wiki/%E7%9A%87%E6%9C%9D%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | 会要 | 1648 – 1786 |  | 109 |  |  |  |  | 109
 
 ### 韩国
 
 来源 | 小类 | 年代 | 日 | 月 | 掩 | 合 | 客 | 彗 | 合计
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [《三国史记》](https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B701) | 编年 | 前 54 – 911 | 42 |  |  |  | 3 | 9 | 54
-[《高丽史·天文志》](https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AB) | 天文志 | 989 – 1392 | 118 | 94 | 1 922 | 4 | 3 | 53 | 2 194
+[《高丽史·天文志》](https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AB) | 天文志 | 989 – 1392 | 119 | 197 | 1 922 | 4 | 3 | 53 | 2 298
 [《朝鲜王朝实录》](https://zh.wikisource.org/wiki/%E6%9C%9D%E9%AE%AE%E7%8E%8B%E6%9C%9D%E5%AF%A6%E9%8C%84) | 实录 | 1400 – 1863 | 84 | 31 |  |  | 65 | 316 | 496
+[《乱中杂录》](https://dl.ndl.go.jp/pid/987718) | 编年 | 1596 – 1638 | 3 | 2 | 1 |  | 1 | 4 | 11
+[《梅泉野录》](https://zh.wikisource.org/wiki/%E6%A2%85%E6%B3%89%E9%87%8E%E9%8C%84) | 编年 | 1894 | 1 |  |  |  |  |  | 1
 
 ### 日本
 
@@ -59,11 +65,28 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [《日本书纪》](https://zh.wikisource.org/wiki/日本書紀) | 编年 | 628 – 682 | 2 |  |  |  |  |  | 2
 [《六国史》](https://zh.wikisource.org/wiki/%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80/%E5%8D%B7%E7%AC%AC%E4%B8%89%E5%8D%81) | 编年 | 680 – 887 | 97 | 4 |  |  |  |  | 101
+[《日本纪略》](https://dl.ndl.go.jp/pid/991095) | 编年 | 715 – 1029 | 23 | 8 |  |  |  |  | 31
 [《续日本纪》](https://zh.wikisource.org/wiki/續日本紀) | 编年 | 718 – 773 |  |  |  |  | 1 | 3 | 4
+[《扶桑略记》](https://dl.ndl.go.jp/pid/991096) | 编年 | 794 – 1085 | 8 | 7 |  |  |  |  | 15
 [《续日本后纪》](https://zh.wikisource.org/wiki/續日本後紀) | 编年 | 837 – 842 |  |  |  |  |  | 4 | 4
 [《日本文德天皇实录》](https://zh.wikisource.org/wiki/日本文德天皇實錄) | 实录 | 852 |  |  |  |  |  | 1 | 1
 [《日本三代实录》](https://zh.wikisource.org/wiki/日本三代實錄) | 实录 | 864 – 877 |  |  |  |  | 1 | 3 | 4
 [《扶桑略记》《百炼抄》《吾妻镜》](https://zh.wikisource.org/wiki/%E6%89%B6%E6%A1%91%E7%95%A5%E8%A8%98/%E7%AC%AC023) | 编年 | 898 – 1265 | 20 |  |  |  |  |  | 20
+[《本朝世纪》](https://dl.ndl.go.jp/pid/991098) | 编年 | 945 – 1154 | 4 | 10 |  |  |  |  | 14
+[《百炼抄》](https://dl.ndl.go.jp/pid/991104) | 编年 | 1162 – 1258 | 9 | 16 |  |  |  |  | 25
+[《吾妻镜》](https://dl.ndl.go.jp/pid/991111) | 编年 | 1190 – 1263 | 3 | 10 |  |  |  |  | 13
+[《续史愚抄》](https://dl.ndl.go.jp/pid/991108) | 编年 | 1260 – 1777 | 91 | 127 |  |  |  |  | 218
+[《德川实纪》](https://dl.ndl.go.jp/pid/772965) | 编年 | 1603 – 1731 | 8 |  |  |  |  |  | 8
+[《岩邑年代记》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1680 – 1737 |  |  |  |  |  | 2 | 2
+[《日野氏录志》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1696 – 1744 |  |  |  |  |  | 3 | 3
+[《毛利家年表》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1737 – 1811 |  |  |  |  |  | 6 | 6
+[《草舍年表》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1742 – 1835 |  |  |  |  |  | 5 | 5
+[《年表》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1743 – 1858 |  |  |  |  |  | 3 | 3
+[《元文后记》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1744 – 1763 | 1 |  |  |  |  | 1 | 2
+[《武江年表》](https://dl.ndl.go.jp/pid/949631) | 编年 | 1754 – 1859 | 2 | 3 |  |  |  |  | 5
+[《宝历后记》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1769 – 1773 |  |  |  |  | 1 | 3 | 4
+[《续德川实纪》](https://dl.ndl.go.jp/pid/1917812) | 编年 | 1795 – 1808 | 1 | 1 |  |  |  |  | 2
+[《御家年表》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | 编年 | 1825 – 1835 |  |  |  |  |  | 2 | 2
 
 ### 琉球
 
@@ -77,7 +100,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [《大越史记全书·本纪》](https://zh.wikisource.org/wiki/%E5%A4%A7%E8%B6%8A%E5%8F%B2%E8%A8%98%E5%85%A8%E6%9B%B8) | 编年 | 993 – 1669 | 32 | 20 |  |  |  | 35 | 87
 [《大越史记全书·本纪续编》](https://zh.wikisource.org/wiki/%E5%A4%A7%E8%B6%8A%E5%8F%B2%E8%A8%98%E5%85%A8%E6%9B%B8) | 编年 | 1676 – 1774 | 15 | 12 |  |  |  | 8 | 35
-[《大南实录》](https://zh.wikisource.org/wiki/%E5%A4%A7%E5%8D%97%E5%AF%94%E9%8C%84) | 实录 | 1840 – 1887 | 15 | 2 |  |  |  | 10 | 27
+[《大南实录》](https://zh.wikisource.org/wiki/%E5%A4%A7%E5%8D%97%E5%AF%94%E9%8C%84) | 实录 | 1802 – 1887 | 20 | 2 |  |  |  | 10 | 32
 
 ### 西夏
 
@@ -92,7 +115,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 [Agapius of Hierapolis, *Kitāb al-ʿUnwān*](https://archive.org/details/ChroniqueDAgapiusHierapolisComplet) | 编年 | 418 – 760 | 5 |  |  |  |  | 4 | 9
 [Elias of Nisibis, *Opus chronologicum*](https://archive.org/details/eliae-metropolitae-nisibeni-opus-chronologicum) | 编年 | 484 – 1019 | 5 | 25 |  |  | 1 | 2 | 33
 [Michael the Syrian](https://archive.org/details/MichelLeSyrien3) | 编年 | 512 – 1191 | 9 | 2 |  |  |  |  | 11
-[Ibn al-Athir, *al-Kamil fi al-Ta'rikh*](https://archive.org/details/kamil-Tornberg) | 编年 | 819 – 1226 | 6 | 16 |  |  |  |  | 22
+[Ibn al-Athir, *al-Kamil fi al-Ta'rikh*](https://archive.org/details/kamil-Tornberg) | 编年 | 819 – 1226 | 6 | 16 |  |  |  | 1 | 23
 [al-Ṭabarī, *Taʾrīkh al-rusul wa-al-mulūk*](https://archive.org/details/tarkhalrusulwaal12abaruoft) | 编年 | 867 – 893 | 1 | 4 |  |  |  |  | 5
 [Ibn al-Jawzī, *al-Muntaẓam fī taʾrīkh al-mulūk wa-al-umam*](https://archive.org/details/AAlexandrina-140406) | 编年 | 882 – 1178 | 5 | 6 |  |  |  |  | 11
 [Miskawayh, *Tajārib al-umam*](https://archive.org/details/eclipseofabbasid01unse) | 编年 | 933 – 940 |  | 2 |  |  |  |  | 2
@@ -101,6 +124,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 [Samuel of Ani](https://archive.org/details/collectiondhist00arhagoog) | 编年 | 1113 – 1133 | 2 |  |  |  |  |  | 2
 [《拉苏勒王朝史珠串》](https://archive.org/details/india.history.resource.84905) | 编年 | 1298 – 1398 | 2 | 1 |  |  |  |  | 3
 [《泪谷》](https://archive.org/details/emekhabakhasefer00joseuoft) | 编年 | 1475 – 1577 |  | 1 |  |  |  | 1 | 2
+[《大卫的后裔》](https://real-r.mtak.hu/1635/) | 编年 | 1544 – 1572 |  | 4 |  |  | 1 |  | 5
 [《阿巴斯饰世史》](https://archive.org/details/aalam-ara) | 编年 | 1577 – 1618 |  |  |  |  |  | 3 | 3
 [Muṣṭafā Naʿīmā, *Tārīḫ-i Naʿīmā*](https://archive.org/details/trkhtrkht02naimuoft) | 编年 | 1621 – 1654 | 5 | 5 |  |  |  |  | 10
 
@@ -108,7 +132,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
   <summary><b>单一条目来源</b></summary>
   <br>
 
-叙利亚[《柱头修士约书亚编年史》](https://archive.org/details/chronicleofjoshu00josh)；阿拉伯[《医师列传》](https://archive.org/details/AAlexandrina-160784)；亚美尼亚 [Matthew of Edessa](https://archive.org/details/bub_gb_YlkuAAAAQAAJ)、[Gregory the Priest, *Continuation of Matthew of Edessa*](https://archive.org/details/bub_gb_YlkuAAAAQAAJ)、[Zakaria, *Mémoires historiques sur les Sofis*](https://archive.org/details/collectiondhist00arhagoog)、[Abraham of Crete](https://archive.org/details/collectiondhist00arhagoog)；犹太[《世代次序》](https://archive.org/details/sefersederhadoro01heiluoft)；格鲁吉亚 [*Chronique géorgienne*](https://archive.org/details/chroniquegorgie00unkngoog)．
+叙利亚[《柱头修士约书亚编年史》](https://archive.org/details/chronicleofjoshu00josh)；阿拉伯[《医师列传》](https://archive.org/details/AAlexandrina-160784)；亚美尼亚 [Matthew of Edessa](https://archive.org/details/bub_gb_YlkuAAAAQAAJ)、[Gregory the Priest, *Continuation of Matthew of Edessa*](https://archive.org/details/bub_gb_YlkuAAAAQAAJ)、[Zakaria, *Mémoires historiques sur les Sofis*](https://archive.org/details/collectiondhist00arhagoog)、[Abraham of Crete](https://archive.org/details/collectiondhist00arhagoog)；犹太[《世代次序》](https://archive.org/details/sefersederhadoro01heiluoft)；奥斯曼 [Peçevî İbrahim, *Tarih-i Peçevî*](https://archive.org/details/tarihipeevi01peuoft)、[Ahmed Cevdet Paşa, *Tarih-i Cevdet*](https://archive.org/details/trhicevdet08ahmeuoft)；格鲁吉亚 [*Chronique géorgienne*](https://archive.org/details/chroniquegorgie00unkngoog)．
 
 </details>
 
@@ -200,6 +224,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 [Bartošek of Drahonice, *Chronicon Bartossii de Drahonicz*](https://archive.org/details/fontesrerumbohe00goog) | 编年 | 1433 | 1 |  |  |  |  | 1 | 2
 [《古塞尔维亚题记与铭文》](https://archive.org/details/184366152I) | 编年 | 1433 – 1836 | 12 | 5 |  |  |  | 6 | 23
 [*Sofia Second Chronicle (Sofiyskaya vtoraya letopis')*](https://archive.org/details/6-2_20241122) | 编年 | 1472 – 1533 | 1 |  |  |  |  | 1 | 2
+[Bartolomé de las Casas, *Historia de las Indias*](https://archive.org/details/historiaindias02casarich) | 编年 | 1494 |  | 2 |  |  |  |  | 2
 [《舍普希·拉茨科·马泰编年史》](https://epa.oszk.hu/00000/00030/00249/pdf/VU-1858_05_49_12_05.pdf) | 编年 | 1531 – 1618 |  |  |  |  | 1 | 5 | 6
 [《斯卡尔兹奥年鉴》](https://archive.org/details/AnnalarBiornsaSk000043700v2BjorReyk) | 编年 | 1556 – 1631 | 1 | 4 |  |  |  | 5 | 10
 [*Rocznik świętokrzyski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203) | 编年 | 1556 |  |  |  |  |  | 2 | 2
@@ -215,7 +240,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
   <summary><b>单一条目来源</b></summary>
   <br>
 
-拜占庭[《复活节编年史》](https://archive.org/details/bub_gb_8CQAAAAAYAAJ)[《普罗克洛传》](https://archive.org/details/bub_gb_xF7lDl7vEI4C)[《尼基乌的约翰编年史》](https://archive.org/details/ChroniqueDeJeanvqueDeNikiou.)[《历史》](https://archive.org/details/leonisdiaconica00theogoog)、[Anna Komnene](https://archive.org/details/annaecomnenaeal01schogoog)、[Makarios Melissenos, *Chronicon Maius*](https://archive.org/details/bub_gb__OdmcE6lNsIC)；不列颠[《英吉利教会史》](https://archive.org/details/venerabilisbaeda01bede)、[*Anglo-Saxon Chronicle (Parker Chronicle, MS A)*](https://archive.org/details/twoofsaxonchroni00earluoft)、[*Anglo-Saxon Chronicle, Peterborough (Laud) manuscript 'E'*](https://archive.org/details/anglosaxonchroni01thor)、[John of Worcester, *Chronicon ex chronicis*](https://archive.org/details/florentiiwigorni02flor)、[Walter Bower, *Scotichronicon*](https://archive.org/details/bim_eighteenth-century_joannis-de-fordun-scotic_fordun-john_1759_2)；凯尔特 [*Annals of Tigernach*](https://archive.org/details/annalsoftigernac00stokuoft)；神圣罗马[《圣贝尔坦年代记》](https://archive.org/stream/annalesbertinian00wait/annalesbertinian00wait_djvu.txt)、[Regino of Prüm, *Chronicon*](https://archive.org/details/reginonisabbatis50regi)、[*Annales Hildesheimenses*](https://www.dmgh.de/mgh_ss_3/index.htm)、[*Annales Marbacenses qui dicuntur (Cronica Hohenburgensis cum continuatione Neoburgensi)*](https://www.dmgh.de/mgh_ss_rer_germ_9/index.htm)、[Jacob Balde](https://archive.org/details/deeclipsisolaria00bald)；西班牙 [*Annales Castellani Antiquiores (Anales castellanos primeros)*](https://reunido.uniovi.es/index.php/TSP/article/view/9449)、[*Chronicon Cerratense*](https://archive.org/details/espaasagradath02fluoft)、[Andrés Bernáldez, *Historia de los Reyes Católicos D. Fernando y Doña Isabel*](https://archive.org/details/historiadelosrey00bern)、[Ferdinand Columbus, *Historie (1571)*](https://archive.org/details/historiedelsdfer00coln)、[*Relación muy circunstanciada de lo ocurrido en el Real y Campo de la Isla de Zubú*](https://archive.org/details/colecciondocument03seririch)、[《菲律宾群岛志》](https://archive.org/details/philippineisland15blai)、[Diego Aduarte, *Historia de la Provincia del Sancto Rosario de la Orden de Predicadores*](https://archive.org/details/philippineisland31blai)、[Casimiro Díaz, *Conquistas de las Islas Filipinas*](https://archive.org/details/philippineisland42blai)；波兰 [*Rocznik wielkopolski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%202)、[*Rocznik Lubiąski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203)、[*Rocznik małopolski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203)、[*Rocznik wrocławski dawny*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203)、[*Rocznik Chotelskiego*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203)、[*Compilatoris veteris Trzemesznensis fragmenta*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%205)；法兰西 [Rodulfus Glaber, *Historiarum libri quinque*](https://archive.org/details/raoulglaberlesc00glabgoog)、[Robert of Torigny, *Chronica*](https://www.dmgh.de/mgh_ss_6/index.htm)、[*Le Petit Thalamus de Montpellier, Annales occitanes*](https://archive.org/details/thalamusparvusmontpellierma)、[Girard d'Auvergne, *Chronicon Girardi ab Arvernia*](https://archive.org/details/gri_33125008756906)、[*Chronique anonyme finissant en 1308*](https://archive.org/details/gri_33125008756906)、[*Chroniques de Saint-Denis*](https://archive.org/details/gri_33125016283307)、[Michel Pintoin, *Chronicorum Karoli Sexti*](https://archive.org/details/chroniquedurelig03dionuoft)；捷克 [*Excerpta de diversis chronicis*](https://archive.org/details/fontesrerumbohem04emle)、[*Di tutsch kronik von Behemlant*](https://archive.org/details/pramenydjineskc00unkngoog)、[Vavřinec of Březová, *Chronicon / Historia Hussitica*](https://archive.org/details/geschichtschreib01hofl)；意大利 [*Annales Placentini Gibellini*](https://www.dmgh.de/mgh_ss_18/)、[Salimbene de Adam, *Cronica*](https://archive.org/details/monumentagermani32pert)、[Fra Girolamo (Hieronymus) da Forlì, *Chronicon Foroliviense*](https://archive.org/details/p5rerumitalicarums19card)；葡萄牙 [*Chronicon Conimbricense*](https://archive.org/details/portugaliaemonumentahistoricascrv1)；北欧 [Sturla Þórðarson, *Hákonar saga Hákonarsonar*](https://archive.org/details/icelandicsagasot02stur)；罗斯 [*Russian Chronograph of 1512 (Russkii khronograf)*](https://archive.org/details/polnoesobranierusskihletopisejizdannoep94)、[《目击者编年史》](https://archive.org/details/samovydcya)[《十七世纪西南俄罗斯事件编年史》](https://archive.org/details/letopissobytijvjugozapadnojrossiivxvii43)；波罗的 [Dionysius Fabricius, *Livonicae historiae compendiosa series*](https://archive.org/details/ScriptoresRerumLivonicarum21848)、[Salomon Henning, *Lifflendische Churlendische Chronica*](https://archive.org/details/ScriptoresRerumLivonicarum21848)；希腊[《历史名录》](https://archive.org/details/satha-mesaionike-bibliotheke)；保加利亚[《里拉修道院史料》](https://archive.org/details/1901_20250112)。
+拜占庭[《复活节编年史》](https://archive.org/details/bub_gb_8CQAAAAAYAAJ)[《普罗克洛传》](https://archive.org/details/bub_gb_xF7lDl7vEI4C)[《尼基乌的约翰编年史》](https://archive.org/details/ChroniqueDeJeanvqueDeNikiou.)[《历史》](https://archive.org/details/leonisdiaconica00theogoog)、[Anna Komnene](https://archive.org/details/annaecomnenaeal01schogoog)、[Makarios Melissenos, *Chronicon Maius*](https://archive.org/details/bub_gb__OdmcE6lNsIC)；不列颠[《英吉利教会史》](https://archive.org/details/venerabilisbaeda01bede)、[*Anglo-Saxon Chronicle (Parker Chronicle, MS A)*](https://archive.org/details/twoofsaxonchroni00earluoft)、[*Anglo-Saxon Chronicle, Peterborough (Laud) manuscript 'E'*](https://archive.org/details/anglosaxonchroni01thor)、[John of Worcester, *Chronicon ex chronicis*](https://archive.org/details/florentiiwigorni02flor)、[Walter Bower, *Scotichronicon*](https://archive.org/details/bim_eighteenth-century_joannis-de-fordun-scotic_fordun-john_1759_2)、[William Camden, *Annales rerum Anglicarum et Hibernicarum regnante Elizabetha*](https://archive.org/details/bim_early-english-books-1475-1640_annales-rerum-anglicarum_camden-w_1615)、[Raphael Holinshed, *Holinshed's Chronicles of England, Scotland, and Ireland*](https://archive.org/details/10225169bsb)；凯尔特 [*Annals of Tigernach*](https://archive.org/details/annalsoftigernac00stokuoft)；神圣罗马[《圣贝尔坦年代记》](https://archive.org/stream/annalesbertinian00wait/annalesbertinian00wait_djvu.txt)、[Regino of Prüm, *Chronicon*](https://archive.org/details/reginonisabbatis50regi)、[*Annales Hildesheimenses*](https://www.dmgh.de/mgh_ss_3/index.htm)、[*Annales Marbacenses qui dicuntur (Cronica Hohenburgensis cum continuatione Neoburgensi)*](https://www.dmgh.de/mgh_ss_rer_germ_9/index.htm)、[Jacob Balde](https://archive.org/details/deeclipsisolaria00bald)；西班牙 [*Annales Castellani Antiquiores (Anales castellanos primeros)*](https://reunido.uniovi.es/index.php/TSP/article/view/9449)、[*Chronicon Cerratense*](https://archive.org/details/espaasagradath02fluoft)、[Andrés Bernáldez, *Historia de los Reyes Católicos D. Fernando y Doña Isabel*](https://archive.org/details/historiadelosrey00bern)、[Ferdinand Columbus, *Historie (1571)*](https://archive.org/details/historiedelsdfer00coln)、[*Relación muy circunstanciada de lo ocurrido en el Real y Campo de la Isla de Zubú*](https://archive.org/details/colecciondocument03seririch)、[《菲律宾群岛志》](https://archive.org/details/philippineisland15blai)、[Diego Aduarte, *Historia de la Provincia del Sancto Rosario de la Orden de Predicadores*](https://archive.org/details/philippineisland31blai)、[Casimiro Díaz, *Conquistas de las Islas Filipinas*](https://archive.org/details/philippineisland42blai)；波兰 [*Rocznik wielkopolski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%202)、[*Rocznik Lubiąski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203)、[*Rocznik małopolski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203)、[*Rocznik wrocławski dawny*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203)、[*Rocznik Chotelskiego*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203)、[*Compilatoris veteris Trzemesznensis fragmenta*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%205)；法兰西[《穆宗年代记》](https://archive.org/details/gri_33125006186577)、[Rodulfus Glaber, *Historiarum libri quinque*](https://archive.org/details/raoulglaberlesc00glabgoog)、[Robert of Torigny, *Chronica*](https://www.dmgh.de/mgh_ss_6/index.htm)、[*Le Petit Thalamus de Montpellier, Annales occitanes*](https://archive.org/details/thalamusparvusmontpellierma)、[Girard d'Auvergne, *Chronicon Girardi ab Arvernia*](https://archive.org/details/gri_33125008756906)、[*Chronique anonyme finissant en 1308*](https://archive.org/details/gri_33125008756906)、[*Chroniques de Saint-Denis*](https://archive.org/details/gri_33125016283307)、[Michel Pintoin, *Chronicorum Karoli Sexti*](https://archive.org/details/chroniquedurelig03dionuoft)、[Agrippa d'Aubigné, *Histoire universelle*](https://archive.org/details/histoireunivers04aubi)、[Jacques-Auguste de Thou, *Historiarum sui temporis libri*](https://archive.org/details/bub_gb_4eJrGbgaXW4C)；意大利[《威尼斯编年史》](https://archive.org/details/gri_33125006186619)、[*Annales Placentini Gibellini*](https://www.dmgh.de/mgh_ss_18/)、[Salimbene de Adam, *Cronica*](https://archive.org/details/monumentagermani32pert)、[Fra Girolamo (Hieronymus) da Forlì, *Chronicon Foroliviense*](https://archive.org/details/p5rerumitalicarums19card)；捷克 [*Excerpta de diversis chronicis*](https://archive.org/details/fontesrerumbohem04emle)、[*Di tutsch kronik von Behemlant*](https://archive.org/details/pramenydjineskc00unkngoog)、[Vavřinec of Březová, *Chronicon / Historia Hussitica*](https://archive.org/details/geschichtschreib01hofl)；葡萄牙 [*Chronicon Conimbricense*](https://archive.org/details/portugaliaemonumentahistoricascrv1)；北欧 [Sturla Þórðarson, *Hákonar saga Hákonarsonar*](https://archive.org/details/icelandicsagasot02stur)；罗斯 [*Russian Chronograph of 1512 (Russkii khronograf)*](https://archive.org/details/polnoesobranierusskihletopisejizdannoep94)、[《目击者编年史》](https://archive.org/details/samovydcya)[《十七世纪西南俄罗斯事件编年史》](https://archive.org/details/letopissobytijvjugozapadnojrossiivxvii43)；波罗的 [Dionysius Fabricius, *Livonicae historiae compendiosa series*](https://archive.org/details/ScriptoresRerumLivonicarum21848)、[Salomon Henning, *Lifflendische Churlendische Chronica*](https://archive.org/details/ScriptoresRerumLivonicarum21848)；尼德兰 [Oorsprongk, *begin en vervolgh der Nederlandsche oorlogen*](https://archive.org/details/oorsprongkbegine01borp_0)、[Emanuel van Meteren, *Historia Belgica nostri potissimum temporis*](https://archive.org/details/bub_gb_OoI7HMl_ITMC)；希腊[《历史名录》](https://archive.org/details/satha-mesaionike-bibliotheke)；保加利亚[《里拉修道院史料》](https://archive.org/details/1901_20250112)。
 
 </details>
 
@@ -223,16 +248,17 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 
 来源 | 小类 | 年代 | 日 | 月 | 掩 | 合 | 客 | 彗 | 合计
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
-[Ibn ʿIdhārī al-Marrākushī, *al-Bayān al-Mughrib*](https://archive.org/details/bub_gb_MiyHAAAAMAAJ) | 编年 | 833 – 1087 | 4 |  |  |  |  |  | 4
+[Ibn ʿIdhārī al-Marrākushī, *al-Bayān al-Mughrib*](https://archive.org/details/bub_gb_MiyHAAAAMAAJ) | 编年 | 833 – 1107 | 4 |  |  |  |  | 3 | 7
 [Ibn Abī Zarʿ, *Rawḍ al-Qirṭās*](https://archive.org/details/annalesregummaur01alibuoft) | 编年 | 868 – 1264 | 5 | 2 |  |  | 2 | 2 | 11
-[Ibn Iyās, *Badāʾiʿ al-zuhūr fī waqāʾiʿ al-duhūr*](https://archive.org/details/AAlexandrina-027744) | 编年 | 1098 – 1522 | 3 | 11 |  |  |  |  | 14
+[Ibn Iyās, *Badāʾiʿ al-zuhūr fī waqāʾiʿ al-duhūr*](https://archive.org/details/AAlexandrina-027744) | 编年 | 1098 – 1522 | 8 | 19 |  |  |  | 4 | 31
+[al-Maqrīzī, *al-Sulūk li-maʿrifat duwal al-mulūk*](https://archive.org/details/wbsl.16497) | 编年 | 1264 – 1299 |  |  |  |  |  | 2 | 2
 [Aḥmad ibn Khālid al-Nāṣirī, *Kitāb al-Istiqṣā li-akhbār duwal al-Maghrib al-Aqṣā*](https://archive.org/details/AAlexandrina-051995) | 编年 | 1293 – 1877 | 6 | 2 |  |  |  | 3 | 11
 [*Études sur l'histoire d'Éthiopie*](https://archive.org/details/in.gov.ignca.26211) | 编年 | 1553 – 1727 | 2 |  |  |  |  | 1 | 3
 [Muḥammad al-Ṣaghīr al-Ifrānī, *Nuzhat al-ḥādī bi-akhbār mulūk al-qarn al-ḥādī*](https://archive.org/details/NozhatAlHady) | 编年 | 1567 – 1577 | 1 |  |  |  | 1 | 1 | 3
 [al-Saʿdī, *Tārīkh al-Sūdān*](https://archive.org/details/tarikhalsudan00sadauoft) | 编年 | 1577 – 1647 | 1 |  |  |  |  | 2 | 3
 [*Tadhkirat al-nisyān fī akhbār mulūk al-Sūdān*](https://archive.org/details/in.ernet.dli.2015.340470) | 编年 | 1668 – 1743 | 1 | 1 |  |  |  | 3 | 5
 [Emil Torday, *Notes ethnographiques sur les peuples communément appelés Bakuba, ainsi que sur les peuplades apparentées. Les Bushongo*](https://archive.org/details/b3136603x) | 编年 | 1680 – 1843 | 1 |  |  |  |  | 1 | 2
-[al-Jabartī, *ʿAjāʾib al-āthār fī al-tarājim wa-al-akhbār*](https://archive.org/details/ajaibalathar04jabauoft) | 编年 | 1804 – 1813 | 1 | 1 |  |  |  |  | 2
+[al-Jabartī, *ʿAjāʾib al-āthār fī al-tarājim wa-al-akhbār*](https://archive.org/details/ajaibalathar04jabauoft) | 编年 | 1804 – 1813 | 1 | 1 |  |  |  | 1 | 3
 [《苏丹古今史与地理》](https://archive.org/details/20240906_20240906_1333) | 编年 | 1835 – 1882 | 1 |  |  |  |  | 1 | 2
 [John Augustus Otonba Payne, *Table of Principal Events in Yoruba History*](https://archive.org/details/tableofprincipal00payn) | 编年 | 1861 – 1882 |  |  |  |  |  | 2 | 2
 
@@ -240,7 +266,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
   <summary><b>单一条目来源</b></summary>
   <br>
 
-埃塞俄比亚 [*The Royal Chronicle of Abyssinia, 1769–1840*](https://archive.org/details/royalchronicleof00welduoft)；科萨 [George McCall Theal, *History of South Africa from 1795 to 1872*](https://archive.org/details/historyofsouthaf01thea)、[John Henderson Soga, *The South-Eastern Bantu*](https://archive.org/details/soga-jh-the-south-eastern-bantu-1930)；加纳 [Carl Christian Reindorf, *History of the Gold Coast and Asante*](https://archive.org/details/historyofgoldcoa00rein)、[John Mensah Sarbah, *Fanti Customary Laws*](https://archive.org/details/fanticustomaryla00sarbuoft)；约鲁巴 [Samuel Johnson, *The History of the Yorubas*](https://archive.org/details/historyofyorubas00john)．
+埃及 [Ibn Taghrībirdī, *al-Nujūm al-zāhira fī mulūk Miṣr wa-al-Qāhira*](https://archive.org/details/AAlexandrina-033444)；埃塞俄比亚 [*The Royal Chronicle of Abyssinia, 1769–1840*](https://archive.org/details/royalchronicleof00welduoft)；科萨 [George McCall Theal, *History of South Africa from 1795 to 1872*](https://archive.org/details/historyofsouthaf01thea)、[John Henderson Soga, *The South-Eastern Bantu*](https://archive.org/details/soga-jh-the-south-eastern-bantu-1930)；加纳 [Carl Christian Reindorf, *History of the Gold Coast and Asante*](https://archive.org/details/historyofgoldcoa00rein)、[John Mensah Sarbah, *Fanti Customary Laws*](https://archive.org/details/fanticustomaryla00sarbuoft)；约鲁巴 [Samuel Johnson, *The History of the Yorubas*](https://archive.org/details/historyofyorubas00john)．
 
 </details>
 
@@ -249,6 +275,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 来源 | 小类 | 年代 | 日 | 月 | 掩 | 合 | 客 | 彗 | 合计
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [*Annals of Chimalpahin*](https://archive.org/details/annalesdedoming00simgoog) | 编年 | 1477 – 1580 | 2 |  |  |  | 1 | 4 | 7
+[Pedro Lozano, *Historia de la Compañía de Jesús en la provincia del Paraguay*](https://archive.org/details/10495030bsb) | 编年 | 1613 – 1614 |  |  |  |  |  | 2 | 2
 [*Anales del Cuzco, 1600 á 1750*](https://archive.org/details/analesdelcuzco1600palm) | 编年 | 1637 – 1747 | 2 | 1 |  |  |  | 5 | 8
 [Frank Russell, *The Pima Indians*](https://archive.org/details/pimaindians01russgoog) | 编年 | 1888 – 1895 |  | 2 |  |  |  |  | 2
 
@@ -273,7 +300,7 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 
 ## 报刊
 
-报刊的小类按条目逐一判定，同一场天象常有不同体裁的报道。**电讯**以电头起首，常带通讯社名，篇幅较短，不用第一人称单数。**杂闻**数量最多，平铺直叙，兼有天象过程中的奇闻趣事。**亲历**为第一人称的目击报告，多带观测者的亲身感受。**特写**的篇幅最长，多为群像。**社论**是以报社名义发表的议论，不时借天象针砭时弊。**通告**刊于天象发生之前，多有时刻与地点的预测。报刊记录多取自 [Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[Kramerius](https://kramerius5.nkp.cz/)、[互联网档案馆](https://archive.org/)、[Polona](https://polona.pl/)、[墨西哥国家数字报库](https://hndm.iib.unam.mx/) 及 [Gallica](https://gallica.bnf.fr/) 的公有领域材料，因此以英语最多，荷兰语、捷克语、波兰语、西班牙语、法语、德语次之，另有《申报》等中国近代报刊；年代自 1803 年始，至 1945 年止，条目总计 3 689 条，但汉译字数占全库的 52.4%．
+报刊的小类按条目逐一判定，同一场天象常有不同体裁的报道。**电讯**以电头起首，常带通讯社名，篇幅较短，不用第一人称单数。**杂闻**数量最多，平铺直叙，兼有天象过程中的奇闻趣事。**亲历**为第一人称的目击报告，多带观测者的亲身感受。**特写**的篇幅最长，多为群像。**社论**是以报社名义发表的议论，不时借天象针砭时弊。**通告**刊于天象发生之前，多有时刻与地点的预测。报刊记录多取自 [Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[Kramerius](https://kramerius5.nkp.cz/)、[互联网档案馆](https://archive.org/)、[Polona](https://polona.pl/)、[墨西哥国家数字报库](https://hndm.iib.unam.mx/) 及 [Gallica](https://gallica.bnf.fr/) 的公有领域材料，因此以英语最多，荷兰语、捷克语、波兰语、西班牙语、法语、德语次之，另有《申报》等中国近代报刊；年代自 1803 年始，至 1945 年止，条目总计 3 689 条，但汉译字数占全库的 44.1%．
 
 来源 | 年代 | 电讯 | 杂闻 | 亲历 | 特写 | 社论 | 通告 | 合计
 ---|---|--:|--:|--:|--:|--:|--:|--:
@@ -780,26 +807,30 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 
 ## 学志
 
-学志下分三小类。**报告**详述仪器、天气、时刻，常附相应表格，文末署有地点、日期与姓名，多为一手记录。**通讯**数量最多，刊于学会会刊、科学院年刊或天文期刊，多由报告整理而得，更注重与科学理论的联系。**学报**是学者对报社的投稿，题头有报社的引言，行文更加平实。学志年代自前 1218 年始，至 1943 年止，条目总计 1 985 条，汉译字数占全库的 24.5%．
+学志下分三小类。**报告**详述仪器、天气、时刻，常附相应表格，文末署有地点、日期与姓名，多为一手记录。**通讯**数量最多，刊于学会会刊、科学院年刊或天文期刊，多由报告整理而得，更注重与科学理论的联系。**学报**是学者对报社的投稿，题头有报社的引言，行文更加平实。学志年代自前 1218 年始，至 1943 年止，条目总计 2 857 条，汉译字数占全库的 31.5%．
 
 署名或来源 | 年代 | 报告 | 通讯 | 学报 | 合计
 ---|---|--:|--:|--:|--:
-[《天文月报》](https://www.asj.or.jp/geppou/archive_open/) | 前 1218 – 1943 |  | 267 |  | 267
-[《文摘》](https://archive.org/details/AAlexandrina-224237) | 1463 – 1928 |  | 80 |  | 80
+[《天文月报》](https://www.asj.or.jp/geppou/archive_open/) | 前 1218 – 1943 |  | 265 |  | 265
 [《新法算书》](https://zh.wikisource.org/wiki/%E6%96%B0%E6%B3%95%E7%AE%97%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)) | 1628 – 1643 | 31 |  |  | 31
 [*Philosophical Transactions of the Royal Society of London*](https://archive.org/details/philtrans01196096) | 1664 – 1893 |  | 221 |  | 221
+[Gilles-François de Gottignies SJ, *Estratto delle osservazioni fatte sulla Cometa del 1668 da alcuni Padri della Compagnia di Gesù*](https://archive.org/details/bub_gb_ThB9ilUtyikC) | 1668 | 5 |  |  | 5
 [Eusebio Francisco Kino, *Exposicion astronomica de el cometa*](https://archive.org/details/exposicionastron00kino) | 1680 – 1681 | 2 |  |  | 2
 [Jean de Fontaney SJ, *Observations physiques et mathematiques, pour servir à l'histoire naturelle & à la perfection de l'astronomie & de la geographie*](https://archive.org/details/ita-bnc-mag-00001653-001) | 1685 – 1690 | 9 |  |  | 9
 [《皇家科学院历史与论文集》](https://archive.org/details/histoiredelacad59acad) | 1699 – 1790 |  | 277 |  | 277
 [Louis Feuillée, *Journal des observations physiques, mathematiques et botaniques*](https://archive.org/details/b30414623_0002) | 1703 – 1710 | 18 |  |  | 18
-[Antoine Gaubil, *Observations mathématiques, astronomiques, géographiques, chronologiques et physiques, tirées des anciens livres chinois*](https://archive.org/details/bub_gb_07mn2KnSU0kC) | 1708 – 1727 | 50 |  |  | 50
+[Antoine Gaubil, *Observations mathématiques, astronomiques, géographiques, chronologiques et physiques, tirées des anciens livres chinois*](https://archive.org/details/bub_gb_07mn2KnSU0kC) | 1708 – 1729 | 57 |  |  | 57
 [Edmond Halley](https://archive.org/details/bim_eighteenth-century_a-description-of-the-pas_halley-edmund_1715_0) | 1715 | 1 |  |  | 1
 [Giacomo Filippo Maraldi](https://archive.org/details/bub_gb_kBhPQ4eDO9gC) | 1715 | 1 |  |  | 1
 [Jacques Cassini](https://archive.org/details/histoiredelacad24acad) | 1724 | 1 |  |  | 1
-[*Memorias da Academia Real das Sciencias de Lisboa*](https://archive.org/details/memoriasdaacade00lisbgoog) | 1724 – 1787 |  | 43 |  | 43
+[*Memorias da Academia Real das Sciencias de Lisboa*](https://archive.org/details/memoriasdaacade00lisbgoog) | 1724 – 1787 |  | 42 |  | 42
 [*Memorias de mathematica e phisica da Academia Real das Sciencias de Lisboa*](https://archive.org/details/memoriasdemathe00lisbgoog) | 1730 – 1795 |  | 49 |  | 49
+[*Commentarii Academiae Scientiarum Imperialis Petropolitanae*](https://archive.org/details/commentariiacade09impe) | 1732 – 1741 |  | 7 |  | 7
 [Jorge Juan, *Observaciones astronomicas, y phisicas, hechas de orden de S. Mag. en los reynos del Perù*](https://archive.org/details/observacionesast00juan_0) | 1736 – 1740 | 4 |  |  | 4
+[*Novi Commentarii Academiae Scientiarum Imperialis Petropolitanae*](https://archive.org/details/novicommentariac11impe) | 1738 – 1775 |  | 62 |  | 62
 [*Kongl. Vetenskaps Academiens Handlingar*](https://archive.org/details/swenskawetensk1141753horr) | 1741 – 1823 |  | 129 |  | 129
+[Giampaolo Guglienzi, *Osservazioni della cometa di quest'anno 1744 e di due eclissi lunari*](https://archive.org/details/bub_gb_HitORlAi8yYC) | 1743 – 1744 | 5 |  |  | 5
+[*Bulletin de l'Académie impériale des sciences de St.-Pétersbourg*](https://archive.org/details/mobot31753002090295) | 1744 – 1863 |  | 3 |  | 3
 [Andreas Gottlieb Heinsius](https://archive.org/details/novicommentarii01sssrgoog) | 1746 | 1 |  |  | 1
 [Joseph Adam Braun](https://archive.org/details/novicommentarii01sssrgoog) | 1748 | 1 |  |  | 1
 [Jérôme de Lalande, *Tables astronomiques de M. Halley pour les planetes et les cometes ... Et l'histoire de la comete de 1759*](https://archive.org/details/parisetlhistoir00hallgoog) | 1759 | 2 |  |  | 2
@@ -810,22 +841,30 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 [*Transactions of the American Philosophical Society*](https://archive.org/details/jstor-1005015) | 1770 – 1808 |  | 9 |  | 9
 [*Memoirs of the American Academy of Arts and Sciences*](https://archive.org/details/sim_american-academy-of-arts-and-sciences-boston-memoirs_1785_1) | 1771 – 1783 |  | 21 |  | 21
 [William Wales, *The Original Astronomical Observations, Made in the Course of a Voyage towards the South Pole, and round the World*](https://archive.org/details/bim_eighteenth-century_the-original-astronomica_wales-william-frs_1777) | 1773 – 1775 | 6 |  |  | 6
+[*Acta Academiae Scientiarum Imperialis Petropolitanae*](https://archive.org/details/actaacademiae02impe) | 1775 – 1784 |  | 8 |  | 8
 [James Cook, *The Original Astronomical Observations Made in the Course of a Voyage to the Northern Pacific Ocean*](https://archive.org/details/cihm_17414) | 1776 – 1780 | 11 |  |  | 11
-[《天界》](https://repository.kulib.kyoto-u.ac.jp/) | 1778 – 1943 |  | 25 |  | 25
+[《天界》](https://repository.kulib.kyoto-u.ac.jp/) | 1778 – 1943 |  | 26 |  | 26
+[*Nova Acta Academiae Scientiarum Imperialis Petropolitanae*](https://archive.org/details/novaactaacademia11petr) | 1785 – 1804 |  | 28 |  | 28
+[《间重富关系资料》](https://image.oml.city.osaka.lg.jp/da/detail?tilcod=0000000021-OSK0160262) | 1789 – 1867 | 50 |  |  | 50
 [Pyotr Inochodzov](https://archive.org/details/novaactaacademia07impe) | 1791 | 1 |  |  | 1
 [Stephan Rumovsky](https://archive.org/details/novaactaacademia07impe) | 1791 | 1 |  |  | 1
+[*Mémoires de l'Académie impériale des sciences de St. Pétersbourg*](https://archive.org/details/commentariiacad00unkngoog) | 1803 – 1808 |  | 10 |  | 10
 [José Joaquín de Ferrer](https://archive.org/details/transactionsofam61809amer) | 1806 |  | 1 |  | 1
+[Niccolò Cacciatore, *Della cometa apparsa in luglio del 1819*](https://archive.org/details/bub_gb_agZr3US4ZzoC) | 1819 | 1 |  |  | 1
+[Thomas Maclear, *Annals of the Cape Observatory*](https://archive.org/details/cape-volume-one-composite) | 1834 – 1894 | 17 |  |  | 17
 [*The Daily Cincinnati Republican, and Commercial Register*](https://www.loc.gov/chroniclingamerica/) | 1834 |  |  | 1 | 1
 [*Madras Journal of Literature and Science*](https://archive.org/details/madrasjournalofl2183madr) | 1834 – 1836 |  | 7 |  | 7
+[Giuseppe Filippo Baruffi, *Cenni sulla cometa d'Halley e sul grande ecclisse solare del 15 maggio 1836*](https://archive.org/details/TO00365218) | 1835 | 1 |  |  | 1
 [John Frederick William Herschel, *Results of Astronomical Observations Made during the Years 1834, 5, 6, 7, 8, at the Cape of Good Hope*](https://archive.org/details/Resultsastronom00Hers) | 1835 – 1836 | 4 |  |  | 4
 [Francis Baily](https://archive.org/details/paper-doi-10_1093_mnras_4_2_15) | 1836 |  | 1 |  | 1
 [Thomas Glanville Taylor, *Result of Astronomical Observations made at the Honorable, the East India Company's Observatory at Madras*](https://archive.org/details/in.ernet.dli.2015.176871) | 1836 – 1837 | 9 |  |  | 9
+[Giovanni Capelli, *Relazione dei principali fenomeni osservati nel totale eclisse solare dell'8 luglio 1842*](https://archive.org/details/bub_gb_YRwLIuTQmlIC) | 1842 | 24 |  |  | 24
 [Carl Ludwig Christian Rümker](https://articles.adsabs.harvard.edu/pdf/1842AN.....19..219R) | 1842 | 1 |  |  | 1
 [*Moravia*](https://www.digitalniknihovna.cz/mzk/uuid/uuid:b0aba190-df60-11e4-b880-005056825209) | 1842 |  |  | 1 | 1
 [*Diario del Gobierno de la República Mexicana*](https://hndm.iib.unam.mx/) | 1843 |  |  | 1 | 1
 [*El Registro Oficial*](https://hndm.iib.unam.mx/) | 1843 |  |  | 1 | 1
 [*Journal of the Bombay Branch of the Royal Asiatic Society*](https://archive.org/details/jasb-april-1843-issu-no-5) | 1843 |  | 2 |  | 2
-[*Monthly Notices of the Royal Astronomical Society*](https://archive.org/details/paper-doi-10_1093_mnras_27_3_84) | 1843 – 1921 |  | 224 |  | 224
+[*Monthly Notices of the Royal Astronomical Society*](https://archive.org/details/paper-doi-10_1093_mnras_27_3_84) | 1843 – 1921 |  | 239 |  | 239
 [*Revista trimensal de historia e geographia*](https://archive.org/details/revistatrimensa00brasgoog) | 1843 |  | 4 |  | 4
 [*The Tasmanian Journal of Natural Science, Agriculture, Statistics, &c.*](https://archive.org/details/tasmanianjournaiiroya) | 1843 |  | 1 |  | 1
 [August Ludwig Busch](https://archive.org/details/bub_gb_a2M_AAAAcAAJ) | 1851 |  | 1 |  | 1
@@ -842,50 +881,58 @@ The corpus draws on 1420 sources, which fall broadly into four classes by genre:
 [*The Cape Monthly Magazine*](https://archive.org/details/capemonthlymagaz00unse_1) | 1858 |  | 1 |  | 1
 [*Natuurkundig tijdschrift voor Nederlandsch Indië*](https://archive.org/details/natuurkundig311870koni) | 1858 – 1868 |  | 5 |  | 5
 [*Vasárnapi Ujság*](https://epa.oszk.hu/00000/00030/) | 1858 – 1886 |  |  | 3 | 3
+[《文摘》](https://archive.org/details/AAlexandrina-224237) | 1860 – 1928 |  | 88 |  | 88
+[*Nature*](https://archive.org/details/paper-doi-10_1038_063497a0) | 1860 – 1929 |  | 364 |  | 364
 [Warren De la Rue](https://archive.org/details/ontotalsolarecli00dela) | 1860 |  | 1 |  | 1
-[*Papers and Proceedings of the Royal Society of Tasmania*](https://archive.org/details/papersproceeding1885roya) | 1864 – 1910 |  | 8 |  | 8
+[*Publications of the Astronomical Society of the Pacific*](https://archive.org/details/jstor-40667866) | 1861 – 1922 |  | 174 |  | 174
+[Giovanni Virginio Schiaparelli, *Osservazioni astronomiche e fisiche sulla grande cometa del 1862*](https://archive.org/details/bub_gb_vMvvh4jHClsC) | 1862 | 2 |  |  | 2
+[*Papers and Proceedings of the Royal Society of Tasmania*](https://archive.org/details/papersproceeding1885roya) | 1864 – 1910 |  | 10 |  | 10
 [*Proceedings of the Royal Society of London*](https://archive.org/details/paper-doi-10_1098_rspl_1898_0065) | 1866 – 1911 |  | 13 |  | 13
 [*Archives des missions scientifiques et littéraires*](https://archive.org/details/archivesdesmissi05arch) | 1868 |  | 3 |  | 3
 [J. Norman Lockyer](https://archive.org/details/per_proceedings-of-the-royal-society-of-london_proceedings-of-th_june-18-1868-june-17-1869_17) | 1868 |  | 1 |  | 1
 Jules Janssen | 1868 |  | 1 |  | 1
-[*Proceedings of the Asiatic Society of Bengal*](https://archive.org/details/proceedingsofasi1868asia) | 1868 |  | 5 |  | 5
+[*Proceedings of the Asiatic Society of Bengal*](https://archive.org/details/proceedingsofasi1868asia) | 1868 |  | 6 |  | 6
 F. W. Bardwell | 1869 | 1 |  |  | 1
 Joseph A. Rogers | 1869 | 1 |  |  | 1
+[*Journal of the Royal Astronomical Society of Canada*](https://archive.org/details/journal-of-the-royal-astronomical-society-of-canada_1925-05_19_3) | 1869 – 1930 |  | 85 |  | 85
 Maria Mitchell | 1869 | 1 |  |  | 1
 [*The Weekly Ottumwa Courier*](https://www.loc.gov/chroniclingamerica/) | 1869 |  |  | 1 | 1
 W. S. Gilman, Jr. | 1869 | 1 |  |  | 1
 William Harkness | 1869 | 1 |  |  | 1
 Charles A. Young | 1870 |  | 1 |  | 1
+[Demetrio Emilio Diamilla-Müller, *Eclisse totale del Sole*](https://archive.org/details/bub_gb_-WdbwpQugf0C) | 1870 | 1 |  |  | 1
 W. G. Adams | 1870 |  | 1 |  | 1
-[*Nature*](https://archive.org/details/paper-doi-10_1038_063497a0) | 1876 – 1911 |  | 9 |  | 9
+[*Journal and Proceedings of the Royal Society of New South Wales*](https://archive.org/details/journalandproce02unkngoog) | 1874 – 1892 |  | 12 |  | 12
+[Henry Chamberlain Russell, *Observations of the Transit of Venus, 9 December, 1874; made at stations in New South Wales*](https://archive.org/details/observationsoftr00sydnrich) | 1874 | 8 |  |  | 8
 Frank Evans Seagrave | 1878 | 1 |  |  | 1
 Robert Wheeler Willson | 1878 | 1 |  |  | 1
 S. H. Lockett | 1878 | 1 |  |  | 1
 William Henry Pulsifer | 1878 | 1 |  |  | 1
-[*Journal and Proceedings of the Royal Society of New South Wales*](https://archive.org/details/journalandproce02unkngoog) | 1879 – 1892 |  | 5 |  | 5
 [*Berbice Gazette*](https://www.dloc.com/) | 1882 |  |  | 1 | 1
 [*Comptes rendus hebdomadaires des séances de l'Académie des sciences*](https://archive.org/details/gill-1882-comptes-rendus-acadmie-des-sciences-tome-095-juillet-dcembre-1882) | 1882 |  | 1 |  | 1
 [*El Siglo Diez y Nueve*](https://hndm.iib.unam.mx/) | 1882 |  |  | 1 | 1
+[Pietro Tacchini, *Eclissi totali di sole del dicembre 1870, del maggio 1882 e 1883, e dell'agosto 1886 e 1887*](https://archive.org/details/eclissitotalidi00taccgoog) | 1882 – 1887 | 7 |  |  | 7
 [Aaron Nichols Skinner, *Observations of the Great Comet of 1882*](https://archive.org/details/101302808.nlm.nih.gov) | 1882 | 3 |  |  | 3
 [*Izvestiya Imperatorskogo Russkogo geograficheskogo obshchestva*](https://archive.org/details/turkestan-collection/385) | 1884 |  | 1 |  | 1
-[*Transactions and Proceedings of the New Zealand Institute*](https://archive.org/details/dli.ernet.232305) | 1885 – 1910 |  | 10 |  | 10
+[*Transactions and Proceedings of the New Zealand Institute*](https://archive.org/details/dli.ernet.232305) | 1885 – 1910 |  | 12 |  | 12
 [Édouard Albert Lescarbault](https://archive.org/details/comptes-rendus-hebdomadaires-academie-des-sciences_1887-08-22_105_8) | 1887 | 1 |  |  | 1
 Ralph Copeland | 1887 |  | 1 |  | 1
 [David Peck Todd, *American Eclipse Expedition to Japan, 1887: Preliminary Report*](https://archive.org/details/americaneclipsee00toddrich) | 1887 | 1 |  |  | 1
-[*Publications of the Astronomical Society of the Pacific*](https://archive.org/details/jstor-40667866) | 1889 – 1922 |  | 35 |  | 35
 [*Transactions of the South African Philosophical Society*](https://archive.org/details/transactionsofso52roya) | 1889 |  | 1 |  | 1
 [*Science*](https://archive.org/details/jstor-1629511) | 1892 – 1903 |  | 5 |  | 5
 [*Zastava*](https://pretraziva.rs/show/zastava/1877-08-14/3) | 1893 |  |  | 1 | 1
+[John Tebbutt, *History and Description of Mr. Tebbutt's Observatory, Windsor, New South Wales*](https://archive.org/details/historyanddescr00nsgoog) | 1894 – 1898 | 2 |  |  | 2
 [J. Norman Lockyer](https://archive.org/details/philtrans00339318) | 1896 |  | 1 |  | 1
 [V. de Campigneulles, *Observations Taken at Dumraon, Behar, India, during the Eclipse of the 22nd January, 1898, by a Party of Jesuit Fathers of the Western Bengal Mission*](https://archive.org/details/cu31924088959162) | 1898 | 4 |  |  | 4
 [Kavasji Dadabhai Naegamvala, *Publications of the Maharaja Takhtasingji Observatory, Poona*](https://archive.org/details/in.ernet.dli.2015.212767) | 1898 | 11 |  |  | 11
-[John Mackenzie Bacon, *The Total Solar Eclipse 1900: Report of the Expeditions Organized by the British Astronomical Association*](https://archive.org/details/totalsolareclips00maunuoft) | 1900 | 7 |  |  | 7
+[John Mackenzie Bacon, *The Total Solar Eclipse 1900: Report of the Expeditions Organized by the British Astronomical Association*](https://archive.org/details/totalsolareclips00maunuoft) | 1900 | 13 |  |  | 13
 [*De nieuwe courant*](https://www.delpher.nl/nl/kranten) | 1901 |  |  | 1 | 1
 [Charles Michie Smith, *Report on the Kodaikánal and Madras Observatories*](https://archive.org/details/in.ernet.dli.2015.177231) | 1901 | 2 |  |  | 2
 Hugh Frank Newall | 1905 |  | 1 |  | 1
 [Milan R. Štefánik](https://archive.org/details/comptes-rendus-hebdomadaires-academie-des-sciences_1905-10-09_141_15) | 1905 |  | 1 |  | 1
 Sir William Christie | 1905 |  | 1 |  | 1
-[*The Journal of the Astronomical Society of India*](https://archive.org/details/dli.ernet.176893) | 1910 – 1914 |  | 15 |  | 15
+[*The Journal of the Astronomical Society of India*](https://archive.org/details/dli.ernet.176893) | 1910 – 1914 |  | 17 |  | 17
+[*The South African Journal of Science*](https://archive.org/details/southafricanjour07sout) | 1910 – 1912 |  | 2 |  | 2
 [*St. Croix Avis*](https://www.loc.gov/chroniclingamerica/) | 1910 |  |  | 1 | 1
 [*Boletín de la Sociedad Geográfica de Lima*](https://archive.org/details/boletndelasocied2819soci) | 1912 |  | 1 |  | 1
 [*Le Temps*](https://gallica.bnf.fr/) | 1912 |  |  | 1 | 1
@@ -907,37 +954,42 @@ Walter Sydney Adams | 1918 |  | 1 |  | 1
 Joaquín Gallo | 1923 |  | 1 |  | 1
 [*Popular Astronomy*](https://archive.org/details/sim_popular-astronomy_1926-12_34_10) | 1926 |  | 1 |  | 1
 [《德臣西报》](https://archive.org/details/china-mail) | 1926 |  |  | 1 | 1
+[*Мироведение*](https://archive.org/details/mirovededie_1929_) | 1927 – 1928 |  | 2 |  | 2
 
 ## 杂录
 
-杂录含典籍、日记、书信、泥板、抄本、诗歌、刻辞七小类，以典籍与日记居多，所收多为零散记载。本节按文明聚类，来源按时间先后排列。杂录年代自前 2137 年始，为全库最早，至 1945 年止，条目总计 689 条，汉译字数占全库的 5.7%．
+杂录含典籍、日记、书信、泥板、抄本、诗歌、刻辞七小类，以典籍与日记居多，所收多为零散记载。本节按文明聚类，来源按时间先后排列。杂录年代自前 2137 年始，为全库最早，至 1950 年止，条目总计 1 369 条，汉译字数占全库的 8.7%．
 
 文明 | 年代 | 来源 | 数量
 ---|---|---|--:
-中华 | 前 2137 – 1277 | [《尚书·胤征》](https://zh.wikisource.org/wiki/尚書/胤征)、[殷墟甲骨文](https://adsabs.harvard.edu/full/1995QJRAS..36..397Z)、[《诗经·小雅·十月之交》](https://zh.wikisource.org/wiki/詩經/十月之交)[《月蚀诗效玉川子作》](https://zh.wikisource.org/wiki/全唐詩/卷340)[《月蚀诗》](https://zh.wikisource.org/wiki/全唐詩/卷388)[《长春真人西游记》](https://zh.wikisource.org/wiki/%E9%95%B7%E6%98%A5%E7%9C%9F%E4%BA%BA%E8%A5%BF%E9%81%8A%E8%A8%98/%E5%8D%B7%E4%B8%8A)《日食》 | 14
+中华 | 前 2137 – 1932 | [《尚书·胤征》](https://zh.wikisource.org/wiki/尚書/胤征)、[殷墟甲骨文](https://adsabs.harvard.edu/full/1995QJRAS..36..397Z)、[《诗经·小雅·十月之交》](https://zh.wikisource.org/wiki/詩經/十月之交)[《月蚀诗效玉川子作》](https://zh.wikisource.org/wiki/全唐詩/卷340)[《月蚀诗》](https://zh.wikisource.org/wiki/全唐詩/卷388)[《宛陵集》](https://archive.org/details/06080129.cn)[《广陵集》](https://archive.org/details/06053581.cn)[《癸辛杂识》](https://commons.wikimedia.org/wiki/File:CADAL06050803_癸辛雜識·別集·卷上~卷下.djvu)[《长春真人西游记》](https://zh.wikisource.org/wiki/%E9%95%B7%E6%98%A5%E7%9C%9F%E4%BA%BA%E8%A5%BF%E9%81%8A%E8%A8%98/%E5%8D%B7%E4%B8%8A)[《齐东野语》](https://archive.org/details/06063240.cn)《日食》[《草木子》](https://archive.org/details/06063263.cn)[《七修类稿》](https://archive.org/details/02095558.cn)[《涌幢小品》](https://archive.org/details/02096871.cn)[《万历野获编》](https://archive.org/details/02096915.cn)[《五杂组》](https://archive.org/details/nlc-892-cbm0347-368021)[《阅世编》](https://commons.wikimedia.org/wiki/File:SSID-13369598_上海掌故叢書_閱世編_卷1-3.pdf)[《三冈识略》](https://commons.wikimedia.org/wiki/File:NCL-08559_三岡識略.pdf)[《莼乡赘笔》](https://dl.ndl.go.jp/pid/2581727)[《池北偶谈》](https://archive.org/details/06063311.cn)[《啸亭杂录》](https://archive.org/details/02097055.cn)[《出使英法俄国日记》](https://zh.wikisource.org/wiki/%E5%87%BA%E4%BD%BF%E8%8B%B1%E6%B3%95%E4%BF%84%E5%9C%8B%E6%97%A5%E8%A8%98)[《台湾日记与禀启》](https://www.diancang.xyz/lishizhuanji/10408/)[《退想斋日记》](https://www.diancang.xyz/lishizhuanji/20978/)[《忘山庐日记》](https://www.diancang.xyz/lishizhuanji/20960/)[《缘督庐日记抄》](https://archive.org/details/02084843.cn)[《郭廷以口述自传》](https://www.aisixiang.com/data/51824.html)[《罪案》](https://www.aisixiang.com/data/51824.html)[《汪荣宝日记》](https://www.aisixiang.com/data/51824.html)[《艺风老人日记》](https://www.aisixiang.com/data/51824.html)[《恽毓鼎澄斋日记》](https://www.aisixiang.com/data/51824.html)[《朱峙三日记》](https://www.aisixiang.com/data/51824.html)[《鲁迅日记》](https://zh.wikisource.org/wiki/%E9%AD%AF%E8%BF%85%E6%97%A5%E8%A8%98)[《聂耳日记》](https://www.diancang.xyz/lishizhuanji/15964/)[《准风月谈》](https://zh.wikisource.org/wiki/%E6%BA%96%E9%A2%A8%E6%9C%88%E8%AB%87) | 92
 赫梯 | 前 1312 | Mursili II | 1
 巴比伦 | 前 1223 – 前 183 | [乌加里特楔文泥板](https://cdli.earth/search?q=RS+12.061)、[Babylonian scribes](https://archive.org/details/bub_gb_a9nvvbG-OOIC)、[《至大论》](https://archive.org/details/india.history.resource.111794)、[*Babylonian Astronomical Diaries*](http://oracc.museum.upenn.edu/adsd/) | 8
 亚述 | 前 763 – 前 651 | [Assyrian scribes](https://oracc.museum.upenn.edu/saao/saas2/)、[*Letters from Assyrian and Babylonian Scholars*](https://oracc.museum.upenn.edu/saao/saa10/) | 12
-希腊 | 前 648 – 140 | [《残篇》](https://archive.org/details/poetaelyricigrae02berguoft)[《历史》](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0125)、[Claudius Ptolemy, *Almagest*](https://archive.org/details/claudiiptolemae07ptolgoog)、[《阿波罗颂》](https://archive.org/details/odesofpindarsand00pinduoft)[《伯罗奔尼撒战争史》](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0199)[《论天》](https://archive.org/details/decoeloetdegene00prangoog)[《亚历山大传》](https://archive.org/details/plutarchs-lives-in-11-volumes.-vol.-7-loeb-99)[《历史丛书》](https://archive.org/details/diodorus-of-sicily-in-twelve-volumes.-vol.-10-loeb-390)[《至大论注》](https://drive.google.com/file/d/1FWU2DU71wEirauOQg8CSfJBFab9DSaub/view)[《论月面》](https://archive.org/details/in.ernet.dli.2015.103630) | 32
-罗马 | 前 400 – 前 44 | [《论共和国》](https://archive.org/details/cicero-in-28-volumes.-vol.-16-loeb-213)[《建城以来》](https://www.thelatinlibrary.com/livy/liv.37.shtml)[《建城以来》](https://archive.org/details/titiliviaburbeco0005wilh)[《博物志》](https://la.wikisource.org/wiki/Naturalis_Historia/Liber_II) | 4
+希腊 | 前 648 – 364 | [《残篇》](https://archive.org/details/poetaelyricigrae02berguoft)、[Claudius Ptolemy, *Almagest*](https://archive.org/details/claudiiptolemae07ptolgoog)、[《历史》](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0125)[《天象论》](https://archive.org/details/aristotelismeteo00arisuoft)[《阿波罗颂》](https://archive.org/details/odesofpindarsand00pinduoft)[《希腊罗马名人传》](https://archive.org/details/plutarchivitaepa01plutuoft)[《伯罗奔尼撒战争史》](https://archive.org/details/thucydidishistor01thuc)[《历史丛书》](https://archive.org/details/diodoribibliothe03diod)[《通史》](https://archive.org/details/in.ernet.dli.2015.233367)[《伯罗奔尼撒战争史》](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0199)[《希腊史》](https://archive.org/details/xenophontisopera01xeno_0)[《论天》](https://archive.org/details/decoeloetdegene00prangoog)[《亚历山大远征记》](https://archive.org/details/flaviiarrianian00roosgoog)[《亚历山大传》](https://archive.org/details/plutarchs-lives-in-11-volumes.-vol.-7-loeb-99)[《历史丛书》](https://archive.org/details/diodorus-of-sicily-in-twelve-volumes.-vol.-10-loeb-390)[《至大论注》](https://drive.google.com/file/d/1FWU2DU71wEirauOQg8CSfJBFab9DSaub/view)[《论月面》](https://archive.org/details/in.ernet.dli.2015.103630)、[Theon of Alexandria, *In Claudii Ptolemaei Magnam constructionem commentaria*](https://archive.org/details/klptolemaioumega00ptol) | 75
+罗马 | 前 480 – 401 | [《博物志》](https://archive.org/details/cplinisecvndinat0001caro)[《善言懿行录》](https://archive.org/details/valeriimaximifac00vale)[《论共和国》](https://archive.org/details/cicero-in-28-volumes.-vol.-16-loeb-213)[《自然问题》](https://archive.org/details/lannaeisenecaeo04senegoog)[《亚历山大史》](https://archive.org/details/qcurtirufihisto02rufugoog)[《腓力史》概要》](https://archive.org/details/iustinustrogipo00troggoog)[《自建城以来》](https://archive.org/details/tliviaburbecond01livygoog)[《自建城以来》](https://archive.org/details/aburbeconditalib06livyuoft)[《建城以来》](https://www.thelatinlibrary.com/livy/liv.37.shtml)[《自建城以来》](https://archive.org/details/aburbeconditalib08livyuoft)[《论共和国》](https://archive.org/details/mtuliciceronisl00mlgoog)[《建城以来》](https://archive.org/details/titiliviaburbeco0005wilh)[《异兆录》](https://archive.org/details/tliviperiochaeom00unse)[《论占卜》](https://archive.org/details/dedivinationelib00ciceuoft)[《罗马史》](https://archive.org/details/diosromanhistory04cassuoft)[《博物志》](https://la.wikisource.org/wiki/Naturalis_Historia/Liber_II)[《罗马十二帝王传》](https://archive.org/details/csuetoniitranqu00ihmgoog)[《编年史》](https://archive.org/details/fisher-annalium-1906-lat)[《诸恺撒传》](https://archive.org/details/sextiaureliivict00vict_1)[《罗马帝王纪》](https://archive.org/details/bub_gb_ee0wAQAAMAAJ)[《罗马国史大纲》](https://archive.org/details/bub_gb_KRfgAAAAMAAJ)[《往事录》](https://archive.org/details/lat-gardthausen-rerum-gestarum-t.-2-1875-1967)、[Claudian, *De bello Gothico*](https://archive.org/details/claudian02clau) | 63
+犹太 | 前 4 – 66 | [《犹太古史》](https://archive.org/details/gr-niese-4-1880)[《犹太战争史》](https://archive.org/details/gr-niese-6-1894) | 2
+拜占庭 | 475 – 510 | [*Observations of Heliodorus*](https://archive.org/details/claudiiptolemae04ptolgoog) | 7
+日本 | 642 – 1950 | [《明月记》](https://dl.ndl.go.jp/pid/991255/1/129)[《小右记》](https://dl.ndl.go.jp/pid/1917910)[《御堂关白记》](https://dl.ndl.go.jp/pid/1111828)[《中右记》](https://dl.ndl.go.jp/pid/1917940)[《兵范记》](https://dl.ndl.go.jp/pid/1918069)[《山槐记》](https://dl.ndl.go.jp/pid/1918027)[《玉叶》](https://dl.ndl.go.jp/pid/1920187)[《言继卿记》](https://dl.ndl.go.jp/pid/1919209)[《密局日乘》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf)[《有武日记》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf)[《浦日记》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf)[《须田家日记》](https://www.city.hanno.lg.jp/material/files/group/65/26167fe98ca5f.pdf)[《异录》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf)[《铃木藤助日记》](https://www.nature-kawasaki.jp/pdf/kiyou/kiyou28/kiyou28-9.pdf)[《荒川九郎日记》](https://www.city.nagano.nagano.jp/museum/pdf/dayori/86.pdf)[《苇泽家日记》](https://www.city.nagano.nagano.jp/museum/pdf/dayori/86.pdf)[《岩崎家日记》](https://www.city.nagano.nagano.jp/museum/pdf/dayori/86.pdf)[《太平吉凶记》](https://www.city.matsue.lg.jp/material/files/group/34/column03.pdf)[《高野日记》](https://www.city.nagano.nagano.jp/museum/pdf/dayori/86.pdf)[《风说书写》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf)[《渡边谆日记》](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf)[《果物的幻想》](https://www.aozora.gr.jp/cards/001475/card51799.html)[《福岛安正日记》](https://www.ndl.go.jp/nikki/citeid/fukushi_19100519)[《哈雷彗星素描题记》](https://www.sci-museum.jp/wp-content/uploads/2024/03/universe202403_17-19.pdf)[《往事忆想录》](https://www.aozora.gr.jp/cards/000148/card792.html)[《断肠亭日乘》](https://kafu.miraheze.org/)[《震灾日记选》](https://www.aozora.gr.jp/cards/000042/card4671.html)[《行乞记》](https://www.aozora.gr.jp/cards/000146/card45389.html)[《英国日食班印象记》](https://www.aozora.gr.jp/cards/001569/card57450.html)[《旅日记》](https://www.aozora.gr.jp/cards/000146/card49784.html)[《寄往狱中的信》](https://www.aozora.gr.jp/cards/000311/card33190.html)[《日食记》](https://www.aozora.gr.jp/cards/001569/card59815.html)[《亲马鹿入堂记》](https://www.aozora.gr.jp/cards/001753/card59866.html) | 264
 玛雅 | 755 – 859 | [德累斯顿抄本](https://www.famsi.org/mayawriting/codices/dresden.html) | 2
 埃及 | 829 – 1007 | [*Notices et extraits des manuscrits de la Bibliothèque nationale*](https://archive.org/details/NoticesEtExtraitsDesManuscrits71803)、[《四书》注](https://archive.org/details/ARes08317) | 81
 阿拉伯 | 883 – 1183 | [Muḥammad ibn Jābir al-Battānī](https://archive.org/details/nallino-al-battini-opus-astronomicium-pars-1-3-1899)、[*Riḥlat Ibn Jubayr*](https://archive.org/details/travelsibnjubay00goejgoog) | 6
-日本 | 1006 – 1054 | [《明月记》](https://dl.ndl.go.jp/pid/991255/1/129) | 2
 波斯 | 1046 | [《旅行纪》](https://archive.org/details/sefernamehrelati01nasiuoft) | 1
-不列颠 | 1066 – 1870 | [《贝叶挂毯》](https://archive.org/details/bayeuxtapestrye00brucgoog)、[*Hakluytus Posthumus, or Purchas His Pilgrimes*](https://archive.org/details/hakluytusposthum0005samu)、[John Flamsteed, *Historia coelestis Britannica, volumen primum*](https://archive.org/details/bub_gb_8q9FAAAAcAAJ)、[Alice Thornton](https://archive.org/details/autobiographyofm00thor)、[John Evelyn](https://archive.org/details/in.ernet.dli.2015.272771)、[John Lamont of Newton](https://archive.org/details/diaryofmrjohnlam00mait)、John Nicoll、[*The Diary of Samuel Pepys*](https://archive.org/details/diaryofsamuelpe04pepy)、[*An Account of the Revd. John Flamsteed, the First Astronomer-Royal*](https://archive.org/details/anaccountrevdjo00bailgoog)、[Joseph Burroughs, *A Sermon Occasion'd by the Total Eclipse of the Sun*](https://archive.org/details/bim_eighteenth-century_a-sermon-occasiond-by-t_burroughs-joseph_1715)、[*England's Exhortation*](https://archive.org/details/case_6a_159_no_99)、[James Bruce, *Travels to Discover the Source of the Nile*](https://archive.org/details/travelstodiscov03bruc)、[James Cook, *Captain Cook's Journal during His First Voyage round the World*](https://archive.org/details/cu31924029834946)、[James Cook, *A Voyage towards the South Pole, and round the World*](https://archive.org/details/voyagetowardssou01cook)、[*The Journal of the Rev. John Wesley, A.M.*](https://archive.org/details/a613690406wesluoft)、[*Memoir and Correspondence of Caroline Herschel*](https://archive.org/details/memoircorrespond00hers)、[David Livingstone, *Missionary Travels and Researches in South Africa*](https://archive.org/details/missionarytrave01livigoog)、[Heinrich Barth, *Travels and Discoveries in North and Central Africa*](https://archive.org/details/travelsdiscoveri03bart_1)、[*The Last Journals of David Livingstone in Central Africa*](https://archive.org/details/lastjournalsdav01livigoog) | 57
+不列颠 | 1066 – 1870 | [《贝叶挂毯》](https://archive.org/details/bayeuxtapestrye00brucgoog)、[Thomas Digges, *Alae seu scalae mathematicae*](https://archive.org/details/bub_gb_iF2UfZ9xrGgC)、[*Hakluytus Posthumus, or Purchas His Pilgrimes*](https://archive.org/details/hakluytusposthum0005samu)、[John Flamsteed, *Historia coelestis Britannica, volumen primum*](https://archive.org/details/bub_gb_8q9FAAAAcAAJ)、[Alice Thornton](https://archive.org/details/autobiographyofm00thor)、[John Evelyn](https://archive.org/details/in.ernet.dli.2015.272771)、[John Lamont of Newton](https://archive.org/details/diaryofmrjohnlam00mait)、John Nicoll、[*The Diary of Samuel Pepys*](https://archive.org/details/diaryofsamuelpe04pepy)、[*An Account of the Revd. John Flamsteed, the First Astronomer-Royal*](https://archive.org/details/anaccountrevdjo00bailgoog)、[Robert Hooke, *Cometa*](https://archive.org/details/LectionesCutler00Hook)、[Joseph Burroughs, *A Sermon Occasion'd by the Total Eclipse of the Sun*](https://archive.org/details/bim_eighteenth-century_a-sermon-occasiond-by-t_burroughs-joseph_1715)、[*England's Exhortation*](https://archive.org/details/case_6a_159_no_99)、[James Bruce, *Travels to Discover the Source of the Nile*](https://archive.org/details/travelstodiscov03bruc)、[James Cook, *Captain Cook's Journal during His First Voyage round the World*](https://archive.org/details/cu31924029834946)、[James Cook, *A Voyage towards the South Pole, and round the World*](https://archive.org/details/voyagetowardssou01cook)、[*The Journal of the Rev. John Wesley, A.M.*](https://archive.org/details/a613690406wesluoft)、[*Memoir and Correspondence of Caroline Herschel*](https://archive.org/details/memoircorrespond00hers)、[David Livingstone, *Missionary Travels and Researches in South Africa*](https://archive.org/details/missionarytrave01livigoog)、[Heinrich Barth, *Travels and Discoveries in North and Central Africa*](https://archive.org/details/travelsdiscoveri03bart_1)、[*The Last Journals of David Livingstone in Central Africa*](https://archive.org/details/lastjournalsdav01livigoog) | 79
 罗斯 | 1185 – 1921 | [《伊戈尔远征记》](https://archive.org/details/slovo-o-polku-igoreve-pervoe-izdanie-1800-g-1)、[Дарья Федоровна Фикельмон](https://corpus.prozhito.org/diary/800)、[Вильгельм Карлович Кюхельбекер](https://corpus.prozhito.org/diary/465)、[Михаил Петрович Погодин](https://corpus.prozhito.org/diary/9937)、[Александр Васильевич Никитенко](https://corpus.prozhito.org/diary/483)、[Павел Иванович Огородников, *Na puti v Persiyu i prikaspiyskie provintsii yeya*](https://archive.org/details/turkestan-collection/192)、[Вонифатий Иванович Ловков](https://corpus.prozhito.org/diary/1049)、[《日食时从克林升空的飞行》](https://archive.org/details/7_mendeleev_works)、[Николай II Александрович Романов](https://corpus.prozhito.org/diary/183)、[Николай Японский](https://corpus.prozhito.org/diary/577)、[Сергей Иванович Танеев](https://corpus.prozhito.org/diary/795)、[Иван Павлович Ювачев](https://corpus.prozhito.org/diary/1084)、[Алексей Иванович Коноров](https://corpus.prozhito.org/diary/2306)、[Михаил Алексеевич Кузмин](https://corpus.prozhito.org/diary/157)、[Александр Васильевич Живаго](https://corpus.prozhito.org/diary/1847)、[Василий Алексеевич Городцов](https://corpus.prozhito.org/diary/10202)、[Георгий Адамович Гоштовт](https://corpus.prozhito.org/diary/132)、[Александр Александрович Гриневский](https://corpus.prozhito.org/diary/2226)、[Константин Константинович Романов](https://corpus.prozhito.org/diary/182)、[Моисей Лейбович Мирчин](https://corpus.prozhito.org/diary/1983)、[Наталия Александровна Иванова](https://corpus.prozhito.org/diary/1076)、[Борис Владимирович Никольский](https://corpus.prozhito.org/diary/10085)、[Сергей Иванович Вавилов](https://corpus.prozhito.org/diary/122)、[Александр Дмитриевич Беляев](https://corpus.prozhito.org/diary/2453) | 27
-意大利 | 1239 – 1622 | [Ristoro d'Arezzo, *La composizione del mondo colle sue cascioni*](https://archive.org/details/lacomposizionedelmondo)、[《君士坦丁堡围城日记》](https://archive.org/details/giornale-dell-assedio-di-costantinopoli-1453-1856)、[Christophorus Clavius](https://archive.org/details/christophoriclav00clav)、[Pietro Della Valle, *Viaggi di Pietro della Valle il pellegrino*](https://archive.org/details/viaggidipietrode01vall) | 10
+意大利 | 1239 – 1682 | [Ristoro d'Arezzo, *La composizione del mondo colle sue cascioni*](https://archive.org/details/lacomposizionedelmondo)、[Paolo dal Pozzo Toscanelli, *Observations of Toscanelli*](https://archive.org/details/lavitaeitempidip51uzie)、[《君士坦丁堡围城日记》](https://archive.org/details/giornale-dell-assedio-di-costantinopoli-1453-1856)、[Girolamo Fracastoro, *Homocentrica*](https://archive.org/details/bub_gb_xhQ1TwaM100C)、[Christophorus Clavius](https://archive.org/details/christophoriclav00clav)、[Christophorus Clavius, *In Sphaeram Ioannis de Sacro Bosco commentarius*](https://archive.org/details/ita-bnc-mag-00000869-001)、[Giacomo Marzari, *Discorso intorno alla cometa apparsa il mese di novembre l'anno 1577*](https://archive.org/details/bub_gb_A1OZFV4zEa4C)、[Baldassarre Pisanelli, *Discorso sopra la cometa che apparve in Roma alli 11 di maggio 1582*](https://archive.org/details/bub_gb_iH1hlvDVxhsC)、[Baldassarre Capra, *Consideratione astronomica circa la nova et portentosa stella che nell'anno 1604 a dì 10 ottobre apparse*](https://archive.org/details/agh6462.0002.001.umich.edu)、[*Dialogo de Cecco di Ronchitti da Bruzene in perpuosito de la Stella Nuova*](https://archive.org/details/agh6462.0002.001.umich.edu)、[*Le opere di Galileo Galilei, edizione nazionale*](https://archive.org/details/le-opere-di-galileo-galilei-edizione-nazionale-volume-12)、[Lodovico delle Colombe, *Discorso nel quale si dimostra che la nuova stella apparita l'ottobre passato 1604 nel Sagittario non è cometa*](https://archive.org/details/bub_gb_J2NvkYpRHbAC)、[Pietro Della Valle, *Viaggi di Pietro della Valle il pellegrino*](https://archive.org/details/viaggidipietrode01vall)、[Scipione Chiaramonti, *Discorso della cometa pogonare dell'anno 1618*](https://archive.org/details/bub_gb_0ZrJxGhItDsC)、[Alberigo Rota, *Trattato astrologico sopra il prodigioso trave e cometa apparsi l'anno 1618*](https://archive.org/details/bub_gb_vpwdQ__IklQC)、[Tommaso Oderico, *Discorsi meteorologici et astrologici sopra la cometa apparsa nel fine dell'anno 1652*](https://archive.org/details/bub_gb_LLHHrVAajfUC)、[Giovanni Alfonso Borelli, *Del movimento della cometa apparsa il mese di dicembre 1664*](https://archive.org/details/bub_gb_FJ64OlcnlgQC)、[Gioseffo Petrucci, *Fisiologia nuova della natura delle comete*](https://archive.org/details/bub_gb_1LDlBdG1OJMC)、[*I progressi della cometa apparsa in decembre 1664*](https://archive.org/details/bub_gb_cwoFtOkFndwC)、[Francesco Eschinardi, *Discorso fatto nell'accademia fisicomatematica di Roma sopra la cometa nuovamente apparsa*](https://archive.org/details/bub_gb_WJBg1P9hdhMC)、[Alessandro Marchetti, *Della natura delle comete*](https://archive.org/details/bub_gb_Nbtd1uU_nboC)、[Asinio Minati, *Brevi considerazioni sopra la cometa apparsa del mese d'agosto 1682*](https://archive.org/details/bub_gb_WVEu3jWmSYkC)、[Geminiano Montanari, *Copia di lettera intorno alla nuova cometa apparsa quest'anno 1682*](https://archive.org/details/bub_gb_CmjUGkZwnqUC) | 53
 亚美尼亚 | 1337 | [*Continuation of Samuel of Ani's Tables chronologiques*](https://archive.org/details/collectiondhist00arhagoog) | 1
-神圣罗马 | 1457 – 1799 | [Georg Peurbach, *Scripta clarissimi mathematici M. Ioannis Regiomontani*](https://archive.org/details/ARes35402)、[Johannes Kepler, *Ad Vitellionem paralipomena, quibus astronomiae pars optica traditur*](https://archive.org/details/joanniskepleria01frisgoog)、[David Fabricius](https://archive.org/details/jahrbuchdergesel6188gese)、[Johannes Kepler, *Ad Vitellionem Paralipomena*](https://archive.org/details/advitellionempar00kepl)、[Johannes Kepler, *De Stella Nova*](https://archive.org/details/10873675bsb)、[Johannes Kepler, *De cometis libelli tres*](https://archive.org/details/den-kbd-pil-130011021221-001)、[*Le opere di Galileo Galilei, edizione nazionale*](https://archive.org/details/le-opere-di-galileo-galilei-edizione-nazionale-volume-12)、[Alexander von Humboldt, *Voyage aux régions équinoxiales du nouveau continent*](https://archive.org/details/b2933892x_0004) | 104
-阿兹特克 | 1477 – 1531 | [《特列里亚诺-雷门西斯抄本》](https://archive.org/details/codextellerianor00unse) | 6
-波兰 | 1497 – 1678 | [《天体运行论》](https://archive.org/details/nicolaicopernici00cope_1)、[*Diarium cuiusdam domestici Petri Tomicki, episcopi Cracoviensis*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%205)、[Johannes Hevelius, *Machinae coelestis pars posterior*](https://archive.org/details/Machinacoelesti2Heve) | 43
+朝鲜 | 1449 – 1618 | [《笔苑杂记》](https://dl.ndl.go.jp/pid/987713)[《东阁杂记》](https://dl.ndl.go.jp/pid/987722)[《眉岩日记草》](https://dl.ndl.go.jp/pid/3462605)[《石潭日记》](https://dl.ndl.go.jp/pid/987715)[《乱中日记草》](https://dl.ndl.go.jp/pid/1221632)[《甲辰漫录》](https://dl.ndl.go.jp/pid/987722)[《凝川日录》](https://dl.ndl.go.jp/pid/987720) | 15
+神圣罗马 | 1457 – 1799 | [Georg Peurbach, *Scripta clarissimi mathematici M. Ioannis Regiomontani*](https://archive.org/details/ARes35402)、[《御用天文学》](https://archive.org/details/astronomicumcsar00apia)、[Johannes Kepler, *Ad Vitellionem Paralipomena*](https://archive.org/details/advitellionempar00kepl)、[Tycho Brahe, *Astronomiae Instauratae Progymnasmata, 1602*](https://archive.org/details/bub_gb_CVOItHLenPEC)、[Thaddaeus Hagecius, *Dialexis de novae et prius incognitae stellae apparitione*](https://www.digitale-sammlungen.de/en/view/bsb00024647)、[Johannes Kepler, *Ad Vitellionem paralipomena, quibus astronomiae pars optica traditur*](https://archive.org/details/joanniskepleria01frisgoog)、[David Fabricius](https://archive.org/details/jahrbuchdergesel6188gese)、[Johannes Kepler, *De Stella Nova*](https://archive.org/details/10873675bsb)、[Johannes Kepler, *De cometis libelli tres*](https://archive.org/details/den-kbd-pil-130011021221-001)、[Alexander von Humboldt, *Voyage aux régions équinoxiales du nouveau continent*](https://archive.org/details/b2933892x_0004) | 149
+阿兹特克 | 1477 – 1577 | [《特列里亚诺-雷门西斯抄本》](https://archive.org/details/codextellerianor00unse)、[*Codex Aubin*](https://archive.org/details/histoiredelanati00aubi) | 7
+波兰 | 1497 – 1678 | [《天体运行论》](https://archive.org/details/nicolaicopernici00cope_1)、[*Diarium cuiusdam domestici Petri Tomicki, episcopi Cracoviensis*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%205)、[Johannes Hevelius, *Machinae coelestis pars posterior*](https://archive.org/details/Machinacoelesti2Heve)、[Johannes Hevelius, *Cometographia*](https://archive.org/details/jbc.bj.uj.edu.pl.NDIGSTDR044098) | 69
 印度 | 1528 – 1749 | [Ẓahīr-ud-dīn Muḥammad Bābur, *Bāburnāma*](https://archive.org/details/dli.bengal.10689.18150)、[《贾汉吉尔回忆录》](https://archive.org/details/in.gov.ignca.20973)[《阿南达·兰加·皮莱日记》](https://archive.org/details/in.ernet.dli.2015.103310) | 14
-尼德兰 | 1544 – 1684 | [Gemma Frisius](https://archive.org/details/bub_gb_Ftk5AAAAcAAJ)、[Casparus Barlaeus, *Rerum per octennium in Brasilia et alibi nuper gestarum historia*](https://archive.org/details/casparisbarlirer01baer)、[Jan van Riebeeck, *Dagverhaal van Jan van Riebeek*](https://archive.org/details/dagverhaalvanjan01rieb)、[*Œuvres complètes de Christiaan Huygens*](https://archive.org/details/oeuvrescompltesd03huyg) | 22
+尼德兰 | 1544 – 1684 | [Gemma Frisius](https://archive.org/details/bub_gb_Ftk5AAAAcAAJ)、[Cornelius Gemma, *De naturae divinis characterismis*](https://archive.org/details/ARes12602)、[Johannes van Heeck, *De nova stella disputatio*](https://archive.org/details/bub_gb_nATMY_iPX6UC)、[Casparus Barlaeus, *Rerum per octennium in Brasilia et alibi nuper gestarum historia*](https://archive.org/details/casparisbarlirer01baer)、[Jan van Riebeeck, *Dagverhaal van Jan van Riebeek*](https://archive.org/details/dagverhaalvanjan01rieb)、[*Œuvres complètes de Christiaan Huygens*](https://archive.org/details/oeuvrescompltesd03huyg) | 26
 暹罗 | 1549 – 1884 | [*Prachum phongsawadan*, phak thi 8](https://archive.org/details/thailand-chronicle-collection) | 87
-北欧 | 1560 – 1581 | [Pierre Gassendi](https://archive.org/details/den-kbd-pil-130018157889-001)、[Tycho Brahe, *Astronomiae Instauratae Progymnasmata, 1602*](https://archive.org/details/bub_gb_CVOItHLenPEC)、[Tycho Brahe, *De mundi aetherei recentioribus phaenomenis liber secundus*](https://archive.org/details/den-kbd-pil-200014404189-001) | 16
-西班牙 | 1587 | [*Letter from Santiago de Vera to Felipe II, 26 June 1587*](https://archive.org/details/philippineisland06blai) | 1
-法兰西 | 1618 – 1842 | [Pierre Gassendi, *Petri Gassendi Opera omnia, tomus IV: Commentarii de rebus caelestibus*](https://archive.org/details/bub_gb_tQWt4LVYVRYC)、[Jean Chardin, *Voyages du chevalier Chardin en Perse, et autres lieux de l'Orient*](https://archive.org/details/b33284088_0010)、[François-Timoléon de Choisy, *Journal du voyage de Siam fait en 1685. & 1686.*](https://archive.org/details/ChoisyJourVoySiam1685goog00_201402)、[Guy Tachard, *Voyage de Siam des peres jesuites, envoyés par le roy, aux Indes & à la Chine*](https://archive.org/details/bub_gb_S1LeIMD2g9kC)、[Guy Tachard, *Second voyage du Pere Tachard et des Jesuites envoyez par le Roy au royaume de Siam*](https://archive.org/details/secondvoyagedup00tach)、Unnamed correspondent at Montpellier (sender's name garbled in the printed text), communicated to the Académie des sciences | 59
+北欧 | 1560 – 1592 | [Pierre Gassendi](https://archive.org/details/den-kbd-pil-130018157889-001)、[Tycho Brahe, *De mundi aetherei recentioribus phaenomenis liber secundus*](https://archive.org/details/den-kbd-pil-200014404189-001)、[Tycho Brahe, *Historia coelestis*](https://archive.org/details/bub_gb_sXb3HHwwHmEC) | 23
+西班牙 | 1572 – 1682 | [Jerónimo Muñoz, *Libro del nuevo cometa*](https://gredos.usal.es/handle/10366/83106)、[*Letter from Santiago de Vera to Felipe II, 26 June 1587*](https://archive.org/details/philippineisland06blai)、[*Pronosticación de las causas y efectos que promete el cometa*](https://archive.org/details/A11211129)、[Luis de Aldrete y Soto, *Discurso del cometa del año de 1680*](https://archive.org/details/A10908617)、[Gerónimo López, *Congetura de un cometa*](https://archive.org/details/A10908618)、[Laureano Pérez, *Discurso general del cometa*](https://archive.org/details/A11211156) | 6
+法兰西 | 1618 – 1842 | [Pierre Gassendi, *Petri Gassendi Opera omnia, tomus IV: Commentarii de rebus caelestibus*](https://archive.org/details/bub_gb_tQWt4LVYVRYC)、[Jean Chardin, *Voyages du chevalier Chardin en Perse, et autres lieux de l'Orient*](https://archive.org/details/b33284088_0010)、[François-Timoléon de Choisy, *Journal du voyage de Siam fait en 1685. & 1686.*](https://archive.org/details/ChoisyJourVoySiam1685goog00_201402)、[Guy Tachard, *Voyage de Siam des peres jesuites, envoyés par le roy, aux Indes & à la Chine*](https://archive.org/details/bub_gb_S1LeIMD2g9kC)、[Guy Tachard, *Second voyage du Pere Tachard et des Jesuites envoyez par le Roy au royaume de Siam*](https://archive.org/details/secondvoyagedup00tach)、Unnamed correspondent at Montpellier (sender's name garbled in the printed text), communicated to the Académie des sciences | 114
+墨西哥 | 1652 – 1680 | [Gregorio Martín de Guijo, *Diario de sucesos notables*](https://archive.org/details/documentos-para-la-historia-de-mejico-i)、[José de Escobar Salmerón y Castro, *Discurso cometológico*](https://archive.org/details/discursocometolo00esco) | 6
 望加锡 | 1664 – 1745 | [《戈瓦诸王日志》](https://archive.org/details/tijdschriftvoor01indogoog)[《戈瓦与塔洛王宫日记》](https://archive.org/details/bijdragentotdet22hagugoog) | 10
 美利坚 | 1680 – 1889 | [Increase Mather, *Kometographia: Or a Discourse Concerning Comets*](https://archive.org/details/komtographiaordi00math)、[*Diary of Samuel Sewall, 1674–1729*](https://archive.org/details/diasam05sewa)、[Benjamin Franklin, *Journal of a Voyage from London to Philadelphia*](https://archive.org/details/writingsofbenjam02franuoft)、[*The Literary Diary of Ezra Stiles*](https://archive.org/details/literarydiaryofe01stil)、[*The Writings of Thomas Jefferson*](https://archive.org/details/writingsofthom02jeff)、[*Memoirs of John Quincy Adams, Comprising Portions of His Diary from 1795 to 1848*](https://archive.org/details/memoirsofjohnqui01badam)、[Benjamin Drake, *Life of Tecumseh, and of His Brother the Prophet*](https://archive.org/details/lifetecumsehand01drakgoog)、[*The Confessions of Nat Turner*](https://archive.org/details/confessionsofnat00turn)、[Garrick Mallery, *Pictographs of the North American Indians: A Preliminary Paper*](https://archive.org/details/annualreportofbu1882smit)、[Eben J. Loomis, *An Eclipse Party in Africa*](https://archive.org/details/aneclipsepartyi00loomgoog) | 39
 萨波特克 | 1691 – 1693 | [《比利亚阿尔塔萨波特克历书》](http://facultysites.vassar.edu/tavarez/pubs/Eclipse%20Records.pdf) | 2
@@ -960,75 +1012,75 @@ Joaquín Gallo | 1923 |  | 1 |  | 1
 
 文明 | 年代 | 日 | 月 | 掩 | 合 | 客 | 彗 | 合计
 ---|---|--:|--:|--:|--:|--:|--:|--:
-中华 | 前 2137 – 1941 | 860 | 428 | 6 986 | 75 | 70 | 392 | 8 811
+中华 | 前 2137 – 1941 | 889 | 620 | 6 989 | 77 | 70 | 416 | 9 061
 赫梯 | 前 1312 | 1 |  |  |  |  |  | 1
-巴比伦 | 前 1223 – 前 183 | 2 | 11 | 3 |  |  |  | 16
+巴比伦 | 前 1223 – 前 183 | 2 | 16 | 3 |  |  |  | 21
 亚述 | 前 763 – 前 651 | 5 | 6 |  |  |  |  | 11
-希腊 | 前 648 – 1914 | 10 | 2 | 17 |  |  | 2 | 31
-罗马 | 前 400 – 464 | 8 | 3 |  |  |  | 3 | 14
-朝鲜 | 前 54 – 1863 | 244 | 125 | 1 923 | 4 | 71 | 378 | 2 745
-拜占庭 | 346 – 1453 | 21 | 9 |  |  | 1 | 17 | 48
-阿拉伯 | 418 – 1910 | 26 | 44 | 3 | 8 | 2 | 7 | 90
+希腊 | 前 648 – 1914 | 19 | 20 | 22 |  |  | 8 | 69
+罗马 | 前 480 – 464 | 23 | 14 |  |  |  | 36 | 73
+朝鲜 | 前 54 – 1894 | 252 | 234 | 1 924 | 4 | 73 | 389 | 2 876
+犹太 | 前 4 – 1577 | 1 | 6 |  |  | 1 | 2 | 10
+拜占庭 | 346 – 1453 | 21 | 9 | 5 | 2 | 1 | 17 | 55
+阿拉伯 | 418 – 1910 | 26 | 44 | 3 | 8 | 2 | 9 | 92
 叙利亚 | 484 – 1191 | 14 | 27 |  |  | 1 | 3 | 45
 凯尔特 | 497 – 1288 | 20 | 15 |  |  |  | 9 | 44
-日本 | 628 – 1943 | 237 | 74 | 7 |  | 7 | 21 | 346
-不列颠 | 664 – 1941 | 391 | 88 | 159 | 3 | 37 | 168 | 846
+日本 | 628 – 1950 | 460 | 383 | 51 | 6 | 14 | 102 | 1 016
+不列颠 | 664 – 1941 | 475 | 110 | 189 | 4 | 53 | 324 | 1 155
+埃及 | 671 – 1919 | 24 | 31 | 16 | 25 | 4 | 24 | 124
 玛雅 | 755 – 859 | 2 |  |  |  |  |  | 2
-神圣罗马 | 806 – 1799 | 43 | 33 | 88 | 22 | 8 | 25 | 219
-马格里布 | 833 – 1905 | 18 | 4 |  |  | 3 | 6 | 31
-意大利 | 939 – 1933 | 51 | 31 | 6 | 1 | 3 | 26 | 118
-西班牙 | 939 – 1926 | 55 | 11 |  |  |  | 14 | 80
-波兰 | 941 – 1928 | 264 | 18 | 29 | 2 | 1 | 18 | 332
-埃及 | 977 – 1918 | 19 | 23 | 16 | 23 | 4 | 16 | 101
-越南 | 993 – 1887 | 62 | 34 |  |  |  | 53 | 149
-法兰西 | 1033 – 1936 | 440 | 123 | 121 | 4 | 2 | 178 | 868
+神圣罗马 | 806 – 1799 | 59 | 50 | 98 | 22 | 18 | 34 | 281
+马格里布 | 833 – 1905 | 18 | 4 |  |  | 3 | 9 | 34
+意大利 | 939 – 1933 | 84 | 39 | 7 | 1 | 13 | 71 | 215
+西班牙 | 939 – 1926 | 56 | 14 |  |  | 1 | 21 | 92
+波兰 | 941 – 1928 | 269 | 27 | 34 | 2 | 2 | 24 | 358
+越南 | 993 – 1887 | 67 | 34 |  |  |  | 53 | 154
+法兰西 | 1006 – 1936 | 460 | 147 | 134 | 9 | 5 | 193 | 948
 西夏 | 1038 – 1223 | 9 |  |  |  |  |  | 9
 波斯 | 1046 – 1851 | 2 |  |  |  |  | 3 | 5
-罗斯 | 1064 – 1917 | 138 | 12 |  |  | 1 | 37 | 188
+罗斯 | 1064 – 1926 | 158 | 26 | 30 |  | 1 | 46 | 261
 格鲁吉亚 | 1066 – 1577 | 1 |  |  |  |  | 3 | 4
 亚美尼亚 | 1099 – 1736 | 4 | 3 |  |  |  |  | 7
 捷克 | 1122 – 1914 | 222 | 100 |  |  |  | 8 | 330
-北欧 | 1222 – 1927 | 92 | 42 | 46 |  | 5 | 36 | 221
-葡萄牙 | 1239 – 1914 | 28 | 40 | 33 |  |  | 7 | 108
+北欧 | 1222 – 1927 | 101 | 53 | 46 | 1 | 6 | 36 | 243
+葡萄牙 | 1239 – 1914 | 28 | 40 | 33 |  |  | 9 | 110
 克罗地亚 | 1239 – 1764 | 3 |  |  |  |  | 1 | 4
 塞尔维亚 | 1386 – 1927 | 25 | 15 |  |  |  | 21 | 61
-印度 | 1468 – 1941 | 28 | 25 |  |  | 1 | 15 | 69
-犹太 | 1475 – 1577 | 1 | 1 |  |  |  | 1 | 3
-阿兹特克 | 1477 – 1580 | 7 |  |  |  | 1 | 6 | 14
+印度 | 1468 – 1941 | 28 | 25 |  |  | 1 | 17 | 71
+阿兹特克 | 1477 – 1580 | 7 |  |  |  | 1 | 7 | 15
 匈牙利 | 1531 – 1892 | 10 | 5 | 5 |  | 1 | 16 | 37
 安第斯 | 1533 – 1941 | 5 | 1 |  |  |  | 7 | 13
-尼德兰 | 1544 – 1929 | 337 | 3 | 2 | 1 |  | 13 | 356
-暹罗 | 1549 – 1884 | 14 | 39 | 20 |  |  | 14 | 87
+尼德兰 | 1544 – 1929 | 342 | 6 | 2 | 1 | 9 | 14 | 374
+暹罗 | 1549 – 1884 | 14 | 39 | 19 | 1 |  | 14 | 87
 埃塞俄比亚 | 1553 – 1800 | 2 | 1 |  |  |  | 1 | 4
-波罗的 | 1556 – 1928 | 104 |  | 4 |  |  | 4 | 112
+波罗的 | 1556 – 1928 | 107 | 2 | 13 |  |  | 4 | 126
 勃固 | 1568 | 1 |  |  |  |  |  | 1
+奥斯曼 | 1572 – 1884 | 5 | 7 |  |  | 1 | 1 | 14
 马里 | 1577 – 1743 | 2 | 1 |  |  |  | 5 | 8
 罗马尼亚 | 1577 – 1737 | 3 |  |  |  |  | 3 | 6
 爪哇 | 1601 – 1683 | 3 |  |  |  |  | 3 | 6
+拉普拉塔 | 1613 – 1927 | 11 | 9 | 1 |  |  | 11 | 32
 老挝 | 1618 – 1825 |  |  |  |  |  | 2 | 2
 蒙古 | 1618 |  |  |  |  |  | 1 | 1
-奥斯曼 | 1621 – 1884 | 5 | 7 |  |  |  |  | 12
+墨西哥 | 1652 – 1930 | 148 | 10 |  |  |  | 136 | 294
 望加锡 | 1664 – 1745 | 3 | 2 |  | 1 |  | 4 | 10
 琉球 | 1664 – 1862 | 1 |  |  |  |  | 18 | 19
-美利坚 | 1680 – 1940 | 1 188 | 21 | 5 | 1 | 36 | 63 | 1 314
+美利坚 | 1680 – 1940 | 1 245 | 30 | 27 | 1 | 44 | 156 | 1 503
 库巴 | 1680 – 1843 | 1 |  |  |  |  | 1 | 2
 萨波特克 | 1691 – 1693 | 1 | 1 |  |  |  |  | 2
-拉普拉塔 | 1700 – 1927 | 8 | 9 | 1 |  |  | 2 | 20
-瑞士 | 1706 – 1910 | 4 | 2 |  |  |  | 5 | 11
-奥地利 | 1748 – 1914 | 125 | 54 | 8 |  | 1 | 7 | 195
+瑞士 | 1706 – 1910 | 5 | 4 |  |  |  | 5 | 14
+奥地利 | 1748 – 1914 | 126 | 55 | 9 |  | 1 | 7 | 198
 保加利亚 | 1769 |  |  |  |  |  | 1 | 1
-墨西哥 | 1769 – 1930 | 148 | 10 |  |  |  | 130 | 288
 博尔努 | 1807 | 1 |  |  |  |  |  | 1
-澳大利亚 | 1821 – 1922 | 24 | 10 | 19 | 5 |  | 34 | 92
+澳大利亚 | 1821 – 1927 | 25 | 10 | 36 | 5 |  | 45 | 121
 科萨 | 1824 – 1843 | 1 |  |  |  |  | 1 | 2
 加纳 | 1835 – 1882 | 1 |  |  |  |  | 1 | 2
 苏丹 | 1835 – 1882 | 1 |  |  |  |  | 1 | 2
 恩戈尼 | 1835 | 1 |  |  |  |  |  | 1
-德意志 | 1836 – 1936 | 86 | 9 | 3 |  | 3 | 8 | 109
+德意志 | 1836 – 1936 | 88 | 10 | 6 |  | 5 | 14 | 123
 毛利 | 1836 – 1845 |  | 2 |  |  |  |  | 2
-巴西 | 1843 – 1912 | 1 |  |  |  |  | 4 | 5
-加拿大 | 1843 – 1930 | 35 | 3 |  |  | 2 | 23 | 63
-智利 | 1853 – 1910 | 5 | 1 |  |  |  | 8 | 14
+加拿大 | 1843 – 1930 | 58 | 7 | 7 | 7 | 10 | 39 | 128
+巴西 | 1843 – 1912 | 2 |  |  |  |  | 6 | 8
+智利 | 1853 – 1910 | 6 | 1 |  |  |  | 8 | 15
 缅甸 | 1858 |  |  |  |  |  | 1 | 1
 加勒比 | 1858 – 1925 | 22 | 1 |  |  |  | 10 | 33
 豪萨 | 1858 |  |  |  |  |  | 1 | 1
@@ -1043,14 +1095,14 @@ Joaquín Gallo | 1923 |  | 1 |  | 1
 基奥瓦 | 1891 |  | 1 |  |  |  |  | 1
 夏威夷 | 1895 – 1896 |  | 3 |  |  |  |  | 3
 阿塞拜疆 | 1910 |  |  |  |  |  | 3 | 3
-苏维埃 | 1921 – 1945 | 51 |  |  |  |  | 1 | 52
-**合计** | | **5 553** | **1 537** | **9 504** | **150** | **261** | **1 875** | **18 880**
+苏维埃 | 1921 – 1945 | 52 |  |  |  |  | 2 | 54
+**合计** | | **6 134** | **2 324** | **9 709** | **177** | **341** | **2 442** | **21 127**
 
 ---
 
 ## Histories
 
-The Histories comprise six types, each assigned to a work as a whole: basic annals, astronomical treatises, Five Phases treatises, veritable records, huiyao and chronicles. Each history is listed on its own row with its subgenre; outside East Asia, a source with a single record is moved to the Single-record sources block below its table. **Basic annals** follow the reigns of the emperors and usually record only a solar eclipse and its date. **Astronomical treatises** were compiled by court historians from the observation archives of the Astronomical Bureau and similar offices; they cover many kinds of phenomena and give details such as the time, the magnitude and the lunar mansion. **Five Phases treatises** were compiled from the doctrine of portents, and a phenomenon is often followed by the human affair it was taken to foretell. **Veritable records** are court records kept within the palace, and often note the advance prediction of a phenomenon and the measures taken against it. **Huiyao** record the institutions of a dynasty. **Chronicles** are, broadly, any histories arranged by year. The Histories come mainly from China, with Korea, Vietnam and Japan next and scattered records from other civilizations of Asia, Europe, Africa and the Americas. They run from *Spring and Autumn Annals* in 720 BCE to *Draft History of Qing*, Basic Annals in 1911, with 12,517 records in all, 66.3% of the corpus.
+The Histories comprise six types, each assigned to a work as a whole: basic annals, astronomical treatises, Five Phases treatises, veritable records, huiyao and chronicles. Each history is listed on its own row with its subgenre; outside East Asia, a source with a single record is moved to the Single-record sources block below its table. **Basic annals** follow the reigns of the emperors and usually record only a solar eclipse and its date. **Astronomical treatises** were compiled by court historians from the observation archives of the Astronomical Bureau and similar offices; they cover many kinds of phenomena and give details such as the time, the magnitude and the lunar mansion. **Five Phases treatises** were compiled from the doctrine of portents, and a phenomenon is often followed by the human affair it was taken to foretell. **Veritable records** are court records kept within the palace, and often note the advance prediction of a phenomenon and the measures taken against it. **Huiyao** record the institutions of a dynasty. **Chronicles** are, broadly, any histories arranged by year. The Histories come mainly from China, with Korea, Vietnam and Japan next and scattered records from other civilizations of Asia, Europe, Africa and the Americas. They run from *Spring and Autumn Annals* in 720 BCE to *Draft History of Qing*, Basic Annals in 1911, with 13,212 records in all, 62.5% of the corpus.
 
 ### China
 
@@ -1061,6 +1113,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 [*Book of Han*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7026) | Astronomical treatise | 147 BCE – 5 BCE |  |  |  |  | 6 | 11 | 17
 [*Book of Later Han*, Treatise on the Five Phases VI](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7108) | Five Phases treatise | 26 – 219 | 64 |  |  |  |  |  | 64
 [*Book of Later Han*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7102) | Astronomical treatise | 55 – 213 | 1 |  |  |  | 9 | 15 | 25
+[*Wenxian tongkao*](https://zh.wikisource.org/wiki/%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | Huiyao | 61 | 1 |  |  |  |  |  | 1
 [*Book of Later Han*](https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B72) | Chronicle | 65 | 1 |  |  |  |  |  | 1
 [*Book of Song*, Treatise on the Five Phases](https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B734) | Five Phases treatise | 221 – 479 | 73 |  |  |  |  |  | 73
 [*Book of Jin*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7013) | Astronomical treatise | 222 – 419 |  | 1 |  |  | 6 | 47 | 54
@@ -1070,32 +1123,37 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 [*Book of Southern Qi*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%8D%97%E9%BD%8A%E6%9B%B8/%E5%8D%B712) | Astronomical treatise | 480 – 499 | 5 | 8 |  |  |  |  | 13
 [*Book of Sui*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B721) | Astronomical treatise | 502 – 617 | 11 | 2 | 150 | 12 | 1 | 20 | 196
 [*Bei Qi Shu*](https://zh.wikisource.org/wiki/北齊書) | Chronicle | 565 |  |  |  |  |  | 2 | 2
+[*Tang huiyao*](https://zh.wikisource.org/wiki/%E5%94%90%E6%9C%83%E8%A6%81_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | Huiyao | 618 – 763 |  | 57 |  |  |  |  | 57
 [*New Book of Tang*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%96%B0%E5%94%90%E6%9B%B8/%E5%8D%B7033) | Astronomical treatise | 618 – 906 | 89 |  | 368 | 1 | 4 | 50 | 512
 [*Old Book of Tang*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B736) | Astronomical treatise | 626 – 839 | 1 | 1 |  |  |  | 18 | 20
 [*Old History of the Five Dynasties*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E8%88%8A%E4%BA%94%E4%BB%A3%E5%8F%B2/%E5%8D%B7139) | Astronomical treatise | 911 – 959 | 9 | 11 |  |  |  | 6 | 26
 [*History of Liao*, Basic Annals](https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B722) | Basic annals | 921 – 1075 | 9 |  |  |  |  |  | 9
+[*Wudai huiyao*](https://zh.wikisource.org/wiki/%E4%BA%94%E4%BB%A3%E6%9C%83%E8%A6%81_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | Huiyao | 938 – 956 | 1 | 1 |  |  |  |  | 2
 [*Liaoshi*](https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B722) | Chronicle | 941 – 1097 |  |  |  |  | 1 | 5 | 6
 [*Draft of the Collected Statutes of Song*, "Auspicious and Anomalous Phenomena"](http://thdl.ntu.edu.tw/L303_SongHuiYao/RetrieveDocs.php) | Huiyao | 960 – 1230 | 43 | 1 |  |  | 2 | 23 | 69
 [*History of Song*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053) | Astronomical treatise | 960 – 1275 | 121 | 149 | 4,388 |  | 9 | 29 | 4,696
 [*Draft of the Collected Statutes of Song*, "Calendrical Reckoning"](http://thdl.ntu.edu.tw/L303_SongHuiYao/RetrieveDocs.php) | Huiyao | 1052 – 1186 |  | 3 |  |  |  |  | 3
-[*History of Jin*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B720) | Astronomical treatise | 1120 – 1233 | 8 | 25 | 193 | 4 | 2 | 6 | 238
+[*History of Jin*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B720) | Astronomical treatise | 1120 – 1233 | 8 | 26 | 193 | 4 | 2 | 6 | 239
 [*Qinding xu wenxian tongkao*](https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E7%BA%8C%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | Huiyao | 1154 – 1641 | 22 | 151 |  |  | 2 | 6 | 181
 [*History of Yuan*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7049) | Astronomical treatise | 1264 – 1367 | 35 |  | 520 | 8 | 1 | 19 | 583
 [*Continuation of the Comprehensive Mirror to Aid in Government*](https://zh.wikisource.org/wiki/續資治通鑑) | Chronicle | 1275 | 1 |  |  |  |  |  | 1
 [*History of Ming*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B726) | Astronomical treatise | 1368 – 1642 |  |  | 1,006 | 46 | 23 | 55 | 1,130
 [*History of Ming*, Basic Annals](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B72) | Basic annals | 1371 – 1643 | 76 |  |  |  |  |  | 76
-[*Zuiwei lu*](https://zh.wikisource.org/wiki/%E7%BD%AA%E6%83%9F%E9%8C%84_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29) | Astronomical treatise | 1382 – 1639 | 4 |  |  |  | 1 | 4 | 9
+[*Zuiwei lu*](https://zh.wikisource.org/wiki/%E7%BD%AA%E6%83%9F%E9%8C%84_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29) | Astronomical treatise | 1382 – 1639 | 6 |  |  |  | 1 | 4 | 11
 [*Veritable Records of the Qing*](https://zh.wikisource.org/wiki/%E6%B8%85%E5%AF%A6%E9%8C%84) | Veritable records | 1607 – 1815 | 8 | 13 |  |  |  | 14 | 35
 [*Draft History of Qing*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B737) | Astronomical treatise | 1618 – 1796 | 50 |  | 357 |  |  | 25 | 432
 [*Draft History of Qing*, Basic Annals](https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B716) | Basic annals | 1646 – 1911 | 33 |  |  |  |  |  | 33
+[*Huangchao wenxian tongkao*](https://zh.wikisource.org/wiki/%E7%9A%87%E6%9C%9D%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29) | Huiyao | 1648 – 1786 |  | 109 |  |  |  |  | 109
 
 ### Korea
 
 Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | Total
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [*Samguk sagi*](https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B701) | Chronicle | 54 BCE – 911 | 42 |  |  |  | 3 | 9 | 54
-[*Goryeosa*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AB) | Astronomical treatise | 989 – 1392 | 118 | 94 | 1,922 | 4 | 3 | 53 | 2,194
+[*Goryeosa*, Treatise on Astronomy](https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AB) | Astronomical treatise | 989 – 1392 | 119 | 197 | 1,922 | 4 | 3 | 53 | 2,298
 [*Veritable Records of the Joseon Dynasty*](https://zh.wikisource.org/wiki/%E6%9C%9D%E9%AE%AE%E7%8E%8B%E6%9C%9D%E5%AF%A6%E9%8C%84) | Veritable records | 1400 – 1863 | 84 | 31 |  |  | 65 | 316 | 496
+[*Nanjung jamnok*](https://dl.ndl.go.jp/pid/987718) | Chronicle | 1596 – 1638 | 3 | 2 | 1 |  | 1 | 4 | 11
+[*Maecheon yarok*](https://zh.wikisource.org/wiki/%E6%A2%85%E6%B3%89%E9%87%8E%E9%8C%84) | Chronicle | 1894 | 1 |  |  |  |  |  | 1
 
 ### Japan
 
@@ -1103,11 +1161,28 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [*Nihon shoki*](https://zh.wikisource.org/wiki/日本書紀) | Chronicle | 628 – 682 | 2 |  |  |  |  |  | 2
 [*Rikkokushi*](https://zh.wikisource.org/wiki/%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80/%E5%8D%B7%E7%AC%AC%E4%B8%89%E5%8D%81) | Chronicle | 680 – 887 | 97 | 4 |  |  |  |  | 101
+[*Nihon kiryaku*](https://dl.ndl.go.jp/pid/991095) | Chronicle | 715 – 1029 | 23 | 8 |  |  |  |  | 31
 [*Shoku Nihongi*](https://zh.wikisource.org/wiki/續日本紀) | Chronicle | 718 – 773 |  |  |  |  | 1 | 3 | 4
+[*Fusō ryakki*](https://dl.ndl.go.jp/pid/991096) | Chronicle | 794 – 1085 | 8 | 7 |  |  |  |  | 15
 [*Shoku Nihon Koki*](https://zh.wikisource.org/wiki/續日本後紀) | Chronicle | 837 – 842 |  |  |  |  |  | 4 | 4
 [*Montoku Tenno Jitsuroku*](https://zh.wikisource.org/wiki/日本文德天皇實錄) | Veritable records | 852 |  |  |  |  |  | 1 | 1
 [*Nihon Sandai Jitsuroku*](https://zh.wikisource.org/wiki/日本三代實錄) | Veritable records | 864 – 877 |  |  |  |  | 1 | 3 | 4
 [*Fusō ryakki*; *Hyakurenshō*; *Azuma kagami*](https://zh.wikisource.org/wiki/%E6%89%B6%E6%A1%91%E7%95%A5%E8%A8%98/%E7%AC%AC023) | Chronicle | 898 – 1265 | 20 |  |  |  |  |  | 20
+[*Honchō seiki*](https://dl.ndl.go.jp/pid/991098) | Chronicle | 945 – 1154 | 4 | 10 |  |  |  |  | 14
+[*Hyakurenshō*](https://dl.ndl.go.jp/pid/991104) | Chronicle | 1162 – 1258 | 9 | 16 |  |  |  |  | 25
+[*Azuma kagami*](https://dl.ndl.go.jp/pid/991111) | Chronicle | 1190 – 1263 | 3 | 10 |  |  |  |  | 13
+[*Zoku shigushō*](https://dl.ndl.go.jp/pid/991108) | Chronicle | 1260 – 1777 | 91 | 127 |  |  |  |  | 218
+[*Tokugawa jikki*](https://dl.ndl.go.jp/pid/772965) | Chronicle | 1603 – 1731 | 8 |  |  |  |  |  | 8
+[*Iwamura nendaiki*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1680 – 1737 |  |  |  |  |  | 2 | 2
+[*Hino-shi rokushi*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1696 – 1744 |  |  |  |  |  | 3 | 3
+[*Mōri-ke nenpyō*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1737 – 1811 |  |  |  |  |  | 6 | 6
+[*Sōsha nenpyō*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1742 – 1835 |  |  |  |  |  | 5 | 5
+[*Nenpyō*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1743 – 1858 |  |  |  |  |  | 3 | 3
+[*Genbun kōki*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1744 – 1763 | 1 |  |  |  |  | 1 | 2
+[*Bukō nenpyō*](https://dl.ndl.go.jp/pid/949631) | Chronicle | 1754 – 1859 | 2 | 3 |  |  |  |  | 5
+[*Hōreki kōki*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1769 – 1773 |  |  |  |  | 1 | 3 | 4
+[*Zoku Tokugawa jikki*](https://dl.ndl.go.jp/pid/1917812) | Chronicle | 1795 – 1808 | 1 | 1 |  |  |  |  | 2
+[*Goke nenpyō*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf) | Chronicle | 1825 – 1835 |  |  |  |  |  | 2 | 2
 
 ### Ryukyuan
 
@@ -1121,7 +1196,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [*Đại Việt sử ký toàn thư*, "Bản kỷ"](https://zh.wikisource.org/wiki/%E5%A4%A7%E8%B6%8A%E5%8F%B2%E8%A8%98%E5%85%A8%E6%9B%B8) | Chronicle | 993 – 1669 | 32 | 20 |  |  |  | 35 | 87
 [*Đại Việt sử ký toàn thư*, "Bản kỷ tục biên"](https://zh.wikisource.org/wiki/%E5%A4%A7%E8%B6%8A%E5%8F%B2%E8%A8%98%E5%85%A8%E6%9B%B8) | Chronicle | 1676 – 1774 | 15 | 12 |  |  |  | 8 | 35
-[*Veritable Records of Đại Nam*](https://zh.wikisource.org/wiki/%E5%A4%A7%E5%8D%97%E5%AF%94%E9%8C%84) | Veritable records | 1840 – 1887 | 15 | 2 |  |  |  | 10 | 27
+[*Veritable Records of Đại Nam*](https://zh.wikisource.org/wiki/%E5%A4%A7%E5%8D%97%E5%AF%94%E9%8C%84) | Veritable records | 1802 – 1887 | 20 | 2 |  |  |  | 10 | 32
 
 ### Tangut
 
@@ -1136,7 +1211,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 [Agapius of Hierapolis, *Kitāb al-ʿUnwān*](https://archive.org/details/ChroniqueDAgapiusHierapolisComplet) | Chronicle | 418 – 760 | 5 |  |  |  |  | 4 | 9
 [Elias of Nisibis, *Opus chronologicum*](https://archive.org/details/eliae-metropolitae-nisibeni-opus-chronologicum) | Chronicle | 484 – 1019 | 5 | 25 |  |  | 1 | 2 | 33
 [Michael the Syrian](https://archive.org/details/MichelLeSyrien3) | Chronicle | 512 – 1191 | 9 | 2 |  |  |  |  | 11
-[Ibn al-Athir, *al-Kamil fi al-Ta'rikh*](https://archive.org/details/kamil-Tornberg) | Chronicle | 819 – 1226 | 6 | 16 |  |  |  |  | 22
+[Ibn al-Athir, *al-Kamil fi al-Ta'rikh*](https://archive.org/details/kamil-Tornberg) | Chronicle | 819 – 1226 | 6 | 16 |  |  |  | 1 | 23
 [al-Ṭabarī, *Taʾrīkh al-rusul wa-al-mulūk*](https://archive.org/details/tarkhalrusulwaal12abaruoft) | Chronicle | 867 – 893 | 1 | 4 |  |  |  |  | 5
 [Ibn al-Jawzī, *al-Muntaẓam fī taʾrīkh al-mulūk wa-al-umam*](https://archive.org/details/AAlexandrina-140406) | Chronicle | 882 – 1178 | 5 | 6 |  |  |  |  | 11
 [Miskawayh, *Tajārib al-umam*](https://archive.org/details/eclipseofabbasid01unse) | Chronicle | 933 – 940 |  | 2 |  |  |  |  | 2
@@ -1145,6 +1220,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 [Samuel of Ani](https://archive.org/details/collectiondhist00arhagoog) | Chronicle | 1113 – 1133 | 2 |  |  |  |  |  | 2
 [ʿAlī ibn al-Ḥasan al-Khazrajī, *al-ʿUqūd al-luʾluʾiyya fī tārīkh al-dawla al-Rasūliyya*](https://archive.org/details/india.history.resource.84905) | Chronicle | 1298 – 1398 | 2 | 1 |  |  |  |  | 3
 [Joseph ha-Kohen, *ʿEmeq ha-bakha*](https://archive.org/details/emekhabakhasefer00joseuoft) | Chronicle | 1475 – 1577 |  | 1 |  |  |  | 1 | 2
+[David Gans, *Tzemah David*](https://real-r.mtak.hu/1635/) | Chronicle | 1544 – 1572 |  | 4 |  |  | 1 |  | 5
 [Iskandar Beg Munshī, *Tārīkh-i ʿālam-ārā-yi ʿAbbāsī*](https://archive.org/details/aalam-ara) | Chronicle | 1577 – 1618 |  |  |  |  |  | 3 | 3
 [Muṣṭafā Naʿīmā, *Tārīḫ-i Naʿīmā*](https://archive.org/details/trkhtrkht02naimuoft) | Chronicle | 1621 – 1654 | 5 | 5 |  |  |  |  | 10
 
@@ -1152,7 +1228,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
   <summary><b>Single-record sources</b></summary>
   <br>
 
-Syriac: [*The Chronicle of Joshua the Stylite*](https://archive.org/details/chronicleofjoshu00josh). Arabic: [Ibn Abi Usaybiʿa, *Kitāb ʿuyūn al-anbāʾ fī ṭabaqāt al-aṭibbāʾ*](https://archive.org/details/AAlexandrina-160784). Armenia: [Matthew of Edessa](https://archive.org/details/bub_gb_YlkuAAAAQAAJ); [Gregory the Priest, *Continuation of Matthew of Edessa*](https://archive.org/details/bub_gb_YlkuAAAAQAAJ); [Zakaria, *Mémoires historiques sur les Sofis*](https://archive.org/details/collectiondhist00arhagoog); [Abraham of Crete](https://archive.org/details/collectiondhist00arhagoog). Jewish: [Jehiel Heilprin, *Seder ha-dorot*](https://archive.org/details/sefersederhadoro01heiluoft). Georgia: [*Chronique géorgienne*](https://archive.org/details/chroniquegorgie00unkngoog).
+Syriac: [*The Chronicle of Joshua the Stylite*](https://archive.org/details/chronicleofjoshu00josh). Arabic: [Ibn Abi Usaybiʿa, *Kitāb ʿuyūn al-anbāʾ fī ṭabaqāt al-aṭibbāʾ*](https://archive.org/details/AAlexandrina-160784). Armenia: [Matthew of Edessa](https://archive.org/details/bub_gb_YlkuAAAAQAAJ); [Gregory the Priest, *Continuation of Matthew of Edessa*](https://archive.org/details/bub_gb_YlkuAAAAQAAJ); [Zakaria, *Mémoires historiques sur les Sofis*](https://archive.org/details/collectiondhist00arhagoog); [Abraham of Crete](https://archive.org/details/collectiondhist00arhagoog). Jewish: [Jehiel Heilprin, *Seder ha-dorot*](https://archive.org/details/sefersederhadoro01heiluoft). Ottoman: [Peçevî İbrahim, *Tarih-i Peçevî*](https://archive.org/details/tarihipeevi01peuoft); [Ahmed Cevdet Paşa, *Tarih-i Cevdet*](https://archive.org/details/trhicevdet08ahmeuoft). Georgia: [*Chronique géorgienne*](https://archive.org/details/chroniquegorgie00unkngoog).
 
 </details>
 
@@ -1244,6 +1320,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
 [Bartošek of Drahonice, *Chronicon Bartossii de Drahonicz*](https://archive.org/details/fontesrerumbohe00goog) | Chronicle | 1433 | 1 |  |  |  |  | 1 | 2
 [*Stari srpski zapisi i natpisi*](https://archive.org/details/184366152I) | Chronicle | 1433 – 1836 | 12 | 5 |  |  |  | 6 | 23
 [*Sofia Second Chronicle (Sofiyskaya vtoraya letopis')*](https://archive.org/details/6-2_20241122) | Chronicle | 1472 – 1533 | 1 |  |  |  |  | 1 | 2
+[Bartolomé de las Casas, *Historia de las Indias*](https://archive.org/details/historiaindias02casarich) | Chronicle | 1494 |  | 2 |  |  |  |  | 2
 [Sepsi Laczkó Máté krónikája](https://epa.oszk.hu/00000/00030/00249/pdf/VU-1858_05_49_12_05.pdf) | Chronicle | 1531 – 1618 |  |  |  |  | 1 | 5 | 6
 [Björn Jónsson á Skarðsá, *Annálar Björns á Skarðsá*](https://archive.org/details/AnnalarBiornsaSk000043700v2BjorReyk) | Chronicle | 1556 – 1631 | 1 | 4 |  |  |  | 5 | 10
 [*Rocznik świętokrzyski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203) | Chronicle | 1556 |  |  |  |  |  | 2 | 2
@@ -1259,7 +1336,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
   <summary><b>Single-record sources</b></summary>
   <br>
 
-Byzantium: [*Chronicon Paschale*](https://archive.org/details/bub_gb_8CQAAAAAYAAJ); [Marinus, *Vita Procli*](https://archive.org/details/bub_gb_xF7lDl7vEI4C); [John of Nikiu, *The Chronicle of John, Bishop of Nikiu*](https://archive.org/details/ChroniqueDeJeanvqueDeNikiou.); [Leo the Deacon, *Historia*](https://archive.org/details/leonisdiaconica00theogoog); [Anna Komnene](https://archive.org/details/annaecomnenaeal01schogoog); [Makarios Melissenos, *Chronicon Maius*](https://archive.org/details/bub_gb__OdmcE6lNsIC). Britain: [Bede, *Historia Ecclesiastica*](https://archive.org/details/venerabilisbaeda01bede); [*Anglo-Saxon Chronicle (Parker Chronicle, MS A)*](https://archive.org/details/twoofsaxonchroni00earluoft); [*Anglo-Saxon Chronicle, Peterborough (Laud) manuscript 'E'*](https://archive.org/details/anglosaxonchroni01thor); [John of Worcester, *Chronicon ex chronicis*](https://archive.org/details/florentiiwigorni02flor); [Walter Bower, *Scotichronicon*](https://archive.org/details/bim_eighteenth-century_joannis-de-fordun-scotic_fordun-john_1759_2). Celtic: [*Annals of Tigernach*](https://archive.org/details/annalsoftigernac00stokuoft). HRE: [*Annales Bertiniani*](https://archive.org/stream/annalesbertinian00wait/annalesbertinian00wait_djvu.txt); [Regino of Prüm, *Chronicon*](https://archive.org/details/reginonisabbatis50regi); [*Annales Hildesheimenses*](https://www.dmgh.de/mgh_ss_3/index.htm); [*Annales Marbacenses qui dicuntur (Cronica Hohenburgensis cum continuatione Neoburgensi)*](https://www.dmgh.de/mgh_ss_rer_germ_9/index.htm); [Jacob Balde](https://archive.org/details/deeclipsisolaria00bald). Spain: [*Annales Castellani Antiquiores (Anales castellanos primeros)*](https://reunido.uniovi.es/index.php/TSP/article/view/9449); [*Chronicon Cerratense*](https://archive.org/details/espaasagradath02fluoft); [Andrés Bernáldez, *Historia de los Reyes Católicos D. Fernando y Doña Isabel*](https://archive.org/details/historiadelosrey00bern); [Ferdinand Columbus, *Historie (1571)*](https://archive.org/details/historiedelsdfer00coln); [*Relación muy circunstanciada de lo ocurrido en el Real y Campo de la Isla de Zubú*](https://archive.org/details/colecciondocument03seririch); [Antonio de Morga, *Sucesos de las Islas Filipinas*](https://archive.org/details/philippineisland15blai); [Diego Aduarte, *Historia de la Provincia del Sancto Rosario de la Orden de Predicadores*](https://archive.org/details/philippineisland31blai); [Casimiro Díaz, *Conquistas de las Islas Filipinas*](https://archive.org/details/philippineisland42blai). Poland: [*Rocznik wielkopolski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%202); [*Rocznik Lubiąski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203); [*Rocznik małopolski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203); [*Rocznik wrocławski dawny*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203); [*Rocznik Chotelskiego*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203); [*Compilatoris veteris Trzemesznensis fragmenta*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%205). France: [Rodulfus Glaber, *Historiarum libri quinque*](https://archive.org/details/raoulglaberlesc00glabgoog); [Robert of Torigny, *Chronica*](https://www.dmgh.de/mgh_ss_6/index.htm); [*Le Petit Thalamus de Montpellier, Annales occitanes*](https://archive.org/details/thalamusparvusmontpellierma); [Girard d'Auvergne, *Chronicon Girardi ab Arvernia*](https://archive.org/details/gri_33125008756906); [*Chronique anonyme finissant en 1308*](https://archive.org/details/gri_33125008756906); [*Chroniques de Saint-Denis*](https://archive.org/details/gri_33125016283307); [Michel Pintoin, *Chronicorum Karoli Sexti*](https://archive.org/details/chroniquedurelig03dionuoft). Czech Lands: [*Excerpta de diversis chronicis*](https://archive.org/details/fontesrerumbohem04emle); [*Di tutsch kronik von Behemlant*](https://archive.org/details/pramenydjineskc00unkngoog); [Vavřinec of Březová, *Chronicon / Historia Hussitica*](https://archive.org/details/geschichtschreib01hofl). Italy: [*Annales Placentini Gibellini*](https://www.dmgh.de/mgh_ss_18/); [Salimbene de Adam, *Cronica*](https://archive.org/details/monumentagermani32pert); [Fra Girolamo (Hieronymus) da Forlì, *Chronicon Foroliviense*](https://archive.org/details/p5rerumitalicarums19card). Portugal: [*Chronicon Conimbricense*](https://archive.org/details/portugaliaemonumentahistoricascrv1). Nordic: [Sturla Þórðarson, *Hákonar saga Hákonarsonar*](https://archive.org/details/icelandicsagasot02stur). Rus': [*Russian Chronograph of 1512 (Russkii khronograf)*](https://archive.org/details/polnoesobranierusskihletopisejizdannoep94); [*Litopys Samovydtsia*](https://archive.org/details/samovydcya); [Samiilo Velychko, *Letopis sobytii v Yugo-Zapadnoi Rossii v XVII veke*](https://archive.org/details/letopissobytijvjugozapadnojrossiivxvii43). Baltic: [Dionysius Fabricius, *Livonicae historiae compendiosa series*](https://archive.org/details/ScriptoresRerumLivonicarum21848); [Salomon Henning, *Lifflendische Churlendische Chronica*](https://archive.org/details/ScriptoresRerumLivonicarum21848). Greek: [Kaisarios Dapontes, *Istorikos katalogos*](https://archive.org/details/satha-mesaionike-bibliotheke). Bulgaria: [*Materiali po istoriyata na Rilskiya manastir*](https://archive.org/details/1901_20250112).
+Byzantium: [*Chronicon Paschale*](https://archive.org/details/bub_gb_8CQAAAAAYAAJ); [Marinus, *Vita Procli*](https://archive.org/details/bub_gb_xF7lDl7vEI4C); [John of Nikiu, *The Chronicle of John, Bishop of Nikiu*](https://archive.org/details/ChroniqueDeJeanvqueDeNikiou.); [Leo the Deacon, *Historia*](https://archive.org/details/leonisdiaconica00theogoog); [Anna Komnene](https://archive.org/details/annaecomnenaeal01schogoog); [Makarios Melissenos, *Chronicon Maius*](https://archive.org/details/bub_gb__OdmcE6lNsIC). Britain: [Bede, *Historia Ecclesiastica*](https://archive.org/details/venerabilisbaeda01bede); [*Anglo-Saxon Chronicle (Parker Chronicle, MS A)*](https://archive.org/details/twoofsaxonchroni00earluoft); [*Anglo-Saxon Chronicle, Peterborough (Laud) manuscript 'E'*](https://archive.org/details/anglosaxonchroni01thor); [John of Worcester, *Chronicon ex chronicis*](https://archive.org/details/florentiiwigorni02flor); [Walter Bower, *Scotichronicon*](https://archive.org/details/bim_eighteenth-century_joannis-de-fordun-scotic_fordun-john_1759_2); [William Camden, *Annales rerum Anglicarum et Hibernicarum regnante Elizabetha*](https://archive.org/details/bim_early-english-books-1475-1640_annales-rerum-anglicarum_camden-w_1615); [Raphael Holinshed, *Holinshed's Chronicles of England, Scotland, and Ireland*](https://archive.org/details/10225169bsb). Celtic: [*Annals of Tigernach*](https://archive.org/details/annalsoftigernac00stokuoft). HRE: [*Annales Bertiniani*](https://archive.org/stream/annalesbertinian00wait/annalesbertinian00wait_djvu.txt); [Regino of Prüm, *Chronicon*](https://archive.org/details/reginonisabbatis50regi); [*Annales Hildesheimenses*](https://www.dmgh.de/mgh_ss_3/index.htm); [*Annales Marbacenses qui dicuntur (Cronica Hohenburgensis cum continuatione Neoburgensi)*](https://www.dmgh.de/mgh_ss_rer_germ_9/index.htm); [Jacob Balde](https://archive.org/details/deeclipsisolaria00bald). Spain: [*Annales Castellani Antiquiores (Anales castellanos primeros)*](https://reunido.uniovi.es/index.php/TSP/article/view/9449); [*Chronicon Cerratense*](https://archive.org/details/espaasagradath02fluoft); [Andrés Bernáldez, *Historia de los Reyes Católicos D. Fernando y Doña Isabel*](https://archive.org/details/historiadelosrey00bern); [Ferdinand Columbus, *Historie (1571)*](https://archive.org/details/historiedelsdfer00coln); [*Relación muy circunstanciada de lo ocurrido en el Real y Campo de la Isla de Zubú*](https://archive.org/details/colecciondocument03seririch); [Antonio de Morga, *Sucesos de las Islas Filipinas*](https://archive.org/details/philippineisland15blai); [Diego Aduarte, *Historia de la Provincia del Sancto Rosario de la Orden de Predicadores*](https://archive.org/details/philippineisland31blai); [Casimiro Díaz, *Conquistas de las Islas Filipinas*](https://archive.org/details/philippineisland42blai). Poland: [*Rocznik wielkopolski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%202); [*Rocznik Lubiąski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203); [*Rocznik małopolski*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203); [*Rocznik wrocławski dawny*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203); [*Rocznik Chotelskiego*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%203); [*Compilatoris veteris Trzemesznensis fragmenta*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%205). France: [*Annales Mosomagenses*](https://archive.org/details/gri_33125006186577); [Rodulfus Glaber, *Historiarum libri quinque*](https://archive.org/details/raoulglaberlesc00glabgoog); [Robert of Torigny, *Chronica*](https://www.dmgh.de/mgh_ss_6/index.htm); [*Le Petit Thalamus de Montpellier, Annales occitanes*](https://archive.org/details/thalamusparvusmontpellierma); [Girard d'Auvergne, *Chronicon Girardi ab Arvernia*](https://archive.org/details/gri_33125008756906); [*Chronique anonyme finissant en 1308*](https://archive.org/details/gri_33125008756906); [*Chroniques de Saint-Denis*](https://archive.org/details/gri_33125016283307); [Michel Pintoin, *Chronicorum Karoli Sexti*](https://archive.org/details/chroniquedurelig03dionuoft); [Agrippa d'Aubigné, *Histoire universelle*](https://archive.org/details/histoireunivers04aubi); [Jacques-Auguste de Thou, *Historiarum sui temporis libri*](https://archive.org/details/bub_gb_4eJrGbgaXW4C). Italy: [John the Deacon, *Chronicon Venetum*](https://archive.org/details/gri_33125006186619); [*Annales Placentini Gibellini*](https://www.dmgh.de/mgh_ss_18/); [Salimbene de Adam, *Cronica*](https://archive.org/details/monumentagermani32pert); [Fra Girolamo (Hieronymus) da Forlì, *Chronicon Foroliviense*](https://archive.org/details/p5rerumitalicarums19card). Czech Lands: [*Excerpta de diversis chronicis*](https://archive.org/details/fontesrerumbohem04emle); [*Di tutsch kronik von Behemlant*](https://archive.org/details/pramenydjineskc00unkngoog); [Vavřinec of Březová, *Chronicon / Historia Hussitica*](https://archive.org/details/geschichtschreib01hofl). Portugal: [*Chronicon Conimbricense*](https://archive.org/details/portugaliaemonumentahistoricascrv1). Nordic: [Sturla Þórðarson, *Hákonar saga Hákonarsonar*](https://archive.org/details/icelandicsagasot02stur). Rus': [*Russian Chronograph of 1512 (Russkii khronograf)*](https://archive.org/details/polnoesobranierusskihletopisejizdannoep94); [*Litopys Samovydtsia*](https://archive.org/details/samovydcya); [Samiilo Velychko, *Letopis sobytii v Yugo-Zapadnoi Rossii v XVII veke*](https://archive.org/details/letopissobytijvjugozapadnojrossiivxvii43). Baltic: [Dionysius Fabricius, *Livonicae historiae compendiosa series*](https://archive.org/details/ScriptoresRerumLivonicarum21848); [Salomon Henning, *Lifflendische Churlendische Chronica*](https://archive.org/details/ScriptoresRerumLivonicarum21848). Low Countries: [Oorsprongk, *begin en vervolgh der Nederlandsche oorlogen*](https://archive.org/details/oorsprongkbegine01borp_0); [Emanuel van Meteren, *Historia Belgica nostri potissimum temporis*](https://archive.org/details/bub_gb_OoI7HMl_ITMC). Greek: [Kaisarios Dapontes, *Istorikos katalogos*](https://archive.org/details/satha-mesaionike-bibliotheke). Bulgaria: [*Materiali po istoriyata na Rilskiya manastir*](https://archive.org/details/1901_20250112).
 
 </details>
 
@@ -1267,16 +1344,17 @@ Byzantium: [*Chronicon Paschale*](https://archive.org/details/bub_gb_8CQAAAAAYAA
 
 Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | Total
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
-[Ibn ʿIdhārī al-Marrākushī, *al-Bayān al-Mughrib*](https://archive.org/details/bub_gb_MiyHAAAAMAAJ) | Chronicle | 833 – 1087 | 4 |  |  |  |  |  | 4
+[Ibn ʿIdhārī al-Marrākushī, *al-Bayān al-Mughrib*](https://archive.org/details/bub_gb_MiyHAAAAMAAJ) | Chronicle | 833 – 1107 | 4 |  |  |  |  | 3 | 7
 [Ibn Abī Zarʿ, *Rawḍ al-Qirṭās*](https://archive.org/details/annalesregummaur01alibuoft) | Chronicle | 868 – 1264 | 5 | 2 |  |  | 2 | 2 | 11
-[Ibn Iyās, *Badāʾiʿ al-zuhūr fī waqāʾiʿ al-duhūr*](https://archive.org/details/AAlexandrina-027744) | Chronicle | 1098 – 1522 | 3 | 11 |  |  |  |  | 14
+[Ibn Iyās, *Badāʾiʿ al-zuhūr fī waqāʾiʿ al-duhūr*](https://archive.org/details/AAlexandrina-027744) | Chronicle | 1098 – 1522 | 8 | 19 |  |  |  | 4 | 31
+[al-Maqrīzī, *al-Sulūk li-maʿrifat duwal al-mulūk*](https://archive.org/details/wbsl.16497) | Chronicle | 1264 – 1299 |  |  |  |  |  | 2 | 2
 [Aḥmad ibn Khālid al-Nāṣirī, *Kitāb al-Istiqṣā li-akhbār duwal al-Maghrib al-Aqṣā*](https://archive.org/details/AAlexandrina-051995) | Chronicle | 1293 – 1877 | 6 | 2 |  |  |  | 3 | 11
 [*Études sur l'histoire d'Éthiopie*](https://archive.org/details/in.gov.ignca.26211) | Chronicle | 1553 – 1727 | 2 |  |  |  |  | 1 | 3
 [Muḥammad al-Ṣaghīr al-Ifrānī, *Nuzhat al-ḥādī bi-akhbār mulūk al-qarn al-ḥādī*](https://archive.org/details/NozhatAlHady) | Chronicle | 1567 – 1577 | 1 |  |  |  | 1 | 1 | 3
 [al-Saʿdī, *Tārīkh al-Sūdān*](https://archive.org/details/tarikhalsudan00sadauoft) | Chronicle | 1577 – 1647 | 1 |  |  |  |  | 2 | 3
 [*Tadhkirat al-nisyān fī akhbār mulūk al-Sūdān*](https://archive.org/details/in.ernet.dli.2015.340470) | Chronicle | 1668 – 1743 | 1 | 1 |  |  |  | 3 | 5
 [Emil Torday, *Notes ethnographiques sur les peuples communément appelés Bakuba, ainsi que sur les peuplades apparentées. Les Bushongo*](https://archive.org/details/b3136603x) | Chronicle | 1680 – 1843 | 1 |  |  |  |  | 1 | 2
-[al-Jabartī, *ʿAjāʾib al-āthār fī al-tarājim wa-al-akhbār*](https://archive.org/details/ajaibalathar04jabauoft) | Chronicle | 1804 – 1813 | 1 | 1 |  |  |  |  | 2
+[al-Jabartī, *ʿAjāʾib al-āthār fī al-tarājim wa-al-akhbār*](https://archive.org/details/ajaibalathar04jabauoft) | Chronicle | 1804 – 1813 | 1 | 1 |  |  |  | 1 | 3
 [Naʿūm Shuqayr, *Tārīkh al-Sūdān al-qadīm wa-l-ḥadīth wa-jughrāfiyyatuh*](https://archive.org/details/20240906_20240906_1333) | Chronicle | 1835 – 1882 | 1 |  |  |  |  | 1 | 2
 [John Augustus Otonba Payne, *Table of Principal Events in Yoruba History*](https://archive.org/details/tableofprincipal00payn) | Chronicle | 1861 – 1882 |  |  |  |  |  | 2 | 2
 
@@ -1284,7 +1362,7 @@ Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | T
   <summary><b>Single-record sources</b></summary>
   <br>
 
-Ethiopia: [*The Royal Chronicle of Abyssinia, 1769–1840*](https://archive.org/details/royalchronicleof00welduoft). Xhosa: [George McCall Theal, *History of South Africa from 1795 to 1872*](https://archive.org/details/historyofsouthaf01thea); [John Henderson Soga, *The South-Eastern Bantu*](https://archive.org/details/soga-jh-the-south-eastern-bantu-1930). Ghana: [Carl Christian Reindorf, *History of the Gold Coast and Asante*](https://archive.org/details/historyofgoldcoa00rein); [John Mensah Sarbah, *Fanti Customary Laws*](https://archive.org/details/fanticustomaryla00sarbuoft). Yoruba: [Samuel Johnson, *The History of the Yorubas*](https://archive.org/details/historyofyorubas00john).
+Egypt: [Ibn Taghrībirdī, *al-Nujūm al-zāhira fī mulūk Miṣr wa-al-Qāhira*](https://archive.org/details/AAlexandrina-033444). Ethiopia: [*The Royal Chronicle of Abyssinia, 1769–1840*](https://archive.org/details/royalchronicleof00welduoft). Xhosa: [George McCall Theal, *History of South Africa from 1795 to 1872*](https://archive.org/details/historyofsouthaf01thea); [John Henderson Soga, *The South-Eastern Bantu*](https://archive.org/details/soga-jh-the-south-eastern-bantu-1930). Ghana: [Carl Christian Reindorf, *History of the Gold Coast and Asante*](https://archive.org/details/historyofgoldcoa00rein); [John Mensah Sarbah, *Fanti Customary Laws*](https://archive.org/details/fanticustomaryla00sarbuoft). Yoruba: [Samuel Johnson, *The History of the Yorubas*](https://archive.org/details/historyofyorubas00john).
 
 </details>
 
@@ -1293,6 +1371,7 @@ Ethiopia: [*The Royal Chronicle of Abyssinia, 1769–1840*](https://archive.org/
 Source | Subgenre | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | Total
 ---|---|---|--:|--:|--:|--:|--:|--:|--:
 [*Annals of Chimalpahin*](https://archive.org/details/annalesdedoming00simgoog) | Chronicle | 1477 – 1580 | 2 |  |  |  | 1 | 4 | 7
+[Pedro Lozano, *Historia de la Compañía de Jesús en la provincia del Paraguay*](https://archive.org/details/10495030bsb) | Chronicle | 1613 – 1614 |  |  |  |  |  | 2 | 2
 [*Anales del Cuzco, 1600 á 1750*](https://archive.org/details/analesdelcuzco1600palm) | Chronicle | 1637 – 1747 | 2 | 1 |  |  |  | 5 | 8
 [Frank Russell, *The Pima Indians*](https://archive.org/details/pimaindians01russgoog) | Chronicle | 1888 – 1895 |  | 2 |  |  |  |  | 2
 
@@ -1317,7 +1396,7 @@ Māori: [John Alexander Wilson, *The Story of Te Waharoa*](https://archive.org/d
 
 ## Newspapers
 
-Newspaper subgenres are assigned record by record, and one eclipse was often reported in several genres. **Dispatches** open with a dateline, often name a news agency, are short and never use the first person singular. **Reports** are the most numerous; they tell the news plainly and include curious incidents during the eclipse. **Eyewitness** accounts are first-person reports, often with the observer's own impressions. **Features** are the longest and mostly portray the crowds. **Editorials** argue in the paper's own name and at times use the eclipse to criticise the state of affairs. **Notices** appear before the event and usually predict its times and places. Newspaper records come mostly from public-domain material in [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/), the [Internet Archive](https://archive.org/), [Polona](https://polona.pl/), the [Hemeroteca Nacional Digital de México](https://hndm.iib.unam.mx/) and [Gallica](https://gallica.bnf.fr/). English is therefore the most common language, followed by Dutch, Czech, Polish, Spanish, French and German, alongside modern Chinese papers such as *Shun Pao*. They run from 1803 to 1945, with 3,689 records in all, yet 52.4% of the Chinese translation by character count.
+Newspaper subgenres are assigned record by record, and one eclipse was often reported in several genres. **Dispatches** open with a dateline, often name a news agency, are short and never use the first person singular. **Reports** are the most numerous; they tell the news plainly and include curious incidents during the eclipse. **Eyewitness** accounts are first-person reports, often with the observer's own impressions. **Features** are the longest and mostly portray the crowds. **Editorials** argue in the paper's own name and at times use the eclipse to criticise the state of affairs. **Notices** appear before the event and usually predict its times and places. Newspaper records come mostly from public-domain material in [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/), the [Internet Archive](https://archive.org/), [Polona](https://polona.pl/), the [Hemeroteca Nacional Digital de México](https://hndm.iib.unam.mx/) and [Gallica](https://gallica.bnf.fr/). English is therefore the most common language, followed by Dutch, Czech, Polish, Spanish, French and German, alongside modern Chinese papers such as *Shun Pao*. They run from 1803 to 1945, with 3,689 records in all, yet 44.1% of the Chinese translation by character count.
 
 Source | Period | Dispatch | Report | Eyewitness | Feature | Editorial | Notice | Total
 ---|---|--:|--:|--:|--:|--:|--:|--:
@@ -1824,26 +1903,30 @@ Mexico: [*Gazeta de México*](https://hndm.iib.unam.mx/); [*Águila Mexicana*](h
 
 ## Learned writings
 
-Learned writings fall into three subgenres. **Reports** detail instruments, weather and times, often with tables, end with place, date and name, and are mostly first-hand records. **Communications**, the most numerous, appeared in the proceedings of a learned society, the memoirs of an academy or an astronomical journal; they are often worked up from a report and pay more attention to scientific theory. **Letters** are scholars' contributions to newspapers, headed by the paper's own introduction and written more plainly. They run from 1218 BCE to 1943, with 1,985 records in all, 24.5% of the Chinese translation by character count.
+Learned writings fall into three subgenres. **Reports** detail instruments, weather and times, often with tables, end with place, date and name, and are mostly first-hand records. **Communications**, the most numerous, appeared in the proceedings of a learned society, the memoirs of an academy or an astronomical journal; they are often worked up from a report and pay more attention to scientific theory. **Letters** are scholars' contributions to newspapers, headed by the paper's own introduction and written more plainly. They run from 1218 BCE to 1943, with 2,857 records in all, 31.5% of the Chinese translation by character count.
 
 Author or source | Period | Report | Communication | Letter | Total
 ---|---|--:|--:|--:|--:
-[*The Astronomical Herald*](https://www.asj.or.jp/geppou/archive_open/) | 1218 BCE – 1943 |  | 267 |  | 267
-[*al-Muqtaṭaf*](https://archive.org/details/AAlexandrina-224237) | 1463 – 1928 |  | 80 |  | 80
+[*The Astronomical Herald*](https://www.asj.or.jp/geppou/archive_open/) | 1218 BCE – 1943 |  | 265 |  | 265
 [*Xinfa suanshu*](https://zh.wikisource.org/wiki/%E6%96%B0%E6%B3%95%E7%AE%97%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)) | 1628 – 1643 | 31 |  |  | 31
 [*Philosophical Transactions of the Royal Society of London*](https://archive.org/details/philtrans01196096) | 1664 – 1893 |  | 221 |  | 221
+[Gilles-François de Gottignies SJ, *Estratto delle osservazioni fatte sulla Cometa del 1668 da alcuni Padri della Compagnia di Gesù*](https://archive.org/details/bub_gb_ThB9ilUtyikC) | 1668 | 5 |  |  | 5
 [Eusebio Francisco Kino, *Exposicion astronomica de el cometa*](https://archive.org/details/exposicionastron00kino) | 1680 – 1681 | 2 |  |  | 2
 [Jean de Fontaney SJ, *Observations physiques et mathematiques, pour servir à l'histoire naturelle & à la perfection de l'astronomie & de la geographie*](https://archive.org/details/ita-bnc-mag-00001653-001) | 1685 – 1690 | 9 |  |  | 9
 [*Histoire de l'Académie royale des sciences, avec les Mémoires de mathématique et de physique*](https://archive.org/details/histoiredelacad59acad) | 1699 – 1790 |  | 277 |  | 277
 [Louis Feuillée, *Journal des observations physiques, mathematiques et botaniques*](https://archive.org/details/b30414623_0002) | 1703 – 1710 | 18 |  |  | 18
-[Antoine Gaubil, *Observations mathématiques, astronomiques, géographiques, chronologiques et physiques, tirées des anciens livres chinois*](https://archive.org/details/bub_gb_07mn2KnSU0kC) | 1708 – 1727 | 50 |  |  | 50
+[Antoine Gaubil, *Observations mathématiques, astronomiques, géographiques, chronologiques et physiques, tirées des anciens livres chinois*](https://archive.org/details/bub_gb_07mn2KnSU0kC) | 1708 – 1729 | 57 |  |  | 57
 [Edmond Halley](https://archive.org/details/bim_eighteenth-century_a-description-of-the-pas_halley-edmund_1715_0) | 1715 | 1 |  |  | 1
 [Giacomo Filippo Maraldi](https://archive.org/details/bub_gb_kBhPQ4eDO9gC) | 1715 | 1 |  |  | 1
 [Jacques Cassini](https://archive.org/details/histoiredelacad24acad) | 1724 | 1 |  |  | 1
-[*Memorias da Academia Real das Sciencias de Lisboa*](https://archive.org/details/memoriasdaacade00lisbgoog) | 1724 – 1787 |  | 43 |  | 43
+[*Memorias da Academia Real das Sciencias de Lisboa*](https://archive.org/details/memoriasdaacade00lisbgoog) | 1724 – 1787 |  | 42 |  | 42
 [*Memorias de mathematica e phisica da Academia Real das Sciencias de Lisboa*](https://archive.org/details/memoriasdemathe00lisbgoog) | 1730 – 1795 |  | 49 |  | 49
+[*Commentarii Academiae Scientiarum Imperialis Petropolitanae*](https://archive.org/details/commentariiacade09impe) | 1732 – 1741 |  | 7 |  | 7
 [Jorge Juan, *Observaciones astronomicas, y phisicas, hechas de orden de S. Mag. en los reynos del Perù*](https://archive.org/details/observacionesast00juan_0) | 1736 – 1740 | 4 |  |  | 4
+[*Novi Commentarii Academiae Scientiarum Imperialis Petropolitanae*](https://archive.org/details/novicommentariac11impe) | 1738 – 1775 |  | 62 |  | 62
 [*Kongl. Vetenskaps Academiens Handlingar*](https://archive.org/details/swenskawetensk1141753horr) | 1741 – 1823 |  | 129 |  | 129
+[Giampaolo Guglienzi, *Osservazioni della cometa di quest'anno 1744 e di due eclissi lunari*](https://archive.org/details/bub_gb_HitORlAi8yYC) | 1743 – 1744 | 5 |  |  | 5
+[*Bulletin de l'Académie impériale des sciences de St.-Pétersbourg*](https://archive.org/details/mobot31753002090295) | 1744 – 1863 |  | 3 |  | 3
 [Andreas Gottlieb Heinsius](https://archive.org/details/novicommentarii01sssrgoog) | 1746 | 1 |  |  | 1
 [Joseph Adam Braun](https://archive.org/details/novicommentarii01sssrgoog) | 1748 | 1 |  |  | 1
 [Jérôme de Lalande, *Tables astronomiques de M. Halley pour les planetes et les cometes ... Et l'histoire de la comete de 1759*](https://archive.org/details/parisetlhistoir00hallgoog) | 1759 | 2 |  |  | 2
@@ -1854,22 +1937,30 @@ Author or source | Period | Report | Communication | Letter | Total
 [*Transactions of the American Philosophical Society*](https://archive.org/details/jstor-1005015) | 1770 – 1808 |  | 9 |  | 9
 [*Memoirs of the American Academy of Arts and Sciences*](https://archive.org/details/sim_american-academy-of-arts-and-sciences-boston-memoirs_1785_1) | 1771 – 1783 |  | 21 |  | 21
 [William Wales, *The Original Astronomical Observations, Made in the Course of a Voyage towards the South Pole, and round the World*](https://archive.org/details/bim_eighteenth-century_the-original-astronomica_wales-william-frs_1777) | 1773 – 1775 | 6 |  |  | 6
+[*Acta Academiae Scientiarum Imperialis Petropolitanae*](https://archive.org/details/actaacademiae02impe) | 1775 – 1784 |  | 8 |  | 8
 [James Cook, *The Original Astronomical Observations Made in the Course of a Voyage to the Northern Pacific Ocean*](https://archive.org/details/cihm_17414) | 1776 – 1780 | 11 |  |  | 11
-[*The Heavens*](https://repository.kulib.kyoto-u.ac.jp/) | 1778 – 1943 |  | 25 |  | 25
+[*The Heavens*](https://repository.kulib.kyoto-u.ac.jp/) | 1778 – 1943 |  | 26 |  | 26
+[*Nova Acta Academiae Scientiarum Imperialis Petropolitanae*](https://archive.org/details/novaactaacademia11petr) | 1785 – 1804 |  | 28 |  | 28
+[*Hazama Shigetomi kankei shiryō*](https://image.oml.city.osaka.lg.jp/da/detail?tilcod=0000000021-OSK0160262) | 1789 – 1867 | 50 |  |  | 50
 [Pyotr Inochodzov](https://archive.org/details/novaactaacademia07impe) | 1791 | 1 |  |  | 1
 [Stephan Rumovsky](https://archive.org/details/novaactaacademia07impe) | 1791 | 1 |  |  | 1
+[*Mémoires de l'Académie impériale des sciences de St. Pétersbourg*](https://archive.org/details/commentariiacad00unkngoog) | 1803 – 1808 |  | 10 |  | 10
 [José Joaquín de Ferrer](https://archive.org/details/transactionsofam61809amer) | 1806 |  | 1 |  | 1
+[Niccolò Cacciatore, *Della cometa apparsa in luglio del 1819*](https://archive.org/details/bub_gb_agZr3US4ZzoC) | 1819 | 1 |  |  | 1
+[Thomas Maclear, *Annals of the Cape Observatory*](https://archive.org/details/cape-volume-one-composite) | 1834 – 1894 | 17 |  |  | 17
 [*The Daily Cincinnati Republican, and Commercial Register*](https://www.loc.gov/chroniclingamerica/) | 1834 |  |  | 1 | 1
 [*Madras Journal of Literature and Science*](https://archive.org/details/madrasjournalofl2183madr) | 1834 – 1836 |  | 7 |  | 7
+[Giuseppe Filippo Baruffi, *Cenni sulla cometa d'Halley e sul grande ecclisse solare del 15 maggio 1836*](https://archive.org/details/TO00365218) | 1835 | 1 |  |  | 1
 [John Frederick William Herschel, *Results of Astronomical Observations Made during the Years 1834, 5, 6, 7, 8, at the Cape of Good Hope*](https://archive.org/details/Resultsastronom00Hers) | 1835 – 1836 | 4 |  |  | 4
 [Francis Baily](https://archive.org/details/paper-doi-10_1093_mnras_4_2_15) | 1836 |  | 1 |  | 1
 [Thomas Glanville Taylor, *Result of Astronomical Observations made at the Honorable, the East India Company's Observatory at Madras*](https://archive.org/details/in.ernet.dli.2015.176871) | 1836 – 1837 | 9 |  |  | 9
+[Giovanni Capelli, *Relazione dei principali fenomeni osservati nel totale eclisse solare dell'8 luglio 1842*](https://archive.org/details/bub_gb_YRwLIuTQmlIC) | 1842 | 24 |  |  | 24
 [Carl Ludwig Christian Rümker](https://articles.adsabs.harvard.edu/pdf/1842AN.....19..219R) | 1842 | 1 |  |  | 1
 [*Moravia*](https://www.digitalniknihovna.cz/mzk/uuid/uuid:b0aba190-df60-11e4-b880-005056825209) | 1842 |  |  | 1 | 1
 [*Diario del Gobierno de la República Mexicana*](https://hndm.iib.unam.mx/) | 1843 |  |  | 1 | 1
 [*El Registro Oficial*](https://hndm.iib.unam.mx/) | 1843 |  |  | 1 | 1
 [*Journal of the Bombay Branch of the Royal Asiatic Society*](https://archive.org/details/jasb-april-1843-issu-no-5) | 1843 |  | 2 |  | 2
-[*Monthly Notices of the Royal Astronomical Society*](https://archive.org/details/paper-doi-10_1093_mnras_27_3_84) | 1843 – 1921 |  | 224 |  | 224
+[*Monthly Notices of the Royal Astronomical Society*](https://archive.org/details/paper-doi-10_1093_mnras_27_3_84) | 1843 – 1921 |  | 239 |  | 239
 [*Revista trimensal de historia e geographia*](https://archive.org/details/revistatrimensa00brasgoog) | 1843 |  | 4 |  | 4
 [*The Tasmanian Journal of Natural Science, Agriculture, Statistics, &c.*](https://archive.org/details/tasmanianjournaiiroya) | 1843 |  | 1 |  | 1
 [August Ludwig Busch](https://archive.org/details/bub_gb_a2M_AAAAcAAJ) | 1851 |  | 1 |  | 1
@@ -1886,50 +1977,58 @@ Author or source | Period | Report | Communication | Letter | Total
 [*The Cape Monthly Magazine*](https://archive.org/details/capemonthlymagaz00unse_1) | 1858 |  | 1 |  | 1
 [*Natuurkundig tijdschrift voor Nederlandsch Indië*](https://archive.org/details/natuurkundig311870koni) | 1858 – 1868 |  | 5 |  | 5
 [*Vasárnapi Ujság*](https://epa.oszk.hu/00000/00030/) | 1858 – 1886 |  |  | 3 | 3
+[*al-Muqtaṭaf*](https://archive.org/details/AAlexandrina-224237) | 1860 – 1928 |  | 88 |  | 88
+[*Nature*](https://archive.org/details/paper-doi-10_1038_063497a0) | 1860 – 1929 |  | 364 |  | 364
 [Warren De la Rue](https://archive.org/details/ontotalsolarecli00dela) | 1860 |  | 1 |  | 1
-[*Papers and Proceedings of the Royal Society of Tasmania*](https://archive.org/details/papersproceeding1885roya) | 1864 – 1910 |  | 8 |  | 8
+[*Publications of the Astronomical Society of the Pacific*](https://archive.org/details/jstor-40667866) | 1861 – 1922 |  | 174 |  | 174
+[Giovanni Virginio Schiaparelli, *Osservazioni astronomiche e fisiche sulla grande cometa del 1862*](https://archive.org/details/bub_gb_vMvvh4jHClsC) | 1862 | 2 |  |  | 2
+[*Papers and Proceedings of the Royal Society of Tasmania*](https://archive.org/details/papersproceeding1885roya) | 1864 – 1910 |  | 10 |  | 10
 [*Proceedings of the Royal Society of London*](https://archive.org/details/paper-doi-10_1098_rspl_1898_0065) | 1866 – 1911 |  | 13 |  | 13
 [*Archives des missions scientifiques et littéraires*](https://archive.org/details/archivesdesmissi05arch) | 1868 |  | 3 |  | 3
 [J. Norman Lockyer](https://archive.org/details/per_proceedings-of-the-royal-society-of-london_proceedings-of-th_june-18-1868-june-17-1869_17) | 1868 |  | 1 |  | 1
 Jules Janssen | 1868 |  | 1 |  | 1
-[*Proceedings of the Asiatic Society of Bengal*](https://archive.org/details/proceedingsofasi1868asia) | 1868 |  | 5 |  | 5
+[*Proceedings of the Asiatic Society of Bengal*](https://archive.org/details/proceedingsofasi1868asia) | 1868 |  | 6 |  | 6
 F. W. Bardwell | 1869 | 1 |  |  | 1
 Joseph A. Rogers | 1869 | 1 |  |  | 1
+[*Journal of the Royal Astronomical Society of Canada*](https://archive.org/details/journal-of-the-royal-astronomical-society-of-canada_1925-05_19_3) | 1869 – 1930 |  | 85 |  | 85
 Maria Mitchell | 1869 | 1 |  |  | 1
 [*The Weekly Ottumwa Courier*](https://www.loc.gov/chroniclingamerica/) | 1869 |  |  | 1 | 1
 W. S. Gilman, Jr. | 1869 | 1 |  |  | 1
 William Harkness | 1869 | 1 |  |  | 1
 Charles A. Young | 1870 |  | 1 |  | 1
+[Demetrio Emilio Diamilla-Müller, *Eclisse totale del Sole*](https://archive.org/details/bub_gb_-WdbwpQugf0C) | 1870 | 1 |  |  | 1
 W. G. Adams | 1870 |  | 1 |  | 1
-[*Nature*](https://archive.org/details/paper-doi-10_1038_063497a0) | 1876 – 1911 |  | 9 |  | 9
+[*Journal and Proceedings of the Royal Society of New South Wales*](https://archive.org/details/journalandproce02unkngoog) | 1874 – 1892 |  | 12 |  | 12
+[Henry Chamberlain Russell, *Observations of the Transit of Venus, 9 December, 1874; made at stations in New South Wales*](https://archive.org/details/observationsoftr00sydnrich) | 1874 | 8 |  |  | 8
 Frank Evans Seagrave | 1878 | 1 |  |  | 1
 Robert Wheeler Willson | 1878 | 1 |  |  | 1
 S. H. Lockett | 1878 | 1 |  |  | 1
 William Henry Pulsifer | 1878 | 1 |  |  | 1
-[*Journal and Proceedings of the Royal Society of New South Wales*](https://archive.org/details/journalandproce02unkngoog) | 1879 – 1892 |  | 5 |  | 5
 [*Berbice Gazette*](https://www.dloc.com/) | 1882 |  |  | 1 | 1
 [*Comptes rendus hebdomadaires des séances de l'Académie des sciences*](https://archive.org/details/gill-1882-comptes-rendus-acadmie-des-sciences-tome-095-juillet-dcembre-1882) | 1882 |  | 1 |  | 1
 [*El Siglo Diez y Nueve*](https://hndm.iib.unam.mx/) | 1882 |  |  | 1 | 1
+[Pietro Tacchini, *Eclissi totali di sole del dicembre 1870, del maggio 1882 e 1883, e dell'agosto 1886 e 1887*](https://archive.org/details/eclissitotalidi00taccgoog) | 1882 – 1887 | 7 |  |  | 7
 [Aaron Nichols Skinner, *Observations of the Great Comet of 1882*](https://archive.org/details/101302808.nlm.nih.gov) | 1882 | 3 |  |  | 3
 [*Izvestiya Imperatorskogo Russkogo geograficheskogo obshchestva*](https://archive.org/details/turkestan-collection/385) | 1884 |  | 1 |  | 1
-[*Transactions and Proceedings of the New Zealand Institute*](https://archive.org/details/dli.ernet.232305) | 1885 – 1910 |  | 10 |  | 10
+[*Transactions and Proceedings of the New Zealand Institute*](https://archive.org/details/dli.ernet.232305) | 1885 – 1910 |  | 12 |  | 12
 [Édouard Albert Lescarbault](https://archive.org/details/comptes-rendus-hebdomadaires-academie-des-sciences_1887-08-22_105_8) | 1887 | 1 |  |  | 1
 Ralph Copeland | 1887 |  | 1 |  | 1
 [David Peck Todd, *American Eclipse Expedition to Japan, 1887: Preliminary Report*](https://archive.org/details/americaneclipsee00toddrich) | 1887 | 1 |  |  | 1
-[*Publications of the Astronomical Society of the Pacific*](https://archive.org/details/jstor-40667866) | 1889 – 1922 |  | 35 |  | 35
 [*Transactions of the South African Philosophical Society*](https://archive.org/details/transactionsofso52roya) | 1889 |  | 1 |  | 1
 [*Science*](https://archive.org/details/jstor-1629511) | 1892 – 1903 |  | 5 |  | 5
 [*Zastava*](https://pretraziva.rs/show/zastava/1877-08-14/3) | 1893 |  |  | 1 | 1
+[John Tebbutt, *History and Description of Mr. Tebbutt's Observatory, Windsor, New South Wales*](https://archive.org/details/historyanddescr00nsgoog) | 1894 – 1898 | 2 |  |  | 2
 [J. Norman Lockyer](https://archive.org/details/philtrans00339318) | 1896 |  | 1 |  | 1
 [V. de Campigneulles, *Observations Taken at Dumraon, Behar, India, during the Eclipse of the 22nd January, 1898, by a Party of Jesuit Fathers of the Western Bengal Mission*](https://archive.org/details/cu31924088959162) | 1898 | 4 |  |  | 4
 [Kavasji Dadabhai Naegamvala, *Publications of the Maharaja Takhtasingji Observatory, Poona*](https://archive.org/details/in.ernet.dli.2015.212767) | 1898 | 11 |  |  | 11
-[John Mackenzie Bacon, *The Total Solar Eclipse 1900: Report of the Expeditions Organized by the British Astronomical Association*](https://archive.org/details/totalsolareclips00maunuoft) | 1900 | 7 |  |  | 7
+[John Mackenzie Bacon, *The Total Solar Eclipse 1900: Report of the Expeditions Organized by the British Astronomical Association*](https://archive.org/details/totalsolareclips00maunuoft) | 1900 | 13 |  |  | 13
 [*De nieuwe courant*](https://www.delpher.nl/nl/kranten) | 1901 |  |  | 1 | 1
 [Charles Michie Smith, *Report on the Kodaikánal and Madras Observatories*](https://archive.org/details/in.ernet.dli.2015.177231) | 1901 | 2 |  |  | 2
 Hugh Frank Newall | 1905 |  | 1 |  | 1
 [Milan R. Štefánik](https://archive.org/details/comptes-rendus-hebdomadaires-academie-des-sciences_1905-10-09_141_15) | 1905 |  | 1 |  | 1
 Sir William Christie | 1905 |  | 1 |  | 1
-[*The Journal of the Astronomical Society of India*](https://archive.org/details/dli.ernet.176893) | 1910 – 1914 |  | 15 |  | 15
+[*The Journal of the Astronomical Society of India*](https://archive.org/details/dli.ernet.176893) | 1910 – 1914 |  | 17 |  | 17
+[*The South African Journal of Science*](https://archive.org/details/southafricanjour07sout) | 1910 – 1912 |  | 2 |  | 2
 [*St. Croix Avis*](https://www.loc.gov/chroniclingamerica/) | 1910 |  |  | 1 | 1
 [*Boletín de la Sociedad Geográfica de Lima*](https://archive.org/details/boletndelasocied2819soci) | 1912 |  | 1 |  | 1
 [*Le Temps*](https://gallica.bnf.fr/) | 1912 |  |  | 1 | 1
@@ -1951,37 +2050,42 @@ Walter Sydney Adams | 1918 |  | 1 |  | 1
 Joaquín Gallo | 1923 |  | 1 |  | 1
 [*Popular Astronomy*](https://archive.org/details/sim_popular-astronomy_1926-12_34_10) | 1926 |  | 1 |  | 1
 [*The China Mail*](https://archive.org/details/china-mail) | 1926 |  |  | 1 | 1
+[*Мироведение*](https://archive.org/details/mirovededie_1929_) | 1927 – 1928 |  | 2 |  | 2
 
 ## Miscellanea
 
-The Miscellanea comprise seven subgenres: classics, diaries, letters, tablets, codices, poetry and inscriptions. Classics and diaries make up most of the records, which are largely scattered. This section groups them by civilization, with the sources in date order. They run from 2137 BCE, the earliest in the corpus, to 1945, with 689 records in all, 5.7% of the Chinese translation by character count.
+The Miscellanea comprise seven subgenres: classics, diaries, letters, tablets, codices, poetry and inscriptions. Classics and diaries make up most of the records, which are largely scattered. This section groups them by civilization, with the sources in date order. They run from 2137 BCE, the earliest in the corpus, to 1950, with 1,369 records in all, 8.7% of the Chinese translation by character count.
 
 Civilization | Period | Sources | Records
 ---|---|---|--:
-China | 2137 BCE – 1277 | [*Book of Documents*, 'Punitive Expedition of Yin'](https://zh.wikisource.org/wiki/尚書/胤征); [Yinxu oracle-bone inscriptions](https://adsabs.harvard.edu/full/1995QJRAS..36..397Z); [*Shijing*, 'Minor Odes'](https://zh.wikisource.org/wiki/詩經/十月之交); [Hán Yù](https://zh.wikisource.org/wiki/全唐詩/卷340); [Lú Tóng](https://zh.wikisource.org/wiki/全唐詩/卷388); [*Travels of the Perfected Man Changchun to the West*](https://zh.wikisource.org/wiki/%E9%95%B7%E6%98%A5%E7%9C%9F%E4%BA%BA%E8%A5%BF%E9%81%8A%E8%A8%98/%E5%8D%B7%E4%B8%8A); Shū Yuèxiáng | 14
+China | 2137 BCE – 1932 | [*Book of Documents*, 'Punitive Expedition of Yin'](https://zh.wikisource.org/wiki/尚書/胤征); [Yinxu oracle-bone inscriptions](https://adsabs.harvard.edu/full/1995QJRAS..36..397Z); [*Shijing*, 'Minor Odes'](https://zh.wikisource.org/wiki/詩經/十月之交); [Hán Yù](https://zh.wikisource.org/wiki/全唐詩/卷340); [Lú Tóng](https://zh.wikisource.org/wiki/全唐詩/卷388); [*Wanling ji*](https://archive.org/details/06080129.cn); [*Guangling ji*](https://archive.org/details/06053581.cn); [*Guixin zashi*](https://commons.wikimedia.org/wiki/File:CADAL06050803_癸辛雜識·別集·卷上~卷下.djvu); [*Travels of the Perfected Man Changchun to the West*](https://zh.wikisource.org/wiki/%E9%95%B7%E6%98%A5%E7%9C%9F%E4%BA%BA%E8%A5%BF%E9%81%8A%E8%A8%98/%E5%8D%B7%E4%B8%8A); [*Qidong yeyu*](https://archive.org/details/06063240.cn); Shū Yuèxiáng; [*Caomuzi*](https://archive.org/details/06063263.cn); [*Qixiu leigao*](https://archive.org/details/02095558.cn); [*Yongchuang xiaopin*](https://archive.org/details/02096871.cn); [*Wanli yehuo bian*](https://archive.org/details/02096915.cn); [*Wu zazu*](https://archive.org/details/nlc-892-cbm0347-368021); [*Yueshi bian*](https://commons.wikimedia.org/wiki/File:SSID-13369598_上海掌故叢書_閱世編_卷1-3.pdf); [*Sangang shilüe*](https://commons.wikimedia.org/wiki/File:NCL-08559_三岡識略.pdf); [*Chunxiang zhuibi*](https://dl.ndl.go.jp/pid/2581727); [*Chibei outan*](https://archive.org/details/06063311.cn); [*Xiaoting zalu*](https://archive.org/details/02097055.cn); [*Chushi Ying Fa E guo riji*](https://zh.wikisource.org/wiki/%E5%87%BA%E4%BD%BF%E8%8B%B1%E6%B3%95%E4%BF%84%E5%9C%8B%E6%97%A5%E8%A8%98); [*Taiwan riji yu bingqi*](https://www.diancang.xyz/lishizhuanji/10408/); [*Tuixiangzhai riji*](https://www.diancang.xyz/lishizhuanji/20978/); [*Wangshanlu riji*](https://www.diancang.xyz/lishizhuanji/20960/); [*Yuandulu riji chao*](https://archive.org/details/02084843.cn); [*Guo Tingyi koushu zizhuan*](https://www.aisixiang.com/data/51824.html); [*Zui'an*](https://www.aisixiang.com/data/51824.html); [*Wang Rongbao riji*](https://www.aisixiang.com/data/51824.html); [*Yifeng laoren riji*](https://www.aisixiang.com/data/51824.html); [*Yun Yuding Chengzhai riji*](https://www.aisixiang.com/data/51824.html); [*Zhu Zhisan riji*](https://www.aisixiang.com/data/51824.html); [*Lu Xun riji*](https://zh.wikisource.org/wiki/%E9%AD%AF%E8%BF%85%E6%97%A5%E8%A8%98); [*Nie Er riji*](https://www.diancang.xyz/lishizhuanji/15964/); [*Zhun fengyue tan*](https://zh.wikisource.org/wiki/%E6%BA%96%E9%A2%A8%E6%9C%88%E8%AB%87) | 92
 Hittite | 1312 BCE | Mursili II | 1
 Babylon | 1223 BCE – 183 BCE | [Ugaritic tablet KTU 1.78 (RS 12.061)](https://cdli.earth/search?q=RS+12.061); [Babylonian scribes](https://archive.org/details/bub_gb_a9nvvbG-OOIC); [Ptolemy, *Almagest*](https://archive.org/details/india.history.resource.111794); [*Babylonian Astronomical Diaries*](http://oracc.museum.upenn.edu/adsd/) | 8
 Assyria | 763 BCE – 651 BCE | [Assyrian scribes](https://oracc.museum.upenn.edu/saao/saas2/); [*Letters from Assyrian and Babylonian Scholars*](https://oracc.museum.upenn.edu/saao/saa10/) | 12
-Greek | 648 BCE – 140 | [Archilochus fr. 122 West](https://archive.org/details/poetaelyricigrae02berguoft); [Herodotus, *Historiae*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0125); [Claudius Ptolemy, *Almagest*](https://archive.org/details/claudiiptolemae07ptolgoog); [Pindar, *Paeans*](https://archive.org/details/odesofpindarsand00pinduoft); [Thucydides, *History*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0199); [Aristotle, *De caelo*](https://archive.org/details/decoeloetdegene00prangoog); [Plutarch, *Alexander*](https://archive.org/details/plutarchs-lives-in-11-volumes.-vol.-7-loeb-99); [Diodorus Siculus, *Bibliotheca Historica*](https://archive.org/details/diodorus-of-sicily-in-twelve-volumes.-vol.-10-loeb-390); [Pappus, *Comm. in Almagestum*](https://drive.google.com/file/d/1FWU2DU71wEirauOQg8CSfJBFab9DSaub/view); [Plutarch, *De facie in orbe lunae*](https://archive.org/details/in.ernet.dli.2015.103630) | 32
-Rome | 400 BCE – 44 BCE | [Cicero, *De re publica*](https://archive.org/details/cicero-in-28-volumes.-vol.-16-loeb-213); [Livy, *Ab Urbe Condita*](https://www.thelatinlibrary.com/livy/liv.37.shtml); [Livy, *Ab Urbe Condita*](https://archive.org/details/titiliviaburbeco0005wilh); [Pliny the Elder, *Naturalis historia*](https://la.wikisource.org/wiki/Naturalis_Historia/Liber_II) | 4
+Greek | 648 BCE – 364 | [Archilochus fr. 122 West](https://archive.org/details/poetaelyricigrae02berguoft); [Claudius Ptolemy, *Almagest*](https://archive.org/details/claudiiptolemae07ptolgoog); [Herodotus, *Historiae*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0125); [Aristotle, *Meteorologica*](https://archive.org/details/aristotelismeteo00arisuoft); [Pindar, *Paeans*](https://archive.org/details/odesofpindarsand00pinduoft); [Plutarch, *Vitae parallelae*](https://archive.org/details/plutarchivitaepa01plutuoft); [Thucydides, *Historiae*](https://archive.org/details/thucydidishistor01thuc); [Diodorus Siculus, *Bibliotheca historica*](https://archive.org/details/diodoribibliothe03diod); [Polybius, *Historiae*](https://archive.org/details/in.ernet.dli.2015.233367); [Thucydides, *History*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0199); [Xenophon, *Hellenica*](https://archive.org/details/xenophontisopera01xeno_0); [Aristotle, *De caelo*](https://archive.org/details/decoeloetdegene00prangoog); [Arrian, *Anabasis Alexandri*](https://archive.org/details/flaviiarrianian00roosgoog); [Plutarch, *Alexander*](https://archive.org/details/plutarchs-lives-in-11-volumes.-vol.-7-loeb-99); [Diodorus Siculus, *Bibliotheca Historica*](https://archive.org/details/diodorus-of-sicily-in-twelve-volumes.-vol.-10-loeb-390); [Pappus, *Comm. in Almagestum*](https://drive.google.com/file/d/1FWU2DU71wEirauOQg8CSfJBFab9DSaub/view); [Plutarch, *De facie in orbe lunae*](https://archive.org/details/in.ernet.dli.2015.103630); [Theon of Alexandria, *In Claudii Ptolemaei Magnam constructionem commentaria*](https://archive.org/details/klptolemaioumega00ptol) | 75
+Rome | 480 BCE – 401 | [Pliny the Elder, *Naturalis historia*](https://archive.org/details/cplinisecvndinat0001caro); [Valerius Maximus, *Facta et dicta memorabilia*](https://archive.org/details/valeriimaximifac00vale); [Cicero, *De re publica*](https://archive.org/details/cicero-in-28-volumes.-vol.-16-loeb-213); [Seneca, *Naturales quaestiones*](https://archive.org/details/lannaeisenecaeo04senegoog); [Quintus Curtius Rufus, *Curtius Rufus, Historiae Alexandri Magni*](https://archive.org/details/qcurtirufihisto02rufugoog); [Justin, *Epitoma historiarum Philippicarum Pompei Trogi*](https://archive.org/details/iustinustrogipo00troggoog); [Livy, *Ab urbe condita*](https://archive.org/details/tliviaburbecond01livygoog); [Livy, *Ab urbe condita*](https://archive.org/details/aburbeconditalib06livyuoft); [Livy, *Ab Urbe Condita*](https://www.thelatinlibrary.com/livy/liv.37.shtml); [Livy, *Ab urbe condita*](https://archive.org/details/aburbeconditalib08livyuoft); [Cicero, *De re publica*](https://archive.org/details/mtuliciceronisl00mlgoog); [Livy, *Ab Urbe Condita*](https://archive.org/details/titiliviaburbeco0005wilh); [Julius Obsequens, *Prodigiorum liber*](https://archive.org/details/tliviperiochaeom00unse); [Cicero, *De divinatione*](https://archive.org/details/dedivinationelib00ciceuoft); [Cassius Dio, *Historia Romana*](https://archive.org/details/diosromanhistory04cassuoft); [Pliny the Elder, *Naturalis historia*](https://la.wikisource.org/wiki/Naturalis_Historia/Liber_II); [Suetonius, *De vita Caesarum*](https://archive.org/details/csuetoniitranqu00ihmgoog); [Tacitus, *Annales*](https://archive.org/details/fisher-annalium-1906-lat); [Aurelius Victor, *Liber de Caesaribus*](https://archive.org/details/sextiaureliivict00vict_1); [*Scriptores historiae Augustae*](https://archive.org/details/bub_gb_ee0wAQAAMAAJ); [Eutropius, *Breviarium ab urbe condita*](https://archive.org/details/bub_gb_KRfgAAAAMAAJ); [Ammianus Marcellinus, *Res gestae*](https://archive.org/details/lat-gardthausen-rerum-gestarum-t.-2-1875-1967); [Claudian, *De bello Gothico*](https://archive.org/details/claudian02clau) | 63
+Jewish | 4 BCE – 66 | [Josephus, *Antiquitates Iudaicae*](https://archive.org/details/gr-niese-4-1880); [Josephus, *De bello Iudaico*](https://archive.org/details/gr-niese-6-1894) | 2
+Byzantium | 475 – 510 | [*Observations of Heliodorus*](https://archive.org/details/claudiiptolemae04ptolgoog) | 7
+Japan | 642 – 1950 | [*Meigetsuki*](https://dl.ndl.go.jp/pid/991255/1/129); [*Shōyūki*](https://dl.ndl.go.jp/pid/1917910); [*Midō Kanpakuki*](https://dl.ndl.go.jp/pid/1111828); [*Chūyūki*](https://dl.ndl.go.jp/pid/1917940); [*Heihanki*](https://dl.ndl.go.jp/pid/1918069); [*Sankaiki*](https://dl.ndl.go.jp/pid/1918027); [*Gyokuyō*](https://dl.ndl.go.jp/pid/1920187); [*Tokitsugu kyōki*](https://dl.ndl.go.jp/pid/1919209); [*Mikkyoku nichijō*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf); [*Aritake nikki*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf); [*Ura nikki*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf); [*Suda-ke nikki*](https://www.city.hanno.lg.jp/material/files/group/65/26167fe98ca5f.pdf); [*Iroku*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf); [*Suzuki Tōsuke nikki*](https://www.nature-kawasaki.jp/pdf/kiyou/kiyou28/kiyou28-9.pdf); [*Arakawa Kurō nikki*](https://www.city.nagano.nagano.jp/museum/pdf/dayori/86.pdf); [*Ashizawa-ke nikki*](https://www.city.nagano.nagano.jp/museum/pdf/dayori/86.pdf); [*Iwasaki-ke nikki*](https://www.city.nagano.nagano.jp/museum/pdf/dayori/86.pdf); [*Taihei kikkyō ki*](https://www.city.matsue.lg.jp/material/files/group/34/column03.pdf); [*Takano nikki*](https://www.city.nagano.nagano.jp/museum/pdf/dayori/86.pdf); [*Fūsetsugaki utsushi*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf); [*Watanabe Jun nikki*](https://archives.pref.yamaguchi.lg.jp/cms/wp-content/uploads/2025/07/52yamasaki.pdf); [*Kudamono no gensō*](https://www.aozora.gr.jp/cards/001475/card51799.html); [*Fukushima Yasumasa nikki*](https://www.ndl.go.jp/nikki/citeid/fukushi_19100519); [*Harē suisei suketchi*](https://www.sci-museum.jp/wp-content/uploads/2024/03/universe202403_17-19.pdf); [*Omoidasu koto nado*](https://www.aozora.gr.jp/cards/000148/card792.html); [*Danchōtei nichijō*](https://kafu.miraheze.org/); [*Shinsai nikki yori*](https://www.aozora.gr.jp/cards/000042/card4671.html); [*Gyōkotsuki*](https://www.aozora.gr.jp/cards/000146/card45389.html); [*Eikoku nisshokuhan no inshō*](https://www.aozora.gr.jp/cards/001569/card57450.html); [*Tabi nikki*](https://www.aozora.gr.jp/cards/000146/card49784.html); [*Gokuchū e no tegami*](https://www.aozora.gr.jp/cards/000311/card33190.html); [*Nisshokuki*](https://www.aozora.gr.jp/cards/001569/card59815.html); [*Oyabaka nyūdōki*](https://www.aozora.gr.jp/cards/001753/card59866.html) | 264
 Maya | 755 – 859 | [Dresden Codex](https://www.famsi.org/mayawriting/codices/dresden.html) | 2
 Egypt | 829 – 1007 | [*Notices et extraits des manuscrits de la Bibliothèque nationale*](https://archive.org/details/NoticesEtExtraitsDesManuscrits71803); [Ibn Ridwan, *Commentary on the Quadripartitum of Ptolemy*](https://archive.org/details/ARes08317) | 81
 Arabic | 883 – 1183 | [Muḥammad ibn Jābir al-Battānī](https://archive.org/details/nallino-al-battini-opus-astronomicium-pars-1-3-1899); [*Riḥlat Ibn Jubayr*](https://archive.org/details/travelsibnjubay00goejgoog) | 6
-Japan | 1006 – 1054 | [*Meigetsuki*](https://dl.ndl.go.jp/pid/991255/1/129) | 2
 Persia | 1046 | [Nāṣir-i Khusraw, *Safarnāma*](https://archive.org/details/sefernamehrelati01nasiuoft) | 1
-Britain | 1066 – 1870 | [*Bayeux Tapestry*](https://archive.org/details/bayeuxtapestrye00brucgoog); [*Hakluytus Posthumus, or Purchas His Pilgrimes*](https://archive.org/details/hakluytusposthum0005samu); [John Flamsteed, *Historia coelestis Britannica, volumen primum*](https://archive.org/details/bub_gb_8q9FAAAAcAAJ); [Alice Thornton](https://archive.org/details/autobiographyofm00thor); [John Evelyn](https://archive.org/details/in.ernet.dli.2015.272771); [John Lamont of Newton](https://archive.org/details/diaryofmrjohnlam00mait); John Nicoll; [*The Diary of Samuel Pepys*](https://archive.org/details/diaryofsamuelpe04pepy); [*An Account of the Revd. John Flamsteed, the First Astronomer-Royal*](https://archive.org/details/anaccountrevdjo00bailgoog); [Joseph Burroughs, *A Sermon Occasion'd by the Total Eclipse of the Sun*](https://archive.org/details/bim_eighteenth-century_a-sermon-occasiond-by-t_burroughs-joseph_1715); [*England's Exhortation*](https://archive.org/details/case_6a_159_no_99); [James Bruce, *Travels to Discover the Source of the Nile*](https://archive.org/details/travelstodiscov03bruc); [James Cook, *Captain Cook's Journal during His First Voyage round the World*](https://archive.org/details/cu31924029834946); [James Cook, *A Voyage towards the South Pole, and round the World*](https://archive.org/details/voyagetowardssou01cook); [*The Journal of the Rev. John Wesley, A.M.*](https://archive.org/details/a613690406wesluoft); [*Memoir and Correspondence of Caroline Herschel*](https://archive.org/details/memoircorrespond00hers); [David Livingstone, *Missionary Travels and Researches in South Africa*](https://archive.org/details/missionarytrave01livigoog); [Heinrich Barth, *Travels and Discoveries in North and Central Africa*](https://archive.org/details/travelsdiscoveri03bart_1); [*The Last Journals of David Livingstone in Central Africa*](https://archive.org/details/lastjournalsdav01livigoog) | 57
+Britain | 1066 – 1870 | [*Bayeux Tapestry*](https://archive.org/details/bayeuxtapestrye00brucgoog); [Thomas Digges, *Alae seu scalae mathematicae*](https://archive.org/details/bub_gb_iF2UfZ9xrGgC); [*Hakluytus Posthumus, or Purchas His Pilgrimes*](https://archive.org/details/hakluytusposthum0005samu); [John Flamsteed, *Historia coelestis Britannica, volumen primum*](https://archive.org/details/bub_gb_8q9FAAAAcAAJ); [Alice Thornton](https://archive.org/details/autobiographyofm00thor); [John Evelyn](https://archive.org/details/in.ernet.dli.2015.272771); [John Lamont of Newton](https://archive.org/details/diaryofmrjohnlam00mait); John Nicoll; [*The Diary of Samuel Pepys*](https://archive.org/details/diaryofsamuelpe04pepy); [*An Account of the Revd. John Flamsteed, the First Astronomer-Royal*](https://archive.org/details/anaccountrevdjo00bailgoog); [Robert Hooke, *Cometa*](https://archive.org/details/LectionesCutler00Hook); [Joseph Burroughs, *A Sermon Occasion'd by the Total Eclipse of the Sun*](https://archive.org/details/bim_eighteenth-century_a-sermon-occasiond-by-t_burroughs-joseph_1715); [*England's Exhortation*](https://archive.org/details/case_6a_159_no_99); [James Bruce, *Travels to Discover the Source of the Nile*](https://archive.org/details/travelstodiscov03bruc); [James Cook, *Captain Cook's Journal during His First Voyage round the World*](https://archive.org/details/cu31924029834946); [James Cook, *A Voyage towards the South Pole, and round the World*](https://archive.org/details/voyagetowardssou01cook); [*The Journal of the Rev. John Wesley, A.M.*](https://archive.org/details/a613690406wesluoft); [*Memoir and Correspondence of Caroline Herschel*](https://archive.org/details/memoircorrespond00hers); [David Livingstone, *Missionary Travels and Researches in South Africa*](https://archive.org/details/missionarytrave01livigoog); [Heinrich Barth, *Travels and Discoveries in North and Central Africa*](https://archive.org/details/travelsdiscoveri03bart_1); [*The Last Journals of David Livingstone in Central Africa*](https://archive.org/details/lastjournalsdav01livigoog) | 79
 Rus' | 1185 – 1921 | [*Slovo o polku Igoreve*](https://archive.org/details/slovo-o-polku-igoreve-pervoe-izdanie-1800-g-1); [Дарья Федоровна Фикельмон](https://corpus.prozhito.org/diary/800); [Вильгельм Карлович Кюхельбекер](https://corpus.prozhito.org/diary/465); [Михаил Петрович Погодин](https://corpus.prozhito.org/diary/9937); [Александр Васильевич Никитенко](https://corpus.prozhito.org/diary/483); [Павел Иванович Огородников, *Na puti v Persiyu i prikaspiyskie provintsii yeya*](https://archive.org/details/turkestan-collection/192); [Вонифатий Иванович Ловков](https://corpus.prozhito.org/diary/1049); [Dmitri Mendeleev, *Воздушный полет из Клина во время затмения*](https://archive.org/details/7_mendeleev_works); [Николай II Александрович Романов](https://corpus.prozhito.org/diary/183); [Николай Японский](https://corpus.prozhito.org/diary/577); [Сергей Иванович Танеев](https://corpus.prozhito.org/diary/795); [Иван Павлович Ювачев](https://corpus.prozhito.org/diary/1084); [Алексей Иванович Коноров](https://corpus.prozhito.org/diary/2306); [Михаил Алексеевич Кузмин](https://corpus.prozhito.org/diary/157); [Александр Васильевич Живаго](https://corpus.prozhito.org/diary/1847); [Василий Алексеевич Городцов](https://corpus.prozhito.org/diary/10202); [Георгий Адамович Гоштовт](https://corpus.prozhito.org/diary/132); [Александр Александрович Гриневский](https://corpus.prozhito.org/diary/2226); [Константин Константинович Романов](https://corpus.prozhito.org/diary/182); [Моисей Лейбович Мирчин](https://corpus.prozhito.org/diary/1983); [Наталия Александровна Иванова](https://corpus.prozhito.org/diary/1076); [Борис Владимирович Никольский](https://corpus.prozhito.org/diary/10085); [Сергей Иванович Вавилов](https://corpus.prozhito.org/diary/122); [Александр Дмитриевич Беляев](https://corpus.prozhito.org/diary/2453) | 27
-Italy | 1239 – 1622 | [Ristoro d'Arezzo, *La composizione del mondo colle sue cascioni*](https://archive.org/details/lacomposizionedelmondo); [Nicolò Barbaro, *Giornale dell'assedio di Costantinopoli*](https://archive.org/details/giornale-dell-assedio-di-costantinopoli-1453-1856); [Christophorus Clavius](https://archive.org/details/christophoriclav00clav); [Pietro Della Valle, *Viaggi di Pietro della Valle il pellegrino*](https://archive.org/details/viaggidipietrode01vall) | 10
+Italy | 1239 – 1682 | [Ristoro d'Arezzo, *La composizione del mondo colle sue cascioni*](https://archive.org/details/lacomposizionedelmondo); [Paolo dal Pozzo Toscanelli, *Observations of Toscanelli*](https://archive.org/details/lavitaeitempidip51uzie); [Nicolò Barbaro, *Giornale dell'assedio di Costantinopoli*](https://archive.org/details/giornale-dell-assedio-di-costantinopoli-1453-1856); [Girolamo Fracastoro, *Homocentrica*](https://archive.org/details/bub_gb_xhQ1TwaM100C); [Christophorus Clavius](https://archive.org/details/christophoriclav00clav); [Christophorus Clavius, *In Sphaeram Ioannis de Sacro Bosco commentarius*](https://archive.org/details/ita-bnc-mag-00000869-001); [Giacomo Marzari, *Discorso intorno alla cometa apparsa il mese di novembre l'anno 1577*](https://archive.org/details/bub_gb_A1OZFV4zEa4C); [Baldassarre Pisanelli, *Discorso sopra la cometa che apparve in Roma alli 11 di maggio 1582*](https://archive.org/details/bub_gb_iH1hlvDVxhsC); [Baldassarre Capra, *Consideratione astronomica circa la nova et portentosa stella che nell'anno 1604 a dì 10 ottobre apparse*](https://archive.org/details/agh6462.0002.001.umich.edu); [*Dialogo de Cecco di Ronchitti da Bruzene in perpuosito de la Stella Nuova*](https://archive.org/details/agh6462.0002.001.umich.edu); [*Le opere di Galileo Galilei, edizione nazionale*](https://archive.org/details/le-opere-di-galileo-galilei-edizione-nazionale-volume-12); [Lodovico delle Colombe, *Discorso nel quale si dimostra che la nuova stella apparita l'ottobre passato 1604 nel Sagittario non è cometa*](https://archive.org/details/bub_gb_J2NvkYpRHbAC); [Pietro Della Valle, *Viaggi di Pietro della Valle il pellegrino*](https://archive.org/details/viaggidipietrode01vall); [Scipione Chiaramonti, *Discorso della cometa pogonare dell'anno 1618*](https://archive.org/details/bub_gb_0ZrJxGhItDsC); [Alberigo Rota, *Trattato astrologico sopra il prodigioso trave e cometa apparsi l'anno 1618*](https://archive.org/details/bub_gb_vpwdQ__IklQC); [Tommaso Oderico, *Discorsi meteorologici et astrologici sopra la cometa apparsa nel fine dell'anno 1652*](https://archive.org/details/bub_gb_LLHHrVAajfUC); [Giovanni Alfonso Borelli, *Del movimento della cometa apparsa il mese di dicembre 1664*](https://archive.org/details/bub_gb_FJ64OlcnlgQC); [Gioseffo Petrucci, *Fisiologia nuova della natura delle comete*](https://archive.org/details/bub_gb_1LDlBdG1OJMC); [*I progressi della cometa apparsa in decembre 1664*](https://archive.org/details/bub_gb_cwoFtOkFndwC); [Francesco Eschinardi, *Discorso fatto nell'accademia fisicomatematica di Roma sopra la cometa nuovamente apparsa*](https://archive.org/details/bub_gb_WJBg1P9hdhMC); [Alessandro Marchetti, *Della natura delle comete*](https://archive.org/details/bub_gb_Nbtd1uU_nboC); [Asinio Minati, *Brevi considerazioni sopra la cometa apparsa del mese d'agosto 1682*](https://archive.org/details/bub_gb_WVEu3jWmSYkC); [Geminiano Montanari, *Copia di lettera intorno alla nuova cometa apparsa quest'anno 1682*](https://archive.org/details/bub_gb_CmjUGkZwnqUC) | 53
 Armenia | 1337 | [*Continuation of Samuel of Ani's Tables chronologiques*](https://archive.org/details/collectiondhist00arhagoog) | 1
-HRE | 1457 – 1799 | [Georg Peurbach, *Scripta clarissimi mathematici M. Ioannis Regiomontani*](https://archive.org/details/ARes35402); [Johannes Kepler, *Ad Vitellionem paralipomena, quibus astronomiae pars optica traditur*](https://archive.org/details/joanniskepleria01frisgoog); [David Fabricius](https://archive.org/details/jahrbuchdergesel6188gese); [Johannes Kepler, *Ad Vitellionem Paralipomena*](https://archive.org/details/advitellionempar00kepl); [Johannes Kepler, *De Stella Nova*](https://archive.org/details/10873675bsb); [Johannes Kepler, *De cometis libelli tres*](https://archive.org/details/den-kbd-pil-130011021221-001); [*Le opere di Galileo Galilei, edizione nazionale*](https://archive.org/details/le-opere-di-galileo-galilei-edizione-nazionale-volume-12); [Alexander von Humboldt, *Voyage aux régions équinoxiales du nouveau continent*](https://archive.org/details/b2933892x_0004) | 104
-Aztec | 1477 – 1531 | [*Codex Telleriano-Remensis*](https://archive.org/details/codextellerianor00unse) | 6
-Poland | 1497 – 1678 | [Nicolaus Copernicus, *De revolutionibus orbium coelestium*](https://archive.org/details/nicolaicopernici00cope_1); [*Diarium cuiusdam domestici Petri Tomicki, episcopi Cracoviensis*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%205); [Johannes Hevelius, *Machinae coelestis pars posterior*](https://archive.org/details/Machinacoelesti2Heve) | 43
+Korea | 1449 – 1618 | [*Pirwon japgi*](https://dl.ndl.go.jp/pid/987713); [*Donggak japgi*](https://dl.ndl.go.jp/pid/987722); [*Miam ilgicho*](https://dl.ndl.go.jp/pid/3462605); [*Seokdam ilgi*](https://dl.ndl.go.jp/pid/987715); [*Nanjung ilgi cho*](https://dl.ndl.go.jp/pid/1221632); [*Gapjin mallok*](https://dl.ndl.go.jp/pid/987722); [*Eungcheon illok*](https://dl.ndl.go.jp/pid/987720) | 15
+HRE | 1457 – 1799 | [Georg Peurbach, *Scripta clarissimi mathematici M. Ioannis Regiomontani*](https://archive.org/details/ARes35402); [Peter Apian, *Astronomicum Caesareum*](https://archive.org/details/astronomicumcsar00apia); [Johannes Kepler, *Ad Vitellionem Paralipomena*](https://archive.org/details/advitellionempar00kepl); [Tycho Brahe, *Astronomiae Instauratae Progymnasmata, 1602*](https://archive.org/details/bub_gb_CVOItHLenPEC); [Thaddaeus Hagecius, *Dialexis de novae et prius incognitae stellae apparitione*](https://www.digitale-sammlungen.de/en/view/bsb00024647); [Johannes Kepler, *Ad Vitellionem paralipomena, quibus astronomiae pars optica traditur*](https://archive.org/details/joanniskepleria01frisgoog); [David Fabricius](https://archive.org/details/jahrbuchdergesel6188gese); [Johannes Kepler, *De Stella Nova*](https://archive.org/details/10873675bsb); [Johannes Kepler, *De cometis libelli tres*](https://archive.org/details/den-kbd-pil-130011021221-001); [Alexander von Humboldt, *Voyage aux régions équinoxiales du nouveau continent*](https://archive.org/details/b2933892x_0004) | 149
+Aztec | 1477 – 1577 | [*Codex Telleriano-Remensis*](https://archive.org/details/codextellerianor00unse); [*Codex Aubin*](https://archive.org/details/histoiredelanati00aubi) | 7
+Poland | 1497 – 1678 | [Nicolaus Copernicus, *De revolutionibus orbium coelestium*](https://archive.org/details/nicolaicopernici00cope_1); [*Diarium cuiusdam domestici Petri Tomicki, episcopi Cracoviensis*](https://archive.org/details/MonumentaPoloniaeHistorica.T.1/AUGUST%20BIELOWSKI%20-%20Monumenta%20Poloniae%20historica/Monumenta%20Poloniae%20historica.%20T.%205); [Johannes Hevelius, *Machinae coelestis pars posterior*](https://archive.org/details/Machinacoelesti2Heve); [Johannes Hevelius, *Cometographia*](https://archive.org/details/jbc.bj.uj.edu.pl.NDIGSTDR044098) | 69
 India | 1528 – 1749 | [Ẓahīr-ud-dīn Muḥammad Bābur, *Bāburnāma*](https://archive.org/details/dli.bengal.10689.18150); [Jahangir, *The Tūzuk-i-Jahāngīrī, or Memoirs of Jahāngīr*](https://archive.org/details/in.gov.ignca.20973); [*The Private Diary of Ananda Ranga Pillai*](https://archive.org/details/in.ernet.dli.2015.103310) | 14
-Low Countries | 1544 – 1684 | [Gemma Frisius](https://archive.org/details/bub_gb_Ftk5AAAAcAAJ); [Casparus Barlaeus, *Rerum per octennium in Brasilia et alibi nuper gestarum historia*](https://archive.org/details/casparisbarlirer01baer); [Jan van Riebeeck, *Dagverhaal van Jan van Riebeek*](https://archive.org/details/dagverhaalvanjan01rieb); [*Œuvres complètes de Christiaan Huygens*](https://archive.org/details/oeuvrescompltesd03huyg) | 22
+Low Countries | 1544 – 1684 | [Gemma Frisius](https://archive.org/details/bub_gb_Ftk5AAAAcAAJ); [Cornelius Gemma, *De naturae divinis characterismis*](https://archive.org/details/ARes12602); [Johannes van Heeck, *De nova stella disputatio*](https://archive.org/details/bub_gb_nATMY_iPX6UC); [Casparus Barlaeus, *Rerum per octennium in Brasilia et alibi nuper gestarum historia*](https://archive.org/details/casparisbarlirer01baer); [Jan van Riebeeck, *Dagverhaal van Jan van Riebeek*](https://archive.org/details/dagverhaalvanjan01rieb); [*Œuvres complètes de Christiaan Huygens*](https://archive.org/details/oeuvrescompltesd03huyg) | 26
 Siam | 1549 – 1884 | [*Collected Chronicles*, Part 8](https://archive.org/details/thailand-chronicle-collection) | 87
-Nordic | 1560 – 1581 | [Pierre Gassendi](https://archive.org/details/den-kbd-pil-130018157889-001); [Tycho Brahe, *Astronomiae Instauratae Progymnasmata, 1602*](https://archive.org/details/bub_gb_CVOItHLenPEC); [Tycho Brahe, *De mundi aetherei recentioribus phaenomenis liber secundus*](https://archive.org/details/den-kbd-pil-200014404189-001) | 16
-Spain | 1587 | [*Letter from Santiago de Vera to Felipe II, 26 June 1587*](https://archive.org/details/philippineisland06blai) | 1
-France | 1618 – 1842 | [Pierre Gassendi, *Petri Gassendi Opera omnia, tomus IV: Commentarii de rebus caelestibus*](https://archive.org/details/bub_gb_tQWt4LVYVRYC); [Jean Chardin, *Voyages du chevalier Chardin en Perse, et autres lieux de l'Orient*](https://archive.org/details/b33284088_0010); [François-Timoléon de Choisy, *Journal du voyage de Siam fait en 1685. & 1686.*](https://archive.org/details/ChoisyJourVoySiam1685goog00_201402); [Guy Tachard, *Voyage de Siam des peres jesuites, envoyés par le roy, aux Indes & à la Chine*](https://archive.org/details/bub_gb_S1LeIMD2g9kC); [Guy Tachard, *Second voyage du Pere Tachard et des Jesuites envoyez par le Roy au royaume de Siam*](https://archive.org/details/secondvoyagedup00tach); Unnamed correspondent at Montpellier (sender's name garbled in the printed text), communicated to the Académie des sciences | 59
+Nordic | 1560 – 1592 | [Pierre Gassendi](https://archive.org/details/den-kbd-pil-130018157889-001); [Tycho Brahe, *De mundi aetherei recentioribus phaenomenis liber secundus*](https://archive.org/details/den-kbd-pil-200014404189-001); [Tycho Brahe, *Historia coelestis*](https://archive.org/details/bub_gb_sXb3HHwwHmEC) | 23
+Spain | 1572 – 1682 | [Jerónimo Muñoz, *Libro del nuevo cometa*](https://gredos.usal.es/handle/10366/83106); [*Letter from Santiago de Vera to Felipe II, 26 June 1587*](https://archive.org/details/philippineisland06blai); [*Pronosticación de las causas y efectos que promete el cometa*](https://archive.org/details/A11211129); [Luis de Aldrete y Soto, *Discurso del cometa del año de 1680*](https://archive.org/details/A10908617); [Gerónimo López, *Congetura de un cometa*](https://archive.org/details/A10908618); [Laureano Pérez, *Discurso general del cometa*](https://archive.org/details/A11211156) | 6
+France | 1618 – 1842 | [Pierre Gassendi, *Petri Gassendi Opera omnia, tomus IV: Commentarii de rebus caelestibus*](https://archive.org/details/bub_gb_tQWt4LVYVRYC); [Jean Chardin, *Voyages du chevalier Chardin en Perse, et autres lieux de l'Orient*](https://archive.org/details/b33284088_0010); [François-Timoléon de Choisy, *Journal du voyage de Siam fait en 1685. & 1686.*](https://archive.org/details/ChoisyJourVoySiam1685goog00_201402); [Guy Tachard, *Voyage de Siam des peres jesuites, envoyés par le roy, aux Indes & à la Chine*](https://archive.org/details/bub_gb_S1LeIMD2g9kC); [Guy Tachard, *Second voyage du Pere Tachard et des Jesuites envoyez par le Roy au royaume de Siam*](https://archive.org/details/secondvoyagedup00tach); Unnamed correspondent at Montpellier (sender's name garbled in the printed text), communicated to the Académie des sciences | 114
+Mexico | 1652 – 1680 | [Gregorio Martín de Guijo, *Diario de sucesos notables*](https://archive.org/details/documentos-para-la-historia-de-mejico-i); [José de Escobar Salmerón y Castro, *Discurso cometológico*](https://archive.org/details/discursocometolo00esco) | 6
 Makassar | 1664 – 1745 | [*Dagregister gehouden door verscheidene koningen van Goa*](https://archive.org/details/tijdschriftvoor01indogoog); [*Transcriptie van het dagboek der vorsten van Gowa en Tello*](https://archive.org/details/bijdragentotdet22hagugoog) | 10
 America | 1680 – 1889 | [Increase Mather, *Kometographia: Or a Discourse Concerning Comets*](https://archive.org/details/komtographiaordi00math); [*Diary of Samuel Sewall, 1674–1729*](https://archive.org/details/diasam05sewa); [Benjamin Franklin, *Journal of a Voyage from London to Philadelphia*](https://archive.org/details/writingsofbenjam02franuoft); [*The Literary Diary of Ezra Stiles*](https://archive.org/details/literarydiaryofe01stil); [*The Writings of Thomas Jefferson*](https://archive.org/details/writingsofthom02jeff); [*Memoirs of John Quincy Adams, Comprising Portions of His Diary from 1795 to 1848*](https://archive.org/details/memoirsofjohnqui01badam); [Benjamin Drake, *Life of Tecumseh, and of His Brother the Prophet*](https://archive.org/details/lifetecumsehand01drakgoog); [*The Confessions of Nat Turner*](https://archive.org/details/confessionsofnat00turn); [Garrick Mallery, *Pictographs of the North American Indians: A Preliminary Paper*](https://archive.org/details/annualreportofbu1882smit); [Eben J. Loomis, *An Eclipse Party in Africa*](https://archive.org/details/aneclipsepartyi00loomgoog) | 39
 Zapotec | 1691 – 1693 | [*Calendarios zapotecos de Villa Alta*](http://facultysites.vassar.edu/tavarez/pubs/Eclipse%20Records.pdf) | 2
@@ -2004,75 +2108,75 @@ Soviet | 1921 – 1945 | [Дмитрий Иванович Лукичев](https:
 
 Civilization | Period | Solar | Lunar | Occult. | Conj. | Guest | Comet | Total
 ---|---|--:|--:|--:|--:|--:|--:|--:
-China | 2137 BCE – 1941 | 860 | 428 | 6,986 | 75 | 70 | 392 | 8,811
+China | 2137 BCE – 1941 | 889 | 620 | 6,989 | 77 | 70 | 416 | 9,061
 Hittite | 1312 BCE | 1 |  |  |  |  |  | 1
-Babylon | 1223 BCE – 183 BCE | 2 | 11 | 3 |  |  |  | 16
+Babylon | 1223 BCE – 183 BCE | 2 | 16 | 3 |  |  |  | 21
 Assyria | 763 BCE – 651 BCE | 5 | 6 |  |  |  |  | 11
-Greek | 648 BCE – 1914 | 10 | 2 | 17 |  |  | 2 | 31
-Rome | 400 BCE – 464 | 8 | 3 |  |  |  | 3 | 14
-Korea | 54 BCE – 1863 | 244 | 125 | 1,923 | 4 | 71 | 378 | 2,745
-Byzantium | 346 – 1453 | 21 | 9 |  |  | 1 | 17 | 48
-Arabic | 418 – 1910 | 26 | 44 | 3 | 8 | 2 | 7 | 90
+Greek | 648 BCE – 1914 | 19 | 20 | 22 |  |  | 8 | 69
+Rome | 480 BCE – 464 | 23 | 14 |  |  |  | 36 | 73
+Korea | 54 BCE – 1894 | 252 | 234 | 1,924 | 4 | 73 | 389 | 2,876
+Jewish | 4 BCE – 1577 | 1 | 6 |  |  | 1 | 2 | 10
+Byzantium | 346 – 1453 | 21 | 9 | 5 | 2 | 1 | 17 | 55
+Arabic | 418 – 1910 | 26 | 44 | 3 | 8 | 2 | 9 | 92
 Syriac | 484 – 1191 | 14 | 27 |  |  | 1 | 3 | 45
 Celtic | 497 – 1288 | 20 | 15 |  |  |  | 9 | 44
-Japan | 628 – 1943 | 237 | 74 | 7 |  | 7 | 21 | 346
-Britain | 664 – 1941 | 391 | 88 | 159 | 3 | 37 | 168 | 846
+Japan | 628 – 1950 | 460 | 383 | 51 | 6 | 14 | 102 | 1,016
+Britain | 664 – 1941 | 475 | 110 | 189 | 4 | 53 | 324 | 1,155
+Egypt | 671 – 1919 | 24 | 31 | 16 | 25 | 4 | 24 | 124
 Maya | 755 – 859 | 2 |  |  |  |  |  | 2
-HRE | 806 – 1799 | 43 | 33 | 88 | 22 | 8 | 25 | 219
-Maghreb | 833 – 1905 | 18 | 4 |  |  | 3 | 6 | 31
-Italy | 939 – 1933 | 51 | 31 | 6 | 1 | 3 | 26 | 118
-Spain | 939 – 1926 | 55 | 11 |  |  |  | 14 | 80
-Poland | 941 – 1928 | 264 | 18 | 29 | 2 | 1 | 18 | 332
-Egypt | 977 – 1918 | 19 | 23 | 16 | 23 | 4 | 16 | 101
-Vietnam | 993 – 1887 | 62 | 34 |  |  |  | 53 | 149
-France | 1033 – 1936 | 440 | 123 | 121 | 4 | 2 | 178 | 868
+HRE | 806 – 1799 | 59 | 50 | 98 | 22 | 18 | 34 | 281
+Maghreb | 833 – 1905 | 18 | 4 |  |  | 3 | 9 | 34
+Italy | 939 – 1933 | 84 | 39 | 7 | 1 | 13 | 71 | 215
+Spain | 939 – 1926 | 56 | 14 |  |  | 1 | 21 | 92
+Poland | 941 – 1928 | 269 | 27 | 34 | 2 | 2 | 24 | 358
+Vietnam | 993 – 1887 | 67 | 34 |  |  |  | 53 | 154
+France | 1006 – 1936 | 460 | 147 | 134 | 9 | 5 | 193 | 948
 Tangut | 1038 – 1223 | 9 |  |  |  |  |  | 9
 Persia | 1046 – 1851 | 2 |  |  |  |  | 3 | 5
-Rus' | 1064 – 1917 | 138 | 12 |  |  | 1 | 37 | 188
+Rus' | 1064 – 1926 | 158 | 26 | 30 |  | 1 | 46 | 261
 Georgia | 1066 – 1577 | 1 |  |  |  |  | 3 | 4
 Armenia | 1099 – 1736 | 4 | 3 |  |  |  |  | 7
 Czech Lands | 1122 – 1914 | 222 | 100 |  |  |  | 8 | 330
-Nordic | 1222 – 1927 | 92 | 42 | 46 |  | 5 | 36 | 221
-Portugal | 1239 – 1914 | 28 | 40 | 33 |  |  | 7 | 108
+Nordic | 1222 – 1927 | 101 | 53 | 46 | 1 | 6 | 36 | 243
+Portugal | 1239 – 1914 | 28 | 40 | 33 |  |  | 9 | 110
 Croatia | 1239 – 1764 | 3 |  |  |  |  | 1 | 4
 Serbian | 1386 – 1927 | 25 | 15 |  |  |  | 21 | 61
-India | 1468 – 1941 | 28 | 25 |  |  | 1 | 15 | 69
-Jewish | 1475 – 1577 | 1 | 1 |  |  |  | 1 | 3
-Aztec | 1477 – 1580 | 7 |  |  |  | 1 | 6 | 14
+India | 1468 – 1941 | 28 | 25 |  |  | 1 | 17 | 71
+Aztec | 1477 – 1580 | 7 |  |  |  | 1 | 7 | 15
 Hungary | 1531 – 1892 | 10 | 5 | 5 |  | 1 | 16 | 37
 Andes | 1533 – 1941 | 5 | 1 |  |  |  | 7 | 13
-Low Countries | 1544 – 1929 | 337 | 3 | 2 | 1 |  | 13 | 356
-Siam | 1549 – 1884 | 14 | 39 | 20 |  |  | 14 | 87
+Low Countries | 1544 – 1929 | 342 | 6 | 2 | 1 | 9 | 14 | 374
+Siam | 1549 – 1884 | 14 | 39 | 19 | 1 |  | 14 | 87
 Ethiopia | 1553 – 1800 | 2 | 1 |  |  |  | 1 | 4
-Baltic | 1556 – 1928 | 104 |  | 4 |  |  | 4 | 112
+Baltic | 1556 – 1928 | 107 | 2 | 13 |  |  | 4 | 126
 Pegu | 1568 | 1 |  |  |  |  |  | 1
+Ottoman | 1572 – 1884 | 5 | 7 |  |  | 1 | 1 | 14
 Mali | 1577 – 1743 | 2 | 1 |  |  |  | 5 | 8
 Romania | 1577 – 1737 | 3 |  |  |  |  | 3 | 6
 Java | 1601 – 1683 | 3 |  |  |  |  | 3 | 6
+Río de la Plata | 1613 – 1927 | 11 | 9 | 1 |  |  | 11 | 32
 Laos | 1618 – 1825 |  |  |  |  |  | 2 | 2
 Mongolia | 1618 |  |  |  |  |  | 1 | 1
-Ottoman | 1621 – 1884 | 5 | 7 |  |  |  |  | 12
+Mexico | 1652 – 1930 | 148 | 10 |  |  |  | 136 | 294
 Makassar | 1664 – 1745 | 3 | 2 |  | 1 |  | 4 | 10
 Ryukyuan | 1664 – 1862 | 1 |  |  |  |  | 18 | 19
-America | 1680 – 1940 | 1,188 | 21 | 5 | 1 | 36 | 63 | 1,314
+America | 1680 – 1940 | 1,245 | 30 | 27 | 1 | 44 | 156 | 1,503
 Kuba | 1680 – 1843 | 1 |  |  |  |  | 1 | 2
 Zapotec | 1691 – 1693 | 1 | 1 |  |  |  |  | 2
-Río de la Plata | 1700 – 1927 | 8 | 9 | 1 |  |  | 2 | 20
-Switzerland | 1706 – 1910 | 4 | 2 |  |  |  | 5 | 11
-Austria | 1748 – 1914 | 125 | 54 | 8 |  | 1 | 7 | 195
+Switzerland | 1706 – 1910 | 5 | 4 |  |  |  | 5 | 14
+Austria | 1748 – 1914 | 126 | 55 | 9 |  | 1 | 7 | 198
 Bulgaria | 1769 |  |  |  |  |  | 1 | 1
-Mexico | 1769 – 1930 | 148 | 10 |  |  |  | 130 | 288
 Bornu | 1807 | 1 |  |  |  |  |  | 1
-Australia | 1821 – 1922 | 24 | 10 | 19 | 5 |  | 34 | 92
+Australia | 1821 – 1927 | 25 | 10 | 36 | 5 |  | 45 | 121
 Xhosa | 1824 – 1843 | 1 |  |  |  |  | 1 | 2
 Ghana | 1835 – 1882 | 1 |  |  |  |  | 1 | 2
 Sudan | 1835 – 1882 | 1 |  |  |  |  | 1 | 2
 Ngoni | 1835 | 1 |  |  |  |  |  | 1
-Germany | 1836 – 1936 | 86 | 9 | 3 |  | 3 | 8 | 109
+Germany | 1836 – 1936 | 88 | 10 | 6 |  | 5 | 14 | 123
 Māori | 1836 – 1845 |  | 2 |  |  |  |  | 2
-Brazil | 1843 – 1912 | 1 |  |  |  |  | 4 | 5
-Canada | 1843 – 1930 | 35 | 3 |  |  | 2 | 23 | 63
-Chile | 1853 – 1910 | 5 | 1 |  |  |  | 8 | 14
+Canada | 1843 – 1930 | 58 | 7 | 7 | 7 | 10 | 39 | 128
+Brazil | 1843 – 1912 | 2 |  |  |  |  | 6 | 8
+Chile | 1853 – 1910 | 6 | 1 |  |  |  | 8 | 15
 Burma | 1858 |  |  |  |  |  | 1 | 1
 Caribbean | 1858 – 1925 | 22 | 1 |  |  |  | 10 | 33
 Hausa | 1858 |  |  |  |  |  | 1 | 1
@@ -2087,5 +2191,5 @@ Paiute | 1889 | 1 |  |  |  |  |  | 1
 Kiowa | 1891 |  | 1 |  |  |  |  | 1
 Hawaii | 1895 – 1896 |  | 3 |  |  |  |  | 3
 Azerbaijan | 1910 |  |  |  |  |  | 3 | 3
-Soviet | 1921 – 1945 | 51 |  |  |  |  | 1 | 52
-**Total** | | **5,553** | **1,537** | **9,504** | **150** | **261** | **1,875** | **18,880**
+Soviet | 1921 – 1945 | 52 |  |  |  |  | 2 | 54
+**Total** | | **6,134** | **2,324** | **9,709** | **177** | **341** | **2,442** | **21,127**

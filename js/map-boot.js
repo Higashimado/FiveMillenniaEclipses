@@ -119,14 +119,15 @@
     map.attributionControl.setPosition('bottomright');
 
     // Leaflet's default prefix ships a country-flag sprite next to "Leaflet",
-    // which clashes with the site's Song-painting palette — text only.
-    map.attributionControl.setPrefix('Leaflet');
+    // which clashes with the site's Song-painting palette.
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
 
     window.appMap = map;
     return map;
   }
 
   async function boot() {
+    if (window.Front) Front.init();
     if (window.Sheet) Sheet.init();
     if (typeof I18n !== 'undefined') {
       try {

@@ -1,13 +1,12 @@
 /**
- * globe-sky.js — the sky behind the globe, as a chart on gold-flecked paper.
- *
- * The celestial sphere is seen from inside, past the globe, over the Earth as at the time shown.
+ * globe-sky.js — the sky behind the globe at the time shown, from inside, on gold-flecked paper.
  *
  * Public API, cam from GlobeInk.camera, marks from js/sky-marks.js or null:
  *   GlobeSky.paint(canvas, cam, date, marks, pose), pose: {turn: degrees about the pole, shrink}
  *   GlobeSky.places(…the same) → [{x, y, r, k, tail}] of what is ringed, k times its own size,
  *     tail six [x, y] along a comet's, from the head on; null where part of it is out of sight
  *   GlobeSky.things() → [{kind, x, y, r, …}] of what was last painted, the topmost last
+ *   GlobeSky.ringed() → [{x, y, r, k}] of the rings last placed, null for one out of sight
  *   GlobeSky.spin(date) → degrees the sphere has turned at that time
  */
 
@@ -164,6 +163,7 @@ const GlobeSky = (() => {
   }
 
   const FLAKES = 6400;
+  const NARROW = 560; // px, a frame with room for half the leaf and one instrument
   const TINTS = 4;
   const SHADES = [0.45, 0.65, 0.88];
 
@@ -219,6 +219,7 @@ const GlobeSky = (() => {
   }
 
   const PLANETS = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
+  const SUN_AU = 695700 / 149597870.7; // radius of the Sun
 
   // From over the turning Earth to the sky.
   function turned([x, y, z], angle) {
@@ -240,6 +241,8 @@ const GlobeSky = (() => {
     };
     const axes = axesOfDate(time),
       tilt = tiltOf(time);
+    const far = (body) => EphemCorrect.subPoint(body, date).distAU;
+    const sunFar = far('Sun');
     _sky = {
       key,
       spin,
@@ -248,6 +251,8 @@ const GlobeSky = (() => {
       sun: above('Sun'),
       moon: above('Moon'),
       planets: PLANETS.map(above),
+      nearer: PLANETS.map((body) => far(body) < sunFar), // than the Sun, as at inferior conjunction
+      sunRadius: Math.asin(SUN_AU / sunFar),
       magnitudes: PLANETS.map((body) => Astronomy.Illumination(body, time).mag),
       instruments: SITES.map((site) => laid(site, axes)),
     };
@@ -574,19 +579,19 @@ const GlobeSky = (() => {
   // spread so that most views show one or two. Each is then moved to the nearest crossing of
   // the threads, as roses sit on the crossings of a sea chart's lines, its top to the pole.
   const SITES = [
-    [rose, 90, 0],
-    [plate, -90, 0],
-    [stickChart, 30, 60],
-    [planisphere, 30, 150],
-    [astrolabe, 30, 270],
-    [skyDisc, -30, 90],
-    [peckedCross, -30, 210],
-    [marinersAstrolabe, -30, 330],
+    [rose, 90, 0, 'rose'],
+    [plate, -90, 0, 'plate'],
+    [stickChart, 30, 60, 'stick_chart'],
+    [planisphere, 30, 150, 'planisphere'],
+    [astrolabe, 30, 270, 'astrolabe'],
+    [skyDisc, -30, 90, 'sky_disc'],
+    [peckedCross, -30, 210, 'pecked_cross'],
+    [marinersAstrolabe, -30, 330, 'mariners_astrolabe'],
   ];
 
   // An instrument on the sphere of the date: {at, line, fine, wash, dot, bare}, runs of x,y,z.
   const _laid = new Map();
-  function laid([draw, galacticLat, galacticLng], axes) {
+  function laid([draw, galacticLat, galacticLng, name], axes) {
     const j2000 = galactic(galacticLat, galacticLng);
     const v = [0, 1, 2].map((k) => axes.reduce((sum, axis, i) => sum + axis[k] * j2000[i], 0));
     const dec = Math.round(Math.asin(v[2]) / RAD / CELL) * CELL,
@@ -602,7 +607,7 @@ const GlobeSky = (() => {
       const out = angle ? (Math.sin(angle) / angle) * DISC : 0;
       return at.map((a, i) => a * Math.cos(angle) + out * (x * right[i] + y * north[i]));
     };
-    const it = { dec, ra, at, line: [], fine: [], wash: [], dot: [], bare: [] };
+    const it = { name, dec, ra, at, line: [], fine: [], wash: [], dot: [], bare: [] };
     draw((points, kind = 'line') => {
       const run = [];
       for (let i = 0; i < points.length; i += 2) run.push(...on(points[i], points[i + 1]));
@@ -623,6 +628,7 @@ const GlobeSky = (() => {
   // A comet's tail on the canvas, [x, y] from the head on. A foreshortened one still shows which
   // way it points, and a long one keeps to the frame.
   function spineOf(canvas, sky, comet, place, shrink) {
+    if (comet.faint) return [];
     const spine = comet.tail.map((v) => place(ofDate(sky, v)));
     if (spine.includes(null)) spine.length = spine.indexOf(null);
     if (spine.length < 2) return [];
@@ -695,26 +701,49 @@ const GlobeSky = (() => {
 
   // ---- A Comet's Path ----
 
-  // A dot to every seventh day, faint at both ends.
+  // Fainter and thinner the farther in time from the comet, a dot to every seventh day. The line is
+  // laid in coats, each whole and shorter than the last, since one drawn piece by piece shows its
+  // joints.
+  const COAT = 3; // days by which a coat is shorter at either end
   function drawPath(ctx, sky, { track }, at, c) {
-    const mid = (track.length - 1) / 2;
-    const path = track.map((v) => at(ofDate(sky, v)));
+    const last = track[track.length - 1][0];
+    const near = (day) => 1 - Math.abs(day) / last;
+    const ink = (day) => 0.12 + 0.78 * near(day);
+    const runs = [[]];
+    for (const [day, v] of track) {
+      const p = at(ofDate(sky, v));
+      if (p) runs[runs.length - 1].push({ day, x: p[0], y: p[1] });
+      else runs.push([]);
+    }
+
+    for (const run of runs) {
+      run.forEach((it, i) => {
+        const p = run[Math.max(0, i - 1)],
+          q = run[Math.min(run.length - 1, i + 1)];
+        const w = (0.5 + 0.5 * near(it.day)) / (Math.hypot(q.x - p.x, q.y - p.y) || 1);
+        it.out = [w * (p.y - q.y), w * (q.x - p.x)];
+      });
+    }
+
     ctx.save();
-    ctx.strokeStyle = ctx.fillStyle = c.ink;
-    ctx.lineWidth = 1.1;
-    for (let i = 0; i < path.length; i++) {
-      ctx.globalAlpha = 0.5 * (1 - Math.abs(i - mid) / (mid + 4));
-      const p = path[i],
-        q = path[i + 1];
-      if (p && q) {
+    ctx.fillStyle = c.gold;
+    for (let reach = last, laid = 0; reach > 0; reach -= COAT) {
+      const whole = ink(reach - COAT / 2);
+      ctx.globalAlpha = 1 - (1 - whole) / (1 - laid);
+      laid = whole;
+      for (const run of runs) {
+        const part = run.filter(({ day }) => Math.abs(day) <= reach);
         ctx.beginPath();
-        ctx.moveTo(...p);
-        ctx.lineTo(...q);
-        ctx.stroke();
+        for (const { x, y, out } of part) ctx.lineTo(x + out[0], y + out[1]);
+        for (const { x, y, out } of part.reverse()) ctx.lineTo(x - out[0], y - out[1]);
+        ctx.fill();
       }
-      if (!p || (i - mid) % 7 || i === mid) continue;
+    }
+    for (const { day, x, y } of runs.flat()) {
+      if (!day || day % 7) continue;
+      ctx.globalAlpha = ink(day);
       ctx.beginPath();
-      ctx.arc(p[0], p[1], 2, 0, TURN);
+      ctx.arc(x, y, 1.4 + near(day), 0, TURN);
       ctx.fill();
     }
     ctx.restore();
@@ -873,6 +902,7 @@ const GlobeSky = (() => {
       const view = chart(canvas, cam, sky, pose);
       spots = rings(sky, marks, stand(sky, marks, view.place), view);
     }
+    _ringed = spots;
     const wanted = spots.map((spot) => ({ kind: 'sky-ring', spot }));
     if (spots.length && marks.nova) wanted.unshift({ kind: 'sky-nova', spot: spots[0] });
     const event = marks && String(marks.key).split('@')[0]; // an eclipse's key ends in its time
@@ -901,6 +931,10 @@ const GlobeSky = (() => {
 
   let _last = '';
   let _things = [];
+  let _ringed = [];
+
+  // Radius of a comet's head by its magnitude.
+  const headSize = (magnitude) => clamp(7.5, 12.5, 12.5 - 0.8 * magnitude);
 
   function paint(canvas, cam, date, marks, pose) {
     const W = canvas.clientWidth,
@@ -981,11 +1015,13 @@ const GlobeSky = (() => {
     // The flakes stay as they are: the camera's axes are turned into their frame instead.
     const [ex, ey, ez, nx, ny, nz, ux, uy, uz] = [e, n, u].flatMap((v) => sky.axes.map((axis) => dot(axis, v)));
     const tints = [c.gold, c.solar, c.warp, c.card];
+    const narrow = W < NARROW;
+    const every = narrow ? 2 : 1;
     for (const { tint, alpha, at, shapes } of leaf()) {
       ctx.fillStyle = tints[tint];
       ctx.globalAlpha = alpha;
       ctx.beginPath();
-      for (let i = 0, k = 0; k < shapes.length; i += 3, k++) {
+      for (let i = 0, k = 0; k < shapes.length; i += 3 * every, k += every) {
         const depth = 1 - (at[i] * ux + at[i + 1] * uy + at[i + 2] * uz);
         if (depth < 0.3) continue;
         const fx = cx + (scale * (at[i] * ex + at[i + 1] * ey + at[i + 2] * ez)) / depth,
@@ -1010,9 +1046,12 @@ const GlobeSky = (() => {
     }
     ctx.fill();
 
-    for (const { at, line, fine, wash, dot: dots, bare } of sky.instruments) {
-      if (!place(at, 0) || x < -90 || x > W + 90 || y < -90 || y > H + 90) continue;
+    let laidOut = 0;
+    for (const { name, at: middle, line, fine, wash, dot: dots, bare } of sky.instruments) {
+      if (!place(middle, 0) || x < -90 || x > W + 90 || y < -90 || y > H + 90) continue;
       if (Math.hypot(x - cx, y - cy) < cam.limb - 90) continue;
+      if (narrow && laidOut++) break;
+      thing('instrument', [x, y], (DISC * scale) / NEAR, { instrument: name });
 
       // Threads and leaf break off at an instrument, which lies on bare paper.
       ctx.globalCompositeOperation = 'destination-out';
@@ -1056,19 +1095,37 @@ const GlobeSky = (() => {
     if (marks && marks.comet) {
       drawPath(ctx, sky, marks.comet, at, c);
       const spine = spineOf(canvas, sky, marks.comet, at, pose.shrink);
-      if (spine.length) SkyFigures.comet(over, spine, lie(spine[0]), c);
+      const head = spine[0] || at(ofDate(sky, marks.comet.at));
+      if (spine.length) SkyFigures.comet(over, spine, lie(head), headSize(marks.comet.magnitude), c);
+      else if (head) SkyFigures.speck(over, lie(head), c);
+      if (head && !spine.length) thing('comet', head, 10, { name: marks.name });
       for (const p of spine.slice(0, -1).reverse()) thing('comet', p, 14, { name: marks.name });
     }
 
-    // The brightest first, being the largest, so that a lesser one before it still shows.
+    // The brightest first, being the largest, so that a lesser one before it still shows. One in
+    // transit is a dark spot, as far from the middle of the Sun's figure as it was from the Sun's.
     const byLight = PLANETS.map((_, i) => i).sort((a, b) => sky.magnitudes[a] - sky.magnitudes[b]);
-    for (const i of byLight) {
-      if (!seen(sky.planets[i], 24)) continue;
-      const pose = lie([x, y]);
-      SkyFigures.planet(ctx, PLANETS[i], pose, glintSize(sky.magnitudes[i]), c);
-      thing('planet', [x, y], 11 * pose.k, { body: PLANETS[i] });
-    }
-    ctx.globalAlpha = 1;
+    const drawPlanets = (nearer) => {
+      for (const i of byLight) {
+        if (sky.nearer[i] !== nearer || !seen(sky.planets[i], 24)) continue;
+        const body = PLANETS[i],
+          p = [x, y];
+        const off = apart(sky.planets[i], sky.sun) / sky.sunRadius;
+        if (nearer && off < 1 && place(sky.sun, 0)) {
+          const k = (off * size) / (Math.hypot(p[0] - x, p[1] - y) || 1);
+          const r = body === 'Venus' ? 2.6 : 1.8;
+          const spot = [x + k * (p[0] - x), y + k * (p[1] - y)];
+          SkyFigures.spot(ctx, spot, r, c);
+          thing('planet', spot, r + 4, { body });
+          continue;
+        }
+        const pose = lie(p);
+        SkyFigures.planet(ctx, body, pose, glintSize(sky.magnitudes[i]), c);
+        thing('planet', p, 11 * pose.k, { body });
+      }
+      ctx.globalAlpha = 1;
+    };
+    drawPlanets(false);
 
     // The stars of an asterism are as large as the closest two leave room for.
     const field = stood.filter((it) => it.p && it.kind === 'field').map((it) => it.p);
@@ -1087,6 +1144,7 @@ const GlobeSky = (() => {
       drawSun(ctx, x, y, size, art('sun', again), c);
       thing('sun', [x, y], size);
     }
+    drawPlanets(true);
     if (seen(moon, 2 * size)) {
       const mx = x,
         my = y;
@@ -1106,6 +1164,6 @@ const GlobeSky = (() => {
 
   const spin = (date) => Astronomy.SiderealTime(Astronomy.MakeTime(date)) * 15;
 
-  return { paint, places, things: () => _things, spin };
+  return { paint, places, things: () => _things, ringed: () => _ringed, spin };
 })();
 window.GlobeSky = GlobeSky;

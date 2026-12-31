@@ -24,14 +24,13 @@ const UI = (() => {
 
   // ---- Out-Of-Window Notice ----
 
-  // TimeState.onRangeClamp fires whenever a requested time is redirected onto the
-  // service-window boundary. Text is read fresh from i18n each time; the fade timer
-  // restarts on repeated clamps.
+  // A few words over the map that fade by themselves, by their i18n key. The fade timer restarts
+  // where one follows another.
   let _clampTimer = null;
-  function _showClampHint() {
+  function notice(key) {
     const el = document.getElementById('range-clamp-hint');
     if (!el) return;
-    el.textContent = typeof I18n !== 'undefined' && I18n.t ? I18n.t('time.clamped_to_range') : '';
+    el.textContent = typeof I18n !== 'undefined' && I18n.t ? I18n.t(key) : '';
     el.hidden = false;
 
     // Reflow between removing and re-adding .show so a repeat clamp re-triggers
@@ -180,10 +179,10 @@ const UI = (() => {
 
   function init() {
     _wireLang();
-    if (TimeState.onRangeClamp) TimeState.onRangeClamp(_showClampHint);
+    if (TimeState.onRangeClamp) TimeState.onRangeClamp(() => notice('time.clamped_to_range'));
     document.querySelectorAll('.iconselect').forEach(wrapIconSelect);
   }
 
-  return { init, populateLangDropdown };
+  return { init, populateLangDropdown, notice };
 })();
 window.UI = UI;

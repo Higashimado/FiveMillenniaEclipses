@@ -39,7 +39,7 @@
 
 ### スマートフォンのレイアウト
 
-スマートフォンでは、歴軸と事象欄が画面下部の引き出しパネルにまとめられます。パネルを上下にドラッグするか、上端のつまみをタップすると、3 段階の高さを切り替えられます。印章や項目をタップすると、パネルが自動的に上がって記録の全文を表示します。上部のアイコン・検索欄・選択メニューは、その事象の書耳とダイヤルに切り替わります。
+スマートフォンでは、歴軸と事象欄が画面下部の引き出しパネルにまとめられます。パネルを上下にドラッグするか、上端のつまみをタップすると、3 段階の高さを切り替えられます。印章や項目をタップすると、パネルが自動的に上がって記録の全文を表示します。上部のアイコン・検索欄・選択メニューは、その事象の書耳に切り替わり、ダイヤルはパネルの上端に移ります。パネルを左右にスワイプすると、前後の事象に移ります。
 
 <p align="center">
   <img src="../docs/demo/phone_globe_ja.png" width="36%">
@@ -50,7 +50,7 @@
 
 ## 史料
 
-本データベースには現在、天象記録 18,880 件が収められ、日本語訳は約 266 万字に及びます。記録の出典は 1,420 種、漢文・英語・フランス語・オランダ語・ドイツ語・ラテン語・チェコ語・スペイン語・ポーランド語・日本語など 51 の言語にわたります。テキストは [ウィキソース](https://wikisource.org/)、[インターネットアーカイブ](https://archive.org/)、[Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[チェコ国立図書館 Kramerius](https://kramerius5.nkp.cz/)、[ポーランド国立図書館 Polona](https://polona.pl/)、[メキシコ国立デジタル新聞館（HNDM）](https://hndm.iib.unam.mx/)、[Gallica](https://gallica.bnf.fr/)、[日本天文学会](https://www.asj.or.jp/) など 30 近いデジタル図書館から採録しており、引用したテキストはいずれもパブリックドメインです。
+本データベースには現在、天象記録 21,127 件が収められ、日本語訳は約 314 万字に及びます。記録の出典は 1,610 種、漢文・英語・フランス語・ラテン語・オランダ語・ドイツ語・チェコ語・スペイン語・ポーランド語・日本語など 51 の言語にわたります。テキストは [ウィキソース](https://wikisource.org/)、[インターネットアーカイブ](https://archive.org/)、[Chronicling America](https://chroniclingamerica.loc.gov/)、[Delpher](https://www.delpher.nl/)、[チェコ国立図書館 Kramerius](https://kramerius5.nkp.cz/)、[ポーランド国立図書館 Polona](https://polona.pl/)、[メキシコ国立デジタル新聞館（HNDM）](https://hndm.iib.unam.mx/)、[Gallica](https://gallica.bnf.fr/)、[日本天文学会](https://www.asj.or.jp/) など 30 近いデジタル図書館から採録しており、引用したテキストはいずれもパブリックドメインです。
 
 ### 分類
 
@@ -58,11 +58,11 @@
 
 | 分類 | 小分類 | 出典 | 件数 | 件数比 | 和訳字数 | 字数比 | 年代 |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 史書 | 6 | 236 | 12,517 | 66.3% | 426,827 | 16.0% | 前720 – 1911 |
-| 新聞 | 6 | 930 | 3,689 | 19.5% | 1,477,149 | 55.5% | 1803 – 1945 |
-| 学術 | 3 | 123 | 1,985 | 10.5% | 617,267 | 23.2% | 前1218 – 1943 |
-| 雑録 | 7 | 146 | 689 | 3.6% | 139,181 | 5.2% | 前2137 – 1945 |
-| **合計** | **22** | **1,420** | **18,880** |  | **2,660,424** |  | **前2137 – 1945** |
+| 史書 | 6 | 274 | 13,212 | 62.5% | 456,239 | 14.5% | 前720 – 1911 |
+| 新聞 | 6 | 930 | 3,689 | 17.5% | 1,477,198 | 47.0% | 1803 – 1945 |
+| 学術 | 3 | 144 | 2,857 | 13.5% | 947,436 | 30.2% | 前1218 – 1943 |
+| 雑録 | 7 | 277 | 1,369 | 6.5% | 259,017 | 8.2% | 前2137 – 1950 |
+| **合計** | **22** | **1,610** | **21,127** |  | **3,139,890** |  | **前2137 – 1950** |
 
 **史書**は中国・日本・朝鮮・ベトナムの官撰史書を中心に、アジア各地・ヨーロッパ・アフリカ・アメリカ大陸の年代記も収めます。記載は途切れることなく連なり、体系的に分類され、書式も定まっています。典型例は[『宋史』天文志](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053)です。**新聞**は近代に生まれたもので、書き手も視点もさまざまです。生活感あふれる市井の人々の姿を描いた記事もあれば、天象に託して時事を論じる社説や評論もあります。**学術**は天文学者ら専門家の手になる記録で、多くは各国の科学アカデミーや学会の会誌に掲載され、内容はきわめて詳細です。とりわけ影響が大きいのは、一般相対性理論を検証した 1919 年の日食観測 [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895) です。**雑録**は経書・史書・天文書・詩歌・日記・書簡・絵文書・刻辞・粘土板などを含みます。たとえば『詩経』の「日之を食する有り、亦孔だ之れ醜し」がそれで、最古の記録はほぼすべてこの分類に属しますが、その年月や地点には異論の多いものも少なくありません。
 
@@ -90,6 +90,8 @@
 
 本データベースの天文事象全表は、[天文学的紀年法](https://ja.wikipedia.org/wiki/天文学的紀年法)で −3000 年から 1999 年までの日食 11,871 回、月食 12,046 回を収めます。日食のベッセル要素は NASA／Espenak の[五千年日食典 5MCSE](https://eclipse.gsfc.nasa.gov/) から取り、接触曲線は [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas) の幾何ツールで計算しています。食典は紀元前 2000 年から始まるため、それより前の年代については [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) 暦表をもとに独自に算出しました。その結果の経度の標準偏差は 4.48° から 7.30° の範囲にあります。月食は全年代を同じ暦表から算出し、五千年月食典 5MCLE と一件ずつ照合しています。
 
+彗星の全表は 1999 年までに 6.5 等より明るくなった 549 回の出現を、新星・超新星の全表は 81 回の爆発を収め、史料に見えるものは暗くても加えています。出典は [`data/sky/README.md`](../data/sky/README.md) を参照してください。
+
 | ファイル | 内容 | 読み込み元 | 件数 | サイズ |
 |---|---|---|---:|---:|
 | [`data/eclipses/README.md`](../data/eclipses/README.md) | 形式の説明 | — | | |
@@ -98,6 +100,8 @@
 | [`data/eclipses/events/`](../data/eclipses/events/) `<日付>.json` | 接触曲線とベッセル多項式 | [`js/eclipse.js`](../js/eclipse.js) | 11,871 | 376 MB |
 | [`data/eclipses/bessel-5mcse.json`](../data/eclipses/bessel-5mcse.json) | 5MCSE のベッセル要素 | — | 9,506 | 5.8 MB |
 | [`data/eclipses/bessel-ancient.json`](../data/eclipses/bessel-ancient.json) | DE441 から独自算出したベッセル要素 | — | 2,365 | 2.1 MB |
+| [`data/sky/comets.json`](../data/sky/comets.json) | 彗星の軌道と明るさ | [`js/sky-marks.js`](../js/sky-marks.js) | 549 | 104 KB |
+| [`data/sky/new_stars.json`](../data/sky/new_stars.json) | 新星と超新星 | [`js/sky-marks.js`](../js/sky-marks.js) | 81 | 6 KB |
 | [`data/web/eclipses/`](../data/web/eclipses/) | ページが読み込む索引の複製 | [`js/eclipse-loader.js`](../js/eclipse-loader.js) | 23,917 | 24.1 MB |
 
 `<日付>` は [ISO 8601](https://web.archive.org/web/20171019211402/https://www.loc.gov/standards/datetime/ISO_DIS%208601-1.pdf) が定める天文学的日付で、`-000762-06-07`、`1931-10-11` のように書きます。
@@ -113,14 +117,14 @@
 | ファイル | 内容 | 読み込み元 | 件数 |
 |---|---|---|---:|
 | [`data/concordance/README.md`](../data/concordance/README.md) | 形式の説明 | — | |
-| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | 地点 | [`js/atlas.js`](../js/atlas.js)、[`js/place-name.js`](../js/place-name.js) | 1,998 |
+| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | 地点 | [`js/atlas.js`](../js/atlas.js)、[`js/place-name.js`](../js/place-name.js) | 2,244 |
 | [`data/concordance/regions.json`](../data/concordance/regions.json) | 地域 | [`js/atlas.js`](../js/atlas.js)、[`js/place-name.js`](../js/place-name.js) | 144 |
 | [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | 文明 | [`js/atlas.js`](../js/atlas.js)、[`js/seal.js`](../js/seal.js) | 84 |
 | [`data/concordance/persons.json`](../data/concordance/persons.json) | 人名 | [`js/atlas.js`](../js/atlas.js) | 113 |
 | [`data/concordance/organizations.json`](../data/concordance/organizations.json) | 機関名 | — | 60 |
-| [`data/concordance/terms.json`](../data/concordance/terms.json) | 術語 | [`js/atlas.js`](../js/atlas.js) | 165 |
-| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | 暦法 | [`js/atlas.js`](../js/atlas.js) | 20 |
-| [`data/concordance/eras.json`](../data/concordance/eras.json) | 年号 | [`js/atlas.js`](../js/atlas.js)、[`js/supplied.js`](../js/supplied.js) | 841 |
+| [`data/concordance/terms.json`](../data/concordance/terms.json) | 術語 | [`js/atlas.js`](../js/atlas.js) | 168 |
+| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | 暦法 | [`js/atlas.js`](../js/atlas.js) | 21 |
+| [`data/concordance/eras.json`](../data/concordance/eras.json) | 年号 | [`js/atlas.js`](../js/atlas.js)、[`js/supplied.js`](../js/supplied.js) | 844 |
 | [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | 中国の星名 | [`js/atlas.js`](../js/atlas.js) | 412 |
 | [`data/concordance/bodies.json`](../data/concordance/bodies.json) | 天体名 | [`js/atlas.js`](../js/atlas.js)、[`js/supplied.js`](../js/supplied.js) | 8 |
 

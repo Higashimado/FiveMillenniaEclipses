@@ -1,0 +1,31 @@
+<svg width="100%" viewBox="0 0 280 280" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>版刻新星图标</title>
+<desc>An engraving-style nova: a small core in a faint blue halo with four short diffraction spikes.</desc>
+<g>
+<circle cx="140.0" cy="140.0" r="25.0" fill="#4E6E86" opacity="0.07"/>
+<circle cx="140.0" cy="140.0" r="17.0" fill="#4E6E86" opacity="0.12"/>
+<circle cx="140.0" cy="140.0" r="11.0" fill="#4E6E86" opacity="0.2"/>
+<path d="M140.6 140.3 L145.0 128.0 L139.4 139.7 Z" fill="#4E6E86" opacity="0.4"/>
+<path d="M140.3 140.6 L152.0 135.0 L139.7 139.4 Z" fill="#4E6E86" opacity="0.4"/>
+<path d="M139.7 140.6 L152.0 145.0 L140.3 139.4 Z" fill="#4E6E86" opacity="0.4"/>
+<path d="M139.4 140.3 L145.0 152.0 L140.6 139.7 Z" fill="#4E6E86" opacity="0.4"/>
+<path d="M139.4 139.7 L135.0 152.0 L140.6 140.3 Z" fill="#4E6E86" opacity="0.4"/>
+<path d="M139.7 139.4 L128.0 145.0 L140.3 140.6 Z" fill="#4E6E86" opacity="0.4"/>
+<path d="M140.3 139.4 L128.0 135.0 L139.7 140.6 Z" fill="#4E6E86" opacity="0.4"/>
+<path d="M140.6 139.7 L135.0 128.0 L139.4 140.3 Z" fill="#4E6E86" opacity="0.4"/>
+<path d="M143.4 140.0 L140.0 103.0 L136.6 140.0 Z" fill="#3E5E78" opacity="0.22"/>
+<path d="M142.1 140.0 L140.0 106.0 L137.9 140.0 Z" fill="#5A8CAC" opacity="0.5"/>
+<path d="M140.8 140.0 L140.0 109.0 L139.2 140.0 Z" fill="#2F4A5E" opacity="0.75"/>
+<path d="M140.0 143.4 L177.0 140.0 L140.0 136.6 Z" fill="#3E5E78" opacity="0.22"/>
+<path d="M140.0 142.1 L174.0 140.0 L140.0 137.9 Z" fill="#5A8CAC" opacity="0.5"/>
+<path d="M140.0 140.8 L171.0 140.0 L140.0 139.2 Z" fill="#2F4A5E" opacity="0.75"/>
+<path d="M136.6 140.0 L140.0 177.0 L143.4 140.0 Z" fill="#3E5E78" opacity="0.22"/>
+<path d="M137.9 140.0 L140.0 174.0 L142.1 140.0 Z" fill="#5A8CAC" opacity="0.5"/>
+<path d="M139.2 140.0 L140.0 171.0 L140.8 140.0 Z" fill="#2F4A5E" opacity="0.75"/>
+<path d="M140.0 136.6 L103.0 140.0 L140.0 143.4 Z" fill="#3E5E78" opacity="0.22"/>
+<path d="M140.0 137.9 L106.0 140.0 L140.0 142.1 Z" fill="#5A8CAC" opacity="0.5"/>
+<path d="M140.0 139.2 L109.0 140.0 L140.0 140.8 Z" fill="#2F4A5E" opacity="0.75"/>
+<circle cx="140.0" cy="140.0" r="6.2" fill="#5A8CAC" opacity="0.75"/>
+<circle cx="140.0" cy="140.0" r="3.6" fill="#2F4A5E" opacity="0.9"/>
+</g>
+</svg>

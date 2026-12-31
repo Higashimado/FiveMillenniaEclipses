@@ -18,8 +18,9 @@ const EvScrub = (() => {
   const VBH = 54,
     AXIS_Y = 28,
     VBY = 3;
+  const TOUCH_W = 44; // px, the play button's on a phone
   const TAB_W = 26,
-    PADR = 14; // .ev-strip-tab width; right nav gutter (× button half-width)
+    PADR = 28; // widths of the ear's tab and × button
   const SWEEP_MS = 12000; // wall-clock duration of a full ⏵ sweep
 
   // ---- DOM And Per-Selection State ----
@@ -159,8 +160,6 @@ const EvScrub = (() => {
     _el.id = 'ev-scrub';
     _play = document.createElement('button');
     _play.className = 'scrub-play';
-    _play.setAttribute('aria-label', 'play');
-    _play.textContent = '⏵';
     _play.style.width = TAB_W + 'px';
     _play.addEventListener('click', toggle);
     _svg = document.createElementNS(NS, 'svg');
@@ -221,9 +220,10 @@ const EvScrub = (() => {
     // Bail while the ear is hidden / not laid out (offsetHeight 0) — a ResizeObserver
     // tick can fire mid-teardown; repositioning then would glue the slat to y≈0.
     if (!strip || !strip.offsetHeight) return;
-    _el.style.top = strip.offsetTop + strip.offsetHeight + 8 + 'px';
+    const inSheet = _el.parentNode !== strip.parentNode;
+    _el.style.top = inSheet ? '' : strip.offsetTop + strip.offsetHeight + 8 + 'px';
     const tab = strip.querySelector('.ev-strip-tab');
-    const w = tab ? Math.round(tab.getBoundingClientRect().width) : TAB_W;
+    const w = inSheet ? TOUCH_W : tab ? Math.round(tab.getBoundingClientRect().width) : TAB_W;
     if (w) {
       _play.style.width = w + 'px';
       _padL = w + 18;
@@ -294,7 +294,7 @@ const EvScrub = (() => {
           cx.toFixed(1) +
           '" y="' +
           (AXIS_Y + 23) +
-          '" text-anchor="middle" font-family="var(--font-text)" font-size="var(--fs-note)" ' +
+          '" text-anchor="middle" font-family="var(--font-ui)" font-size="var(--fs-note)" ' +
           'fill="var(--ink-note,#696353)"' +
           glossAttr(CONTACT_GLOSS[p.key]) +
           '>' +
@@ -307,14 +307,14 @@ const EvScrub = (() => {
     s +=
       '<text x="' +
       _padL +
-      '" y="13" text-anchor="middle" font-family="var(--font-text)" ' +
+      '" y="13" text-anchor="middle" font-family="var(--font-ui)" ' +
       'font-size="var(--fs-note)" fill="var(--ink-note,#696353)">' +
       fmtUTC(_from) +
       '</text>';
     s +=
       '<text x="' +
       (_vbw - PADR) +
-      '" y="13" text-anchor="middle" font-family="var(--font-text)" ' +
+      '" y="13" text-anchor="middle" font-family="var(--font-ui)" ' +
       'font-size="var(--fs-note)" fill="var(--ink-note,#696353)">' +
       fmtUTC(_to) +
       '</text>';
@@ -355,7 +355,7 @@ const EvScrub = (() => {
       '" y="' +
       (-VBY + 13) +
       '" text-anchor="middle" ' +
-      'font-family="var(--font-text)" font-size="var(--fs-note)" font-weight="600" fill="var(--spark,#B23A2E)">' +
+      'font-family="var(--font-ui)" font-size="var(--fs-note)" font-weight="600" fill="var(--spark,#B23A2E)">' +
       fmtUTC(curMs) +
       '</text>';
     _svg.innerHTML = s;
@@ -399,7 +399,10 @@ const EvScrub = (() => {
   }
 
   function syncPlayBtn() {
-    if (_play) _play.textContent = _playing ? '⏸' : '⏵';
+    if (!_play) return;
+    _play.textContent = _playing ? '⏸' : '⏵';
+    _play.dataset.i18nAria = _playing ? 'ui.pause' : 'ui.play'; // for a later change of language
+    _play.setAttribute('aria-label', T(_play.dataset.i18nAria));
   }
 
   // ---- Public API ----
@@ -448,7 +451,7 @@ const EvScrub = (() => {
     };
     if (kind === 'lunar' && e.times) _band = bandOf(e.times.u2, e.times.u3);
     else if (kind === 'solar') _band = bandOf(e.p2, e.p3);
-    ensureEl(strip.parentNode);
+    ensureEl((window.Sheet && Sheet.isOn() && Sheet.slat()) || strip.parentNode);
     _el.style.display = '';
 
     // One permanent TimeState subscriber (no unsubscribe API); it no-ops while

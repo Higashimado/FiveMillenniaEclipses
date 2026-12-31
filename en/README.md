@@ -39,7 +39,7 @@ The site opens in the globe view, and the view button at the lower left switches
 
 ### Phone layout
 
-On a phone the site merges the timeline and the side panel into a drawer at the bottom. Dragging the drawer up or down, or tapping the grip at its top edge, switches it between three heights. Tapping a seal or an entry raises the drawer automatically and shows the full text of the record. The icon, the search box and the menus at the top then give way to the cartouche and the dial of the event.
+On a phone the site merges the timeline and the side panel into a drawer at the bottom. Dragging the drawer up or down, or tapping the grip at its top edge, switches it between three heights. Tapping a seal or an entry raises the drawer automatically and shows the full text of the record. The icon, the search box and the menus at the top then give way to the cartouche of the event, and its dial moves to the top of the drawer. Swiping the drawer sideways goes to the previous or the next event.
 
 <p align="center">
   <img src="../docs/demo/phone_globe_en.png" width="36%">
@@ -50,7 +50,7 @@ On a phone the site merges the timeline and the side panel into a drawer at the 
 
 ## Records
 
-The corpus currently holds 18,880 records of celestial phenomena, and their English translations total about 1,540,000 words. The records come from 1,420 sources in 51 languages, among them Classical Chinese, English, French, Dutch, German, Latin, Czech, Spanish, Polish and Japanese. They were taken from nearly 30 digital libraries, including [Wikisource](https://wikisource.org/), the [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) of the National Library of the Czech Republic, [Polona](https://polona.pl/) of the National Library of Poland, the [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) and the [Astronomical Society of Japan](https://www.asj.or.jp/). Every text quoted is in the public domain.
+The corpus currently holds 21,127 records of celestial phenomena, and their English translations total about 1,820,000 words. The records come from 1,610 sources in 51 languages, among them Classical Chinese, English, French, Latin, Dutch, German, Czech, Spanish, Polish and Japanese. They were taken from nearly 30 digital libraries, including [Wikisource](https://wikisource.org/), the [Internet Archive](https://archive.org/), [Chronicling America](https://chroniclingamerica.loc.gov/), [Delpher](https://www.delpher.nl/), [Kramerius](https://kramerius5.nkp.cz/) of the National Library of the Czech Republic, [Polona](https://polona.pl/) of the National Library of Poland, the [Hemeroteca Nacional Digital de México (HNDM)](https://hndm.iib.unam.mx/), [Gallica](https://gallica.bnf.fr/) and the [Astronomical Society of Japan](https://www.asj.or.jp/). Every text quoted is in the public domain.
 
 ### Genres
 
@@ -58,11 +58,11 @@ By purpose and form, the records fall into four broad classes, Histories, Newspa
 
 | Class | Subgenres | Sources | Records | Share of records | English words | Share of words | Period |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Histories | 6 | 236 | 12,517 | 66.3% | 363,072 | 23.5% | 720 BCE – 1911 |
-| Newspapers | 6 | 930 | 3,689 | 19.5% | 761,927 | 49.4% | 1803 – 1945 |
-| Learned writings | 3 | 123 | 1,985 | 10.5% | 340,780 | 22.1% | 1218 BCE – 1943 |
-| Miscellanea | 7 | 146 | 689 | 3.6% | 76,689 | 5.0% | 2137 BCE – 1945 |
-| **Total** | **22** | **1,420** | **18,880** |  | **1,542,468** |  | **2137 BCE – 1945** |
+| Histories | 6 | 274 | 13,212 | 62.5% | 390,687 | 21.5% | 720 BCE – 1911 |
+| Newspapers | 6 | 930 | 3,689 | 17.5% | 761,979 | 41.9% | 1803 – 1945 |
+| Learned writings | 3 | 144 | 2,857 | 13.5% | 516,877 | 28.4% | 1218 BCE – 1943 |
+| Miscellanea | 7 | 277 | 1,369 | 6.5% | 148,779 | 8.2% | 2137 BCE – 1950 |
+| **Total** | **22** | **1,610** | **21,127** |  | **1,818,322** |  | **2137 BCE – 1950** |
 
 **Histories** are chiefly the official histories of China, Japan, Korea and Vietnam, joined by chronicles from elsewhere in Asia, Europe, Africa and the Americas. Their entries run in unbroken series, are systematically classified and follow a set format; the [Treatise on Astronomy in the *History of Song*](https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7053) is a typical example. **Newspapers** belong to the modern era and come from many hands and points of view, ranging from lively scenes of townspeople in the street to editorials and essays that read the sky as a comment on public affairs. **Learned writings** are the work of astronomers and other scholars, mostly printed in the journals of academies and learned societies, and go into great detail; the most consequential of them are the 1919 eclipse observations that confirmed general relativity, [*The Expedition to Sobral*](https://archive.org/details/philtrans06337895). **Miscellanea** take in classics, historical and astronomical works, poems, diaries, letters, codices, inscriptions and clay tablets, such as the line of the *Classic of Poetry* rendered by Legge as "The sun was eclipsed; a thing of very evil omen." Nearly all of the earliest records belong to this class, though the dates and places assigned to many of them are disputed.
 
@@ -90,6 +90,8 @@ The record data are stored as JSONL under [`data/records/`](../data/records/), g
 
 The tables of astronomical events cover the years −3000 to 1999 in [astronomical year numbering](https://en.wikipedia.org/wiki/Astronomical_year_numbering), with 11,871 solar eclipses and 12,046 lunar eclipses. The Besselian elements of the solar eclipses are taken from NASA/Espenak's [*Five Millennium Canon of Solar Eclipses* (5MCSE)](https://eclipse.gsfc.nasa.gov/). The contact curves are computed with the geometry tools of [SubstellarAtlas](https://github.com/Higashimado/SubstellarAtlas). The canon begins in 2000 BCE, so for the earlier years the project derives its own elements from the [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html) ephemeris; the standard deviation of the resulting longitudes lies between 4.48° and 7.30°. The lunar eclipses of every year are computed from the same ephemeris and checked one by one against the lunar catalog of the same series (5MCLE).
 
+The table of comets lists 549 appearances down to 1999 that reached magnitude 6.5, and the table of novae and supernovae 81 eruptions; fainter ones are included where a record names them. The sources are given in [`data/sky/README.md`](../data/sky/README.md).
+
 | File | Contents | Used by | Entries | Size |
 |---|---|---|---:|---:|
 | [`data/eclipses/README.md`](../data/eclipses/README.md) | Format notes | — | | |
@@ -98,6 +100,8 @@ The tables of astronomical events cover the years −3000 to 1999 in [astronomic
 | [`data/eclipses/events/`](../data/eclipses/events/) `<date>.json` | Contact curves and Besselian polynomials | [`js/eclipse.js`](../js/eclipse.js) | 11,871 | 376 MB |
 | [`data/eclipses/bessel-5mcse.json`](../data/eclipses/bessel-5mcse.json) | Besselian elements from 5MCSE | — | 9,506 | 5.8 MB |
 | [`data/eclipses/bessel-ancient.json`](../data/eclipses/bessel-ancient.json) | Besselian elements computed from DE441 | — | 2,365 | 2.1 MB |
+| [`data/sky/comets.json`](../data/sky/comets.json) | Orbits and brightness of the comets | [`js/sky-marks.js`](../js/sky-marks.js) | 549 | 104 KB |
+| [`data/sky/new_stars.json`](../data/sky/new_stars.json) | Novae and supernovae | [`js/sky-marks.js`](../js/sky-marks.js) | 81 | 6 KB |
 | [`data/web/eclipses/`](../data/web/eclipses/) | Copy of the indexes, read by the page | [`js/eclipse-loader.js`](../js/eclipse-loader.js) | 23,917 | 24.1 MB |
 
 `<date>` is an astronomical date as defined by [ISO 8601](https://web.archive.org/web/20171019211402/https://www.loc.gov/standards/datetime/ISO_DIS%208601-1.pdf), such as `-000762-06-07` or `1931-10-11`.
@@ -113,14 +117,14 @@ The concordance tables unify the metadata of objects that different sources know
 | File | Contents | Used by | Entries |
 |---|---|---|---:|
 | [`data/concordance/README.md`](../data/concordance/README.md) | Format notes | — | |
-| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Places | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 1,998 |
+| [`data/concordance/gazetteer.json`](../data/concordance/gazetteer.json) | Places | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 2,244 |
 | [`data/concordance/regions.json`](../data/concordance/regions.json) | Regions | [`js/atlas.js`](../js/atlas.js), [`js/place-name.js`](../js/place-name.js) | 144 |
 | [`data/concordance/civilizations.json`](../data/concordance/civilizations.json) | Civilizations | [`js/atlas.js`](../js/atlas.js), [`js/seal.js`](../js/seal.js) | 84 |
 | [`data/concordance/persons.json`](../data/concordance/persons.json) | Person names | [`js/atlas.js`](../js/atlas.js) | 113 |
 | [`data/concordance/organizations.json`](../data/concordance/organizations.json) | Institution names | — | 60 |
-| [`data/concordance/terms.json`](../data/concordance/terms.json) | Terms | [`js/atlas.js`](../js/atlas.js) | 165 |
-| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | Calendars | [`js/atlas.js`](../js/atlas.js) | 20 |
-| [`data/concordance/eras.json`](../data/concordance/eras.json) | Era names | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 841 |
+| [`data/concordance/terms.json`](../data/concordance/terms.json) | Terms | [`js/atlas.js`](../js/atlas.js) | 168 |
+| [`data/concordance/calendars.json`](../data/concordance/calendars.json) | Calendars | [`js/atlas.js`](../js/atlas.js) | 21 |
+| [`data/concordance/eras.json`](../data/concordance/eras.json) | Era names | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 844 |
 | [`data/concordance/xingguan.json`](../data/concordance/xingguan.json) | Chinese star names | [`js/atlas.js`](../js/atlas.js) | 412 |
 | [`data/concordance/bodies.json`](../data/concordance/bodies.json) | Celestial body names | [`js/atlas.js`](../js/atlas.js), [`js/supplied.js`](../js/supplied.js) | 8 |
 

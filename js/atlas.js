@@ -353,10 +353,97 @@ const Atlas = (() => {
     _latinVerb('entr(?:at[aoie]|ò|arono)|raggrupp\\p{L}*|radun\\p{L}*'),
   ];
 
+  const TRANS_GUEST_NOUNS = [
+    '客星|guest\\s+stars?|étoiles?\\s+invitées?|estrellas?\\s+(?:huésped|invitadas?)|stell[ae]\\s+ospit[ei]',
+  ];
   const TRANS_TRANSIENT_NOUNS = [
-    '彗星|客星|孛星|星孛|彗孛|妖星|[長长]星|流星|箒星',
-    'com[eè]t\\p{L}*|cometa\\p{L}*|broom[- ]?stars?|guest\\s+stars?',
-    'étoiles?\\s+invitées?|estrellas?\\s+(?:huésped|invitadas?)|stell[ae]\\s+ospit[ei]',
+    '彗星|孛星|星孛|彗孛|妖星|[長长]星|流星|箒星',
+    'com[eè]t\\p{L}*|cometa\\p{L}*|broom[- ]?stars?',
+    ...TRANS_GUEST_NOUNS,
+  ];
+
+  // A new star under its own name, lit on guest-star lines only: a comet line's "étoile
+  // nouvelle" is a comparison star new to the catalogue. The word for "new" must stand next to
+  // the word for "star", so 新双星 (a new double star) and Italian "nove" (nine) stay dark.
+  const NEW_STAR_WORDS = [
+    // 更新星表 (update a star catalogue) and 新星座 (a new constellation) hold the two graphs by chance.
+    '超新星|(?<![更重创創革])新星(?![座表团團図云雲])|新しい星',
+    '(?<!\\p{L})(?:super)?nov(?:a|ae|æ|as)(?!\\p{L})(?!\\s+(?:scotia|zembla))',
+    '(?<!\\p{L})new\\s+stars?(?!\\p{L})',
+    '(?<!\\p{L})(?:nouvelles?\\s+étoiles?|étoiles?\\s+nouvelles?)(?!\\p{L})',
+    '(?<!\\p{L})(?:nuevas?\\s+estrellas?|estrellas?\\s+nuevas?)(?!\\p{L})',
+    '(?<!\\p{L})(?:nuov[ae]\\s+stell[ae]|stell[ae]\\s+nuov[ae]|nuovo\\s+astro|astro\\s+nuovo)(?!\\p{L})',
+  ];
+
+  // The source tongues that appear in no translation. Latin type of the period sets u for v,
+  // and the i flag folds the long s.
+  const ORIG_NEW_STAR_WORDS = [
+    // The adjective must agree: ex clara Jovis stella Novam (a new one out of Jupiter's bright
+    // star) names two things.
+    '(?<!\\p{L})(?:no[uv]a\\s+stella|no[uv]am\\s+stellam|no[uv](?:ae|æ)\\s+stell(?:ae|æ))(?!\\p{L})',
+    '(?<!\\p{L})(?:stella\\s+no[uv]a|stellam\\s+no[uv]am|stell(?:ae|æ)\\s+no[uv](?:ae|æ))(?!\\p{L})',
+    '(?<!\\p{L})no[uv](?:um|i|o)\\s+sid(?:us|er)\\p{L}*|(?<!\\p{L})sid(?:us|er)\\p{L}*\\s+no[uv](?:um|i|o)(?!\\p{L})',
+    '(?<!\\p{L})(?:no[uv]am|nou(?:a|ae|æ))(?!\\p{L})',
+    '(?<!\\p{L})[uú]j\\s+csillag\\p{L}*',
+    '(?:ال)?نجم[\\p{L}\\p{M}]*\\s+(?:ال)?جديد[\\p{L}\\p{M}]*|(?:ال)?نجوم\\s+(?:ال)?جديدة',
+    'ה?כוכב\\s+ה?חדש(?!\\p{L})',
+    ...NEW_STAR_WORDS,
+  ];
+
+  // A transit of Mercury or Venus, in source and translation alike. The same nouns name a star's
+  // passage over the meridian and the instrument that times it; those stay dark.
+  const TRANSIT_WORDS = [
+    '凌日|(?:太陽面|日面)通過|(?<!子午線|[がを])通過(?=中?\\p{Script=Hiragana})(?![したすせ])',
+    "(?<!(?:\\p{L}|meridian\\s|star\\s|engineer['’]s\\s|by\\s))transit(?:s|us|um|u|o|i)?(?!\\p{L})" +
+      '(?!\\s+(?:room|instrument|clock|circle|micrometer|stellar|(?:of|di)\\s+(?:stars|stelle)))',
+    '(?<!\\p{L})tránsitos?(?!\\p{L})(?!\\s+(?:meridian|de\\s+estrellas))',
+    '(?<!(?:\\p{L}|(?:lunette|instrument)\\s+des\\s|(?<!\\p{L})de\\s))passages?(?!\\p{L})' +
+      "(?!\\s+(?:au\\s+méridien|d['’](?:étoiles|un\\s+nuage)))",
+    '凌甚|[穿越][越过過](?=日面|太[阳陽])|(?<=太陽面?を)横切る|(?<!\\p{L})(?:crossing(?=\\s+the\\s+sun)|traversant(?=\\s+le\\s+soleil))',
+    '(?<!\\p{L})(?:cruzaba(?=\\s+el\\s+sol)|attraversava(?=\\s+il\\s+sole))',
+  ];
+
+  // The planet coming on to the Sun's disc and going off it. Plain verbs light only with the
+  // planet as subject: the Sun leaving a cloud, a sunrise (Spanish "salida del sol") and the
+  // planet drawing clear of the limb after second contact stay dark.
+  const INGRESS_WORDS = [
+    '入凌|凌始|[进進移侵切]入|入(?=日面)|潜入',
+    '(?<!間に|たり)入(?:っ[たて]|る)|(?<![が日]|日の|間に)入り(?=[のをか]|込[むん])',
+    '(?<!\\p{L})(?:ingress\\p{L}*|ingreso|introit\\p{L}*|(?:im|in)mersi(?:on|one|ón)|immersed|immergée|immerso)(?!\\p{L})',
+    '(?<!\\p{L})(?:enter(?:s|ed|ing)?|entrance)(?!\\p{L})',
+    '(?<!\\p{L})pass(?:ed|es|ing)(?=(?:\\s+slowly)?\\s+on\\s*to\\s+the\\s+sun)',
+    '(?<!\\p{L})entr(?:ée?s?|er|ant)(?!\\p{L})(?!\\s+(?:en\\s+contact|et\\s+sortir))',
+    '(?<!\\p{L})passait(?=(?:\\s+lentement)?\\s+sur\\s+le\\s+(?:soleil|disque))',
+    '(?<!\\p{L})entr(?:ad[ao]|ando|aba|ar|ó)(?!\\p{L})(?!\\s+en\\s+contacto)',
+    '(?<!\\p{L})(?:pasaba(?=\\s+lentamente\\s+al\\s+disco)|pasar(?=\\s+al\\s+sol))',
+    '(?<!\\p{L})entr(?:at[ao]|ava|are)(?!\\p{L})(?!\\s+e\\s+uscire)',
+    '(?<!\\p{L})passava(?=(?:\\s+lentamente)?\\s+sul\\s+(?:sole|disco))',
+  ];
+  const EGRESS_WORDS = [
+    '出凌|凌[终終]|移出|[离離][开開](?=日面)|(?<=[将將]要)出去|退出|(?<!線の|その)出現(?=\\p{Script=Hiragana})|(?<=[のな])出現(?=\\s*｜)',
+    '(?<=太陽面?から|半分が|分の三が|外に)出(?:る|た(?!り)|て)|(?<=滑らかに|ながら|太陽面を)離れ[たて]',
+    '(?<!\\p{L})(?:egress\\p{L}*|egreso|exit(?:u[ims]?)?|[eé]mersi(?:on|one|ón|oni)|emersura)(?!\\p{L})',
+    '(?<!\\p{L})pass\\s+steadily\\s+off(?=\\s+the\\s+sun)|(?<=venus\\s+had\\s+)passed\\s+off',
+    '(?<!\\p{L})left(?=\\s+the\\s+sun)|(?<=venus\\s+was\\s+to\\s+)emerge(?!\\p{L})',
+    '(?<!\\p{L})(?:sortie|quitté(?=\\s+le\\s+disque))(?!\\p{L})|(?<=vénus\\s+devait\\s+)sortir',
+    '(?<!\\p{L})(?:salida(?!\\s+del\\s+sol)|salido|salió(?=\\s+del\\s+sol)|abandonado(?=\\s+el\\s+disco))(?!\\p{L})',
+    '(?<=venus\\s+había\\s+de\\s+)salir|(?<=iba\\s+)saliendo',
+    '(?<!\\p{L})(?:uscita|uscì(?=\\s+dal\\s+sole))(?!\\p{L})|(?<=venere\\s+doveva\\s+)emergere|(?<=stava\\s+)uscendo',
+  ];
+
+  // Two bodies touching, in a transit and an occultation alike. A micrometer wire, a line drawn
+  // as a tangent and the tangent of an angle stay dark; so does Spanish or Italian "it fell to me".
+  const LIMB_CONTACT_WORDS = [
+    '[内內外]切|(?<![丝絲][准準][确確]|直[线線][与與]月球)相切(?!的(?:正[确確])?位置)|[内外]?接[触觸]|相[接触觸]|[触觸]及|内接|外接',
+    '(?<=縁が(?:正確に)?)接して|(?<=(?<!互い)に(?:すぐ)?)接し(?=[たて始、])|(?<=尖端が最初に)合う',
+    '(?<!\\p{L})(?:contact(?:s|os?|us|um|u|ũ)?|contatt[oi]|tangenc(?:y|e|ia)|tangenza)(?!\\p{L})',
+    '(?<!(?:\\p{L}|(?<!\\p{L})(?:an?|de|di|une?|una|or|ou|o|ossia|line|l[ií]nea|ſeu)\\s))tangent(?:s|es?|i|ial)?(?!\\p{L})',
+    '(?<!\\p{L})(?:touch(?:ed|es|ing|e|er|é|a|ait|oit|ant|ât|eroit|erait)?|attouchements?)(?!\\p{L})',
+    '(?<!\\p{L}|(?<!\\p{L})(?:me|mi|ci|nos\\s+haya|(?:ci|vi)\\s+sia)\\s)' +
+      '(?:to(?:c(?:a|ar|arlo|ara|aba|ado|ando|ó)|cc(?:a|are|arlo|arne|ano|ato|ata|ava|asse|ò)))(?!\\p{L})',
+    '(?<!\\p{L})(?:ber[üu]hr(?:t|ung(?:en)?))(?!\\p{L})',
+    '(?<=cusps\\s+first\\s+)meet|(?<=cornes\\s+se\\s+)rejoignent|(?<=cuernos\\s+se\\s+)juntan',
+    '(?<=their\\s+light\\s+)meeting|(?<=leurs\\s+lumières\\s+se\\s+)rejoignant|(?<=sus\\s+luces\\s+se\\s+)juntaron|(?<=loro\\s+luci\\s+si\\s+sono\\s+)congiunte',
   ];
 
   // The transient expressions name stars, so they are built again once the names arrive.
@@ -364,15 +451,29 @@ const Atlas = (() => {
   const ECLIPSE_ONLY_RE = new RegExp('^(?:' + ECLIPSE_WORDS.concat(CJK_CONTACT).join('|') + ')$', 'iu');
   const ECLIPSE_RE = _phraseRe(ECLIPSE_WORDS.concat(CJK_CONTACT, ECLIPSE_BARE));
   const TRANS_ECLIPSE_RE = _phraseRe(TRANS_ECLIPSE_WORDS);
-  let TRANSIENT_RE, TRANS_APPROACH_RE, TRANS_TRANSIENT_RE;
+  const TRANSIT_RE = _phraseRe(TRANSIT_WORDS.concat(INGRESS_WORDS, EGRESS_WORDS, LIMB_CONTACT_WORDS));
+
+  // A Western or modern Japanese report of a nova speaks of comet-seekers, of light "lingering"
+  // and of an eclipse expedition; only the new star itself lights there. A classical Chinese
+  // line keeps the approach verbs, since the guest star does trespass and enter.
+  const NOVA_RE = _phraseRe(ORIG_NEW_STAR_WORDS.concat('客星'));
+  const TRANS_NOVA_RE = _phraseRe(NEW_STAR_WORDS.concat(TRANS_GUEST_NOUNS));
+  const _isClassical = (orig) =>
+    /\p{Script=Han}/u.test(orig) && !/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(orig);
+  let TRANSIENT_RE, APPULSE_RE, GUEST_RE, TRANS_APPROACH_RE, TRANS_APPULSE_RE, TRANS_TRANSIENT_RE, TRANS_GUEST_RE;
   const _buildTransientRe = () => {
     const approach = [...TRANS_OCCULT_WORDS, ..._gatherWords()];
 
     // An eclipse word followed by a star name yields to the verb 食 (eat) above.
     const eclipse = '(?![日月][有亦]?[食蝕蚀](?:' + STAR.cjk + '))(?:' + ECLIPSE_WORDS.join('|') + ')';
-    TRANSIENT_RE = _phraseRe([eclipse, TRANSIENT_NOUNS, ..._cjkVerbs()]);
+    const transient = [eclipse, TRANSIENT_NOUNS, ..._cjkVerbs()];
+    TRANSIENT_RE = _phraseRe(transient);
+    APPULSE_RE = _phraseRe(transient.concat(LIMB_CONTACT_WORDS));
+    GUEST_RE = _phraseRe(ORIG_NEW_STAR_WORDS.concat(transient));
     TRANS_APPROACH_RE = _phraseRe(TRANS_ECLIPSE_WORDS.concat(approach));
+    TRANS_APPULSE_RE = _phraseRe(TRANS_ECLIPSE_WORDS.concat(approach, LIMB_CONTACT_WORDS));
     TRANS_TRANSIENT_RE = _phraseRe(TRANS_ECLIPSE_WORDS.concat(TRANS_TRANSIENT_NOUNS, approach));
+    TRANS_GUEST_RE = _phraseRe(TRANS_ECLIPSE_WORDS.concat(NEW_STAR_WORDS, TRANS_TRANSIENT_NOUNS, approach));
   };
   _buildTransientRe();
 
@@ -480,7 +581,12 @@ const Atlas = (() => {
 
   // A lit approach verb carries its glossary entry, matched on the verb's root in each
   // script. Order matters: 掩犯 (occulted) defines as 掩, 移入 (moved into) as 入.
+  const CONTACT_GLOSS = [
+    'verb_contact',
+    /切$|相接|^[内外]?接[触觸しで]|^[内外]接$|相?[触觸]|合う|conta[ct]t|tangen|to(?:u?ch|c[aó]|cc)|ber[üu]hr|meet|rejoign|junta|congiunte/iu,
+  ];
   const VERB_GLOSS = [
+    CONTACT_GLOSS,
     ['verb_occult', /掩|^[食蝕蚀]$|occult|ocult/iu],
     ['verb_keep', /守|留|station|linger|rest[ée]|resta|permaneci|rimast/iu],
     ['verb_enter', /入|enter|entr[éeaóò]/iu],
@@ -488,24 +594,65 @@ const Atlas = (() => {
     ['verb_conjunction', /[合会會]|conjunc|conjonc|congiun/iu],
     ['verb_appulse', /犯|凌|侵|[冲衝干]|近|approach|approch|acerc|avvicin|invad|invas|envahi|empiét|trespass/iu],
   ];
-  const _verbMark = (m) => {
-    const hit = VERB_GLOSS.find(([, re]) => re.test(m));
+
+  // A transit line has verbs of its own; what is neither the transit nor its end is its start.
+  const TRANSIT_GLOSS = [
+    ['verb_transit', /凌[日甚]|通過|越|横切|tr[aá]nsit|passage|cross|travers|cruz/iu],
+    CONTACT_GLOSS,
+    ['verb_egress', /出|[离離]|凌[终終]|egres|[eé]mer|exit|off$|left|sort|quitt|^sal|abandon|usc/iu],
+    ['verb_ingress', /./u],
+  ];
+
+  const _verbMark = (m, table) => {
+    const hit = table.find(([, re]) => re.test(m));
     return hit ? '<mark class="hl"' + _gloss(hit[0]) + '>' + m + '</mark>' : _mark(m);
   };
 
-  const _markFor = (type) => (m) =>
-    _isEclipse(type) ? (_otherBodyOnly(m, type) ? m : _mark(m)) : ECLIPSE_ONLY_RE.test(m) ? _mark(m) : _verbMark(m);
+  const _isTransit = (rec) => !!rec.sep && rec.sep.event === 'transit';
 
-  const highlightPhrase = (s, type) => _esc(s).replace(_isEclipse(type) ? ECLIPSE_RE : TRANSIENT_RE, _markFor(type));
-  const highlightTrans = (s, type) =>
-    _esc(s).replace(
+  const _markFor = (rec) => (m) => {
+    if (_isEclipse(rec.type)) return _otherBodyOnly(m, rec.type) ? m : _mark(m);
+    if (_isTransit(rec)) return _verbMark(m, TRANSIT_GLOSS);
+    return ECLIPSE_ONLY_RE.test(m) ? _mark(m) : _verbMark(m, VERB_GLOSS);
+  };
+
+  // The record's whole original text decides the vocabulary of a guest-star line.
+  const highlightPhrase = (s, rec) => {
+    const { type, orig } = rec;
+    const guestRe = _isClassical(orig) ? GUEST_RE : NOVA_RE;
+    return _esc(s).replace(
+      _isEclipse(type)
+        ? ECLIPSE_RE
+        : _isTransit(rec)
+          ? TRANSIT_RE
+          : type === 'appulse'
+            ? APPULSE_RE
+            : type === 'guest'
+              ? guestRe
+              : TRANSIENT_RE,
+      _markFor(rec)
+    );
+  };
+
+  const highlightTrans = (s, rec) => {
+    const { type, orig } = rec;
+    return _esc(s).replace(
       _isEclipse(type)
         ? TRANS_ECLIPSE_RE
-        : type === 'appulse' || type === 'conjunction'
-          ? TRANS_APPROACH_RE
-          : TRANS_TRANSIENT_RE,
-      _markFor(type)
+        : _isTransit(rec)
+          ? TRANSIT_RE
+          : type === 'appulse'
+            ? TRANS_APPULSE_RE
+            : type === 'conjunction'
+              ? TRANS_APPROACH_RE
+              : type === 'guest'
+                ? _isClassical(orig)
+                  ? TRANS_GUEST_RE
+                  : TRANS_NOVA_RE
+                : TRANS_TRANSIENT_RE,
+      _markFor(rec)
     );
+  };
 
   // An era name in the text carries the era's sentence as a hover card (Notes.calendarNames).
   const eraNames = (html, textLang, lang, skip) =>
@@ -770,6 +917,9 @@ const Atlas = (() => {
     return y <= 0 ? T('atlas.year.bce', { n: 1 - y }) : T('atlas.year.ce', { n: y });
   }
 
+  // Without 公元 (CE), for a span whose first year tells the era.
+  const bareYear = (y) => (y <= 0 ? T('atlas.year.bce', { n: 1 - y }).replace(/^公元/, '') : String(y));
+
   function eraLabel(lang, y) {
     const es = (RIBBONS[lang] || RIBBONS.en).eras;
     for (const e of es) {
@@ -782,6 +932,20 @@ const Atlas = (() => {
     const e = eraLabel(lang, y);
     const dy = displayYear(y);
     return e ? e + ' · ' + dy : dy;
+  }
+
+  // Era and year at the head of a card: a regime that kept its own calendar beside the line of
+  // succession is named in place of the band's dynasty.
+  function recYearLabel(rec, lang) {
+    const y = civilYear(rec);
+    const own = isZh(lang) && ownDating(rec, y, lang);
+    return own && own.regime ? own.regime + ' · ' + displayYear(y) : yearLabel(lang, y);
+  }
+
+  // The year a record's date is shown in: the Julian one before the reform, as in the ear.
+  function civilYear(rec) {
+    const ymd = _ymdFromStr(rec.date);
+    return ymd ? _civilYmd(ymd, rec.date.replace(/^-/, '').split('-').length).y : rec.year;
   }
 
   // ---- Event_date String To Numeric Ymd ----
@@ -934,12 +1098,89 @@ const Atlas = (() => {
     return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), hasDay: true };
   }
 
+  // ---- Lunar Year Of A Day ----
+
+  // Months that opened the Chinese year where the first did not, by their number in the Xia count:
+  // [from, until, month], both ends in months of the civil calendar. The tenth under Qin and early
+  // Han; the twelfth under Wang Mang and Emperor Ming of Wei; the eleventh under Wu Zetian.
+  const _ym = (y, m) => y * 12 + m - 1;
+  const NEW_YEARS = [
+    [-Infinity, _ym(-103, 5), 10],
+    [_ym(9, 1), _ym(23, 11), 12],
+    [_ym(237, 4), _ym(240, 1), 12],
+    [_ym(689, 12), _ym(700, 11), 11],
+  ];
+
+  // The civil year most of a lunar year falls in, by which the era tables count. Its last months
+  // run on into the next civil year. Japan kept the first month throughout.
+  function _lunarYear(ymd, monthNum, lang) {
+    const own = monthNum >= 10 && ymd.m <= 2 ? ymd.y - 1 : ymd.y;
+    if (!monthNum || !isZh(lang)) return own;
+    const at = _ym(ymd.y, ymd.m);
+    const rule = NEW_YEARS.find(([from, until]) => at >= from && at < until);
+    return rule && monthNum >= rule[2] ? own + 1 : own;
+  }
+
+  // ---- A Record's Own Dating ----
+
+  const _hanOrdinal = (str) => (str === '元' || str === '正' ? 1 : _hanToInt(str || '') || 0);
+
+  // Every era and regnal name of eras.json as the locale writes it, longest first, with the first
+  // years of those the tables date.
+  let _eraForms = { lang: '', re: null, rows: null };
+  function eraForms(lang) {
+    if (_eraForms.lang === lang) return _eraForms;
+    const rows = new Map();
+    const nameOf = (e) => (lang === 'ja' ? e.ja || e.nt : lang === 'zh-Hant' ? e.nt : e.n);
+    for (const { eras } of Object.values(ERA_LINES)) {
+      for (const e of eras) {
+        const name = nameOf(e);
+        if (!name) continue;
+        if (!rows.has(name)) rows.set(name, { starts: [], undated: false });
+        const row = rows.get(name);
+        const dynastyOf = (x) => (lang === 'zh-Hant' ? x.dt : x.d) || '';
+        if (e.y != null) row.starts.push({ y: e.s !== undefined ? e.s : e.y, dynasty: dynastyOf(e) });
+        else if (e.of) for (const reg of e.of) row.starts.push({ y: reg.s, dynasty: dynastyOf(reg), aside: true });
+        else row.undated = true;
+      }
+    }
+    const names = [...rows.keys()].sort((a, b) => b.length - a.length);
+    const re = new RegExp(
+      `^[^，。、；：「」『』\\n]{0,12}?(${names.join('|')})(元|[一二三四五六七八九十]+)年` +
+        '(?:[春夏秋冬]?([闰閏]?)(正|[一二三四五六七八九十]+)月)?'
+    );
+    _eraForms = { lang, re: names.length ? re : null, rows };
+    return _eraForms;
+  }
+
+  // The era, year and month that open a record's translation: {prefix, month, leap}. A northern or
+  // a foreign court counted by names of its own, which the one line of the table does not hold.
+  function ownDating(rec, year, lang) {
+    const text = rec && rec.textMap && rec.textMap[lang];
+    const { re, rows } = eraForms(lang);
+    const m = text && re && re.exec(text);
+    if (!m) return null;
+    const [, name, yearStr, leap, monthStr] = m;
+    const row = rows.get(name),
+      n = _hanOrdinal(yearStr);
+    const dated = row.starts.find(({ y }) => Math.abs(y + n - 1 - year) <= 1);
+    if (!n || !(dated || row.undated)) return null;
+    const month = _hanOrdinal(monthStr);
+    const dynasty = dated && isZh(lang) ? dated.dynasty : '';
+    return {
+      prefix: dynasty + name + yearStr + '年',
+      regime: dated && dated.aside ? dynasty : '', // one beside the line of succession
+      month: month <= 12 ? month : 0,
+      leap,
+    };
+  }
+
   // ---- Chronicle Line For The Shu'er ----
 
   // CJK (zh/ja): reign-era + reckoned lunisolar date, closed by shuo (solar-eclipse syzygy) or
   // wang (lunar eclipse), rubricated vermilion (zhu). Western: cultural period + the date,
   // which leaves l1 to the event alone.
-  function chronicleStr(y, kind, dateStr, lang, precision, lunarMonth, peakIso) {
+  function chronicleStr(y, kind, dateStr, lang, precision, lunarMonth, peakIso, rec) {
     if (y == null) return '';
 
     // The CJK registers reckon on the chronicle's own day; the Western branch needs only
@@ -956,17 +1197,22 @@ const Atlas = (() => {
       // ja keeps a continuous nengō system since 645 Taika, so it gets the same reign-year
       // treatment as zh's nianhao, not the coarse RIBBONS period band; the reign year follows
       // the civil day, since East-8 can carry a late-December event into the next reign year.
-      const cy = ymd ? ymd.y : y;
-      const prefix = isZh(lang)
-        ? nianhaoYear(cy, lang) || chronicleYearLabel(lang, cy)
-        : nengoYear(cy) || chronicleYearLabel(lang, cy);
+      const ls = hasCal ? SinoCal.lunisolar(ymd.y, ymd.m, ymd.d) : null;
+      const month = ls ? ls.monthNum : /\d-\d\d/.test(dateStr) ? lunarMonth : null;
+      const cy = ymd ? _lunarYear(ymd, month, lang) : y;
+      const own = ownDating(rec, cy, lang);
+      const prefix =
+        (own && own.prefix) || (isZh(lang) ? nianhaoYear(cy, lang) : nengoYear(cy)) || chronicleYearLabel(lang, cy);
+
+      // The months of the old calendars differ from those reckoned here by one now and then.
+      const ownMonth =
+        own && own.month && sino ? SinoCal.seasonLabel(own.month) + own.leap + SinoCal.monthName(own.month) : '';
 
       // lianxie (continuous writing): the reign-year runs straight into the lunisolar date
       // with no space, as Tianwenzhi chronicle entries actually read. A transient is not
       // tied to syzygy, so its day reads "…ganzhi-ri day" in plain ink, not vermilion.
       if (hasCal) {
-        const ls = SinoCal.lunisolar(ymd.y, ymd.m, ymd.d);
-        const body = (ls ? ls.label : '') + SinoCal.dayGanzhi(ymd.y, ymd.m, ymd.d).str;
+        const body = (ownMonth || (ls ? ls.label : '')) + SinoCal.dayGanzhi(ymd.y, ymd.m, ymd.d).str;
         if (peakIso && (kind === 'solar' || kind === 'lunar')) {
           const anchor = '<span class="ev-anchor">' + (kind === 'solar' ? '朔' : '望') + '</span>';
           return _esc(prefix) + (body ? _esc(body) + anchor : '');
@@ -977,6 +1223,7 @@ const Atlas = (() => {
       // No resolved day: season + lunisolar month name from the recorded lunarMonth, never a
       // reckoning of event_date's Gregorian month. Keyed on lunarMonth itself, not precision
       // === 'month', so a record whose day was never pinned still gets its recorded month.
+      if (ownMonth) return _esc(prefix + ownMonth);
       if (sino && lunarMonth) {
         return _esc(prefix + SinoCal.seasonLabel(lunarMonth) + SinoCal.monthName(lunarMonth));
       }
@@ -1027,6 +1274,7 @@ const Atlas = (() => {
     // A star target the concordance names in all seven locales gets its name (named);
     // an unnamed one reads as a bare star.
     let family = bodies.length === 1 ? (sep.star ? 'named' : 'star') : many;
+    if (sep.event === 'transit') family = 'sun';
 
     // CJK names each body of a three-body conjunction, as 金木合土 (Venus and Jupiter conjoin
     // Saturn); western scripts count them.
@@ -1055,15 +1303,19 @@ const Atlas = (() => {
   }
 
   // Line-1 tail for an occultation or conjunction slip: the computed event and the least
-  // separation that night. Records the ephemeris could not be asked about fall back to
-  // unconfirmed.
+  // separation that night. Unconfirmed marks a sky that contradicts the source; a record the
+  // ephemeris could not be asked about gets no tail.
   function separationL1(trec, lang) {
     const sep = trec && trec.sep;
     const deg = sep && sep.closest_deg;
+    if (!sep || !sep.event) return '';
     if (!sepTrusted(sep)) {
       return ' · <span class="ev-strip-type">' + _esc(T('transient.unconfirmed')) + '</span>';
     }
-    const fmt = (n) => n.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+    // Within the Sun's quarter-degree radius tenths would not tell one transit from another.
+    const digits = sep.event === 'transit' ? 2 : 1;
+    const fmt = (n) => n.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
     const dist = T('sep.distance', { deg: fmt(deg) });
     return (
       ' · <span class="ev-strip-type"' +
@@ -1139,7 +1391,9 @@ const Atlas = (() => {
     // Empty shelf: 「未收」 reads better than the account-book 「凡零条」; era line omitted.
     // Han counts are spelled out (一万一千八百七十一) while each line fits the pane's ten
     // characters; if either line would overflow, both switch to digit-by-digit (一一八七一).
-    const totalKey = (events ? 'atlas.count.events' : 'atlas.count.total') + (arr.length === 1 ? '.one' : '');
+    const totalKey =
+      (events ? 'atlas.count.events' + (SKY_TABLES[state.type] ? '.' + state.type : '') : 'atlas.count.total') +
+      (arr.length === 1 ? '.one' : '');
     const eraKey = events ? 'atlas.count.era.events' : 'atlas.count.era';
     const lines = (fmtN) => [T(totalKey, { n: fmtN(arr.length) }), e && m ? T(eraKey, { era: e[0], n: fmtN(m) }) : ''];
     let [total, eraStr] = lines(isZh(state.lang) ? cjkCount : String);
@@ -1161,6 +1415,7 @@ const Atlas = (() => {
   // Whether the list on screen is empty only because its data has not arrived yet.
   function stillLoading() {
     if (state.mode !== 'events') return !_loadedPh.has(state.type) || stillSearching();
+    if (SKY_TABLES[state.type]) return !SkyMarks.events(state.type).length;
     return stillLoadingTables(state.type);
   }
 
@@ -1372,7 +1627,7 @@ const Atlas = (() => {
     const skip = ns.length ? Notes.glossedPhrases(ns, shownLang) : [];
     const html = paraHtml(
       marked,
-      (s) => eraNames(highlightTrans(s, rec.type), shownLang || lang, lang, skip),
+      (s) => eraNames(highlightTrans(s, rec), shownLang || lang, lang, skip),
       rec.orig,
       rec.subheads,
       rec.tableNotes
@@ -1596,7 +1851,7 @@ const Atlas = (() => {
   // Nearly every volume value carries its own unit 卷 (juan) inside it, e.g. "卷052", so a
   // label in front of one would double it. A western edition does the same when its own
   // division is not the one the key names, so this tests the value, never the key.
-  const _selfLabelled = (v) => /^[卷冊册頁页葉叶第]/.test(v) || /^[A-Za-z]{1,5}\.\s*\d/.test(v);
+  const _selfLabelled = (v) => /^(第|[㐀-鿿]*[卷冊册頁页葉叶])/.test(v) || /^[A-Za-z]{1,5}\.\s*\d/.test(v);
 
   // A half-width space parts a Han character from Latin letters or Arabic numerals beside it,
   // and only from those: a spelled-out term like 第七页 (page seven) stays unspaced, but the
@@ -1788,6 +2043,10 @@ const Atlas = (() => {
   function sourceLabel(rec, lang) {
     const s = rec.sref;
 
+    // The locus is stored in the glyphs of the edition; the page prints it in its own.
+    const own = rec.locusShown && rec.locusShown[lang];
+    if (own) rec = { ...rec, locus: { ...rec.locus, ...own } };
+
     // A source is cited by its title, else by its author, else by its bare attribution. The
     // card carries the work's name alone; the compiler stays available in sources.json but
     // printing it on every card would be noise. No entry at all is a data error, shown bare.
@@ -1904,7 +2163,7 @@ const Atlas = (() => {
     const text = ns.length ? Notes.markOrig(rec.orig, ns) : rec.orig;
     const html = paraHtml(
       text,
-      (s) => eraNames(highlightPhrase(s, rec.type), 'orig', lang),
+      (s) => eraNames(highlightPhrase(s, rec), 'orig', lang),
       rec.orig,
       rec.subheads,
       rec.tableNotes
@@ -2007,9 +2266,8 @@ const Atlas = (() => {
   // 1919 Eddington (also the basemap's own default when no event is selected), and range[1]
   // is 1931, a rolling public-domain wall (current year − 95) recomputed when the wall moves.
 
-  // civ filter is single-select (null = all); site is a same-coordinate scope from a spiderfy
-  // overflow chip; mode is 'records' or 'events' (all-events, paged), with selEv the selected
-  // event key in all-events mode.
+  // site is a same-coordinate scope from a spiderfy overflow chip; mode is 'records' or 'events'
+  // (all-events, paged), with selEv the selected event key in all-events mode.
 
   // DEFAULTS is the only copy of these values: js/permalink.js reads them here to omit a
   // param still at default, and the object is frozen so the exported copy cannot drift.
@@ -2022,7 +2280,6 @@ const Atlas = (() => {
 
   const state = {
     lang: 'en',
-    civ: null,
     type: 'solar',
     q: '',
     sel: null,
@@ -2066,6 +2323,7 @@ const Atlas = (() => {
   let _recsRev = 0; // raised whenever RECS grows
   const _byId = new Map(); // record id → record
   const _byEvent = new Map(); // evKey → its records, in RECS order
+  const _byName = new Map(); // kind|designation → its records, likewise
   const _byLink = new Map(); // linkKey → its records, in RECS order
   const recById = (id) => (id && _byId.get(id)) || null;
   let MANIFEST = null; // data/records/manifest.json (file list + per-file counts)
@@ -2080,6 +2338,7 @@ const Atlas = (() => {
   let VIS = {};
   let NIANHAO = null; // Chinese reign-era line of data/concordance/eras.json
   let NENGO = null; // Japanese era line of data/concordance/eras.json
+  let ERA_LINES = {}; // all lines of data/concordance/eras.json
 
   // Place concordance keyed by place_key, the sole source of a record's place name and
   // coordinates; _map below reads it for every record.
@@ -2239,6 +2498,9 @@ const Atlas = (() => {
         while (files.length) await _bringFile(files.pop());
       };
       await Promise.all(Array.from({ length: FILES_AT_ONCE }, work));
+
+      // Gathered here a slice at a time; the list would gather them all at once.
+      await _inSlices(own, _hay, () => _searching || !!state.q.trim());
       task.done = true;
       task.failed = !own.length || own.some((r) => !r.full);
       _recsRev++;
@@ -2274,6 +2536,7 @@ const Atlas = (() => {
       _byId.set(r.id, r);
       file(_byEvent, evKey(r.date, r.type), r);
       file(_byLink, linkKey(r), r);
+      if (r.ident && r.ident.designation) file(_byName, r.type + '|' + SkyMarks.starOf(r.ident.designation), r);
     }
     RECS = RECS.concat(recs);
     _recsRev++;
@@ -2320,7 +2583,8 @@ const Atlas = (() => {
     // haystack is what has to carry it. Leave it out and searching "Jardin des Plantes"
     // silently stops reaching the records headed that way.
     const locus = r.source.locus || null;
-    const locusHay = locus ? Object.values(locus).join(' ') : '';
+    const locusShown = r.source.locus_shown || null;
+    const locusHay = [locus, ...Object.values(locusShown || {})].flatMap((l) => Object.values(l || {})).join(' ');
 
     const textMap = r.text || null; // BCP-47 locale map
     const translit = r.translit || ''; // romanization of text_orig, where authored
@@ -2354,6 +2618,7 @@ const Atlas = (() => {
       srcKey: sk || '', // shown only when the key resolves to no sources.json entry
       srcUrl,
       locus,
+      locusShown,
       srcHay: _sourceHay(sk) + ' ' + locusHay,
       sig: r.significance || null,
       conf: r.confidence || null,
@@ -2659,8 +2924,11 @@ const Atlas = (() => {
     const ph = state.type;
     if ((_searchable.get(ph) || {}).failed) _searchable.delete(ph);
     await openTexts(ph);
-    const own = RECS.filter((r) => r.type === ph);
-    await _inSlices(own, _hay, () => _searching);
+    await _inSlices(
+      RECS.filter((r) => r.type === ph),
+      _hay,
+      () => _searching
+    );
   }
 
   function _closeSearch() {
@@ -2682,9 +2950,7 @@ const Atlas = (() => {
   }
 
   function passFilters(r) {
-    return (
-      (state.civ == null || r.civ === state.civ) && r.type === state.type && _recMatchQ(r, _parseQuery(state.q.trim()))
-    );
+    return r.type === state.type && _recMatchQ(r, _parseQuery(state.q.trim()));
   }
 
   const inRange = (r) => r.year >= state.range[0] && r.year <= state.range[1];
@@ -2695,7 +2961,7 @@ const Atlas = (() => {
   let _passed = { sig: null, recs: [], years: new Map(), sorted: null };
   function passed() {
     const q = state.q.trim();
-    const sig = [_recsRev, state.type, state.civ, state.lang, q && allEvents().length, q].join('|');
+    const sig = [_recsRev, state.type, state.lang, q && allEvents().length, q].join('|');
     if (_passed.sig === sig) return _passed;
     if (q) openTexts(state.type);
     const recs = RECS.filter(passFilters);
@@ -2724,6 +2990,9 @@ const Atlas = (() => {
   // ---- Event Index ----
 
   const allEvents = () => (window.EclipseLoader && EclipseLoader.all ? EclipseLoader.all() : []);
+
+  // The rows a table is made of, with those of the other eclipses among them.
+  const tableOf = (kind) => (SKY_TABLES[kind] ? SkyMarks.events(kind) : allEvents());
 
   // evKey → event, rebuilt when the tables arrive.
   let _events = { from: null, byKey: new Map() };
@@ -3020,27 +3289,94 @@ const Atlas = (() => {
       '<span' +
       eraAttrs(rec, 'rp-year') +
       '>' +
-      yearLabel(state.lang, rec.year) +
+      recYearLabel(rec, state.lang) +
       noteMark(rec, state.lang, 'year') +
       '</span></div>';
     if (!rec.full) return '<div class="rp">' + head + waitHtml('rp-trans') + '</div>';
+    const trans = transLine(rec, state.lang, 'rp-trans');
     return (
       '<div class="rp">' +
       head +
-      transLine(rec, state.lang, 'rp-trans') +
+      '<div class="rc-parts">' +
+      trans +
       '<div class="rp-orig ' +
       (rec.cjk ? '' : 'multi') +
+      (trans ? '' : ' solo') +
       '">' +
       origHtml(rec, state.lang) +
-      '</div>' +
-      '<div class="rp-src">' +
-      sourceLabel(rec, state.lang) +
-      noteMark(rec, state.lang, 'source') +
-      '</div>' +
+      '</div></div>' +
       noEventLine(rec) +
       noteList(rec, state.lang, 'rp-note') +
+      sourceLine(rec, 'rp-src') +
       '</div>'
     );
+  }
+
+  const copyIcon = (path) =>
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+    path +
+    '"/></svg>';
+
+  // Two sheets, a chain, and the tick that takes the place of either once copied.
+  const COPY_ICONS = {
+    cite: copyIcon('M9 9h11v12H9zM15 9V3H4v12h5'),
+    link: copyIcon(
+      'M10 13.5a4.5 4.5 0 0 0 6.6.4l2.7-2.7a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5' +
+        'M14 10.5a4.5 4.5 0 0 0-6.6-.4l-2.7 2.7a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5'
+    ),
+    done: copyIcon('M5 12.5l4.5 4.5L19 7.5'),
+  };
+
+  // The source, and after it two marks that copy a citation of the record and a link to it.
+  function sourceLine(rec, cls) {
+    const button = (what) => {
+      const name = _esc(T('atlas.copy.' + what));
+      const names = ' data-tip="' + name + '" aria-label="' + name + '">';
+      return '<button type="button" data-copy="' + what + '"' + names + COPY_ICONS[what] + '</button>';
+    };
+    return (
+      '<div class="' +
+      cls +
+      '">' +
+      sourceLabel(rec, state.lang) +
+      noteMark(rec, state.lang, 'source') +
+      '<span class="rec-tools" data-rec="' +
+      _esc(rec.id) +
+      '">' +
+      button('cite') +
+      button('link') +
+      '</span></div>'
+    );
+  }
+
+  const linkTo = (rec) => location.origin + location.pathname + '?r=' + encodeURIComponent(rec.id);
+
+  // Source, date, this site, the record's id and its link.
+  function citation(rec, lang) {
+    const box = document.createElement('div');
+    box.innerHTML = sourceLabel(rec, lang);
+    const source = box.textContent.trim().replace(T('atlas.src').trim(), '').trim();
+    const parts = [source, _sciDate(rec.date, lang), T('site.title'), rec.id, linkTo(rec)];
+    return parts.filter(Boolean).join(isZh(lang) ? '，' : lang === 'ja' ? '、' : ', ');
+  }
+
+  function onCopy(ev) {
+    const button = ev.target.closest && ev.target.closest('[data-copy]');
+    if (!button) return;
+    ev.stopPropagation(); // the card under it is not being chosen
+    const rec = recById(button.parentNode.dataset.rec);
+    if (!rec || !navigator.clipboard) return;
+    const what = button.dataset.copy;
+    const show = (icon, key) => {
+      button.innerHTML = COPY_ICONS[icon];
+      button.dataset.tip = T(key);
+      button.setAttribute('aria-label', T(key));
+    };
+    navigator.clipboard.writeText(what === 'link' ? linkTo(rec) : citation(rec, state.lang)).then(() => {
+      show('done', 'atlas.copied');
+      setTimeout(() => show(what, 'atlas.copy.' + what), 1600);
+    });
   }
 
   // ---- The Record's Card On The Map ----
@@ -3228,7 +3564,9 @@ const Atlas = (() => {
   // js/globe.js places them; it holds no records of its own. rest: the zoom of the globe at
   // its smallest.
   const GLOBE_STEP = 0.25;
+  const FAR_OUT = 2.75; // zoom under which a phone's globe crowds
   function globeSites(z, rest) {
+    if (window.Basemaps) Basemaps.thin(onPhone() && z < FAR_OUT);
     const memo = currentSites();
     const from = Math.floor(rest / GLOBE_STEP) * GLOBE_STEP;
     if (!memo.globe || memo.globe.from !== from) {
@@ -3253,7 +3591,7 @@ const Atlas = (() => {
         fan: () => {
           const shown = fanMembers(stack);
           return spiderOffsets(shown.length).map(([dx, dy], i) => {
-            const legIcon = spiderIcon(shown[i], state.sel === shown[i].id, dx, dy).options;
+            const legIcon = spiderIcon(shown[i], state.sel === shown[i].id, yearsDiffer(shown), dx, dy).options;
             return { id: shown[i].id, dx, dy, html: legIcon.html, size: legIcon.iconSize[0] };
           });
         },
@@ -3276,6 +3614,12 @@ const Atlas = (() => {
   // name: its designation. bodies and stars: of a close approach. field: stars of the asterism the
   // source puts an unidentified one in, where it names that asterism and nothing beside it.
   function skyEvent() {
+    const row = state.sel ? null : shownEvent();
+    if (row && SKY_TABLES[row._kind]) {
+      const [, year, month, day] = /^(-?\d+)(?:-(\d\d))?(?:-(\d\d))?$/.exec(row.bright || row.date);
+      const when = { year: +year, month: +month || 0, day: +day || 0 };
+      return { key: row.name + '@' + row.date, when, name: row.name, ref: null, bodies: [], stars: [], field: null };
+    }
     const rec = recById(state.sel) || (state.selEv ? recordByKey(...state.selEv.split('|')) : null);
     if (!rec || _isEclipse(rec.type)) return null;
     const m = /^(-?\d+)(?:-(\d\d))?(?:-(\d\d))?$/.exec(rec.date || '');
@@ -3310,9 +3654,7 @@ const Atlas = (() => {
   function stackIcon(civ, count, selRec) {
     const sz = selRec ? 30 : 22;
     const pulse = selRec ? '<div class="mk-pulse"></div>' : '';
-    const name = selRec
-      ? '<span class="mk-name">' + _esc(placeName(selRec)) + ' · ' + _esc(displayYear(selRec.year)) + '</span>'
-      : '';
+    const name = selRec ? '<span class="mk-name">' + _esc(placeName(selRec)) + '</span>' : '';
     const badge = count > 1 ? '<span class="mk-count num">' + (count > 99 ? '99+' : count) + '</span>' : '';
     const html =
       '<div style="position:relative;width:' +
@@ -3329,11 +3671,12 @@ const Atlas = (() => {
     return L.divIcon({ className: 'rec-mk', html: html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
   }
 
-  // The year stands on the leg's outer side.
-  function spiderIcon(rec, isSel, dx, dy) {
+  // The year stands on the leg's outer side, where the fan holds more than one (`dated`).
+  function spiderIcon(rec, isSel, dated, dx, dy) {
     const side = Math.abs(dx) > 8 ? (dx > 0 ? 'e' : 'w') : dy > 0 ? 's' : 'n';
     const sz = isSel ? 26 : 20;
     const pulse = isSel ? '<div class="mk-pulse"></div>' : '';
+    const yr = dated ? '<span class="mk-yr num at-' + side + '">' + _esc(displayYear(civilYear(rec))) + '</span>' : '';
     const html =
       '<div style="position:relative;width:' +
       sz +
@@ -3343,11 +3686,8 @@ const Atlas = (() => {
       'filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))">' +
       pulse +
       Seal.svg(rec.civ, sz) +
-      '<span class="mk-yr num at-' +
-      side +
-      '">' +
-      _esc(displayYear(rec.year)) +
-      '</span></div>';
+      yr +
+      '</div>';
     return L.divIcon({ className: 'rec-mk in-fan', html: html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] });
   }
 
@@ -3368,6 +3708,11 @@ const Atlas = (() => {
   // Laid out chronologically: the fan then reads as a clock of eras around the site.
   function fanMembers(stack) {
     return stack.recs.slice().sort((a, b) => a.year - b.year);
+  }
+
+  // Whether the years tell the fan's members apart. Under a chosen event they are all its own.
+  function yearsDiffer(recs) {
+    return new Set(recs.map(civilYear)).size > 1;
   }
 
   // While a fan is open the other seals recede (.fan-open in css/app.css).
@@ -3409,7 +3754,7 @@ const Atlas = (() => {
         interactive: false,
       }).addTo(layer);
       const m = L.marker(ll, {
-        icon: spiderIcon(r, state.sel === r.id, ...tips[i]),
+        icon: spiderIcon(r, state.sel === r.id, yearsDiffer(shown), ...tips[i]),
         riseOnHover: true,
         riseOffset: Z.hover,
         zIndexOffset: markerZ(state.sel === r.id ? Z.sel : Z.fan, r, r.imp),
@@ -3463,7 +3808,7 @@ const Atlas = (() => {
       const sel = state.sel === r.id;
       if (m._spiderSel !== sel) {
         m._spiderSel = sel;
-        m.setIcon(spiderIcon(r, sel, ...spiderOffsets(spider.legs.length)[i]));
+        m.setIcon(spiderIcon(r, sel, yearsDiffer(shown), ...spiderOffsets(spider.legs.length)[i]));
         m.setZIndexOffset(markerZ(sel ? Z.sel : Z.fan, r, r.imp));
       }
       markerById[r.id] = m;
@@ -3607,7 +3952,10 @@ const Atlas = (() => {
 
     // The globe hides the flat map and draws its own seals; js/globe.js calls here again on
     // the way back.
-    if (!globeOn()) drawFlatSeals();
+    if (!globeOn()) {
+      drawFlatSeals();
+      if (window.Basemaps) Basemaps.thin(false);
+    }
     syncDock();
 
     // Permalink sync chokepoint: drawMarkers runs after nearly every state
@@ -3817,10 +4165,10 @@ const Atlas = (() => {
     const on = !!state.selEv;
     let selDate = null,
       selKind = null;
-    if (on) {
-      const bar = state.selEv.lastIndexOf('|');
-      selDate = state.selEv.slice(0, bar);
-      selKind = state.selEv.slice(bar + 1);
+    const shown = shownEvent();
+    if (shown) {
+      selDate = dayOf(shown);
+      selKind = shown._kind;
     }
     list.classList.toggle('event-focus', on);
     list.querySelectorAll('.reccard').forEach((c) => {
@@ -3973,7 +4321,7 @@ const Atlas = (() => {
     (_tlFonts = (() => {
       const body = cssvar('--fs-body') || '13px'; // .tl-axis / .tl-rangeyr
       const note = cssvar('--fs-note') || '12px'; // .tl-fine / .tl-era
-      const text = cssvar('--font-text');
+      const text = cssvar('--font-ui');
       return {
         mill: body + ' ' + text,
         fine: note + ' ' + text,
@@ -4035,6 +4383,7 @@ const Atlas = (() => {
   }
 
   function drawTimeline() {
+    if (window.Sheet) Sheet.respan();
     const svg = tl();
     if (!svg) return;
     const width = svg.getBoundingClientRect().width || 800;
@@ -4635,37 +4984,6 @@ const Atlas = (() => {
     svg.addEventListener('pointercancel', endDrag);
   }
 
-  // ---- Library: Facets And Translation-First Cards ----
-
-  // Single-select civ filter as a one-line scrollable chip row: a leading "All" chip then one
-  // per present civ. Picking a civ sets state.civ to its key; "All" clears it back to null.
-  function renderCivFilter() {
-    const box = document.getElementById('civscroll');
-    if (!box) return;
-    box.innerHTML = '';
-    const allLabel = T('atlas.filter.all');
-    const all = document.createElement('span');
-    all.className = 'chip' + (state.civ == null ? ' on' : ' off');
-    all.innerHTML = '<span>' + allLabel + '</span>';
-    all.onclick = () => {
-      state.civ = null;
-      renderAll();
-    };
-    box.appendChild(all);
-    PRESENT_CIVS.forEach((k) => {
-      const on = state.civ === k;
-      const el = document.createElement('span');
-      el.className = 'chip' + (on ? ' on' : ' off');
-      const civLabel = Seal.name(k, state.lang);
-      el.innerHTML = Seal.svg(k, 16) + '<span>' + civLabel + '</span>';
-      el.onclick = () => {
-        state.civ = on ? null : k;
-        renderAll();
-      };
-      box.appendChild(el);
-    });
-  }
-
   // ---- Shared List Pager ----
 
   // The current mode's full sorted array; only a [winStart,winEnd) slice renders.
@@ -4699,8 +5017,8 @@ const Atlas = (() => {
   // re-render. Includes the mode prefix, so toggling records↔all-events always re-seeds.
   function seedKeyNow() {
     return state.mode === 'events'
-      ? 'ev|' + state.type + '|' + state.q
-      : ['rec', state.type, state.civ, state.q, state.range, state.site && state.site.key].join('|');
+      ? ['ev', state.type, state.q, state.range].join('|')
+      : ['rec', state.type, state.q, state.range, state.site && state.site.key].join('|');
   }
 
   function seedWindow(arr) {
@@ -4717,9 +5035,9 @@ const Atlas = (() => {
       // what centers the other mode's window without fighting over the same winStart/winEnd.
       let cur = -1;
       if (state.mode === 'events' && state.selEv) {
-        cur = arr.findIndex((e) => evKey(e.date, e._kind) === state.selEv);
-      } else if (state.mode === 'records' && state.sel) {
-        cur = arr.findIndex((r) => r.id === state.sel);
+        cur = arr.indexOf(shownEvent());
+      } else if (state.mode === 'records' && state.selEv) {
+        cur = arr.findIndex(state.sel ? (r) => r.id === state.sel : inFocus);
       }
 
       // A rank-ordered all-events result is a hit list, not a stretch of the timeline: open it
@@ -4856,36 +5174,34 @@ const Atlas = (() => {
     const head =
       '<div class="rc-top">' +
       Seal.svg(rec.civ, 18, Seal.name(rec.civ, state.lang, rec.year)) +
-      '<span class="rc-place">' +
+      '<span class="rc-place" role="heading" aria-level="3">' +
       placeLabel(rec, state.lang) +
       noteMark(rec, state.lang, 'place') +
       '</span>' +
       '<span' +
       eraAttrs(rec, 'rc-year') +
       '>' +
-      yearLabel(state.lang, rec.year) +
+      recYearLabel(rec, state.lang) +
       noteMark(rec, state.lang, 'year') +
       '</span></div>';
     if (!rec.full) return head + waitHtml('rc-trans');
     const trans = transLine(rec, state.lang, 'rc-trans');
     const html =
       head +
+      '<div class="rc-parts">' +
       trans +
       '<div class="rc-orig ' +
       (rec.cjk ? '' : 'multi') +
       // No translation line means the original IS the viewer's language. The collapsed
       // card hides .rc-orig, so it would come up with nothing but seal/place/year —
-      // `solo` lets it stand in for the missing preview, set in the translation's style.
+      // `solo` lets it stand in for the missing preview there; opened, it is set small.
       (trans ? '' : ' solo') +
       '">' +
       origHtml(rec, state.lang) +
-      '</div>' +
-      '<div class="rc-src">' +
-      sourceLabel(rec, state.lang) +
-      noteMark(rec, state.lang, 'source') +
-      '</div>' +
+      '</div></div>' +
       noEventLine(rec) +
-      noteList(rec, state.lang, 'rc-note');
+      noteList(rec, state.lang, 'rc-note') +
+      sourceLine(rec, 'rc-src');
     _cards.html.set(rec.id, html);
     return html;
   }
@@ -4904,6 +5220,17 @@ const Atlas = (() => {
       if (card.classList.contains('sel')) scrollListTo(list, card);
     });
     if (filled) fitPlaceLabels(list);
+  }
+
+  // Enter or Space on a card is a click on it; the arrows go from card to card.
+  function onCardKey(ev) {
+    const card = ev.currentTarget;
+    if (ev.target !== card) return;
+    if (ev.key === 'Enter' || ev.key === ' ') card.click();
+    else if (ev.key === 'ArrowDown' && card.nextElementSibling) card.nextElementSibling.focus();
+    else if (ev.key === 'ArrowUp' && card.previousElementSibling) card.previousElementSibling.focus();
+    else return;
+    ev.preventDefault();
   }
 
   function renderList() {
@@ -4933,6 +5260,8 @@ const Atlas = (() => {
       const card = document.createElement('div');
       card.className = 'reccard' + (state.sel === rec.id ? ' sel' : '') + (rec.full ? '' : ' bare');
       card.dataset.id = rec.id;
+      card.tabIndex = 0;
+      card.onkeydown = onCardKey;
 
       card.innerHTML = cardHtml(rec);
 
@@ -4969,27 +5298,32 @@ const Atlas = (() => {
   // A chronological running-log of every eclipse of the selected kind, with or without a
   // curated record, windowed around the lizhou focus and paged by the load chevrons.
   const evKey = (dateStr, kind) => dateStr + '|' + kind;
+  const dayOf = (e) => e.key || e.date; // what evKey takes of a row
 
-  // Kinds with a checked-in event catalogue (solar.json / lunar.json). The other
-  // type slips (yanfan/kexing/huibo) have no catalogue at all — an empty evAll() for them
-  // is a real empty shelf, NOT the boot race below, and must never enter the retry.
+  // Kinds with a table of eclipses (js/eclipse-loader.js), and those whose table is of comets and
+  // new stars (js/sky-marks.js). The rest have none: an empty evAll() for them is a real empty
+  // shelf, NOT the boot race below, and must never enter the retry.
   const EV_CATALOGUED = { solar: true, lunar: true };
+  const SKY_TABLES = { comet: true, guest: true };
 
   // Set by evAll(): whether its last result was ordered by match rank instead of
   // chronologically. seedWindow reads it — a ranked list is a search result and
   // must open on its best matches, not on the lizhou focus year.
   let evQueryRanked = false;
 
-  // An all-events row has no prose, so tokens match its type and date. Rank is -1 for no match,
-  // else how many digits the event's year runs past the typed one: a half-typed year still finds
-  // its decade and century without burying the literal year.
+  // An all-events row has no prose, so tokens match its type, name and date. Rank is -1 for no
+  // match, else how many digits the event's year runs past the typed one: a half-typed year still
+  // finds its decade and century without burying the literal year.
   function evMatchQ(e, parsed) {
     if (parsed.words.length) {
       const kindKey = String(e.kind || '').toLowerCase();
 
       // Only the active locale's dictionary is loaded, so the type name matches in the
       // language on screen; the raw kind token keeps the filter reachable from an English keyboard.
-      const label = T('eclipse.type.' + e._kind + '.' + kindKey).toLowerCase();
+      const type = SKY_TABLES[e._kind]
+        ? [T('transient.kind.' + SkyMarks.kindOf(e.name)), e.name, e.also].join(' ')
+        : T('eclipse.type.' + e._kind + '.' + kindKey);
+      const label = type.toLowerCase();
       for (const w of parsed.words) if (!label.includes(w) && !kindKey.includes(w)) return -1;
     }
     if (!parsed.dates.length) return 0;
@@ -5006,7 +5340,7 @@ const Atlas = (() => {
   let _evMemo = { sig: null, from: null, list: [], ranked: false };
   function evAll() {
     const [lo, hi] = state.range;
-    const src = allEvents();
+    const src = tableOf(state.type);
     const sig = [state.type, lo, hi, state.lang, state.q.trim()].join('|');
     if (_evMemo.sig === sig && _evMemo.from === src) {
       evQueryRanked = _evMemo.ranked;
@@ -5045,14 +5379,8 @@ const Atlas = (() => {
     const list = document.getElementById('list');
     if (!list) return;
     const kind = state.type;
-    if (!EV_CATALOGUED[kind]) {
-      list.innerHTML =
-        '<div class="list-empty">' +
-        _esc(T('atlas.no_table')) +
-        '<button type="button" class="list-goto">' +
-        _esc(T('atlas.view_records')) +
-        '</button></div>';
-      list.querySelector('.list-goto').onclick = () => setMode('records');
+    if (!EV_CATALOGUED[kind] && !SKY_TABLES[kind]) {
+      list.innerHTML = '<div class="list-empty">' + _esc(T('atlas.no_table')) + '</div>';
       updateReccount();
       updateLoadBtns(0);
       return;
@@ -5060,7 +5388,7 @@ const Atlas = (() => {
 
     // Boot-race check uses the raw (unfiltered) catalogue: a zero-length result
     // here means the catalogue hasn't arrived yet, not that the range is empty.
-    if (!allEvents().some((e) => e._kind === kind)) {
+    if (!tableOf(kind).some((e) => e._kind === kind)) {
       list.innerHTML = '<div class="ev-loading">' + _esc(T('atlas.loading')) + '</div>';
       updateReccount();
       updateLoadBtns(0);
@@ -5083,14 +5411,17 @@ const Atlas = (() => {
     seedWindow(all); // focus-centered on (re)entry; preserved across paging
     updateReccount(); // all-events tally = whole catalogue of this kind
     list.innerHTML = '';
+    const shown = shownEvent();
     for (let i = winStart; i < winEnd; i++) {
       const e = all[i];
-      const isSel = state.selEv === evKey(e.date, kind);
+      const isSel = e === shown;
       const card = document.createElement('div');
       card.className =
-        'evcard' + (isSel ? ' sel expanded' : '') + (recordsForEvent(e.date, kind).length ? '' : ' ev-norec');
-      card.dataset.date = e.date;
+        'evcard' + (isSel ? ' sel expanded' : '') + (recordsForEvent(dayOf(e), kind).length ? '' : ' ev-norec');
+      card.dataset.date = dayOf(e);
       card.dataset.kind = kind;
+      card.tabIndex = 0;
+      card.onkeydown = onCardKey;
       fillEventCard(card, e, kind);
 
       // Click the summary area toggles selection (re-click collapses); clicks
@@ -5098,18 +5429,19 @@ const Atlas = (() => {
       card.onclick = (ev) => {
         if (!window.getSelection().isCollapsed) return;
         if (ev.target.closest('.ec-detail')) return;
-        if (state.selEv === evKey(e.date, kind)) clearEventSel();
-        else selectEvent(e.date, kind);
+        if (shownEvent() === e) clearEventSel();
+        else selectEvent(dayOf(e), kind);
       };
 
       // Reverse cross-highlight: hovering an event card lights its records and, for
       // a central solar event, its band. No CENTRAL_KINDS gate — a non-central
       // event simply has no band layer to find, and its records still light.
-      card.onmouseenter = () => setEventHighlight(e.date, kind, true);
-      card.onmouseleave = () => setEventHighlight(e.date, kind, false);
+      card.onmouseenter = () => setEventHighlight(dayOf(e), kind, true);
+      card.onmouseleave = () => setEventHighlight(dayOf(e), kind, false);
       list.appendChild(card);
     }
     updateLoadBtns(all.length);
+    fitSeals();
     applyFocusScroll(list);
     drawBands(); // central-band shadows for the visible solar events
     applyEventFocus();
@@ -5120,27 +5452,66 @@ const Atlas = (() => {
         const e = eventByKey(card.dataset.date, card.dataset.kind);
         if (e && e._full) fillEventCard(card, e, card.dataset.kind);
       });
+      fitSeals();
     });
+  }
+
+  const SEAL_STEP = 18; // px, a seal of a card in the tables and the gap beside it
+
+  // The seals stand right of the card's three lines, a row to a line. No row is longer than its
+  // line leaves room for, nor than the one above. Where three do not hold them they go under.
+  function fitSeals() {
+    const cards = [...document.querySelectorAll('#list .ec-seals')].map((box) => {
+      const lines = [...box.parentNode.children].filter((el) => el !== box);
+      return { box, lines, seals: [...box.querySelectorAll('svg')] };
+    });
+
+    // All are read before any is written.
+    const range = document.createRange();
+    for (const card of cards) {
+      let room = card.box.parentNode.clientWidth / SEAL_STEP;
+      const wide = (px) => (px + 8) / SEAL_STEP;
+      const whole = room;
+      card.fit = card.lines.slice(0, 3).map((line) => {
+        range.selectNodeContents(line);
+        room = Math.min(room, Math.max(0, Math.floor(whole - wide(range.getBoundingClientRect().width))));
+        return room;
+      });
+    }
+    for (const { box, seals, fit } of cards) {
+      const held = (rows, abreast) => rows.reduce((n, most) => n + Math.min(most, abreast), 0);
+      let rows = [];
+      while (rows.length < fit.length && held(rows, Infinity) < seals.length) rows = fit.slice(0, rows.length + 1);
+      const below = held(rows, Infinity) < seals.length;
+      let abreast = 1;
+      while (!below && held(rows, abreast) < seals.length) abreast++;
+
+      const left = [...seals];
+      const taken = below ? [left] : rows.map((most) => left.splice(0, Math.min(most, abreast)));
+      box.classList.toggle('below', below);
+      box.replaceChildren(
+        ...taken.map((part) => {
+          const row = document.createElement('span');
+          row.append(...part);
+          return row;
+        })
+      );
+    }
   }
 
   // An event card's content; without its figure and place while the event's details are out.
   function fillEventCard(card, e, kind) {
-    const kindKey = String(e.kind || '').toLowerCase();
-    const mag = e.magnitude == null || !isFinite(+e.magnitude) ? '—' : (+e.magnitude).toFixed(3);
-    const [magLabel, magGloss] = magKeys(e);
-
-    // Deduplicate to one seal per civilization and render inline right of the date.
-    const civs = [...new Set(recordsByCiv(e.date, kind).map((r) => r.civ))].filter(Boolean);
+    // One seal per civilization, right of the text (fitSeals).
+    const civs = [...new Set(recordsByCiv(dayOf(e), kind).map((r) => r.civ))].filter(Boolean);
     const sealsHtml =
       civs.length && window.Seal
         ? '<span class="ec-seals">' +
           civs.map((c) => Seal.svg(c, 15, Seal.name(c, state.lang, _eventYear(e.date)))).join('') +
           '</span>'
         : '';
-    const glyph =
-      e._full && typeof EclipseGlyph !== 'undefined' && EclipseGlyph.render
-        ? EclipseGlyph.render(e, { size: 48, idPrefix: 'ev-' + kind + '-' + e.date })
-        : '';
+    let glyph = '';
+    if (SKY_TABLES[kind]) glyph = EclipseGlyph.transientGlyph(kind, 48, null, SkyMarks.isBright(e));
+    else if (e._full) glyph = EclipseGlyph.render(e, { size: 48, idPrefix: 'ev-' + kind + '-' + e.date });
 
     // .ec-detail holds the inline science/records body, filled only when selected;
     // js/event-panel.js builds that HTML.
@@ -5155,11 +5526,24 @@ const Atlas = (() => {
       _calGlossFor(e.date, state.lang) +
       '>' +
       _esc(_sciDate(e.date, state.lang)) +
-      '</span>' +
+      '</span></div>' +
+      (peakLine ? '<div class="ec-peak">' + peakLine + '</div>' : '') +
+      '<div class="ec-row2">' +
+      (SKY_TABLES[kind] ? skyRow2(e) : eclipseRow2(e, kind)) +
+      '</div>' +
       sealsHtml +
       '</div>' +
-      (peakLine ? '<div class="ec-peak">' + peakLine + '</div>' : '') +
-      '<div class="ec-row2"><span class="ec-kind"' +
+      '<div class="ec-detail"></div>';
+    if (shownEvent() === e) fillEventDetail(card, e, kind);
+  }
+
+  // The last line of a card: what kind of event, and its magnitude.
+  function eclipseRow2(e, kind) {
+    const kindKey = String(e.kind || '').toLowerCase();
+    const mag = e.magnitude == null || !isFinite(+e.magnitude) ? '—' : (+e.magnitude).toFixed(3);
+    const [magLabel, magGloss] = magKeys(e);
+    return (
+      '<span class="ec-kind"' +
       _gloss('ecl_type_' + kind + '_' + kindKey) +
       '>' +
       _esc(T('eclipse.type.' + kind + '.' + kindKey)) +
@@ -5169,15 +5553,41 @@ const Atlas = (() => {
       _esc(T(magLabel)) +
       '</span> <span class="num">' +
       mag +
-      '</span></div>' +
-      '</div>' +
-      '<div class="ec-detail"></div>';
-    if (state.selEv === evKey(e.date, kind)) fillEventDetail(card, e, kind);
+      '</span>'
+    );
+  }
+
+  // The last line of a comet or new star: its name and magnitude.
+  function skyRow2(e) {
+    const parts = [[e.name, e.also].filter(Boolean).join(' ')];
+    if (e.magnitude != null) parts.push(T('sky.mag') + ' ' + e.magnitude.toFixed(1).replace('-', '−'));
+    return parts.map(_esc).join(' · ');
   }
 
   // Resolve the full loader event (with science fields) for an inline detail fill.
   function eventByKey(dateStr, kind) {
+    if (SKY_TABLES[kind]) return SkyMarks.events(kind).find((e) => e.key === dateStr) || null;
     return eventIndex().get(evKey(dateStr, kind)) || null;
+  }
+
+  // The row of the table that a record of a comet or new star belongs to, null where nobody has
+  // identified it.
+  function rowOf(rec) {
+    const name = rec.ident && rec.ident.designation;
+    if (!name || !SKY_TABLES[rec.type]) return null;
+    const off = (e) => Math.abs(SkyMarks.dayNumber(e.date) - SkyMarks.dayNumber(rec.date));
+    const near = SkyMarks.named(rec.type, name).filter((e) => Math.abs(_evYear(e) - rec.year) <= ONE_RETURN);
+    return near.reduce((a, b) => (a && off(a) <= off(b) ? a : b), null);
+  }
+
+  // The row on show in the tables. A record of a comet is dated by its source, its row by the
+  // comet, so a selected record is asked for its row.
+  function shownEvent() {
+    if (!state.selEv) return null;
+    const rec = recById(state.sel);
+    if (rec && SKY_TABLES[rec.type]) return rowOf(rec);
+    const bar = state.selEv.lastIndexOf('|');
+    return eventByKey(state.selEv.slice(0, bar), state.selEv.slice(bar + 1));
   }
 
   // Whether an eclipse record names a day on which no eclipse of its kind took place.
@@ -5195,6 +5605,12 @@ const Atlas = (() => {
   // from the record itself.
   function recordByKey(dateStr, kind) {
     return (_byEvent.get(evKey(dateStr, kind)) || [])[0] || null;
+  }
+
+  // The selected record, where the event on show is its own.
+  function chosenRecord(dateStr, kind) {
+    const rec = recById(state.sel);
+    return rec && rec.date === dateStr && rec.type === kind ? rec : null;
   }
 
   // Light the one button of a segmented control whose data-<attr> is `val`.
@@ -5226,6 +5642,7 @@ const Atlas = (() => {
     state.site = null;
     state.type = kind;
     markSeg('#typeseg', 't', kind);
+    syncSearchTip();
 
     // The new phenomenon's shards may not be in yet. Render immediately with whatever
     // is held, then render again when loadPhenomenon resolves (a no-op if already in).
@@ -5254,6 +5671,7 @@ const Atlas = (() => {
   // The strip never holds detail content — science lives in the .evcard inline.
   function updateEvStrip() {
     let strip = document.getElementById('ev-strip');
+    document.getElementById('map-home').hidden = !selectedPlace();
     if (!state.selEv) {
       if (strip) strip.style.display = 'none';
       if (typeof EvScrub !== 'undefined') EvScrub.detach();
@@ -5278,22 +5696,25 @@ const Atlas = (() => {
     }
     strip.style.display = '';
     const bar = state.selEv.lastIndexOf('|');
-    const dateStr = state.selEv.slice(0, bar),
-      kind = state.selEv.slice(bar + 1);
+    const kind = state.selEv.slice(bar + 1);
+    const row = SKY_TABLES[kind] && !state.sel ? shownEvent() : null;
+    const dateStr = row ? row.date : state.selEv.slice(0, bar);
 
-    // kexing/huibo are transients (kind = phenomenon): no eclipse event, so read the
-    // record instead and take the year from its own date (else the chronicle line
-    // stays blank because y was derived from the missing event).
+    // kexing/huibo are transients (kind = phenomenon): no eclipse event, so read the row of
+    // their table, or the record and the year of its own date.
     const isTransient = kind !== 'solar' && kind !== 'lunar';
 
     // Prefer the specific selected record (state.sel = record_id) so that multiple
     // records sharing the same year-only event_date are each resolved individually.
     // recordByKey is a coarser fallback for the rare case where sel lags behind selEv.
-    const trec = isTransient
-      ? state.sel
-        ? recById(state.sel) || recordByKey(dateStr, kind)
-        : recordByKey(dateStr, kind)
-      : null;
+    const trec = row
+      ? { ident: { designation: row.name }, datePrecision: ['year', 'month', 'day'][dateStr.split(/\d-/).length - 1] }
+      : isTransient
+        ? state.sel
+          ? recById(state.sel) || recordByKey(dateStr, kind)
+          : recordByKey(dateStr, kind)
+        : null;
+    const known = row || (trec && rowOf(trec));
     const e = isTransient ? null : eventByKey(dateStr, kind);
     const y = e ? _eventYear(e.date) : _eventYear(dateStr);
 
@@ -5301,7 +5722,7 @@ const Atlas = (() => {
     // reserves) the same slot beside the two rows.
     const glyph = isTransient
       ? typeof EclipseGlyph !== 'undefined' && EclipseGlyph.transientGlyph
-        ? EclipseGlyph.transientGlyph(kind, 30, trec)
+        ? EclipseGlyph.transientGlyph(kind, 30, trec, !!known && SkyMarks.isBright(known))
         : ''
       : e && typeof EclipseGlyph !== 'undefined' && EclipseGlyph.render
         ? EclipseGlyph.render(e, { size: 30, idPrefix: 'strip-' })
@@ -5384,7 +5805,8 @@ const Atlas = (() => {
       state.lang,
       isTransient ? trec && trec.datePrecision : 'day',
       isTransient ? trec && trec.lunarMonth : null,
-      peakIso
+      peakIso,
+      isTransient ? trec : chosenRecord(dateStr, kind)
     );
 
     // CJK opens l1 with the date; Western moved it to l2 (see chronicleStr), so l1 drops
@@ -5430,7 +5852,14 @@ const Atlas = (() => {
           '<span class="ev-strip-l2">' +
           chronicle +
           '</span>' +
-          (sarosL2 ? '<span class="ev-strip-l2 ev-strip-saros"' + sarosGloss + '>' + _esc(sarosL2) + '</span>' : '') +
+          (sarosL2
+            ? '<span class="ev-strip-l2 ev-strip-saros"' +
+              sarosGloss +
+              '>' +
+              (sarosL1 ? '<span class="ev-strip-series">' + _esc(sarosL1) + ' · </span>' : '') +
+              _esc(sarosL2) +
+              '</span>'
+            : '') +
           '</span>'
         : '') +
       '</span>' +
@@ -5504,15 +5933,13 @@ const Atlas = (() => {
   // Re-render the currently expanded event card's detail (locale switch / boot
   // records-race). Exposed for event-panel.js's Sidebar hooks.
   function refreshEventDetail() {
-    if (!state.selEv) return;
-    const bar = state.selEv.lastIndexOf('|');
-    const dateStr = state.selEv.slice(0, bar),
-      kind = state.selEv.slice(bar + 1);
+    const e = shownEvent();
     const list = document.getElementById('list');
-    if (!list) return;
-    const esc = window.CSS && CSS.escape ? CSS.escape(dateStr) : dateStr;
-    const card = list.querySelector('.evcard.expanded[data-date="' + esc + '"][data-kind="' + kind + '"]');
-    if (card) fillEventDetail(card, eventByKey(dateStr, kind), kind);
+    if (!e || !list) return;
+    const card = list.querySelector(
+      '.evcard.expanded[data-date="' + CSS.escape(dayOf(e)) + '"][data-kind="' + e._kind + '"]'
+    );
+    if (card) fillEventDetail(card, e, e._kind);
   }
 
   // all-events window centering for the current mode only: when all-events is already active
@@ -5525,7 +5952,7 @@ const Atlas = (() => {
   function centerEventWindow(dateStr, kind) {
     if (state.mode !== 'events' || kind !== state.type) return false;
     const all = evAll();
-    const idx = all.findIndex((e) => e.date === dateStr);
+    const idx = all.findIndex((e) => dayOf(e) === dateStr);
     if (idx < 0 || (idx >= winStart && idx < winEnd)) return false;
     winStart = Math.max(0, idx - INITIAL_BEFORE);
     winEnd = Math.min(all.length, idx + INITIAL_AFTER);
@@ -5595,10 +6022,9 @@ const Atlas = (() => {
     // view (see centerEventWindow's own comment for the cross-mode case).
     if (centerEventWindow(dateStr, kind)) renderEventList();
 
-    // records follow-through: if this event has a matching record, select it too so
-    // switching to records later lands on it (centering happens lazily in seedWindow). No
-    // match clears any stale state.sel instead of leaving an unrelated record highlighted.
-    const linkedRecs = recordsForEvent(dateStr, kind);
+    // An eclipse's first record is selected with it, so that switching to records lands there. A
+    // comet's row stands for itself, on its own day, since each of its records has another.
+    const linkedRecs = SKY_TABLES[kind] ? [] : recordsForEvent(dateStr, kind);
     state.sel = linkedRecs.length ? linkedRecs[0].id : null;
     if (state.sel && centerRecordsWindow(state.sel)) renderList();
     highlightEventCard(dateStr, kind);
@@ -5609,7 +6035,11 @@ const Atlas = (() => {
 
     const event = eventByKey(dateStr, kind);
     const draw = () => {
-      if (window.EclipseLoader) EclipseLoader.selectByDate(dateStr, kind);
+      if (SKY_TABLES[kind]) {
+        EclipseLoader.deselect();
+        const day = event && _dateFromStr(event.bright || event.date);
+        if (day && TS) TS.resetTo(day);
+      } else if (window.EclipseLoader) EclipseLoader.selectByDate(dateStr, kind);
       updateEvStrip();
 
       // Only on the globe can a lunar eclipse's figure lie wholly out of sight.
@@ -5617,7 +6047,7 @@ const Atlas = (() => {
       const at = event && (kind === 'solar' ? event.peak : lunar && lunar.peak);
       if (at) reveal(at.lat, at.lng);
     };
-    followWith(draw, { event, now: opts && opts.now });
+    followWith(draw, { event: SKY_TABLES[kind] ? null : event, now: opts && opts.now });
   }
 
   // Bring a card into view by scrolling the list alone. scrollIntoView moves every scrolling
@@ -5685,19 +6115,17 @@ const Atlas = (() => {
     if (window.Sheet) Sheet.selected(false);
   }
 
-  // Step the selection to the previous/next eclipse OF THE SAME DOMAIN, walking
-  // EclipseLoader's peak-sorted catalogue. dir = -1 (earlier) / +1 (later).
+  // Step the selection to the previous/next event OF THE SAME DOMAIN, walking its table, which is
+  // in order of time. dir = -1 (earlier) / +1 (later).
   // opts.peek → just return the neighbour (button enable/disable), no select.
   function stepEvent(dir, opts) {
     settle();
-    const L = window.EclipseLoader;
-    if (!L || !L.all || !L.selected) return null;
-    const cur = L.selected();
+    const cur = shownEvent();
     if (!cur) return null;
 
     // Constrain stepping to the current handle window so ‹ › never leave state.range.
     const [lo, hi] = state.range;
-    const all = L.all().filter((e) => {
+    const all = tableOf(cur._kind).filter((e) => {
       const y = _evYear(e);
       return e._kind === cur._kind && y != null && y >= lo && y <= hi;
     });
@@ -5706,7 +6134,7 @@ const Atlas = (() => {
     if (i < 0) return null; // current event outside range
     for (let j = i + dir; j >= 0 && j < all.length; j += dir) {
       const nb = all[j];
-      if (!(opts && opts.peek)) selectEvent(nb.date, nb._kind);
+      if (!(opts && opts.peek)) selectEvent(dayOf(nb), nb._kind);
       return nb;
     }
     return null; // at range boundary
@@ -6068,9 +6496,11 @@ const Atlas = (() => {
   }
 
   // opts.now: leave nothing for later.
+  // Returns whether there is such a record.
   function select(id, opts) {
     const rec = recById(id);
-    if (!rec) return;
+    if (!rec) return false;
+    if (window.Front) Front.dismissHint();
 
     // The rail lists one phenomenon at a time; a selected record has to be in that list.
     if (rec.type !== state.type) setType(rec.type);
@@ -6103,8 +6533,9 @@ const Atlas = (() => {
     // record's event (if off-page) and move the highlight to its card. When records is active,
     // the all-events window centers lazily, once seedWindow's snap acts on state.selEv.
     if (state.mode === 'events') {
-      if (centerEventWindow(rec.date, rec.type)) renderEventList();
-      highlightEventCard(rec.date, rec.type);
+      const row = shownEvent();
+      if (row && centerEventWindow(dayOf(row), rec.type)) renderEventList();
+      highlightEventCard(row ? dayOf(row) : '', rec.type);
     }
     drawBands();
     drawMarkers();
@@ -6143,8 +6574,10 @@ const Atlas = (() => {
       bringTexts([rec]).then(() => {
         fillCards();
         syncDock();
+        if (state.sel === id) updateEvStrip(); // its own era stands in its text
       });
     }
+    return true;
   }
 
   // ---- Language / Panels ----
@@ -6154,10 +6587,12 @@ const Atlas = (() => {
   function syncSearchTip() {
     const q = document.getElementById('q');
     if (!q) return;
-    q.dataset.i18nAria = state.mode === 'events' ? 'atlas.search_events' : 'atlas.search';
+    const tables = SKY_TABLES[state.type] ? 'atlas.search_names' : 'atlas.search_events';
+    q.dataset.i18nAria = state.mode === 'events' ? tables : 'atlas.search';
     const label = T(q.dataset.i18nAria);
     q.setAttribute('data-tip', label);
     q.setAttribute('aria-label', label);
+    q.placeholder = label;
   }
 
   function applyLang() {
@@ -6167,7 +6602,6 @@ const Atlas = (() => {
       const el = document.getElementById(id);
       if (el) el.textContent = v;
     };
-    set('lib-t', T('atlas.lib'));
     set('tltab', T('atlas.tab.tlt'));
     set('libtab', T('atlas.tab.lib'));
     syncSearchTip();
@@ -6207,7 +6641,6 @@ const Atlas = (() => {
   }
 
   function renderAll() {
-    renderCivFilter();
     renderList();
     drawTimeline();
     drawMarkers();
@@ -6220,6 +6653,16 @@ const Atlas = (() => {
     const willShow = show !== undefined ? show : p.classList.contains('hidden');
     p.classList.toggle('hidden', !willShow);
     if (tab) tab.style.display = willShow ? 'none' : 'flex';
+  }
+
+  // ---- The Way Back ----
+
+  // Turn back to the selected record, wherever the reader has gone since.
+  function goHome() {
+    const at = selectedPlace();
+    if (!at) return;
+    if (globeOn()) Globe.home(at.lat, at.lng);
+    else map.panTo([at.lat, nearestLon(at.lng, null)]);
   }
 
   function wireChrome() {
@@ -6318,8 +6761,11 @@ const Atlas = (() => {
     const tt = document.getElementById('tltab');
     if (tt) tt.onclick = () => toggleTimeline(true);
 
-    // A phone on its side has no height to spare for it.
-    if (!onPhone() && window.matchMedia('(max-height: 480px)').matches) toggleTimeline(false);
+    // A phone on its side opens on the map alone. Not remembered: the reader did not choose it.
+    if (!onPhone() && window.matchMedia('(max-height: 480px)').matches) {
+      toggleTimeline(false);
+      toggle('library', 'libtab', false);
+    }
 
     // language: I18n owns the dropdown (ui.js). The observe card holds locale-baked HTML and
     // branches CJK shichen vs Western hora, so it is built again.
@@ -6352,18 +6798,34 @@ const Atlas = (() => {
       true
     );
     document.addEventListener('click', onNoteLink);
+    document.addEventListener('click', onCopy, true); // ahead of the card's own handler
+    document.getElementById('map-home').onclick = goHome;
+
+    let listWide = 0;
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(([{ contentRect }]) => {
+        if (contentRect.width === listWide) return;
+        listWide = contentRect.width;
+        fitSeals();
+      }).observe(document.getElementById('list'));
+    }
 
     // Webfonts land after first paint and change every advance width. Listen for every
     // batch, not just the first, since faces split by weight and unicode-range: `ready`
     // covers the already-cached run, `loadingdone` covers each later one.
     if (document.fonts) {
-      if (document.fonts.ready) document.fonts.ready.then(() => fitPlaceLabels());
-      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => fitPlaceLabels());
+      const refit = () => {
+        fitPlaceLabels();
+        fitSeals();
+      };
+      if (document.fonts.ready) document.fonts.ready.then(refit);
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
     }
   }
 
   // The page has changed between its phone and its wide layout.
   function relayout() {
+    _tlFonts = null; // the phone sets them in another face and size
     updateEvStrip();
     if (map) map.invalidateSize();
     drawTimeline();
@@ -6465,7 +6927,8 @@ const Atlas = (() => {
     // be set before any _map() runs — boot shard or deferred one.
     CIV_NAMES = (civsJson && civsJson.civs) || {};
     if (typeof Seal !== 'undefined') Seal.setNames(CIV_NAMES);
-    NIANHAO = (erasJson && erasJson.lines && erasJson.lines.zh) || null;
+    ERA_LINES = (erasJson && erasJson.lines) || {};
+    NIANHAO = ERA_LINES.zh || null;
     NENGO = (erasJson && erasJson.lines && erasJson.lines.ja) || null;
     MANIFEST = manifestJson;
 
@@ -6484,7 +6947,6 @@ const Atlas = (() => {
     seen.forEach((c) => {
       if (PRESENT_CIVS.indexOf(c) < 0) PRESENT_CIVS.push(c);
     });
-    state.civ = null; // default: show all civilizations
 
     // Only the phenomenon on screen blocks first paint.
     await loadPhenomenon(state.type);
@@ -6609,10 +7071,12 @@ const Atlas = (() => {
     // restores state.type from the URL only afterwards, and filtering here would starve it.
     const rest = [...new Set(((MANIFEST && MANIFEST.files) || []).map((f) => f.phenomenon))];
 
-    // A phenomenon named by the link is still awaited by the list when its register lands.
+    // A phenomenon named by the link is still awaited by the list when its register lands, or its
+    // table stands there without seals.
     const bring = (ph) =>
-      loadPhenomenon(ph).then(() => {
-        if (ph !== state.type || !document.querySelector('#list .ev-loading')) return;
+      loadPhenomenon(ph).then((added) => {
+        const awaited = document.querySelector('#list .ev-loading') || (added && state.mode === 'events');
+        if (ph !== state.type || !awaited) return;
         renderList();
         drawTimeline();
         drawMarkers();
@@ -6638,6 +7102,8 @@ const Atlas = (() => {
   // Reverse binding for the event panel: all records observing this event.
   // Forward binding (record → event) lives in select() via EclipseLoader.
   function recordsForEvent(dateStr, kind) {
+    const row = SKY_TABLES[kind] && eventByKey(dateStr, kind);
+    if (row) return (_byName.get(kind + '|' + row.name) || []).filter((r) => rowOf(r) === row);
     return (_byEvent.get(evKey(dateStr, kind)) || []).slice();
   }
 
@@ -6689,7 +7155,7 @@ const Atlas = (() => {
     if (rec.ekey) return 'k:' + rec.ekey;
     if (CATALOGUE_KINDS.has(rec.type)) return 'd:' + rec.date + '|' + rec.type;
     if (NAMED_KINDS.has(rec.type) && rec.ident && rec.ident.designation) {
-      return 'n:' + rec.ident.designation + '|' + rec.type;
+      return 'n:' + SkyMarks.starOf(rec.ident.designation) + '|' + rec.type;
     }
     return 'r:' + rec.id;
   }
@@ -6708,10 +7174,12 @@ const Atlas = (() => {
   }
 
   // Whether a record belongs to the event in focus. A selection made from the all-events rail sets
-  // only state.selEv, and that rail is catalogue-only, so the 'd:' form reconstructs it exactly.
+  // only state.selEv, which names a row of its table.
   function inFocus(rec) {
     const sel = recById(state.sel);
-    return sel ? linked(rec, sel) : linkKey(rec) === 'd:' + state.selEv;
+    if (sel) return linked(rec, sel);
+    const row = rowOf(rec);
+    return row ? evKey(dayOf(row), rec.type) === state.selEv : linkKey(rec) === 'd:' + state.selEv;
   }
 
   // selectEvent/refresh (= renderAll) are exposed for Permalink restore. sciDate is exported
@@ -6722,6 +7190,7 @@ const Atlas = (() => {
     select,
     ensureRecord,
     selectEvent,
+    setMode,
     refresh: renderAll,
     relayout,
     reseedList,
@@ -6732,6 +7201,8 @@ const Atlas = (() => {
     subscribeFocus,
     yearLabel,
     stepEvent,
+    step: stepSelection,
+    spanLabel: () => state.range.map((y) => bareYear(y)).join(' – '),
     clearEventSel,
     refreshEventDetail,
     eventArrived,

@@ -35,13 +35,8 @@ body {
   font-feature-settings: 'kern' 1, 'liga' 1, 'tnum' 1, 'lnum' 1;
 }
 
-/* ---- Typography utility classes ---- */
-
-/* Numeric / data values: serif (all-serif house style) with tabular lining
-   figures so columns still align — matches the rail and the eclipse list. */
-.data-value,
-.coord, .time-value, .percent,
-.magnitude, .duration, .azimuth, .altitude {
+/* Numbers on the curves: tabular lining figures. */
+.data-value {
   font-family: var(--font-text);
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: 'tnum' 1, 'lnum' 1;
@@ -55,57 +50,6 @@ body {
   cursor: pointer;
   font-size: var(--fs-body);
   width: 100%;
-}
-
-/* Data-source attribution pinned at the bottom of a celestial info card,
-   below the scrollable body. Hairline divider keeps it distinct from data. */
-.card-credits {
-  margin-top: 8px;
-  padding-top: 6px;
-  border-top: 1px solid var(--border-hairline);
-  font-family: var(--font-text);
-  font-size: var(--fs-micro);
-  line-height: 1.4;
-  color: var(--fg-disabled);
-  user-select: text;
-}
-
-.aurora-credits a,
-.card-credits a {
-  color: inherit;
-  text-decoration: underline;
-}
-.aurora-credits a:hover,
-.card-credits a:hover { color: var(--brass); }
-
-@keyframes ec-fade-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes mapToastFade {
-  0% { opacity: 0; transform: translate(-50%, -8px); }
-  10%, 80% { opacity: 1; transform: translate(-50%, 0); }
-  100% { opacity: 0; transform: translate(-50%, -4px); }
-}
-
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: var(--fs-body);
-  padding: 3px 0;
-  color: var(--text-secondary);
-}
-
-.info-row .label {
-  color: var(--text-dim);
-}
-
-.info-row .value {
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  color: var(--accent-gold);
 }
 
 /* ---- Contact-curve overlay markers ---- */
@@ -179,21 +123,3 @@ body {
 .eclipse-curve-tooltip.leaflet-tooltip-bottom::before { border-bottom-color: rgba(var(--panel, 241,239,232), .95) !important; }
 .eclipse-curve-tooltip.leaflet-tooltip-left::before   { border-left-color:   rgba(var(--panel, 241,239,232), .95) !important; }
 .eclipse-curve-tooltip.leaflet-tooltip-right::before  { border-right-color:  rgba(var(--panel, 241,239,232), .95) !important; }
-
-/* A help cursor signals that hovering a glossed term reveals an explanation. The
-   explanation itself is the site's own tooltip card, never a native title attribute. */
-.info-row .label[title],
-.tt-label[title],
-.info-block-title[title],
-.body-almanac-table th[title],
-.sat-pass-table th[title],
-.star-ids span[title],
-.ec-meta-line span[title],
-.ec-dur-line span[title],
-.ec-detail-times .et-desc[title],
-.twilight-table td.tt-time[title],
-.body-almanac-table td span[title],
-.eclipse-card [title] {
-  cursor: help;
-}
-

@@ -81,7 +81,7 @@ const Permalink = (() => {
     const i18n = _I18n();
     const lang = i18n && i18n.getLocale ? i18n.getLocale() : 'en';
     const url = _basePath() + lang + '/' + (qs ? '?' + qs : '') + location.hash;
-    history.replaceState(null, '', url);
+    history.replaceState(history.state, '', url);
   }
 
   // ---- Serialize: Live State To Query String ----
@@ -103,13 +103,12 @@ const Permalink = (() => {
       p.set('view', 'flat');
     }
 
-    // t = UTC instant. Omit while playing; while nothing has set the clock, which then
-    // holds only the time of page load; and when it sits on the selected event's peak
-    // (the event already implies it).
+    // t = UTC instant, the state of a selected eclipse. Omit while playing, and when it sits
+    // on the peak, which the event already implies.
     if (TS && !(TS.isPlaying && TS.isPlaying())) {
       const now = TS.current;
       const sel = window.EclipseLoader && EclipseLoader.selected && EclipseLoader.selected();
-      let emit = !!now && TS.touched;
+      let emit = !!now && !!sel && TS.touched;
       if (sel && EclipseLoader.peakMs) {
         const peak = EclipseLoader.peakMs(sel);
         if (peak != null && now && Math.abs(peak - now.getTime()) < 1000) emit = false;
@@ -123,7 +122,7 @@ const Permalink = (() => {
     } else if (A && A.selEv) {
       const bar = A.selEv.lastIndexOf('|');
       p.set('date', A.selEv.slice(0, bar));
-      p.set('k', A.selEv.slice(bar + 1) === 'lunar' ? 'l' : 's');
+      p.set('k', A.selEv[bar + 1]); // s, l, c or g
     }
 
     // o = lat,lng of the click-a-point observation card, when one is open. Only
@@ -321,10 +320,11 @@ const Permalink = (() => {
     let choose = null;
     if (A && wanted) {
       arrival = A.ensureRecord(wanted);
-      choose = () => A.select(wanted, { now: true });
+      choose = () => A.select(wanted, { now: true }) || UI.notice('link.no_record');
     } else if (A && params.has('date') && window.EclipseLoader) {
-      const kind = params.get('k') === 'l' ? 'lunar' : 'solar';
-      arrival = EclipseLoader.find(params.get('date'), kind);
+      const kind = { l: 'lunar', c: 'comet', g: 'guest' }[params.get('k')] || 'solar';
+      const eclipse = kind === 'solar' || kind === 'lunar';
+      arrival = eclipse ? EclipseLoader.find(params.get('date'), kind) : SkyMarks.load();
       choose = () => A.selectEvent(params.get('date'), kind, { now: true });
     }
     if (!arrival) {

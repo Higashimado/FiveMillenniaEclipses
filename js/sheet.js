@@ -4,9 +4,11 @@
  *
  * peek shows the timeline alone, or the head of the selected record; half shows the list with
  * the map still in view; full leaves only the bar at the top.
- * The sheet also holds the observation card, which on wider screens stands on the map.
+ * The sheet also holds the observation card and the time slat, which on wider screens stand on
+ * the map. Drawn across, it goes to the next or the last event; Back lowers it from full.
  *
- * Public API: Sheet.init(), .isOn(), .attach(map), .selected(on), .list(), .open().
+ * Public API: Sheet.init(), .isOn(), .attach(map), .selected(on), .list(), .open(), .slat(),
+ * .respan().
  */
 
 const Sheet = (() => {
@@ -19,6 +21,7 @@ const Sheet = (() => {
   const HALF = 0.54; // of the screen
   const HALF_PICKED = 0.46; // with a record alone in the sheet
   const FLICK = 0.4; // px per ms, above which a release goes on to the next height
+  const ACROSS = 60; // px sideways that step to another event
   const SNAPS = ['peek', 'half', 'full'];
 
   const _mq = window.matchMedia(PHONE);
@@ -30,6 +33,8 @@ const Sheet = (() => {
   let _picked = false; // an event or record is selected
   let _open = { top: 0, bottom: 0 }; // the uncovered stretch of the map, in px of its container
   let _grip = null,
+    _slat = null, // holds the time slat
+    _span = null, // the years on show, in place of the timeline at full height
     _card = null; // holds the observation card
   let _homes = []; // [{el, parent, next}], each moved element's wide place
 
@@ -58,23 +63,47 @@ const Sheet = (() => {
 
     // The map's centre goes to the middle of what stays uncovered.
     const sheet = $('app').clientHeight - Math.min(h, heightOf('half'));
-    const top = bottomOf('ev-scrub', 'ev-strip', 'topbar');
+    const top = bottomOf('ev-strip', 'topbar');
     const shift = Math.min(0, Math.round((top + sheet) / 2 - $('mapwrap').clientHeight / 2));
     _open = { top: top - shift, bottom: sheet - shift };
     $('map').style.transform = shift ? `translateY(${shift}px)` : '';
+
+    // How much of the map's lower end the sheet hides: the credits stand on its edge.
+    $('map').style.setProperty('--hidden', $('mapwrap').clientHeight + shift - sheet + 'px');
+  }
+
+  // The timeline's handles have moved.
+  function respan() {
+    if (_on && _map) _span.textContent = Atlas.spanLabel();
   }
 
   function go(snap) {
     if (!_on) return;
+    keepBack(snap);
     _snap = snap;
     $('library').dataset.snap = snap;
+    if (snap !== 'full') $('library').classList.remove('tl-open');
+    respan();
     _grip.setAttribute('aria-expanded', String(snap !== 'peek'));
     setHeight(heightOf(snap));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) settled(); // no transition to end
+  }
+
+  // At full height the sheet hides the map, as a page would: Back lowers it before it leaves the
+  // site. The entry is made on the way up and taken back when the sheet is lowered by hand.
+  const _raised = () => !!(history.state && history.state.sheet);
+  function keepBack(snap) {
+    if (snap === 'full' && !_raised()) history.pushState({ sheet: 1 }, '', location.href);
+    else if (snap !== 'full' && _snap === 'full' && _raised()) history.back();
   }
 
   // The map's bands are those of the cards in view, which a change of height changes.
   function onSettled(ev) {
-    if (ev.target !== $('library') || ev.propertyName !== 'height') return;
+    if (ev.target === $('library') && ev.propertyName === 'height') settled();
+  }
+
+  function settled() {
+    if (window.Globe) Globe.recheck();
     $('list').dispatchEvent(new Event('scroll'));
   }
 
@@ -90,6 +119,8 @@ const Sheet = (() => {
       scroller: target.closest('.list, .sheet-card'),
       held: null,
       moved: false,
+      table: !!target.closest('.rec-tabwrap'), // scrolls sideways itself
+      lastX: x,
       lastY: y,
       lastT: performance.now(),
       speed: 0,
@@ -115,6 +146,7 @@ const Sheet = (() => {
       d.held = takes(dx, dy);
       if (d.held) document.body.classList.add('sheet-drag');
     }
+    d.lastX = x;
     if (!d.held) return false;
     const now = performance.now();
     if (now > d.lastT) d.speed = 0.6 * d.speed + (0.4 * (d.lastY - y)) / (now - d.lastT);
@@ -128,6 +160,7 @@ const Sheet = (() => {
   function release() {
     const d = _drag;
     _drag = null;
+    if (d && d.held === false) return stepAcross(d);
     if (!d || !d.held) return;
     document.body.classList.remove('sheet-drag');
     const h = $('library').offsetHeight;
@@ -137,12 +170,18 @@ const Sheet = (() => {
     go(from.reduce((a, b) => (Math.abs(heightOf(b) - h) < Math.abs(heightOf(a) - h) ? b : a)));
   }
 
+  function stepAcross(d) {
+    const dx = d.lastX - d.x;
+    if (!_picked || d.table || Math.abs(dx) < ACROSS || !window.getSelection().isCollapsed) return;
+    Atlas.step(dx < 0 ? 1 : -1);
+  }
+
   function wireDrag() {
     const lib = $('library');
     lib.addEventListener(
       'touchstart',
       (ev) => {
-        if (!_on || ev.touches.length > 1 || ev.target.closest('#timeline')) return;
+        if (!_on || ev.touches.length > 1 || ev.target.closest('#timeline, .sheet-slat')) return;
         begin(ev.touches[0].clientX, ev.touches[0].clientY, ev.target);
       },
       { passive: true }
@@ -235,9 +274,12 @@ const Sheet = (() => {
     const lib = $('library');
     if (_map) _map.closePopup();
     lib.prepend(_grip);
-    move($('timeline'), (el) => _grip.after(el));
+    _grip.setAttribute('aria-label', I18n.t('ui.sheet')); // missed by applyDOM while out of the page
+    _grip.after(_slat);
+    move($('timeline'), (el) => _slat.after(el));
     $('timeline').after(_card);
-    move(document.querySelector('.lnk-rule'), (el) => lib.append(el));
+    $('reccount').parentNode.before(_span);
+    move($('ec-earlier'), (el) => $('reccount').before(el));
     go(_picked ? 'half' : 'peek');
   }
 
@@ -245,11 +287,14 @@ const Sheet = (() => {
     _on = false;
     if (_map) _map.closePopup();
     _grip.remove();
+    _slat.remove();
+    _span.remove();
     _card.remove();
     for (const { el, parent, next } of _homes.splice(0)) parent.insertBefore(el, next);
     $('library').style.height = '';
     $('map').style.transform = '';
     delete $('library').dataset.snap;
+    if (_raised()) history.back();
   }
 
   function sync() {
@@ -267,6 +312,21 @@ const Sheet = (() => {
     _grip.setAttribute('aria-label', 'Resize the list');
     _grip.setAttribute('aria-controls', 'list');
 
+    _slat = document.createElement('div');
+    _slat.className = 'sheet-slat';
+
+    _span = document.createElement('button');
+    _span.type = 'button';
+    _span.className = 'tl-span';
+    _span.addEventListener('click', () => {
+      $('library').classList.toggle('tl-open');
+      Atlas.relayout();
+    });
+    window.addEventListener('popstate', () => {
+      if (_on && _snap === 'full' && !_raised()) go('half');
+      if (window.Permalink) Permalink.touch(); // the entry gone back to has an older address
+    });
+
     // Leaflet's own class, for the rules it gives a popup's parts.
     _card = document.createElement('div');
     _card.className = 'sheet-card leaflet-container';
@@ -281,6 +341,6 @@ const Sheet = (() => {
     sync();
   }
 
-  return { init, isOn: () => _on, attach, selected, list, open: () => _open };
+  return { init, isOn: () => _on, attach, selected, list, open: () => _open, slat: () => _slat, respan };
 })();
 window.Sheet = Sheet;

@@ -24,116 +24,116 @@ const Seal = (() => {
   const CIVS = {
     // ---- East Asia ----
 
-    chinese: { color: '#B23A48' },
-    korean: { color: '#2456A8' }, // indigo
-    japanese: { color: '#C8960E' }, // chrysanthemum gold
-    ryukyuan: { color: '#7B4FA6' }, // purple, the cap of the ueekata rank
-    vietnamese: { color: '#C25E82' }, // pink
-    siamese: { color: '#CDB40C' }, // royal yellow
-    makassarese: { color: '#1F5F7A' }, // strait blue
-    tangut: { color: '#1AA4A4' }, // bright teal
-    mongolian: { color: '#4A9FD8' }, // light blue of the eternal sky
-    burmese: { color: '#2F7D5A' }, // jadeite
-    pegu: { color: '#8E2F4F' }, // lac red
-    laotian: { color: '#2C3766' }, // indigo-dyed cloth
-    javanese: { color: '#4C7A2A' }, // rice-field green
+    chinese: { color: '#994A4F' },
+    korean: { color: '#35568D' }, // indigo
+    japanese: { color: '#B18F49' }, // chrysanthemum gold
+    ryukyuan: { color: '#71548F' }, // purple, the cap of the ueekata rank
+    vietnamese: { color: '#AA647B' }, // pink
+    siamese: { color: '#A59541' }, // royal yellow
+    makassarese: { color: '#285B72' }, // strait blue
+    tangut: { color: '#429796' }, // bright teal
+    mongolian: { color: '#5A94BD' }, // light blue of the eternal sky
+    burmese: { color: '#3C7559' }, // jadeite
+    pegu: { color: '#7D3B4F' }, // lac red
+    laotian: { color: '#2E385F' }, // indigo-dyed cloth
+    javanese: { color: '#51723C' }, // rice-field green
 
     // ---- Near East ----
 
-    babylonian: { color: '#6C3C86' },
-    assyrian: { color: '#B07A3A' },
-    hittite: { color: '#4E6E86' },
-    arab: { color: '#196C38' }, // Islamic green
-    armenian: { color: '#8D6E63' },
-    georgian: { color: '#8C2138' }, // Saperavi wine red
-    azerbaijani: { color: '#0086AD' }, // flag blue
-    syriac: { color: '#1F6E6A' },
-    ottoman: { color: '#B3202C' }, // flag red
-    persian: { color: '#C03A2B' }, // madder red of the carpets
-    jewish: { color: '#2A5CB8' }, // tekhelet blue
+    babylonian: { color: '#634276' },
+    assyrian: { color: '#9F7649' },
+    hittite: { color: '#496981' },
+    arab: { color: '#30653F' }, // Islamic green
+    armenian: { color: '#87685D' },
+    georgian: { color: '#7A343E' }, // Saperavi wine red
+    azerbaijani: { color: '#357D99' }, // flag blue
+    syriac: { color: '#296965' },
+    ottoman: { color: '#963F3E' }, // flag red
+    persian: { color: '#A24E42' }, // madder red of the carpets
+    jewish: { color: '#3B5C99' }, // tekhelet blue
 
     // ---- Africa ----
 
-    egyptian: { color: '#1A8294' }, // faience blue
-    maghrebi: { color: '#B5523B' }, // ochre of the Marrakesh ramparts
-    malian: { color: '#B8722C' }, // mud brick
-    ethiopian: { color: '#D6A319' }, // imperial gold
+    egyptian: { color: '#337A88' }, // faience blue
+    maghrebi: { color: '#9E5949' }, // ochre of the Marrakesh ramparts
+    malian: { color: '#A37144' }, // mud brick
+    ethiopian: { color: '#B29046' }, // imperial gold
     zulu: { color: '#3F3A36' }, // black oxhide
-    kuba: { color: '#9C3B22' }, // camwood red
-    sudanese: { color: '#5F8A2C' }, // green of the Nile banks
-    bornu: { color: '#2F6B4F' }, // lake green
-    hausa: { color: '#1D4E89' }, // indigo of Kano
-    yoruba: { color: '#7D2E68' }, // aso-oke purple
-    ghanaian: { color: '#C79A12' }, // Asante gold
-    ngoni: { color: '#5B3A29' }, // cowhide
-    xhosa: { color: '#C0452C' }, // red ochre
-    tsonga: { color: '#2B7A78' }, // river green
+    kuba: { color: '#884634' }, // camwood red
+    sudanese: { color: '#618043' }, // green of the Nile banks
+    bornu: { color: '#35664E' }, // lake green
+    hausa: { color: '#2B4D79' }, // indigo of Kano
+    yoruba: { color: '#70395F' }, // aso-oke purple
+    ghanaian: { color: '#AF9149' }, // Asante gold
+    ngoni: { color: '#5A3928' }, // cowhide
+    xhosa: { color: '#A35443' }, // red ochre
+    tsonga: { color: '#337371' }, // river green
 
     // ---- South Asia ----
 
-    indian: { color: '#319001' },
+    indian: { color: '#4B833C' },
     // ---- Classical Mediterranean ----
 
-    greek: { color: '#1C6FA6' },
-    roman: { color: '#8E3B2E' }, // brick red
+    greek: { color: '#356A92' },
+    roman: { color: '#7E4238' }, // brick red
 
     // ---- Europe ----
 
-    byzantine: { color: '#7A2E56' }, // Byzantium
-    italian: { color: '#5A7020' }, // olive-chartreuse
-    spanish: { color: '#EDB120' }, // gold
-    portuguese: { color: '#1F4E9E', invert: true }, // blue shields on a paper ground
-    french: { color: '#3D5A96' }, // blue
-    british: { color: '#9E3A44' }, // British red
-    celtic: { color: '#169B62' }, // Irish green
-    netherlandish: { color: '#E78523' }, // Orange-Nassau orange
-    germanic: { color: '#59626E' }, // grey
-    german: { color: '#54504B' }, // warm graphite
-    austrian: { color: '#C8102E', invert: true }, // red device on a paper ground
-    swiss: { color: '#D9494E' }, // red
-    polish: { color: '#DE7B90' }, // pink
-    hungarian: { color: '#8B5F63' }, // mauve
-    czech: { color: '#6B5B95' }, // violet
-    norse: { color: '#2E5A72' },
-    baltic: { color: '#4F8A9A' }, // sea blue-grey
-    rus: { color: '#2F7A57' }, // malachite green
-    soviet: { color: '#B5121B' }, // flag red
-    serbian: { color: '#4F2A66' }, // plum
-    romanian: { color: '#C08A12' }, // flag yellow, deepened
-    croatian: { color: '#2489B5' }, // Adriatic blue
-    bulgarian: { color: '#3E7D3A' }, // rose-leaf green
+    byzantine: { color: '#6E3752' }, // Byzantium
+    italian: { color: '#596A33' }, // olive-chartreuse
+    spanish: { color: '#B68F42' }, // gold
+    portuguese: { color: '#2F4F85', invert: true }, // blue shields on a paper ground
+    french: { color: '#425885' }, // blue
+    british: { color: '#8A4549' }, // British red
+    celtic: { color: '#448D65' }, // Irish green
+    netherlandish: { color: '#C78650' }, // Orange-Nassau orange
+    germanic: { color: '#555E6A' }, // grey
+    german: { color: '#524E49' }, // warm graphite
+    austrian: { color: '#A54243', invert: true }, // red device on a paper ground
+    swiss: { color: '#B65C5A' }, // red
+    polish: { color: '#C37C8A' }, // pink
+    hungarian: { color: '#855A5E' }, // mauve
+    czech: { color: '#665A87' }, // violet
+    norse: { color: '#2F576E' },
+    baltic: { color: '#4D8291' }, // sea blue-grey
+    rus: { color: '#3B7256' }, // malachite green
+    soviet: { color: '#973C36' }, // flag red
+    serbian: { color: '#4B305D' }, // plum
+    romanian: { color: '#AA8544' }, // flag yellow, deepened
+    croatian: { color: '#3F80A0' }, // Adriatic blue
+    bulgarian: { color: '#487445' }, // rose-leaf green
 
     // ---- Mesoamerica ----
 
-    mayan: { color: '#B03A5A' }, // rose-red
-    aztec: { color: '#C0512A' },
-    zapotec: { color: '#8C4B2F' }, // Mitla red
+    mayan: { color: '#974A5B' }, // rose-red
+    aztec: { color: '#A55B43' },
+    zapotec: { color: '#7F4D38' }, // Mitla red
 
     // ---- Native North America ----
 
-    lakota: { color: '#8A5A2B' }, // hide brown
-    kiowa: { color: '#2E7D8F' }, // turquoise
-    pima: { color: '#6A5A2E' }, // devil's-claw brown
-    paiute: { color: '#B5803A' }, // willow
-    yupik: { color: '#3F6C8F' }, // ice blue
+    lakota: { color: '#7F5935' }, // hide brown
+    kiowa: { color: '#387685' }, // turquoise
+    pima: { color: '#66572F' }, // devil's-claw brown
+    paiute: { color: '#A37B4B' }, // willow
+    yupik: { color: '#416785' }, // ice blue
 
     // ---- Modern Americas (scientific era) ----
 
-    american: { color: '#2C3E8C' }, // blue
-    canadian: { color: '#D52B1E' }, // Canadian red
-    mexican: { color: '#006847' }, // flag green
-    caribbean: { color: '#12857F' }, // sea green
-    andean: { color: '#7A4390' }, // purple
-    chilean: { color: '#D52B1E' }, // flag red
-    platine: { color: '#4A92C8' }, // sky blue
-    brazilian: { color: '#007A33' }, // flag green, deepened
+    american: { color: '#324277' }, // blue
+    canadian: { color: '#B04E41' }, // Canadian red
+    mexican: { color: '#246248' }, // flag green
+    caribbean: { color: '#317C77' }, // sea green
+    andean: { color: '#6F497E' }, // purple
+    chilean: { color: '#B04E41' }, // flag red
+    platine: { color: '#5689B0' }, // sky blue
+    brazilian: { color: '#327041' }, // flag green, deepened
 
     // ---- Pacific ----
 
-    hawaiian: { color: '#45B0CF' }, // lagoon blue
-    australian: { color: '#0F2167' }, // flag blue
-    maori: { color: '#2C6E49' }, // pounamu green
-    fijian: { color: '#4A5560' }, // sperm-whale grey
+    hawaiian: { color: '#549DB4' }, // lagoon blue
+    australian: { color: '#162657' }, // flag blue
+    maori: { color: '#36684A' }, // pounamu green
+    fijian: { color: '#48535E' }, // sperm-whale grey
   };
   const DEFAULT = { color: '#7A7268' };
 

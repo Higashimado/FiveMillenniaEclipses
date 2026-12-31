@@ -14,10 +14,11 @@
   <meta property="og:description" content="An interactive map database of historical records of celestial phenomena across five millennia.">
   <meta property="og:url" content="https://Higashimado.github.io/FiveMillenniaEclipses/">
   <!-- Absolute, because a crawler resolves og:image against the sharer's URL, not
-       this document's base URL. Replace with a PNG plate once one exists — most
-       social platforms will not rasterise this SVG card. -->
-  <meta property="og:image" content="https://Higashimado.github.io/FiveMillenniaEclipses/img/mark.svg">
-  <meta name="twitter:card" content="summary">
+       this document's base URL. A PNG, because most social platforms draw no SVG. -->
+  <meta property="og:image" content="https://Higashimado.github.io/FiveMillenniaEclipses/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Base URL pinned to the site root: the per-language shells under /en/ …/ja/
        rewrite this to "../" so relative fetches stay anchored at root. MUST precede
        every URL-bearing tag; never spell this start tag elsewhere, even in a comment. -->
@@ -62,7 +63,8 @@
       <!-- "FIVE MILLENNIA ECLIPSES" carries no "of" on purpose: it is a mark, matching
            both FiveMillenniaEclipses and 五千年日月食 (the site's Chinese name). Unlike this
            wordmark, the tab title and og: card are dynamic, stamped by I18n.applyDOM(). -->
-      <a class="wordmark" lang="zh-Hans" data-i18n-href="https://github.com/Higashimado/FiveMillenniaEclipses/blob/main/{lang}/README.md" target="_blank" rel="noopener">五千年日月食<small lang="en">FIVE MILLENNIA ECLIPSES</small></a>
+      <!-- It opens the frontispiece (js/front.js). -->
+      <h1 class="wordmark" lang="zh-Hans"><button type="button" id="front-open" aria-haspopup="dialog">五千年日月食<small lang="en">FIVE MILLENNIA ECLIPSES</small></button></h1>
       <div style="flex:1"></div>
       <div class="searchbox">
         <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -80,7 +82,7 @@
       </label>
 
       <label class="iconselect" data-i18n-tip="ui.lang">
-        <span class="glyph-lang" aria-hidden="true"><b>文</b><i>A</i></span>
+        <span class="glyph-lang" aria-hidden="true"><svg viewBox="0 -880 1000 1000"><path transform="scale(1 -1)" d="M391 847 384 841C430 795 478 722 491 657C609 577 704 811 391 847ZM659 593C637 458 588 336 505 231C396 319 313 436 269 593ZM836 716 765 621H41L49 593H250C286 409 352 269 444 162C345 64 210 -18 32 -78L37 -89C235 -50 387 14 503 101C597 15 713 -46 847 -90C869 -30 912 7 972 15L975 27C833 57 700 103 587 173C700 286 768 428 803 593H933C948 593 958 598 961 609C915 652 836 716 836 716ZM47 613V547H940V613Z"/></svg><i>A</i></span>
         <svg class="caret" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         <select id="lang-select" data-i18n-aria="ui.lang" aria-label="Language"></select>
       </label>
@@ -119,12 +121,23 @@
       <main id="mapwrap">
         <div id="map"></div>
 
+        <button type="button" class="viewbtn" id="map-home" data-i18n-tip="ui.home" data-i18n-aria="ui.home" aria-label="Back to the record" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg>
+        </button>
+
         <!-- Flat map ⇄ globe: one button, whose picture and label js/globe.js sets to the view a
              click leads to. Hidden until it finds WebGL. -->
         <button type="button" class="viewbtn" id="globe-toggle" data-to="flat" data-i18n-tip="ui.flat" data-i18n-aria="ui.flat" aria-label="Flat map" hidden>
           <svg class="to-flat" width="22" height="22" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 14.7 6l10.6 4.5L36 6v23.5L25.3 34l-10.6-4.5L4 34zM14.7 6v23.5M25.3 10.5V34"/></svg>
           <svg class="to-globe" width="22" height="22" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="20" cy="20" r="15"/><ellipse cx="20" cy="20" rx="6.4" ry="15"/><path d="M5 20h30M8 11.5h24M8 28.5h24"/></svg>
         </button>
+
+        <!-- A first visit's one sentence, and the way to the frontispiece (js/front.js). -->
+        <div id="first-hint" hidden>
+          <span data-i18n="front.how"></span>
+          <button type="button" class="fh-go" data-i18n="front.start"></button>
+          <button type="button" class="fh-x" data-i18n-aria="ear.close" aria-label="Close">×</button>
+        </div>
       </main>
 
       <!-- No banxin (spine seam) sits between huamian and banye: this leaf carries no
@@ -132,16 +145,18 @@
            and both filters live in the banye rail head below. -->
 
       <!-- Right rail (right-side title column) — resident by default; collapses via #lib-close. -->
-      <aside id="library" class="grain">
+      <aside id="library" class="grain" aria-labelledby="library-h">
+        <h2 id="library-h" class="sr-only" data-i18n="atlas.mode.records">Records</h2>
+
         <!-- Row 1 (#modeseg): records/all-events view switch, governs which renderer owns
              #list. Row 2 (#typeseg, fuqian slips): type filter. -->
         <div class="rail-head">
           <div class="rh-opts">
-            <div class="tg mode" id="modeseg" role="group" aria-label="Mode">
+            <div class="tg mode" id="modeseg" role="group" data-i18n-aria="ui.mode" aria-label="View">
               <button class="opt on" data-m="records" aria-pressed="true">Records</button>
               <button class="opt" data-m="events" aria-pressed="false">Tables</button>
             </div>
-            <div class="tg type" id="typeseg" role="group" aria-label="Type">
+            <div class="tg type" id="typeseg" role="group" data-i18n-aria="ui.type" aria-label="Phenomenon">
               <button class="slip on" data-t="solar" aria-pressed="true">Sol.</button>
               <button class="slip" data-t="lunar" aria-pressed="false">Lun.</button>
               <button class="slip" data-t="appulse" aria-pressed="false">App.</button>
@@ -150,13 +165,14 @@
               <button class="slip" data-t="comet" aria-pressed="false">Com.</button>
             </div>
           </div>
-          <div id="reccount"></div>
+          <div class="rh-tally"><div id="reccount"></div></div>
         </div>
 
         <!-- The one place the rail lists, while a deep seal is open (openSite in js/atlas.js). -->
         <div id="sitebar" hidden><span class="site-name"></span><button type="button" data-i18n-aria="ear.close" aria-label="Close">×</button></div>
 
-        <!-- Load-earlier / load-later chevrons flank #list; shown only in all-events mode. -->
+        <!-- Load-earlier / load-later chevrons flank #list. On a phone the first stands beside
+             the tally (js/sheet.js). -->
         <button class="ec-load ec-load-earlier" id="ec-earlier" type="button" data-i18n-aria="atlas.load_earlier" aria-label="Load earlier" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg></button>
         <div class="list" id="list"></div>
         <button class="ec-load ec-load-later" id="ec-later" type="button" data-i18n-aria="atlas.load_later" aria-label="Load later" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -172,9 +188,28 @@
 
     </div>
 
-    <!-- Transient notice shown when a requested time is redirected onto the
-         service-window boundary (−3000…1999). Wired in js/ui.js via
-         TimeState.onRangeClamp; text is pulled fresh from i18n on each show. -->
+    <!-- The frontispiece, opened by the wordmark: the title, how to read the map, where to
+         begin, and the links off the site. js/front.js fills the list. -->
+    <dialog id="front" aria-labelledby="front-title">
+      <div class="fr-leaf">
+        <div class="fr-title" lang="zh-Hans"><h2 id="front-title">五千年日月食</h2><img src="img/mark.svg" width="34" height="34" alt=""></div>
+        <div class="fr-body">
+          <p class="fr-tag" data-i18n="site.tagline"></p>
+          <p class="fr-how" data-i18n="front.how"></p>
+          <h3 data-i18n="front.start"></h3>
+          <ul id="front-entries"></ul>
+          <nav class="fr-links">
+            <a data-i18n-href="https://github.com/Higashimado/FiveMillenniaEclipses/blob/main/{lang}/README.md" target="_blank" rel="noopener" data-i18n="ui.link.docs"></a>
+            <a href="https://github.com/Higashimado/FiveMillenniaEclipses" target="_blank" rel="noopener" data-i18n="ui.link.repo"></a>
+            <a href="https://higashimado.github.io/SubstellarAtlas/" target="_blank" rel="noopener" data-i18n="ui.link.sister"></a>
+          </nav>
+        </div>
+      </div>
+      <button type="button" class="fr-x" data-i18n-aria="ear.close" aria-label="Close">×</button>
+    </dialog>
+
+    <!-- Transient notice (UI.notice in js/ui.js): a requested time redirected onto the
+         service-window boundary (−3000…1999), or a link to a record that is not there. -->
     <div id="range-clamp-hint" role="status" aria-live="polite" hidden></div>
   </div>
 
@@ -241,6 +276,9 @@
   <!-- Interactive event panel — defines Sidebar, and must precede map-boot.js, which
        calls into it. -->
   <script defer src="js/event-panel.js?v=1"></script>
+
+  <!-- Frontispiece and first-visit hint -->
+  <script defer src="js/front.js?v=1"></script>
 
   <!-- Permalink: URL⇄state sync (coords/zoom/time/selection/filters). Loads
        after time.js so it can reference the lexical-global TimeState, and before
